@@ -1,0 +1,586 @@
+<!doctype html>
+<!--
+  Note: this is not the literal TypeScript source of the Daily Routine Space.
+  It is a rebuild as a single HTML file (HTML + CSS + JS together), built from the
+  1 December 2026 live assignment list to be placed in the Ahmed Adhyayan app.
+-->
+<html lang="bn" data-theme="beguni">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Daily Routine — App Code</title>
+    <style>
+      * { box-sizing: border-box; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root, [data-theme="cream"] {
+        --bg: #f7efdc; --surface: #fffaf0; --card: #fffdf8; --card2: #fdf3dd;
+        --ink: #3b3122; --muted: #857453; --line: #e7d9ba;
+        --accent: #a8741a; --accent-soft: #f3e3bd; --accent-ink: #ffffff;
+        --ok: #3e7d3a; --ok-soft: #e2efdc;
+        --chip-study: #e8f0e2; --chip-study-ink: #3e6b34;
+        --chip-exam: #fbe3e0; --chip-exam-ink: #a03a30;
+        --chip-submit: #e3e9f7; --chip-submit-ink: #3a559e;
+        --shadow: 0 1px 3px rgba(90, 70, 30, .10);
+      }
+      [data-theme="beguni"] {
+        --bg: #efe9fa; --surface: #faf7ff; --card: #ffffff; --card2: #f1eafd;
+        --ink: #2f2545; --muted: #7a6f96; --line: #ddd0f2;
+        --accent: #6d3fc4; --accent-soft: #e4d7fb; --accent-ink: #ffffff;
+        --ok: #3e7d3a; --ok-soft: #e2efdc;
+        --chip-study: #e8f0e2; --chip-study-ink: #3e6b34;
+        --chip-exam: #fbe3e0; --chip-exam-ink: #a03a30;
+        --chip-submit: #e3e9f7; --chip-submit-ink: #3a559e;
+        --shadow: 0 1px 3px rgba(80, 50, 140, .12);
+      }
+      [data-theme="sobuj"] {
+        --bg: #e9f3e4; --surface: #f7fbf2; --card: #ffffff; --card2: #e6f0da;
+        --ink: #26331f; --muted: #6d7f60; --line: #cfdfc0;
+        --accent: #4a7d2b; --accent-soft: #d9ebc6; --accent-ink: #ffffff;
+        --ok: #3e7d3a; --ok-soft: #e2efdc;
+        --chip-study: #e3e9f7; --chip-study-ink: #3a559e;
+        --chip-exam: #fbe3e0; --chip-exam-ink: #a03a30;
+        --chip-submit: #f3e3bd; --chip-submit-ink: #8a5f14;
+        --shadow: 0 1px 3px rgba(50, 90, 30, .12);
+      }
+      [data-theme="akashi"] {
+        --bg: #e6eff8; --surface: #f5f9fd; --card: #ffffff; --card2: #ddebf7;
+        --ink: #22303f; --muted: #66798c; --line: #c6d9ec;
+        --accent: #2f6db3; --accent-soft: #d2e4f6; --accent-ink: #ffffff;
+        --ok: #3e7d3a; --ok-soft: #e2efdc;
+        --chip-study: #e8f0e2; --chip-study-ink: #3e6b34;
+        --chip-exam: #fbe3e0; --chip-exam-ink: #a03a30;
+        --chip-submit: #f3e3bd; --chip-submit-ink: #8a5f14;
+        --shadow: 0 1px 3px rgba(30, 70, 120, .12);
+      }
+      [data-theme="golapi"] {
+        --bg: #faecef; --surface: #fff7f8; --card: #ffffff; --card2: #f9dde3;
+        --ink: #3d2730; --muted: #96707c; --line: #efccd4;
+        --accent: #b23a5e; --accent-soft: #f8d3dd; --accent-ink: #ffffff;
+        --ok: #3e7d3a; --ok-soft: #e2efdc;
+        --chip-study: #e8f0e2; --chip-study-ink: #3e6b34;
+        --chip-exam: #fdeeda; --chip-exam-ink: #9a5a14;
+        --chip-submit: #e3e9f7; --chip-submit-ink: #3a559e;
+        --shadow: 0 1px 3px rgba(140, 40, 70, .12);
+      }
+      [data-theme="ratri"] {
+        color-scheme: dark;
+        --bg: #17141f; --surface: #211c2e; --card: #262033; --card2: #2e2742;
+        --ink: #ece7f7; --muted: #a79cc0; --line: #3d3454;
+        --accent: #b18cff; --accent-soft: #3a2f5c; --accent-ink: #1c1730;
+        --ok: #8fd07f; --ok-soft: #2c4226;
+        --chip-study: #2c4226; --chip-study-ink: #a5d695;
+        --chip-exam: #4d2b28; --chip-exam-ink: #f0a99f;
+        --chip-submit: #2a3a5f; --chip-submit-ink: #a9c2f5;
+        --shadow: 0 1px 3px rgba(0, 0, 0, .4);
+      }
+
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0; background: var(--bg); color: var(--ink);
+        font-family: "Hind Siliguri","Public Sans",system-ui,sans-serif;
+        font-size: 16px; line-height: 1.55;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 12px 14px 40px; }
+
+      .topnote {
+        font-size: 12.5px; color: var(--muted); background: var(--surface);
+        border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; margin-bottom: 10px;
+      }
+
+      .tabbar { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 14px; }
+      .tabs { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+      .tab {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 5px 11px; font: inherit; font-size: 13.5px; font-weight: 600;
+        cursor: pointer; min-height: 2.25rem;
+      }
+      .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .dots {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; width: 40px; flex: none; font-size: 19px; line-height: 1; cursor: pointer;
+      }
+      .menu {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow); padding: 12px; margin-bottom: 14px;
+      }
+      .menu h3 { margin: 0 0 8px; font-size: 14px; }
+      .themes { display: flex; flex-wrap: wrap; gap: 7px; }
+      .theme-btn {
+        border: 1px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 7px;
+      }
+      .theme-btn[aria-pressed="true"] { border-color: var(--accent); outline: 2px solid var(--accent-soft); }
+      .swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); flex: none; }
+      .menu .dl { margin-top: 12px; width: 100%; }
+      .menu p.hint { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+
+      h1.day-title { font-family: "Hind Siliguri","Public Sans",system-ui,sans-serif; font-size: 22px; margin: 2px 0 2px; }
+      .day-sub { color: var(--muted); font-size: 13.5px; margin-bottom: 12px; }
+      h2.sec { font-family: "Hind Siliguri","Public Sans",system-ui,sans-serif; font-size: 18px; margin: 20px 0 10px; }
+
+      .progress-line { display: flex; align-items: center; gap: 10px; margin: 10px 0 14px; }
+      .bar { flex: 1; height: 9px; border-radius: 99px; background: var(--accent-soft); overflow: hidden; }
+      .bar > i { display: block; height: 100%; background: var(--ok); border-radius: 99px; transition: width .25s ease; }
+      .progress-txt { font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+
+      .task {
+        background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow); padding: 11px 12px; margin-bottom: 9px;
+        display: flex; gap: 11px; align-items: flex-start;
+      }
+      .tick {
+        flex: none; width: 38px; height: 38px; border-radius: 50%;
+        border: 2px solid var(--accent); background: transparent; color: transparent;
+        font-size: 19px; font-weight: 700; cursor: pointer; display: grid; place-items: center; padding: 0;
+      }
+      .tick[aria-checked="true"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+      .task-main { flex: 1; min-width: 0; }
+      .task-title { font-weight: 600; font-size: 15.5px; }
+      .task.done .task-title { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+      .chip {
+        font-size: 12px; background: var(--card2); border: 1px solid var(--line);
+        border-radius: 999px; padding: 2px 8px; color: var(--ink);
+      }
+      .chip.kind { font-weight: 700; border: none; }
+      .chip.kind.study { background: var(--chip-study); color: var(--chip-study-ink); }
+      .chip.kind.exam { background: var(--chip-exam); color: var(--chip-exam-ink); }
+      .chip.kind.submit { background: var(--chip-submit); color: var(--chip-submit-ink); }
+      .chip.from { background: transparent; color: var(--muted); }
+      .note-line { font-size: 13px; color: var(--accent); background: var(--accent-soft); border-radius: 9px; padding: 6px 9px; margin-top: 8px; }
+      .task-note { font-size: 13.5px; color: var(--muted); margin-top: 7px; white-space: pre-wrap; }
+      .task-actions { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+      .mini {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 3px 11px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      }
+      .note-edit { width: 100%; margin-top: 8px; }
+      textarea, input[type="text"], input[type="date"], select {
+        font: inherit; font-size: 14.5px; color: var(--ink);
+        background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; width: 100%;
+      }
+      textarea { min-height: 64px; resize: vertical; }
+
+      .carry-btn, .advance-btn, .primary-btn {
+        width: 100%; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer;
+        padding: 11px 14px; font-size: 15px;
+      }
+      .carry-btn { background: var(--card2); border: 1px solid var(--line); color: var(--ink); margin: 4px 0 12px; }
+      .advance-btn { background: var(--accent); border: 1px solid var(--accent); color: var(--accent-ink); margin-top: 16px; }
+      .primary-btn { background: var(--accent); border: 1px solid var(--accent); color: var(--accent-ink); }
+      .ghost-btn {
+        width: 100%; border-radius: 12px; font: inherit; font-weight: 600; cursor: pointer;
+        padding: 10px 14px; font-size: 14.5px; background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+      }
+
+      .day-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 13px 13px 5px; margin-bottom: 14px; }
+      .day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+      .day-head .d { font-family: "Hind Siliguri", sans-serif; font-weight: 700; font-size: 16.5px; }
+      .day-head .p { font-size: 13px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+      .daychips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+      .daychip {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 10px; padding: 5px 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+      }
+      .daychip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+      .cd-card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+        padding: 15px; margin-bottom: 11px; display: flex; align-items: center; gap: 14px;
+      }
+      .cd-num { flex: none; text-align: center; min-width: 74px; }
+      .cd-num .n { font-family: "Hind Siliguri", sans-serif; font-size: 34px; font-weight: 700; color: var(--accent); line-height: 1.05; }
+      .cd-num .u { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+      .cd-main .t { font-weight: 700; font-size: 16px; }
+      .cd-main .d { color: var(--muted); font-size: 13.5px; }
+      .cd-card.past { opacity: .62; }
+
+      .prog-row { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+      .prog-row .top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+      .prog-row .bar { height: 8px; }
+
+      .form-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+      .form-card label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+      .form-card label:first-of-type { margin-top: 0; }
+      .form-row { display: flex; gap: 8px; }
+      .form-row > * { flex: 1; }
+      .form-btns { display: flex; gap: 8px; margin-top: 13px; }
+      .form-btns > * { flex: 1; }
+      .empty { color: var(--muted); font-size: 14.5px; background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 14px; text-align: center; }
+      .small { font-size: 13px; color: var(--muted); }
+      @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p class="topnote">Note: this is not the literal TypeScript source of the Daily Routine Space. It is a rebuild as a single HTML file, built from the 1 December 2026 live assignment list to be placed in the Ahmed Adhyayan app. Ticks and notes are saved in this device's localStorage.</p>
+
+      <div class="tabbar">
+        <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+        <button class="dots" id="dotsBtn" aria-label="Themes & options" aria-expanded="false">⋮</button>
+      </div>
+
+      <div class="menu" id="menu" hidden>
+        <h3>Change theme</h3>
+        <div class="themes" id="themes"></div>
+      </div>
+
+      <main id="view"></main>
+    </div>
+
+    <script>
+      /* ---------- Seed data: live assignment list, 1 Dec 2026 ---------- */
+      var WD = "Word meaning • Sentence making • Translation • Fill in the gaps";
+      var SEED = [
+        { id: "a1",  date: "2026-11-28", kind: "submit", title: "বাংলা ব্যাকরণ — ধ্বনির পরিবর্তন, ণত্ব ও ষত্ব বিধান, সন্ধি", detail: "" },
+        { id: "a2",  date: "2026-11-28", kind: "submit", title: "বাংলা পদ্য — নূরলদীনের কথা মনে পড়ে যায়, ছবি", detail: "" },
+        { id: "a3",  date: "2026-11-28", kind: "study",  title: "English Written — Unit ১০ Lesson ১: Manners Around the World", detail: WD },
+        { id: "a4",  date: "2026-11-28", kind: "study",  title: "English Written — Unit ৯ Lesson ১: Storms and Stresses of Adolescence", detail: WD },
+        { id: "a5",  date: "2026-11-29", kind: "study",  title: "English Written — Unit ১০ Lesson ২: Etiquette Netiquette", detail: WD },
+        { id: "a6",  date: "2026-11-29", kind: "study",  title: "English Written — Unit ৯ Lesson ২: Adolescence and Some (Related) Problems in Bangladesh", detail: WD },
+        { id: "a7",  date: "2026-11-30", kind: "study",  title: "English Written — Unit ১০ Lesson ৩: Food and Culture", detail: WD },
+        { id: "a8",  date: "2026-11-30", kind: "study",  title: "English Written — Unit ৯ Lesson ৩: The Story of Shilpi", detail: WD },
+        { id: "a9",  date: "2026-11-30", kind: "study",  title: "সাধারণ জ্ঞান — ভাগ ১", detail: "পুরনো ১–৪৩ • নতুন প্রত্নস্থল ৩৪৯–৩৫৭ • ১ম বার • মোট: পুরনো ২ বার, নতুন ৪ বার — ৫ ডিসেম্বরের মধ্যে" },
+        { id: "a10", date: "2026-12-01", kind: "study",  title: "English Written — Unit ১০ Lesson ৫: Consumerism", detail: WD },
+        { id: "a11", date: "2026-12-01", kind: "study",  title: "English Written — Unit ১০ Lesson ৪: Fitness", detail: WD },
+        { id: "a12", date: "2026-12-01", kind: "study",  title: "English Written — Unit ৯ Lesson ৪: Say 'No' to Bullying", detail: WD },
+        { id: "a13", date: "2026-12-01", kind: "study",  title: "সাধারণ জ্ঞান — ভাগ ২", detail: "পুরনো ৪৪–৮৬ • নতুন প্রত্নস্থল ৩৫৮–৩৬৪, খেলাধুলা ৩৭৪–৩৭৫ • ১ম বার • মোট: পুরনো ২ বার, নতুন ৪ বার — ৫ ডিসেম্বরের মধ্যে" },
+        { id: "a14", date: "2026-12-01", kind: "study",  title: "Vocabulary — Group Verb — ভাগ ১", detail: "Act • Add • Bear • Blow • Bring • Break • Burst • Call • Carry • Cast • Catch • Cut — প্রতিটি শব্দের অন্তর্গত বাক্যসমূহ" },
+        { id: "a15", date: "2026-12-02", kind: "submit", title: "English Written — Unit ৯–১০ Revision", detail: "Word meaning • Sentence making • Translation • Fill in the gaps — revision" },
+        { id: "a16", date: "2026-12-02", kind: "study",  title: "সাধারণ জ্ঞান — ভাগ ৩", detail: "পুরনো ৮৭–১১৫, ১২৭–১৪০ • নতুন খেলাধুলা ৩৭৬–৩৮৩, ক্ষুদ্র নৃগোষ্ঠী ৪১০ • ১ম বার • মোট: পুরনো ২ বার, নতুন ৪ বার — ৫ ডিসেম্বরের মধ্যে" },
+        { id: "a17", date: "2026-12-03", kind: "study",  title: "সাধারণ জ্ঞান — ভাগ ৪", detail: "পুরনো ১৪১–১৫৩, ২৫৬–২৮৪ • নতুন ক্ষুদ্র নৃগোষ্ঠী ৪১১–৪১৮ • ১ম বার • মোট: পুরনো ২ বার, নতুন ৪ বার — ৫ ডিসেম্বরের মধ্যে" },
+        { id: "a18", date: "2026-12-03", kind: "study",  title: "Vocabulary — Group Verb — ভাগ ২", detail: "Come • Cry • Do • Draw • Die • Dig • Drive • Dry • Deal • Drop • Fat • Enter • Fall — প্রতিটি শব্দের অন্তর্গত বাক্যসমূহ • ৪ ডিসেম্বরের মধ্যে শেষ" },
+        { id: "a19", date: "2026-12-04", kind: "exam",   title: "বাগধারা ও প্রবাদ প্রবচন — পরীক্ষা", detail: "মূল ১২০০টি • MCQ ৫০০টি" },
+        { id: "a20", date: "2026-12-04", kind: "exam",   title: "বিপরীত শব্দ — পরীক্ষা", detail: "মূল ৩০০টি • আরো ৫ পৃষ্ঠা • MCQ ২৬০টি" },
+        { id: "a21", date: "2026-12-04", kind: "exam",   title: "সমার্থক শব্দ — পরীক্ষা", detail: "মূল ১০২টি • আরো ১ পৃষ্ঠা ভিন্নার্থক প্রকাশকারী সমার্থক শব্দ • MCQ ৪৫০টি" },
+        { id: "a22", date: "2026-12-04", kind: "exam",   title: "শব্দার্থ — পরীক্ষা", detail: "মূল ৯০০টি • MCQ ৩২৬টি" },
+        { id: "a23", date: "2026-12-04", kind: "exam",   title: "এক কথায় প্রকাশ — পরীক্ষা", detail: "মূল ১০২৬টি • MCQ ৩৮০টি" },
+        { id: "a24", date: "2026-12-04", kind: "exam",   title: "পারিভাষিক শব্দ — পরীক্ষা", detail: "১২ পৃষ্ঠা" },
+        { id: "a25", date: "2026-12-04", kind: "study",  title: "Vocabulary — Chapter ৬: Group Verb", detail: "Act • Add • Bear • Blow • Bring • Break • Burst • Call • Carry • Cast • Catch • Cut • Come • Cry • Do • Draw • Die • Dig • Drive • Dry • Deal • Drop • Fat • Enter • Fall — প্রতিটি শব্দের অন্তর্গত বাক্যসমূহ • আগামী শুক্রবারের মধ্যে শেষ" },
+        { id: "a26", date: "2026-12-05", kind: "study",  title: "সাধারণ জ্ঞান — বাংলাদেশের প্রত্নস্থল ৩৪৯–৩৬৪", detail: "নতুন • মোট ৪ বার" },
+        { id: "a27", date: "2026-12-05", kind: "study",  title: "সাধারণ জ্ঞান — বাংলাদেশের খেলাধুলা ৩৭৪–৩৮৩", detail: "নতুন • মোট ৪ বার" },
+        { id: "a28", date: "2026-12-05", kind: "study",  title: "সাধারণ জ্ঞান — ক্ষুদ্র নৃগোষ্ঠী ৪১০–৪১৮", detail: "নতুন • মোট ৪ বার" },
+        { id: "a29", date: "2026-12-05", kind: "study",  title: "সাধারণ জ্ঞান — পুরনো রিভিশন", detail: "বাংলার ইতিহাস ১–৪ • প্রাচীন যুগে বাংলা ৫–১২ • উপমহাদেশে মুসলিম শাসন ১৩–২৮ • ব্রিটিশ শাসন আমলে বাংলা ২৯–৪৯ • পাকিস্তান আমল ৫০–৬৩ • মুক্তিযুদ্ধ ও বাংলাদেশের অভ্যুদয় ৬৪–৯৭ • বাংলাদেশ পরিচিতি ৯৮–১১৫ • বাংলাদেশের বৈদেশিক সম্পর্ক ১২৭–১৪৭ • বাংলাদেশের সংবিধান ১৪৭–১৫৩ • বাংলাদেশের সম্পদ ২৫৬–২৮৪ • মোট ২ বার" },
+        { id: "a30", date: "2026-12-06", kind: "study",  title: "ক্যাপসুল ৩ — ভাগ ১", detail: "১–১৪ পৃষ্ঠা • ১ম বার • মোট ২–৩ বার — ৯ ডিসেম্বরের মধ্যে" },
+        { id: "a31", date: "2026-12-07", kind: "study",  title: "English Grammar — Chapter ১–১৩", detail: "Chapter 1 Part of Speech • Chapter 2 Noun and Determiners • Chapter 3 Number and Gender • Chapter 4 Pronoun • Chapter 5 Adjective and Degree • Chapter 6 Verb • Chapter 7 Modal, Causative and Subjunctive Verb • Chapter 8 Adverb • Chapter 9 Subject-Verb Agreement • Chapter 10 Conjunction • Chapter 11 Clause and Phrase • Chapter 12 Sentence • Chapter 13 Tense", note: "নোট: Chapter 1 শেষ হয়েছে ২৭ নভেম্বর। বাকি অধ্যায়গুলো Chapter 13 থেকে পেছনের দিকে Chapter 2 পর্যন্ত উল্টো ক্রমে (reverse order) পড়া হবে।" },
+        { id: "a32", date: "2026-12-07", kind: "study",  title: "Vocabulary Section", detail: "Chapter 1 Synonym and Antonym (A থেকে Z পর্যন্ত, প্রতিটা letter-এর অন্তত ২০টি করে) • Chapter 3 Appropriate Preposition (A থেকে Z পর্যন্ত, প্রতিটা letter-এর অন্তত ২০টি করে) • Chapter 4 Phrase and Idiom (A থেকে Z পর্যন্ত, প্রতিটা letter-এর ২০টি করে) • Chapter 8 One Word Substitution (৩ পৃষ্ঠা)" },
+        { id: "a33", date: "2026-12-07", kind: "study",  title: "বাংলা — সমোচ্চারিত শব্দ", detail: "৭ ডিসেম্বরের মধ্যে শেষ" },
+        { id: "a34", date: "2026-12-08", kind: "study",  title: "ক্যাপসুল ৩ — ভাগ ২", detail: "১৫–২৭ পৃষ্ঠা • ১ম বার • মোট ২–৩ বার — ৯ ডিসেম্বরের মধ্যে শেষ" },
+        { id: "a35", date: "2026-12-09", kind: "study",  title: "ক্যাপসুল ৩", detail: "২৭ পৃষ্ঠা • মোট ২–৩ বার" }
+      ];
+
+      var BACKLOG = [
+        { id: "b1", title: "বিপরীত শব্দ", detail: "~৩০০টি • আরো ৫ পৃষ্ঠা • MCQ ২৬০টি" },
+        { id: "b2", title: "সমার্থক শব্দ", detail: "১০২টি • আরো ১ পৃষ্ঠা ভিন্নার্থক প্রকাশকারী সমার্থক শব্দ • MCQ ~৪৫০টি" },
+        { id: "b3", title: "শব্দার্থ", detail: "~৯০০টি • MCQ ৩২৬টি" },
+        { id: "b4", title: "এক কথায় প্রকাশ", detail: "~১০২৬টি • MCQ ৩৮০টি" }
+      ];
+
+      var COUNTDOWNS = [
+        { date: "2026-12-02", title: "English Written — Unit ৯–১০ Revision", sub: "জমা / রিভিশন" },
+        { date: "2026-12-04", title: "বিরোচন পরীক্ষা", sub: "বাগধারা • বিপরীত শব্দ • সমার্থক শব্দ • শব্দার্থ • এক কথায় প্রকাশ • পারিভাষিক শব্দ" },
+        { date: "2026-12-05", title: "সাধারণ জ্ঞান", sub: "প্রত্নস্থল • খেলাধুলা • ক্ষুদ্র নৃগোষ্ঠী • পুরনো রিভিশন" },
+        { date: "2026-12-07", title: "English Grammar + Vocabulary", sub: "Grammar Chapter ১–১৩ • Vocabulary Section • সমোচ্চারিত শব্দ" },
+        { date: "2026-12-09", title: "ক্যাপসুল ৩", sub: "২৭ পৃষ্ঠা • মোট ২–৩ বার" }
+      ];
+
+      var THEMES = [
+        { id: "cream",  name: "Warm Cream", sw: "#f3e3bd" },
+        { id: "beguni", name: "Purple", sw: "#7c4dbd" },
+        { id: "sobuj",  name: "Green", sw: "#5b8f3e" },
+        { id: "akashi", name: "Sky Blue", sw: "#2f6db3" },
+        { id: "golapi", name: "Pink", sw: "#c2517a" },
+        { id: "ratri",  name: "Night", sw: "#262033" }
+      ];
+
+      var TABS = [
+        { id: "today",    label: "Today’s Study" },
+        { id: "all",      label: "View All Study" },
+        { id: "routine",  label: "Day Routine" },
+        { id: "backlog",  label: "Backlog" },
+        { id: "progress", label: "Progress" },
+        { id: "past",     label: "Past Study" },
+        { id: "countdown",label: "Countdown" }
+      ];
+
+      /* ---------- State (localStorage) ---------- */
+      function lsGet(k, fb) { try { var v = localStorage.getItem(k); return v === null ? fb : JSON.parse(v); } catch (e) { return fb; } }
+      function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+      if (localStorage.getItem("dr-theme") === null) lsSet("dr-theme", "beguni");
+      if (localStorage.getItem("dr-day") === null) lsSet("dr-day", "2026-12-01");
+
+      var state = {
+        theme: lsGet("dr-theme", "beguni"),
+        tab: lsGet("dr-tab", "today"),
+        ticks: lsGet("dr-ticks", {}),
+        notes: lsGet("dr-notes", {}),
+        assignments: lsGet("dr-assignments", null),
+        dayOverride: lsGet("dr-day", null),
+        carryOpen: false,
+        routineDay: null,
+        editId: null,
+        noteOpen: {}
+      };
+      if (!state.assignments) state.assignments = JSON.parse(JSON.stringify(SEED));
+
+      function saveAll() {
+        lsSet("dr-theme", state.theme); lsSet("dr-tab", state.tab);
+        lsSet("dr-ticks", state.ticks); lsSet("dr-notes", state.notes);
+        lsSet("dr-assignments", state.assignments); lsSet("dr-day", state.dayOverride);
+      }
+
+      /* ---------- Date helpers (Dhaka, study day 06:00–06:00) ---------- */
+      function bn(n) { return String(n); }
+      var WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+      var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      function isoOf(d) { return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0"); }
+      function parseIso(s) { var p = s.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+      function addDays(iso, n) { var d = parseIso(iso); d.setUTCDate(d.getUTCDate() + n); return isoOf(d); }
+      function diffDays(a, b) { return Math.round((parseIso(a) - parseIso(b)) / 86400000); }
+      function naturalStudyDay() {
+        var dhaka = new Date(Date.now() + 6 * 3600000);
+        var iso = isoOf(dhaka);
+        if (dhaka.getUTCHours() < 6) iso = addDays(iso, -1);
+        return iso;
+      }
+      function studyDay() {
+        var nat = naturalStudyDay();
+        if (state.dayOverride && state.dayOverride > nat) return state.dayOverride;
+        if (state.dayOverride && state.dayOverride < nat) { state.dayOverride = null; lsSet("dr-day", null); return nat; }
+        return state.dayOverride || nat;
+      }
+      function fmtDate(iso) { var d = parseIso(iso); return WEEKDAYS[d.getUTCDay()] + ", " + bn(d.getUTCDate()) + " " + MONTHS[d.getUTCMonth()] + " " + bn(d.getUTCFullYear()); }
+      function fmtShort(iso) { var d = parseIso(iso); return WEEKDAYS[d.getUTCDay()] + " " + bn(d.getUTCDate()) + " " + MONTHS[d.getUTCMonth()]; }
+      function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+      function dates() {
+        var seen = {}, out = [];
+        state.assignments.forEach(function (a) { if (!seen[a.date]) { seen[a.date] = 1; out.push(a.date); } });
+        return out.sort();
+      }
+      function tasksOn(iso) { return state.assignments.filter(function (a) { return a.date === iso; }); }
+      function dayProgress(iso) {
+        var t = tasksOn(iso), done = t.filter(function (a) { return state.ticks[a.id]; }).length;
+        return { total: t.length, done: done, pct: t.length ? Math.round(done / t.length * 100) : 0 };
+      }
+
+      /* ---------- Rendering ---------- */
+      var view = document.getElementById("view");
+
+      function taskHTML(a, opts) {
+        opts = opts || {};
+        var done = !!state.ticks[a.id];
+        var chips = "";
+        if (a.detail) {
+          chips = a.detail.split("•").map(function (s) { return s.trim(); }).filter(Boolean)
+            .map(function (s) { return '<span class="chip">' + esc(s) + "</span>"; }).join("");
+        }
+        var from = opts.from ? '<span class="chip from">Due: ' + esc(fmtShort(a.date)) + "</span>" : "";
+        var note = state.notes[a.id] || "";
+        var noteBlock = "";
+        if (state.noteOpen[a.id]) {
+          noteBlock = '<textarea class="note-edit" data-note="' + a.id + '" placeholder="Write your own note…">' + esc(note) + "</textarea>";
+        } else if (note) {
+          noteBlock = '<div class="task-note">📝 ' + esc(note) + "</div>";
+        }
+        return '<div class="task' + (done ? " done" : "") + '">' +
+          '<button class="tick" data-action="tick" data-id="' + a.id + '" role="checkbox" aria-checked="' + done + '" aria-label="Tick as done">✓</button>' +
+          '<div class="task-main"><div class="task-title">' + esc(a.title) + "</div>" +
+          '<div class="chips"><span class="chip kind ' + a.kind + '">' + a.kind + "</span>" + from + chips + "</div>" +
+          (a.note ? '<div class="note-line">' + esc(a.note) + "</div>" : "") +
+          noteBlock +
+          '<div class="task-actions"><button class="mini" data-action="note" data-id="' + a.id + '">' + (note ? "Edit note" : "Add note") + "</button></div>" +
+          "</div></div>";
+      }
+      function backlogHTML(b) {
+        var done = !!state.ticks[b.id];
+        var chips = b.detail.split("•").map(function (s) { return s.trim(); }).filter(Boolean)
+          .map(function (s) { return '<span class="chip">' + esc(s) + "</span>"; }).join("");
+        return '<div class="task' + (done ? " done" : "") + '">' +
+          '<button class="tick" data-action="tick" data-id="' + b.id + '" role="checkbox" aria-checked="' + done + '" aria-label="Tick as done">✓</button>' +
+          '<div class="task-main"><div class="task-title">' + esc(b.title) + '</div><div class="chips">' + chips + "</div></div></div>";
+      }
+      function progressLine(p) {
+        return '<div class="progress-line"><div class="bar"><i style="width:' + p.pct + '%"></i></div><span class="progress-txt">' + bn(p.done) + "/" + bn(p.total) + " • " + bn(p.pct) + "%</span></div>";
+      }
+
+      function renderToday() {
+        var today = studyDay();
+        var todays = tasksOn(today);
+        var carried = state.assignments.filter(function (a) { return a.date < today && !state.ticks[a.id]; })
+          .sort(function (x, y) { return x.date < y.date ? -1 : 1; });
+        var p = dayProgress(today);
+        var h = '<h1 class="day-title">Today’s Study</h1><div class="day-sub">' + esc(fmtDate(today)) + "</div>";
+        if (carried.length) {
+          h += '<button class="carry-btn" data-action="carry">Remaining study from earlier days (' + carried.length + ') ' + (state.carryOpen ? "▴" : "▾") + "</button>";
+          if (state.carryOpen) h += carried.map(function (a) { return taskHTML(a, { from: true }); }).join("");
+        }
+        h += progressLine(p);
+        h += todays.length ? todays.map(function (a) { return taskHTML(a); }).join("") : '<div class="empty">No study for today.</div>';
+        h += '<button class="advance-btn" data-action="advance">Today’s study is done — show tomorrow’s study</button>';
+        view.innerHTML = h;
+      }
+
+      function dayCard(iso, withEditor) {
+        var p = dayProgress(iso);
+        var h = '<section class="day-card"><div class="day-head"><span class="d">' + esc(fmtDate(iso)) + '</span><span class="p">' + p.done + '/' + p.total + ' done</span></div>';
+        var t = tasksOn(iso);
+        h += t.length ? t.map(function (a) { return taskHTML(a); }).join("") : '<div class="empty">No study on this day.</div>';
+        if (withEditor) {
+          h += t.map(function (a) {
+            return '<div class="task-actions" style="margin:0 0 9px 49px"><span class="small" style="align-self:center">' + esc(a.title) + '</span>' +
+              '<button class="mini" data-action="edit" data-id="' + a.id + '">Edit</button>' +
+              '<button class="mini" data-action="del" data-id="' + a.id + '">Delete</button></div>';
+          }).join("");
+        }
+        return h + "</section>";
+      }
+
+      function renderAll() {
+        var h = '<h1 class="day-title">All Study</h1><div class="day-sub">28 November — 9 December 2026 • ' + state.assignments.length + ' assignments total</div>';
+        h += dates().map(function (d) { return dayCard(d, false); }).join("");
+        h += '<h2 class="sec">Which day’s study is which</h2>';
+        h += '<div class="form-card">' +
+          '<label for="f-date">Date</label><input type="date" id="f-date" value="' + (state.editId ? (findA(state.editId) || {}).date || "" : studyDay()) + '" />' +
+          '<label for="f-title">Title</label><input type="text" id="f-title" placeholder="Study title" value="' + (state.editId ? esc((findA(state.editId) || {}).title || "") : "") + '" />' +
+          '<label for="f-detail">Details (separate with •)</label><input type="text" id="f-detail" placeholder="e.g. pages 1–10 • 50 MCQs" value="' + (state.editId ? esc((findA(state.editId) || {}).detail || "") : "") + '" />' +
+          '<label for="f-kind">Type</label><select id="f-kind">' +
+            ["study", "submit", "exam"].map(function (k) { return '<option value="' + k + '"' + (state.editId && (findA(state.editId) || {}).kind === k ? " selected" : "") + ">" + k + "</option>"; }).join("") +
+          "</select>" +
+          '<div class="form-btns"><button class="primary-btn" data-action="save-form">' + (state.editId ? "Save changes" : "Add") + "</button>" +
+          (state.editId ? '<button class="ghost-btn" data-action="cancel-edit">Cancel</button>' : "") + "</div></div>";
+        h += dates().map(function (d) { return dayCard(d, true); }).join("");
+        view.innerHTML = h;
+      }
+      function findA(id) { for (var i = 0; i < state.assignments.length; i++) if (state.assignments[i].id === id) return state.assignments[i]; return null; }
+
+      function renderRoutine() {
+        var ds = dates();
+        if (!state.routineDay || ds.indexOf(state.routineDay) === -1) state.routineDay = studyDay() <= ds[ds.length - 1] ? studyDay() : ds[0];
+        if (ds.indexOf(state.routineDay) === -1) state.routineDay = ds[0];
+        var h = '<h1 class="day-title">Day Routine</h1><div class="day-sub">Pick a day — it will show that day’s study</div><div class="daychips">';
+        h += ds.map(function (d) { var dd = parseIso(d); return '<button class="daychip" data-action="rday" data-date="' + d + '" aria-pressed="' + (d === state.routineDay) + '">' + esc(WEEKDAYS[dd.getUTCDay()]) + " " + bn(dd.getUTCDate()) + " " + esc(MONTHS[dd.getUTCMonth()]) + "</button>"; }).join("");
+        h += "</div>" + dayCard(state.routineDay, false);
+        view.innerHTML = h;
+      }
+
+      function renderBacklog() {
+        var done = BACKLOG.filter(function (b) { return state.ticks[b.id]; }).length;
+        var h = '<h1 class="day-title">Backlog</h1><div class="day-sub">Total ' + BACKLOG.length + ' • Done ' + done + '</div>';
+        h += progressLine({ total: BACKLOG.length, done: done, pct: BACKLOG.length ? Math.round(done / BACKLOG.length * 100) : 0 });
+        h += BACKLOG.map(backlogHTML).join("");
+        view.innerHTML = h;
+      }
+
+      function renderProgress() {
+        var all = state.assignments, doneAll = all.filter(function (a) { return state.ticks[a.id]; }).length;
+        var h = '<h1 class="day-title">Progress</h1><div class="day-sub">Altogether ' + doneAll + '/' + all.length + ' done</div>';
+        h += progressLine({ total: all.length, done: doneAll, pct: all.length ? Math.round(doneAll / all.length * 100) : 0 });
+        h += dates().map(function (d) {
+          var p = dayProgress(d);
+          return '<div class="prog-row"><div class="top"><span>' + esc(fmtShort(d)) + '</span><span>' + bn(p.done) + "/" + bn(p.total) + " • " + bn(p.pct) + '%</span></div><div class="bar"><i style="width:' + p.pct + '%"></i></div></div>';
+        }).join("");
+        var bd = BACKLOG.filter(function (b) { return state.ticks[b.id]; }).length;
+        h += '<div class="prog-row"><div class="top"><span>Backlog</span><span>' + bn(bd) + "/" + bn(BACKLOG.length) + " • " + bn(Math.round(bd / BACKLOG.length * 100)) + '%</span></div><div class="bar"><i style="width:' + Math.round(bd / BACKLOG.length * 100) + '%"></i></div></div>';
+        view.innerHTML = h;
+      }
+
+      function renderPast() {
+        var today = studyDay();
+        var past = dates().filter(function (d) { return d < today; });
+        var h = '<h1 class="day-title">Past Study</h1><div class="day-sub">Earlier days’ study and completion status</div>';
+        h += past.length ? past.map(function (d) { return dayCard(d, false); }).join("") : '<div class="empty">No earlier days yet.</div>';
+        view.innerHTML = h;
+      }
+
+      function renderCountdown() {
+        var today = studyDay();
+        var h = '<h1 class="day-title">Countdown</h1><div class="day-sub">Only exam and submission countdowns</div>';
+        h += COUNTDOWNS.map(function (c) {
+          var left = diffDays(c.date, today);
+          var num, unit;
+          if (left > 0) { num = bn(left); unit = "days left"; }
+          else if (left === 0) { num = "Today"; unit = "is today"; }
+          else { num = bn(-left); unit = "days ago"; }
+          return '<div class="cd-card' + (left < 0 ? " past" : "") + '"><div class="cd-num"><div class="n">' + num + '</div><div class="u">' + unit + '</div></div>' +
+            '<div class="cd-main"><div class="t">' + esc(c.title) + '</div><div class="d">' + esc(fmtDate(c.date)) + " • " + esc(c.sub) + "</div></div></div>";
+        }).join("");
+        view.innerHTML = h;
+      }
+
+      var RENDER = { today: renderToday, all: renderAll, routine: renderRoutine, backlog: renderBacklog, progress: renderProgress, past: renderPast, countdown: renderCountdown };
+
+      function renderTabs() {
+        document.getElementById("tabs").innerHTML = TABS.map(function (t) {
+          return '<button class="tab" data-action="tab" data-tab="' + t.id + '" aria-selected="' + (state.tab === t.id) + '">' + t.label + "</button>";
+        }).join("");
+        document.getElementById("themes").innerHTML = THEMES.map(function (t) {
+          return '<button class="theme-btn" data-action="theme" data-theme="' + t.id + '" aria-pressed="' + (state.theme === t.id) + '"><span class="swatch" style="background:' + t.sw + '"></span>' + t.name + "</button>";
+        }).join("");
+      }
+      function render() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        renderTabs();
+        RENDER[state.tab]();
+      }
+
+      /* ---------- Events ---------- */
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest("[data-action]");
+        var dots = document.getElementById("dotsBtn");
+        if (e.target === dots || dots.contains(e.target)) {
+          var m = document.getElementById("menu");
+          var open = m.hidden;
+          m.hidden = !open; dots.setAttribute("aria-expanded", String(open));
+          return;
+        }
+        if (!el) return;
+        var act = el.getAttribute("data-action"), id = el.getAttribute("data-id");
+        if (act === "tab") { state.tab = el.getAttribute("data-tab"); state.editId = null; saveAll(); render(); window.scrollTo(0, 0); }
+        else if (act === "theme") { state.theme = el.getAttribute("data-theme"); saveAll(); render(); }
+        else if (act === "tick") { state.ticks[id] = !state.ticks[id]; if (!state.ticks[id]) delete state.ticks[id]; saveAll(); render(); }
+        else if (act === "carry") { state.carryOpen = !state.carryOpen; render(); }
+        else if (act === "advance") { state.dayOverride = addDays(studyDay(), 1); state.carryOpen = false; saveAll(); render(); window.scrollTo(0, 0); }
+        else if (act === "rday") { state.routineDay = el.getAttribute("data-date"); render(); }
+        else if (act === "note") { state.noteOpen[id] = !state.noteOpen[id]; render(); var ta = view.querySelector('[data-note="' + id + '"]'); if (ta) ta.focus(); }
+        else if (act === "edit") { state.editId = id; render(); window.scrollTo(0, 0); }
+        else if (act === "cancel-edit") { state.editId = null; render(); }
+        else if (act === "del") {
+          state.assignments = state.assignments.filter(function (a) { return a.id !== id; });
+          delete state.ticks[id]; delete state.notes[id];
+          if (state.editId === id) state.editId = null;
+          saveAll(); render();
+        }
+        else if (act === "save-form") {
+          var date = document.getElementById("f-date").value;
+          var title = document.getElementById("f-title").value.trim();
+          var detail = document.getElementById("f-detail").value.trim();
+          var kind = document.getElementById("f-kind").value;
+          if (!date || !title) { document.getElementById("f-title").focus(); return; }
+          if (state.editId) {
+            var a = findA(state.editId); if (a) { a.date = date; a.title = title; a.detail = detail; a.kind = kind; }
+            state.editId = null;
+          } else {
+            state.assignments.push({ id: "u" + Date.now(), date: date, title: title, detail: detail, kind: kind });
+          }
+          state.assignments.sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; });
+          saveAll(); render();
+        }
+      });
+
+      document.addEventListener("input", function (e) {
+        var ta = e.target.closest("[data-note]");
+        if (ta) { state.notes[ta.getAttribute("data-note")] = ta.value; lsSet("dr-notes", state.notes); }
+      });
+
+
+      render();
+    </script>
+  </body>
+</html>

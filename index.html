@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Adhyayan</title>
+<style>
+  /* ---------- themes: 12 named themes, exact colours from the design-ideas research ---------- */
+  :root{
+    --bg:#F5F1EB; --surface:#FFFDF8; --surface2:#EFE7D8; --ink:#2B2118; --ink2:#6B6257;
+    --line:#E7DCC6; --accent:#B98A2F; --accent-soft:#F8ECD2; --danger:#9A3B26; --gold:#B98A2F;
+    --radius:18px; --shadow:0 8px 20px -12px rgba(150,110,40,.45);
+    --hero:linear-gradient(135deg,#F8ECD2,#EFDFBB); --hero-ink:#2B2118;
+    --font-ui:"Hind Siliguri","Public Sans",system-ui,sans-serif;
+    --font-head:"Hind Siliguri","Public Sans",system-ui,sans-serif;
+    --fs:16px;
+  }
+  [data-theme="cream"]{ --bg:#F5F1EB; --surface:#FFFDF8; --surface2:#EFE7D8; --ink:#2B2118; --ink2:#6B6257; --line:#E7DCC6; --accent:#B98A2F; --accent-soft:#F8ECD2; --danger:#9A3B26; --gold:#B98A2F; --radius:18px; --shadow:0 8px 20px -12px rgba(150,110,40,.45); --hero:linear-gradient(135deg,#F8ECD2,#EFDFBB); --hero-ink:#2B2118; }
+  [data-theme="paper"]{ --bg:#FFFFFF; --surface:#FFFFFF; --surface2:#F4F4F4; --ink:#1A1A1A; --ink2:#6E6E6E; --line:#E8E8E8; --accent:#57D2EE; --accent-soft:#E4F7FC; --danger:#9A3B26; --gold:#E3A008; --radius:10px; --shadow:none; --hero:#FFFFFF; --hero-ink:#1A1A1A; --font-ui:"Public Sans",system-ui,sans-serif; --font-head:"Public Sans",system-ui,sans-serif; }
+  [data-theme="sage"]{ --bg:#F2EFEA; --surface:#FBFAF6; --surface2:#E4E9DF; --ink:#2F3E35; --ink2:#71836F; --line:#DDE3D6; --accent:#5E6B55; --accent-soft:#DCE5D5; --danger:#9A3B26; --gold:#8A7B2F; --radius:16px; --shadow:0 8px 20px -12px rgba(94,107,85,.4); --hero:linear-gradient(135deg,#DCE5D5,#C9D6BE); --hero-ink:#2F3E35; }
+  [data-theme="notion"]{ --bg:#FFFFFF; --surface:#FFFFFF; --surface2:#F7F6F3; --ink:#1A1A18; --ink2:#787774; --line:#E9E7E2; --accent:#2583E2; --accent-soft:#EAF2FC; --danger:#9A3B26; --gold:#B98A2F; --radius:8px; --shadow:none; --hero:#FFFFFF; --hero-ink:#1A1A18; --font-ui:"Public Sans",system-ui,sans-serif; --font-head:"Public Sans",system-ui,sans-serif; }
+  [data-theme="libby"]{ --bg:#FDF6F0; --surface:#FFFFFF; --surface2:#F6E9E0; --ink:#33231F; --ink2:#96786B; --line:#F0E0D2; --accent:#0E7C7B; --accent-soft:#D9ECEB; --danger:#9A3B26; --gold:#F2B880; --radius:14px; --shadow:0 8px 18px -12px rgba(122,31,61,.45); --hero:#7A1F3D; --hero-ink:#FFF6EC; --font-ui:"Public Sans",system-ui,sans-serif; --font-head:Georgia,"Zilla Slab",serif; }
+  [data-theme="nord"]{ --bg:#2E3440; --surface:#3B4252; --surface2:#434C5E; --ink:#ECEFF4; --ink2:#A9B4C6; --line:#48536A; --accent:#88C0D0; --accent-soft:#4C566A; --danger:#E08A5F; --gold:#EBCB8B; --radius:12px; --shadow:none; --hero:linear-gradient(135deg,#434C5E,#3B4252); --hero-ink:#ECEFF4; --font-ui:"Public Sans",system-ui,sans-serif; --font-head:"Public Sans",system-ui,sans-serif; }
+  [data-theme="rosepine"]{ --bg:#191724; --surface:#1F1D2E; --surface2:#26233A; --ink:#E0DEF4; --ink2:#908CAA; --line:#2E2A45; --accent:#C4A7E7; --accent-soft:#403D52; --danger:#EB6F92; --gold:#F6C177; --radius:12px; --shadow:none; --hero:linear-gradient(135deg,#26233A,#1F1D2E); --hero-ink:#E0DEF4; --font-ui:"Public Sans",system-ui,sans-serif; --font-head:"Public Sans",system-ui,sans-serif; }
+  [data-theme="everforest"]{ --bg:#2D353B; --surface:#343F44; --surface2:#3D484D; --ink:#D3C6AA; --ink2:#9DA9A0; --line:#414B50; --accent:#A7C080; --accent-soft:#475258; --danger:#E67E80; --gold:#DBBC7F; --radius:12px; --shadow:none; --hero:linear-gradient(135deg,#3D484D,#343F44); --hero-ink:#D3C6AA; --font-ui:"Public Sans",system-ui,sans-serif; --font-head:"Public Sans",system-ui,sans-serif; }
+  [data-theme="oled"]{ --bg:#000000; --surface:#121212; --surface2:#1C1C1C; --ink:#EDEDED; --ink2:#9A9A9A; --line:#232323; --accent:#8FD1C8; --accent-soft:#1E2A28; --danger:#E08A5F; --gold:#D9A94F; --radius:12px; --shadow:none; --hero:#121212; --hero-ink:#EDEDED; --font-ui:"Public Sans",system-ui,sans-serif; --font-head:"Public Sans",system-ui,sans-serif; }
+  [data-theme="neon"]{ --bg:#030408; --surface:#0A0E1A; --surface2:#10182B; --ink:#E8ECF5; --ink2:#768297; --line:#1C2742; --accent:#7B9CFF; --accent-soft:#1B2440; --danger:#FF6B6B; --gold:#9C4DFC; --radius:16px; --shadow:0 10px 26px -12px rgba(80,60,255,.55); --hero:linear-gradient(120deg,#2B5BF7,#7B3FE4); --hero-ink:#FFFFFF; --font-ui:"Public Sans",system-ui,sans-serif; --font-head:"Public Sans",system-ui,sans-serif; }
+  [data-theme="boldgrad"]{ --bg:#1A1A2E; --surface:#23233F; --surface2:#2C2C4E; --ink:#F4F4FA; --ink2:#A5A5C4; --line:#33335C; --accent:#FF6B6B; --accent-soft:#33335C; --danger:#FF6B6B; --gold:#FFD02F; --radius:20px; --shadow:0 12px 26px -12px rgba(255,107,107,.4); --hero:linear-gradient(120deg,#FF6B6B,#4ECDC4); --hero-ink:#FFFFFF; --font-ui:"Public Sans",system-ui,sans-serif; --font-head:"Public Sans",system-ui,sans-serif; }
+  [data-theme="brutal"]{ --bg:#FFF6E5; --surface:#FFFFFF; --surface2:#FFE45E; --ink:#111111; --ink2:#4A4A3A; --line:#111111; --accent:#2B50FF; --accent-soft:#FFD02F; --danger:#B3261E; --gold:#FF90B3; --radius:4px; --shadow:4px 4px 0 #111111; --hero:#FFD02F; --hero-ink:#111111; --font-ui:"Public Sans",system-ui,sans-serif; --font-head:"Public Sans",system-ui,sans-serif; }
+  *{box-sizing:border-box}
+  html{font-size:var(--fs)}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .3s ease,color .3s ease}
+  button{font:inherit;cursor:pointer}
+  button:active,.card:active,.open-btn:active{transform:scale(.98)}
+  .card,.open-btn,.mini-btn,nav button,.btn,.chip,.seg button{transition:transform .18s cubic-bezier(0.2,0,0,1),box-shadow .18s cubic-bezier(0.2,0,0,1),background .18s cubic-bezier(0.2,0,0,1),color .18s cubic-bezier(0.2,0,0,1),border-color .18s cubic-bezier(0.2,0,0,1)}
+  input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+  textarea{min-height:180px;resize:vertical;line-height:1.7}
+  h1{font-size:1.7rem;line-height:1.2;margin:0;font-family:var(--font-head)}
+  h2{font-size:1.25rem;margin:0 0 4px;font-family:var(--font-head)}
+  h3{font-size:1.05rem;margin:0 0 6px;color:var(--accent);font-family:var(--font-head)}
+
+  /* ---------- header ---------- */
+  header{padding:20px 18px 14px;border-bottom:1.5px solid var(--line);background:var(--bg)}
+  .head-row{display:flex;align-items:center;gap:12px}
+  .tagline{margin:10px 0 0;color:var(--ink2);font-size:.92rem}
+  .profile-head{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:none;padding:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+  .avatar{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .who{flex:1;min-width:0;display:block}
+  .who .name{display:block;font-weight:800;font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .who .uid{display:block;font-size:.85rem;color:var(--ink2)}
+  .icon-btn{flex:0 0 auto;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.9rem;color:var(--ink)}
+  .date-line{margin:4px 0 0;color:var(--ink2);font-size:.85rem;letter-spacing:.05em}
+  .today-strip{font-size:.92rem;color:var(--ink2);background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;margin:0 0 14px;text-align:center}
+  .stats-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin:0 0 16px}
+  .stats-card .row{display:flex;gap:8px}
+  .stat{flex:1;text-align:center}
+  .stat b{display:block;font-size:1.25rem;color:var(--accent)}
+  .stat span{font-size:.78rem;color:var(--ink2)}
+  .chips{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+  .chip{flex:1;min-width:70px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:8px 6px;font-size:.9rem;color:var(--ink)}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  .continue-card{background:var(--hero);color:var(--hero-ink);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
+  .continue-card .cont-label{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .continue-card h3{margin:6px 0 2px;font-size:1.1rem;color:var(--hero-ink)}
+  .continue-card p{margin:0 0 10px;color:var(--hero-ink);font-size:.9rem;opacity:.85}
+  .prog{height:6px;border-radius:99px;background:rgba(127,127,127,.35);overflow:hidden;margin:8px 0 0}
+  .prog i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .fav-btn{color:var(--accent);font-size:1.05rem;padding:3px 10px}
+  .dl-btn{font-weight:700}
+  .card:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(43,38,32,.08)}
+  .lib-tools{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+  .lib-tools select{flex:1;min-width:120px;padding:8px 10px;font-size:.9rem}
+  .lib-tools .mini-btn{padding:8px 12px}
+  .tag-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+  .tag-chip{background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem;color:var(--ink)}
+  .tag-chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+
+  /* ---------- layout / views ---------- */
+  main{max-width:760px;margin:0 auto;padding:18px 16px 104px}
+  .view{display:none}
+  .view.active{display:block}
+
+  /* ---------- daily routine ---------- */
+  #routine-frame{width:100%;height:calc(100vh - 150px);min-height:420px;border:0;display:block;background:var(--surface)}
+  .search{margin:0 0 16px}
+
+  /* ---------- sections & cards ---------- */
+  .section{margin:0 0 22px}
+  .sec-head{display:flex;align-items:center;gap:8px;margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .sec-head h2{flex:1;letter-spacing:.02em}
+  .sec-head .cnt{font-size:.8rem;color:var(--ink2);font-weight:400}
+  .mini-btn{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:3px 9px;font-size:.85rem;color:var(--ink)}
+  .mini-btn.danger{color:var(--danger);border-color:#e3b7b4}
+  .card{display:block;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin:0 0 10px}
+  .card h3{color:var(--ink);font-size:1.02rem;margin:0 0 2px}
+  .card p{margin:0;color:var(--ink2);font-size:.9rem}
+  .card-row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .pill{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:2px 11px}
+  .tag-pill{display:inline-block;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+  .open-btn{flex:1;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-weight:700}
+  .move-sel{flex:1;min-width:130px;padding:8px 10px;font-size:.9rem}
+  .empty{color:var(--ink2);font-size:.92rem;background:var(--surface2);border:1.5px dashed var(--line);border-radius:12px;padding:18px 14px;text-align:center}
+  .add-sec{display:flex;gap:8px;margin-top:4px}
+  .add-sec input{flex:1}
+  #sections.grid .card{display:inline-block;vertical-align:top;width:calc(50% - 6px);margin:0 3px 10px}
+  #sections.grid .card h3{font-size:.95rem}
+  .hl-search-res{margin:0 0 16px}
+  .hl-search-res .hl-item{cursor:pointer}
+
+  /* ---------- highlights list ---------- */
+  .hl-item{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;cursor:pointer}
+  .hl-item .src{font-size:.82rem;color:var(--accent);font-weight:700}
+  .hl-item .txt{margin:2px 0 0;font-size:.95rem}
+  .hl-item .note{margin:6px 0 0;font-size:.88rem;color:var(--ink2);background:var(--surface2);border-radius:8px;padding:8px 10px}
+  .hl-item .row{display:flex;gap:8px;margin-top:8px}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .review-card,.fc-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:0 0 16px}
+  .review-quote{font-size:1.15rem;line-height:1.5;margin:0 0 6px}
+  .review-meta{font-size:.83rem;color:var(--ink2);margin:0 0 14px}
+  .review-dots{display:flex;gap:5px}
+  .review-dots .dot{width:9px;height:9px}
+  .review-dots .dot.done{background:#2E7D4F}
+  .review-dots .dot.now{background:var(--accent)}
+
+  /* ---------- forms ---------- */
+  .field{margin:0 0 14px}
+  .field label{display:block;font-weight:700;margin:0 0 5px;font-size:.95rem}
+  .btn{display:block;width:100%;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px;font-weight:700;font-size:1rem}
+  .btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+  .btn.danger{background:var(--danger)}
+  .seg{display:flex;gap:8px}
+  .seg button{flex:1;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:9px 6px;font-size:.92rem;color:var(--ink)}
+  .seg button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  .swatches{display:flex;gap:10px}
+  .sw{flex:1;border:2.5px solid transparent;border-radius:12px;padding:10px 6px;font-size:.9rem;background:var(--surface);color:var(--ink)}
+  .sw.on{border-color:var(--accent)}
+  .sw i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+  .hint{font-size:.85rem;color:var(--ink2);margin:6px 0 0}
+  .set-block{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:0 0 16px}
+  .set-block h3{margin:0 0 12px}
+  .theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .theme-card{background:var(--surface2);border:2px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:left}
+  .theme-card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .theme-card .tname{font-weight:700;font-size:.9rem}
+  .theme-card .tfam{font-size:.75rem;color:var(--ink2)}
+  .theme-card .tsw{display:flex;gap:4px;margin:8px 0 0}
+  .theme-card .tsw i{flex:1;height:22px;border-radius:5px;border:1px solid rgba(0,0,0,.15)}
+
+  /* ---------- reader ---------- */
+  #view-reader{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column}
+  #view-reader.active{display:flex}
+  .reader-top{padding:12px 14px;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .reader-top h2{flex:1;font-size:1.05rem;min-width:120px}
+  .reader-prog{height:4px;background:var(--surface2);flex-basis:100%;border-radius:99px;overflow:hidden}
+  .reader-prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
+  .hl-tools{display:none;align-items:center;gap:8px;padding:10px 14px;border-bottom:1.5px solid var(--line);flex-wrap:wrap;background:var(--surface)}
+  .hl-tools.on{display:flex}
+  #tools-toggle.on,#rotate-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .hl-tools .lbl{font-size:.9rem;font-weight:700;color:var(--ink2)}
+  .cdot{width:28px;height:28px;border-radius:50%;border:2.5px solid transparent;padding:0}
+  .cdot.on{border-color:var(--ink)}
+  .hl-btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-weight:700}
+  .hl-btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+  .find-bar{display:none;align-items:center;gap:8px;padding:10px 14px;border-bottom:1.5px solid var(--line);background:var(--surface2);flex-wrap:wrap}
+  .find-bar.on{display:flex}
+  .find-bar input{flex:1;min-width:140px}
+  .find-bar .cnt{font-size:.85rem;color:var(--ink2);white-space:nowrap}
+  #reader-frame{flex:1;width:100%;border:0;background:#fff}
+  .reader-skel{position:absolute;inset:0;background:var(--bg);z-index:5;display:none;padding:22px}
+  .reader-skel.on{display:block}
+  .skel-line{height:14px;border-radius:7px;margin:0 0 12px;background:linear-gradient(90deg,var(--line) 25%,var(--surface) 50%,var(--line) 75%);background-size:200% 100%;animation:shim 1.1s infinite linear}
+  @keyframes shim{from{background-position:180% 0}to{background-position:-20% 0}}
+  .reader-wrap{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
+
+  /* ---------- sheets & overlays ---------- */
+  .sheet{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1.5px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);z-index:30;padding:18px 18px 26px;display:none;max-height:75vh;overflow:auto}
+  .sheet.on{display:block}
+  .sheet h3{margin:0 0 12px}
+  .sheet .row{display:flex;gap:8px;flex-wrap:wrap}
+  .sheet .row .btn{flex:1;min-width:120px}
+  .sheet .close-x{float:right;background:var(--surface2);border:1.5px solid var(--line);border-radius:50%;width:32px;height:32px;font-size:1rem}
+
+  /* ---------- bottom nav ---------- */
+  nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1.5px solid var(--line);display:flex;z-index:10}
+  nav button{flex:1;background:none;border:none;padding:11px 4px 13px;color:var(--ink2);font-size:.85rem;font-weight:600;position:relative}
+  nav button .pill{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:52px;height:27px;border-radius:999px;background:var(--accent-soft);opacity:0;transition:opacity .25s ease;z-index:-1}
+  nav button.on{color:var(--accent)}
+  nav button.on .pill{opacity:1}
+  nav button span.ic{display:block;font-size:1.15rem;line-height:1.2}
+
+
+  /* ---------- icons (v4.1: inline SVG, no emoji as UI icons) ---------- */
+  button svg,.chip svg,.mini-btn svg,.hl-btn svg,.open-btn svg,.icon-btn svg,.seg button svg,.tag-chip svg,.set-block h3 svg,.sheet h3 svg,.review-card h3 svg,.fc-card h3 svg,.row-label svg,.sec-row svg,.hl-item svg,.reader-top svg,.hl-tools svg,.stat svg{vertical-align:-3px}
+  .icon-btn{display:inline-flex;align-items:center;gap:6px}
+  .mini-btn{display:inline-flex;align-items:center;gap:5px}
+  .hl-btn{display:inline-flex;align-items:center;gap:5px}
+  .open-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .chip{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+  nav button svg{display:block;margin:0 auto 2px}
+  nav button .nav-label{display:block;font-size:.8rem;line-height:1.2}
+  .search-wrap{position:relative;margin:0 0 16px}
+  .search-wrap>svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink2);pointer-events:none}
+  .search-wrap input{padding-left:40px;margin:0}
+  .row-label{font-size:.82rem;font-weight:800;letter-spacing:.08em;color:var(--ink2);margin:20px 0 8px}
+  .row-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+  .mini-card{flex:0 0 190px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px;cursor:pointer;text-align:left;color:var(--ink)}
+  .mini-card h4{margin:0 0 4px;font-size:.92rem;line-height:1.35}
+  .mini-card p{margin:0;font-size:.8rem;color:var(--ink2)}
+  .mini-cover{width:100%;height:64px;border-radius:9px;display:flex;align-items:flex-end;padding:8px;color:#fff;font-weight:800;font-size:.85rem;margin:0 0 8px}
+  .sec-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px 15px;margin:0 0 10px;width:100%;text-align:left;color:var(--ink);font-size:1rem}
+  .sec-row .sec-ic{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+  .sec-row .sec-name{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sec-row .sec-cnt{font-size:.85rem;color:var(--ink2);white-space:nowrap}
+  #toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40;max-width:90%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<style id="custom-style"></style>
+</head>
+<body>
+<header>
+  <div class="head-row">
+    <button type="button" class="profile-head" id="profile-head-btn" title="Open profile settings">
+      <span class="avatar" id="avatar">T</span>
+      <span class="who">
+        <span class="name" id="profile-name">Taslim Rishad</span>
+        <span class="uid" id="profile-id">ID: AA-001</span>
+      </span>
+    </button>
+    <button class="icon-btn" id="refresh-btn" type="button" title="Check for a new version"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
+    <button class="icon-btn" id="theme-toggle" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark</button>
+  </div>
+  <p class="tagline">Ahmed Adhyayan — My Study Library</p>
+  <p class="date-line" id="date-line"></p>
+</header>
+
+<main>
+  <!-- ===== Home ===== -->
+  <section class="view" id="view-home">
+    <div class="search-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><input class="search" id="home-search" type="search" placeholder="Search files, notes, highlights…"></div>
+    <div class="today-strip" id="today-strip"></div>
+    <div class="stats-card" id="stats-card"></div>
+    <div id="continue-box"></div>
+    <div id="home-recent"></div>
+    <div id="home-fav"></div>
+    <div id="home-sections"></div>
+  </section>
+
+  <!-- ===== Library ===== -->
+  <section class="view active" id="view-library">
+    <div class="search-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg><input class="search" id="search" type="search" placeholder="Search files, notes, highlights…"></div>
+    <div class="chips" id="filter-chips">
+      <button type="button" class="chip on" data-filter="all">All</button>
+      <button type="button" class="chip" data-filter="fav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg> Favourites</button>
+      <button type="button" class="chip" data-filter="arch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg> Archive</button>
+    </div>
+    <div class="lib-tools">
+      <select id="sort-sel" aria-label="Sort">
+        <option value="recent">Sort: Recently read</option>
+        <option value="title">Sort: Name (A–Z)</option>
+        <option value="progress">Sort: Progress</option>
+      </select>
+      <button type="button" class="mini-btn" id="view-list-btn" title="List"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg> List</button>
+      <button type="button" class="mini-btn" id="view-grid-btn" title="Grid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg> Grid</button>
+    </div>
+    <div class="tag-chips" id="tag-chips"></div>
+    <div class="hl-search-res" id="hl-search-results"></div>
+    <div id="sections"></div>
+    <div class="add-sec">
+      <input id="new-section-name" type="text" placeholder="New section name…">
+      <button class="btn" id="add-section-btn" type="button" style="width:auto;padding:10px 18px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Add</button>
+    </div>
+  </section>
+
+  <!-- ===== Daily Routine ===== -->
+  <section class="view" id="view-routine">
+    <iframe id="routine-frame" title="Daily Routine"></iframe>
+  </section>
+
+  <!-- ===== Highlights & Notes ===== -->
+  <section class="view" id="view-highlights">
+    <h2 style="margin-bottom:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> My Highlights & Notes</h2>
+    <div class="review-card" id="review-box"></div>
+    <div class="fc-card" id="fc-box"></div>
+    <div class="field" style="display:flex;gap:8px;flex-wrap:wrap">
+      <select id="hl-filter-file" style="flex:1;min-width:140px"></select>
+      <select id="hl-filter-color" style="flex:1;min-width:120px">
+        <option value="all">All colours</option>
+        <option value="yellow">Yellow</option>
+        <option value="green">Green</option>
+        <option value="pink">Pink</option>
+      </select>
+    </div>
+    <div class="field"><input id="hl-search" type="search" placeholder="Search highlights…"></div>
+    <div class="field">
+      <button type="button" class="mini-btn" id="hl-labels-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> Rename colours</button>
+      <span class="hint" id="hl-labels-now"></span>
+    </div>
+    <div id="hl-list"></div>
+    <h2 style="margin:24px 0 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Bookmark</h2>
+    <div id="bm-list"></div>
+  </section>
+
+  <!-- ===== Add New ===== -->
+  <section class="view" id="view-add">
+    <h2 style="margin-bottom:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Add a new note</h2>
+    <div class="field">
+      <label for="note-title">Title</label>
+      <input id="note-title" type="text" placeholder="e.g. Tense — Quick Notes">
+    </div>
+    <div class="field">
+      <label for="note-section">Section</label>
+      <select id="note-section"></select>
+    </div>
+    <div class="field">
+      <label for="note-content">Text (plain text or simple HTML)</label>
+      <textarea id="note-content" placeholder="Write here…"></textarea>
+      <p class="hint">Plain text becomes paragraphs; HTML is shown as-is.</p>
+    </div>
+    <button class="btn" id="save-note-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Save</button>
+  </section>
+
+  <!-- ===== Settings ===== -->
+  <section class="view" id="view-settings">
+    <h2 style="margin-bottom:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg> Settings</h2>
+    <div class="set-block" id="profile-block">
+      <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profile</h3>
+      <div class="field"><label for="set-name">Name</label><input id="set-name" type="text"></div>
+      <div class="field"><label for="set-id">User ID</label><input id="set-id" type="text"></div>
+      <div class="field"><label>Profile photo</label>
+        <div style="display:flex;gap:8px">
+          <button class="btn ghost" id="pick-photo-btn" type="button" style="flex:1">Choose photo</button>
+          <button class="btn ghost" id="remove-photo-btn" type="button" style="flex:1">Remove photo</button>
+        </div>
+        <input id="photo-input" type="file" accept="image/*" hidden>
+        <p class="hint">The photo is stored only on this device.</p>
+      </div>
+      <button class="btn" id="save-profile-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Save profile</button>
+    </div>
+    <div class="set-block">
+      <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10c0 4-3 6-6 6h-2a2 2 0 0 0-2 2z"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/></svg> Theme gallery</h3>
+      <p class="hint" style="margin:0 0 12px">Tap a theme to change the whole app’s colours.</p>
+      <div class="theme-grid" id="theme-gallery"></div>
+      <div class="field" style="margin-top:14px">
+        <label for="custom-theme-json">Add your own theme (paste JSON)</label>
+        <textarea id="custom-theme-json" style="min-height:90px" placeholder='{"name":"My theme","bg":"#FFF8E7","surface":"#FFFFFF","surface2":"#F3E9D2","ink":"#2B2620","ink2":"#6B6257","line":"#E5DCC8","accent":"#8E2F32","accentSoft":"#F3E2E2","radius":"16px"}'></textarea>
+      </div>
+      <div class="row" style="display:flex;gap:8px">
+        <button class="btn" id="add-theme-btn" type="button" style="flex:1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Add theme</button>
+        <button class="btn ghost" id="export-theme-btn" type="button" style="flex:1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy current theme</button>
+      </div>
+    </div>
+    <div class="set-block">
+      <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg> Reading Settings (Default)</h3>
+      <div class="field"><label>Page colour</label>
+        <div class="seg" id="page-seg">
+          <button type="button" data-page="light">White</button>
+          <button type="button" data-page="sepia">Sepia</button>
+          <button type="button" data-page="green">Green</button>
+          <button type="button" data-page="dark">Dark</button>
+        </div>
+      </div>
+      <div class="field"><label for="reader-font-sel">Font</label>
+        <select id="reader-font-sel">
+          <option value="default">Default (Hind Siliguri)</option>
+          <option value="hind">Hind Siliguri</option>
+          <option value="serif-bn">Noto Serif Bengali</option>
+          <option value="tiro">Tiro Bangla</option>
+          <option value="anek">Anek Bangla</option>
+        </select>
+      </div>
+      <div class="field"><label>Font size</label>
+        <div class="seg">
+          <button type="button" id="font-minus">A− Smaller</button>
+          <button type="button" id="font-size-now" disabled style="opacity:1">16</button>
+          <button type="button" id="font-plus">A+ Larger</button>
+        </div>
+      </div>
+      <div class="field"><label>Line spacing</label>
+        <div class="seg" id="lh-seg">
+          <button type="button" data-lh="1.45">Compact</button>
+          <button type="button" data-lh="1.7">Comfortable</button>
+          <button type="button" data-lh="1.95">Relaxed</button>
+        </div>
+      </div>
+    </div>
+    <div class="set-block">
+      <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg> Custom style (CSS)</h3>
+      <div class="field">
+        <textarea id="custom-css" placeholder="e.g. body{font-family:serif} .card{border-radius:20px}" style="min-height:120px"></textarea>
+        <p class="hint">Write CSS only — it applies as soon as the app opens.</p>
+      </div>
+      <button class="btn" id="apply-css-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg> Apply style</button>
+      <button class="btn ghost" id="clear-css-btn" type="button" style="margin-top:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg> Delete</button>
+    </div>
+    <div class="set-block">
+      <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg> Export & backup</h3>
+      <p class="hint" style="margin:0 0 12px">The backup file is your cloud backup — download it to Downloads and keep it in Google Drive to restore it from any phone.</p>
+      <button class="btn" id="export-hl-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Download highlights as text</button>
+      <button class="btn ghost" id="copy-hl-btn" type="button" style="margin-top:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy highlights (to send to Elizá)</button>
+      <button class="btn" id="export-backup-btn" type="button" style="margin-top:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Download full backup file</button>
+      <div class="field" style="margin-top:12px">
+        <label for="restore-file">Restore a backup</label>
+        <input id="restore-file" type="file" accept=".json,application/json">
+      </div>
+    </div>
+    <div class="set-block">
+      <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Reset app</h3>
+      <p class="hint" style="margin:0 0 10px">All settings, notes and highlights will be deleted. The book files (Test Sets) will return as before.</p>
+      <button class="btn danger" id="reset-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Reset app</button>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Reader ===== -->
+<section id="view-reader">
+  <div class="reader-top">
+    <button class="icon-btn" id="reader-back" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg> Library</button>
+    <h2 id="reader-title"></h2>
+    <button class="hl-btn ghost" id="tools-toggle" type="button" title="Show/hide tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg> Tools</button>
+    <button class="hl-btn ghost" id="rotate-btn" type="button" title="Rotate phone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Rotate</button>
+    <div class="reader-prog"><i id="reader-prog-bar"></i></div>
+  </div>
+  <div class="hl-tools">
+    <span class="lbl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Highlight:</span>
+    <button class="cdot on" type="button" data-color="yellow" style="background:#ffe98a" aria-label="Yellow"></button>
+    <button class="cdot" type="button" data-color="green" style="background:#b7e4c7" aria-label="Green"></button>
+    <button class="cdot" type="button" data-color="pink" style="background:#ffc9d6" aria-label="Pink"></button>
+    <button class="hl-btn" id="hl-apply" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Highlight</button>
+    <button class="hl-btn ghost" id="hl-clear" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg> Clear this file’s highlights</button>
+    <button class="hl-btn ghost" id="reader-bookmark" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Bookmark</button>
+    <button class="hl-btn" id="reader-download" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Download</button>
+  </div>
+  <div class="hl-tools">
+    <button class="hl-btn ghost" id="aa-open-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg> Aa Settings</button>
+    <button class="hl-btn ghost" id="find-open-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg> Find</button>
+    <button class="hl-btn ghost" id="focus-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Focus</button>
+    <button class="hl-btn ghost" id="tts-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Read aloud</button>
+    <button class="hl-btn ghost" id="word-search-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Look up word</button>
+  </div>
+  <div class="find-bar" id="find-bar">
+    <input id="find-input" type="search" placeholder="Find in this file…">
+    <span class="cnt" id="find-count"></span>
+    <button type="button" class="mini-btn" id="find-prev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>
+    <button type="button" class="mini-btn" id="find-next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button type="button" class="mini-btn" id="find-close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+  </div>
+  <div class="reader-wrap">
+    <div class="reader-skel" id="reader-skeleton">
+      <div class="skel-line" style="width:60%"></div>
+      <div class="skel-line"></div>
+      <div class="skel-line" style="width:85%"></div>
+      <div class="skel-line" style="width:40%"></div>
+      <div class="skel-line"></div>
+      <div class="skel-line" style="width:70%"></div>
+    </div>
+    <iframe id="reader-frame" title="reader"></iframe>
+  </div>
+</section>
+
+<!-- ===== Aa bottom sheet ===== -->
+<div class="sheet" id="aa-sheet">
+  <button class="close-x" id="aa-close" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+  <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg> Reading Settings</h3>
+  <div class="field"><label>Page colour</label>
+    <div class="seg" id="aa-page-seg">
+      <button type="button" data-page="light">White</button>
+      <button type="button" data-page="sepia">Sepia</button>
+      <button type="button" data-page="green">Green</button>
+      <button type="button" data-page="dark">Dark</button>
+    </div>
+  </div>
+  <div class="field"><label for="aa-font-sel">Font</label>
+    <select id="aa-font-sel">
+      <option value="default">Default (Hind Siliguri)</option>
+      <option value="hind">Hind Siliguri</option>
+      <option value="serif-bn">Noto Serif Bengali</option>
+      <option value="tiro">Tiro Bangla</option>
+      <option value="anek">Anek Bangla</option>
+    </select>
+  </div>
+  <div class="field"><label>Font size: <span id="aa-size-now"></span></label>
+    <input type="range" id="aa-size-range" min="15" max="22" step="1">
+  </div>
+  <div class="field"><label>Line spacing</label>
+    <div class="seg" id="aa-lh-seg">
+      <button type="button" data-lh="1.45">Compact</button>
+      <button type="button" data-lh="1.7">Comfortable</button>
+      <button type="button" data-lh="1.95">Relaxed</button>
+    </div>
+  </div>
+  <div class="field"><label>Margins</label>
+    <div class="seg" id="aa-margin-seg">
+      <button type="button" data-margin="narrow">Narrow</button>
+      <button type="button" data-margin="normal">Normal</button>
+      <button type="button" data-margin="wide">Wide</button>
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn ghost" id="aa-focus-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Focus mode</button>
+    <button class="btn ghost" id="aa-tts-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Read aloud</button>
+  </div>
+</div>
+
+<!-- ===== Action sheet (long-press / ⋮ on a card) ===== -->
+<div class="sheet" id="action-sheet">
+  <button class="close-x" id="action-close" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+  <h3 id="action-title">File</h3>
+  <div class="row">
+    <button class="btn" id="act-open" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Open</button>
+    <button class="btn ghost" id="act-fav" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg> Add to favourites</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn ghost" id="act-move" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></svg> Change section</button>
+    <button class="btn ghost" id="act-rename" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> Rename</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn ghost" id="act-tags" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/></svg> Add tags</button>
+    <button class="btn ghost" id="act-archive" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg> Archive</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn ghost" id="act-download" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Download</button>
+    <button class="btn ghost" id="act-finish" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Finished</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn danger" id="act-delete" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg> Delete</button>
+  </div>
+</div>
+
+<nav id="bottom-nav">
+  <button type="button" data-view="home" class="on"><span class="pill"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="nav-label">Home</span></button>
+  <button type="button" data-view="library"><span class="pill"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="nav-label">Library</span></button>
+  <button type="button" data-view="routine"><span class="pill"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><span class="nav-label">Routine</span></button>
+  <button type="button" data-view="highlights"><span class="pill"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span class="nav-label">Highlights</span></button>
+  <button type="button" data-view="add"><span class="pill"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span class="nav-label">Add New</span></button>
+  <button type="button" data-view="settings"><span class="pill"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg><span class="nav-label">Settings</span></button>
+</nav>
+
+<div id="toast"></div>
+<script>
+(function(){
+'use strict';
+var KEY = 'aa_state_v1';
+var FONT_STEPS = [16, 17, 18, 19, 20];
+var HL_CSS = '.hl-yellow{background:#ffe98a!important;color:#111!important}.hl-green{background:#b7e4c7!important;color:#111!important}.hl-pink{background:#ffc9d6!important;color:#111!important}';
+var FIND_CSS = '.aa-find{background:#ffbf47!important;color:#111!important;border-radius:2px}.aa-find-now{outline:2px solid #b3261e!important}';
+var READER_FONTS = {
+  'default': '"Hind Siliguri",system-ui,sans-serif',
+  'hind': '"Hind Siliguri",system-ui,sans-serif',
+  'serif-bn': '"Noto Serif Bengali","Hind Siliguri",serif',
+  'tiro': '"Tiro Bangla","Noto Serif Bengali",serif',
+  'anek': '"Anek Bangla","Hind Siliguri",sans-serif'
+};
+var PAGE_THEMES = {
+  light: { bg: '#FFFFFF', fg: '#1C1A17' },
+  sepia: { bg: '#F6ECD9', fg: '#3A2E1E' },
+  green: { bg: '#E4EDDD', fg: '#22301F' },
+  dark: { bg: '#14161A', fg: '#D8D5CC' }
+};
+var DARK_THEMES = ['nord', 'rosepine', 'everforest', 'oled', 'neon', 'boldgrad'];
+var THEMES = [
+  { id: 'cream', name: 'Soft Cream & Gold', fam: 'Soft & pastel', sw: ['#F5F1EB', '#B98A2F', '#6B4F3A', '#2B2118'] },
+  { id: 'paper', name: 'Paper White', fam: 'Paper white', sw: ['#FFFFFF', '#57D2EE', '#BEBEBE', '#1A1A1A'] },
+  { id: 'sage', name: 'Sage & Olive', fam: 'Nature', sw: ['#F2EFEA', '#A8B5A2', '#5E6B55', '#2F3E35'] },
+  { id: 'notion', name: 'Notion Minimal', fam: 'Editorial', sw: ['#FFFFFF', '#F7F6F3', '#2583E2', '#1A1A18'] },
+  { id: 'libby', name: 'Libby Maroon & Teal', fam: 'Vibrant', sw: ['#7A1F3D', '#0E7C7B', '#F2B880', '#FFF6EC'] },
+  { id: 'nord', name: 'Nord', fam: 'Dark · Arctic', sw: ['#2E3440', '#3B4252', '#88C0D0', '#ECEFF4'] },
+  { id: 'rosepine', name: 'Rosé Pine', fam: 'Dark · Mauve', sw: ['#191724', '#1F1D2E', '#C4A7E7', '#EBBCBA'] },
+  { id: 'everforest', name: 'Everforest', fam: 'Dark · Forest', sw: ['#2D353B', '#343F44', '#A7C080', '#D3C6AA'] },
+  { id: 'oled', name: 'OLED True Black', fam: 'Dark · OLED', sw: ['#000000', '#121212', '#8FD1C8', '#EDEDED'] },
+  { id: 'neon', name: 'Neon Midnight', fam: 'Dark · Neon', sw: ['#030408', '#0A0E1A', '#2B5BF7', '#9C4DFC'] },
+  { id: 'boldgrad', name: 'Bold Gradient', fam: 'Gradient', sw: ['#1A1A2E', '#FF6B6B', '#4ECDC4', '#F4F4FA'] },
+  { id: 'brutal', name: 'Neubrutalism', fam: 'Neubrutalism', sw: ['#FFF6E5', '#FFD02F', '#FF90B3', '#111111'] }
+];
+
+
+/* ---------- icons (v4.1: inline SVG set, no emoji as UI icons) ---------- */
+var ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  bookOpen: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  marker: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+  plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+  sliders: '<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>',
+  refresh: '<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/>',
+  moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+  star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>',
+  bookmark: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  tag: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/>',
+  archive: '<path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>',
+  trash: '<path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
+  edit: '<path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>',
+  move: '<path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/>',
+  check: '<path d="M20 6L9 17l-5-5"/>',
+  x: '<path d="M18 6L6 18"/><path d="M6 6l12 12"/>',
+  chevUp: '<path d="M18 15l-6-6-6 6"/>',
+  chevDown: '<path d="M6 9l6 6 6-6"/>',
+  chevRight: '<path d="M9 18l6-6-6-6"/>',
+  folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+  list: '<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+  eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+  play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="1"/>',
+  volume: '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  target: '<path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  layers: '<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  chart: '<path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+  rotate: '<path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
+  more: '<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>'
+};
+function ic(name, size, filled){
+  size = size || 16;
+  var inner = ICONS[name] || ICONS.file;
+  var fill = filled ? 'currentColor' : 'none';
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="' + fill +
+    '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+}
+
+/* ---------- storage (localStorage with in-memory fallback) ---------- */
+var memStore = {};
+var store = {
+  get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return memStore[k] || null; } },
+  set: function(k, v){ try { window.localStorage.setItem(k, v); } catch(e){ memStore[k] = v; } },
+  remove: function(k){ try { window.localStorage.removeItem(k); } catch(e){ delete memStore[k]; } }
+};
+
+/* ---------- helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toBn(n){ return String(n); }
+function fmtTime(ts){ try { return new Date(ts).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch(e){ return ''; } }
+function todayKey(d){ var x = d || new Date(); return x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); }
+function dateKeyOffset(days){ var d = new Date(); d.setDate(d.getDate() - days); return todayKey(d); }
+function renderDateLine(){
+  var el = $('date-line'); if(!el) return;
+  try { el.textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+  catch(e){ el.textContent = new Date().toDateString(); }
+}
+function uid(p){ return (p || 'id') + Date.now().toString(36) + Math.floor(Math.random() * 1000); }
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast'); if(!t) return;
+  t.textContent = msg; t.classList.add('show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+function themeById(id){
+  for(var i = 0; i < THEMES.length; i++) if(THEMES[i].id === id) return THEMES[i];
+  if(state && state.customThemes){
+    for(var j = 0; j < state.customThemes.length; j++) if(state.customThemes[j].id === id) return state.customThemes[j];
+  }
+  return null;
+}
+function isDarkTheme(id){ return DARK_THEMES.indexOf(id) !== -1; }
+
+/* ---------- state ---------- */
+function defaultState(){
+  return {
+    profile: { name: 'Taslim Rishad', userId: 'AA-001', photo: '' },
+    theme: 'light', themeId: 'cream', fontSize: 16, accent: 'gold', customCss: '',
+    customThemes: [],
+    readerSettings: { page: 'light', fontFamily: 'default', fontSize: 17, lineHeight: 1.7, margin: 'normal', focus: false },
+    hlLabels: { yellow: 'Important', green: 'Definition', pink: 'Revision' },
+    sections: [
+      { id: 'sec-eng', name: 'English Grammar', files: [] },
+      { id: 'sec-test', name: 'Test Sets', files: [
+        { id: 'f-conj', title: 'Conjunctions — Self Test Set 1', meta: '70 questions', type: 'asset', src: 'assets/conjunction-self-test-set-1.html' },
+        { id: 'f-cp', title: 'Clause & Phrase — Self Test Set 1', meta: '53 questions', type: 'asset', src: 'assets/clause-phrase-self-test-set-1.html' }
+      ]},
+      { id: 'sec-bn', name: 'Bangla', files: [] },
+      { id: 'sec-gk', name: 'GK', files: [
+        { id: 'f-gk', title: 'GK Supplement 2026-27', meta: '2,841 MCQs • 30 chapters', type: 'asset', src: 'assets/gk-supplement-all-mcq.html' }
+      ]}
+    ],
+    highlights: {},
+    favourites: [],
+    lastOpened: null,
+    bookmarks: [],
+    daily: { date: '', opened: [] },
+    progress: {},
+    stats: { secondsByDay: {}, finished: [] },
+    review: {},
+    flash: {},
+    sort: 'recent',
+    viewMode: 'list',
+    tagFilter: ''
+  };
+}
+var state;
+function migrateFile(f){
+  if(!f) return f;
+  if(!Array.isArray(f.tags)) f.tags = [];
+  if(typeof f.archived !== 'boolean') f.archived = false;
+  return f;
+}
+function load(){
+  try {
+    var raw = store.get(KEY);
+    if(raw){ state = JSON.parse(raw); if(!state.sections) state = defaultState(); }
+    else state = defaultState();
+  } catch(e){ state = defaultState(); }
+  if(!state.profile) state.profile = { name: 'Taslim Rishad', userId: 'AA-001' };
+  if(!state.highlights) state.highlights = {};
+  if(!Array.isArray(state.favourites)) state.favourites = [];
+  if(!Array.isArray(state.bookmarks)) state.bookmarks = [];
+  if(!state.daily || !Array.isArray(state.daily.opened)) state.daily = { date: '', opened: [] };
+  if(typeof state.fontSize !== 'number' || state.fontSize < 16) state.fontSize = 16;
+  if(!state.themeId){
+    state.themeId = (state.theme === 'dark') ? 'nord' : 'cream';
+  }
+  if(!Array.isArray(state.customThemes)) state.customThemes = [];
+  if(!state.readerSettings) state.readerSettings = defaultState().readerSettings;
+  var rs = state.readerSettings;
+  if(!PAGE_THEMES[rs.page]) rs.page = 'light';
+  if(!READER_FONTS[rs.fontFamily]) rs.fontFamily = 'default';
+  if(typeof rs.fontSize !== 'number') rs.fontSize = 17;
+  if(typeof rs.lineHeight !== 'number') rs.lineHeight = 1.7;
+  if(!rs.margin) rs.margin = 'normal';
+  if(!state.hlLabels) state.hlLabels = { yellow: 'Important', green: 'Definition', pink: 'Revision' };
+  if(!state.progress) state.progress = {};
+  if(!state.stats || !state.stats.secondsByDay) state.stats = { secondsByDay: {}, finished: [] };
+  if(!Array.isArray(state.stats.finished)) state.stats.finished = [];
+  if(!state.review) state.review = {};
+  if(!state.flash) state.flash = {};
+  if(!state.sort) state.sort = 'recent';
+  if(!state.viewMode) state.viewMode = 'list';
+  if(typeof state.tagFilter !== 'string') state.tagFilter = '';
+  state.sections.forEach(function(s){ s.files.forEach(migrateFile); });
+}
+function save(){ try { store.set(KEY, JSON.stringify(state)); } catch(e){} }
+function ensureDefaultFiles(){
+  var defs = defaultState();
+  defs.sections.forEach(function(dsec){
+    var target = null;
+    state.sections.forEach(function(s){ if(s.id === dsec.id) target = s; });
+    if(!target) return;
+    dsec.files.forEach(function(df){
+      if(!findFile(df.id)){
+        target.files.push(migrateFile({ id: df.id, title: df.title, meta: df.meta, type: df.type, src: df.src }));
+      }
+    });
+  });
+}
+function findFile(fileId){
+  for(var i = 0; i < state.sections.length; i++){
+    var files = state.sections[i].files;
+    for(var j = 0; j < files.length; j++){
+      if(files[j].id === fileId) return { file: files[j], section: state.sections[i] };
+    }
+  }
+  return null;
+}
+function allFiles(){
+  var out = [];
+  state.sections.forEach(function(s){ s.files.forEach(function(f){ out.push(f); }); });
+  return out;
+}
+
+/* ---------- appearance ---------- */
+function applyAppearance(){
+  var root = document.documentElement;
+  var t = themeById(state.themeId);
+  if(t && t.custom){
+    root.setAttribute('data-theme', 'cream');
+    var cs = root.style;
+    cs.setProperty('--bg', t.bg || '#F5F1EB');
+    cs.setProperty('--surface', t.surface || '#FFFDF8');
+    cs.setProperty('--surface2', t.surface2 || '#EFE7D8');
+    cs.setProperty('--ink', t.ink || '#2B2118');
+    cs.setProperty('--ink2', t.ink2 || '#6B6257');
+    cs.setProperty('--line', t.line || '#E7DCC6');
+    cs.setProperty('--accent', t.accent || '#B98A2F');
+    cs.setProperty('--accent-soft', t.accentSoft || '#F8ECD2');
+    cs.setProperty('--radius', t.radius || '16px');
+    cs.setProperty('--hero', 'linear-gradient(135deg,' + (t.accentSoft || '#F8ECD2') + ',' + (t.surface || '#FFFDF8') + ')');
+    cs.setProperty('--hero-ink', t.ink || '#2B2118');
+  } else {
+    root.setAttribute('data-theme', state.themeId || 'cream');
+    var cs2 = root.style;
+    ['--bg','--surface','--surface2','--ink','--ink2','--line','--accent','--accent-soft','--radius','--hero','--hero-ink'].forEach(function(v){ cs2.removeProperty(v); });
+  }
+  root.style.setProperty('--fs', state.fontSize + 'px');
+  var csEl = $('custom-style'); if(csEl) csEl.textContent = state.customCss || '';
+  var tt = $('theme-toggle'); if(tt) tt.innerHTML = isDarkTheme(state.themeId) ? ic('sun', 16) + ' Light' : ic('moon', 16) + ' Dark';
+  var now = $('font-size-now'); if(now) now.textContent = toBn(state.fontSize);
+  syncReaderSettingsUI();
+  renderThemeGallery();
+}
+function applyTheme(id){
+  if(!themeById(id)) return;
+  state.themeId = id;
+  save(); applyAppearance();
+  toast('Theme changed');
+}
+function renderThemeGallery(){
+  var g = $('theme-gallery'); if(!g) return;
+  g.innerHTML = '';
+  var all = THEMES.concat(state.customThemes || []);
+  all.forEach(function(t){
+    var card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'theme-card' + (state.themeId === t.id ? ' on' : '');
+    var sw = (t.sw || [t.bg || '#F5F1EB', t.accent || '#B98A2F', t.surface2 || '#EFE7D8', t.ink || '#2B2118']).map(function(c){
+      return '<i style="background:' + esc(c) + '"></i>';
+    }).join('');
+    card.innerHTML = '<div class="tname">' + esc(t.name) + '</div><div class="tfam">' + esc(t.fam || 'Custom theme') + '</div><div class="tsw">' + sw + '</div>';
+    card.onclick = function(){ applyTheme(t.id); };
+    g.appendChild(card);
+  });
+}
+
+/* ---------- profile ---------- */
+function renderProfile(){
+  var name = state.profile.name || 'Taslim Rishad';
+  $('profile-name').textContent = name;
+  $('profile-id').textContent = 'ID: ' + (state.profile.userId || '—');
+  var av = $('avatar');
+  if(av){
+    if(state.profile.photo){
+      av.innerHTML = '<img src="' + esc(state.profile.photo) + '" alt="">';
+    } else {
+      av.textContent = (name.trim().charAt(0) || 'T').toUpperCase();
+    }
+  }
+  $('set-name').value = name;
+  $('set-id').value = state.profile.userId || '';
+}
+
+/* ---------- profile photo (device picker, downscaled, stored locally) ---------- */
+function handlePhotoFile(file){
+  if(!file) return;
+  if(!file.type || file.type.indexOf('image/') !== 0){ toast('Please choose an image file'); return; }
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var url = downscalePhoto(img, 256, 0.82);
+      if(url.length > 200000) url = downscalePhoto(img, 128, 0.75);
+      state.profile.photo = url;
+      save(); renderProfile();
+      toast('Profile photo updated');
+    };
+    img.onerror = function(){ toast('Could not read that image'); };
+    img.src = reader.result;
+  };
+  reader.onerror = function(){ toast('Could not read that image'); };
+  reader.readAsDataURL(file);
+}
+function downscalePhoto(img, maxSide, quality){
+  var scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+  var canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round((img.width || 1) * scale));
+  canvas.height = Math.max(1, Math.round((img.height || 1) * scale));
+  var ctx = canvas.getContext('2d');
+  if(!ctx) return '';
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  try { return canvas.toDataURL('image/jpeg', quality); } catch(e){ return ''; }
+}
+
+/* ---------- today, stats, continue reading ---------- */
+var libFilter = 'all';
+function renderToday(){
+  var el = $('today-strip'); if(!el) return;
+  var n = (state.daily && state.daily.date === todayKey()) ? state.daily.opened.length : 0;
+  el.innerHTML = ic('bookOpen', 16) + ' ' + (n > 0 ? 'Today’s study — ' + toBn(n) + ' files' : 'Today’s study — not started yet');
+}
+function minutesForDay(key){ return Math.floor(((state.stats.secondsByDay || {})[key] || 0) / 60); }
+function weekMinutes(){
+  var total = 0;
+  for(var d = 0; d < 7; d++) total += minutesForDay(dateKeyOffset(d));
+  return total;
+}
+function currentStreak(){
+  var streak = 0;
+  var start = minutesForDay(todayKey()) > 0 ? 0 : 1;
+  for(var d = start; d < 365; d++){
+    if(minutesForDay(dateKeyOffset(d)) > 0) streak++;
+    else break;
+  }
+  return streak;
+}
+function renderStats(){
+  var el = $('stats-card'); if(!el) return;
+  var today = minutesForDay(todayKey());
+  var week = weekMinutes();
+  var fin = (state.stats.finished || []).length;
+  var streak = currentStreak();
+  el.innerHTML = '<div class="row">' +
+    '<div class="stat"><b>' + toBn(today) + '</b><span>' + ic('clock', 13) + ' Minutes today</span></div>' +
+    '<div class="stat"><b>' + toBn(week) + '</b><span>' + ic('chart', 13) + ' Minutes this week</span></div>' +
+    '<div class="stat"><b>' + toBn(fin) + '</b><span>' + ic('check', 13) + ' Files finished</span></div>' +
+    '<div class="stat"><b>' + toBn(streak) + '</b><span>' + ic('target', 13) + ' Day streak</span></div>' +
+    '</div>';
+}
+function recordOpen(file){
+  var key = todayKey();
+  if(!state.daily || state.daily.date !== key) state.daily = { date: key, opened: [] };
+  if(state.daily.opened.indexOf(file.id) === -1) state.daily.opened.push(file.id);
+  state.lastOpened = { fileId: file.id, title: file.title, meta: file.meta || '', at: Date.now(), scrollY: (state.progress[file.id] || {}).y || 0, scrollPct: (state.progress[file.id] || {}).pct || 0 };
+  save(); renderToday(); renderContinue(); renderStats();
+}
+function recordReadingSeconds(sec){
+  if(!sec || sec <= 0) return;
+  var key = todayKey();
+  state.stats.secondsByDay[key] = (state.stats.secondsByDay[key] || 0) + sec;
+  save(); renderStats();
+}
+function renderContinue(){
+  var box = $('continue-box'); if(!box) return; box.innerHTML = '';
+  var lo = state.lastOpened; if(!lo) return;
+  var found = findFile(lo.fileId); if(!found) return;
+  var prog = state.progress[lo.fileId] || { pct: lo.scrollPct || 0, y: lo.scrollY || 0 };
+  var card = document.createElement('div'); card.className = 'continue-card';
+  card.innerHTML = '<div class="cont-label">' + ic('bookOpen', 14) + ' Continue reading</div>' +
+    '<h3>' + esc(found.file.title) + '</h3>' +
+    '<p>Last read: ' + fmtTime(lo.at) + (prog.pct > 0 ? ' • ' + toBn(prog.pct) + '% read' : '') + '</p>' +
+    '<div class="prog"><i style="width:' + Math.min(100, prog.pct || 0) + '%"></i></div>' +
+    '<button type="button" class="open-btn" style="margin-top:10px">' + ic('bookOpen', 16) + ' Open</button>';
+  card.querySelector('button').onclick = function(){ openFile(found.file.id, null, prog.y || 0); };
+  box.appendChild(card);
+}
+function toggleFav(fileId){
+  var i = state.favourites.indexOf(fileId);
+  if(i === -1) state.favourites.push(fileId);
+  else state.favourites.splice(i, 1);
+  save(); renderSections();
+}
+function markFinished(fileId){
+  if(state.stats.finished.indexOf(fileId) === -1){
+    state.stats.finished.push(fileId);
+    save(); renderStats(); renderSections();
+    toast('Marked as finished ✓');
+  }
+}
+
+
+/* ---------- Home rows (v4.1: hero + rows, no dumped file list) ---------- */
+function coverGrad(title){
+  var grads = [
+    'linear-gradient(160deg,#38618C,#22384F)',
+    'linear-gradient(160deg,#7A4A21,#4A2C10)',
+    'linear-gradient(160deg,#3E6B4F,#223F2D)',
+    'linear-gradient(160deg,#8C3860,#4F2238)',
+    'linear-gradient(160deg,#6B4F8C,#3A2B4F)',
+    'linear-gradient(160deg,#8C6D1F,#4F3D10)'
+  ];
+  var h = 0;
+  for(var i = 0; i < (title || '').length; i++) h = (h * 31 + title.charCodeAt(i)) % 997;
+  return grads[h % grads.length];
+}
+function coverInitial(title){
+  var t = (title || '').trim();
+  return t ? t.charAt(0).toUpperCase() : 'A';
+}
+function miniCard(f){
+  var prog = state.progress[f.id] || { pct: 0 };
+  var card = document.createElement('button');
+  card.type = 'button'; card.className = 'mini-card';
+  card.innerHTML = '<div class="mini-cover" style="background:' + coverGrad(f.title) + '">' + esc(coverInitial(f.title)) + '</div>' +
+    '<h4>' + esc(f.title) + '</h4><p>' + esc(f.meta || '') + (prog.pct > 0 ? ' • ' + toBn(prog.pct) + '%' : '') + '</p>';
+  card.onclick = function(){ openFile(f.id); };
+  return card;
+}
+function recentFiles(){
+  var files = allFiles().filter(function(f){ return !f.archived; });
+  files.sort(function(a, b){
+    var ta = (state.progress[a.id] || {}).at || 0, tb = (state.progress[b.id] || {}).at || 0;
+    return tb - ta;
+  });
+  return files.slice(0, 8);
+}
+function renderHome(){
+  renderToday(); renderStats(); renderContinue();
+  var box = $('home-recent');
+  if(box){
+    box.innerHTML = '';
+    var rec = recentFiles();
+    if(rec.length){
+      var h = document.createElement('div'); h.className = 'row-label'; h.textContent = 'Recently read';
+      box.appendChild(h);
+      var strip = document.createElement('div'); strip.className = 'row-strip';
+      rec.forEach(function(f){ strip.appendChild(miniCard(f)); });
+      box.appendChild(strip);
+    }
+  }
+  var favBox = $('home-fav');
+  if(favBox){
+    favBox.innerHTML = '';
+    var favs = allFiles().filter(function(f){ return state.favourites.indexOf(f.id) !== -1 && !f.archived; });
+    if(favs.length){
+      var h2 = document.createElement('div'); h2.className = 'row-label'; h2.innerHTML = ic('star', 14, true) + ' Favourite files';
+      favBox.appendChild(h2);
+      var strip2 = document.createElement('div'); strip2.className = 'row-strip';
+      favs.forEach(function(f){ strip2.appendChild(miniCard(f)); });
+      favBox.appendChild(strip2);
+    }
+  }
+  var secBox = $('home-sections');
+  if(secBox){
+    secBox.innerHTML = '';
+    var h3 = document.createElement('div'); h3.className = 'row-label'; h3.textContent = 'Section';
+    secBox.appendChild(h3);
+    state.sections.forEach(function(sec){
+      var count = sec.files.filter(function(f){ return !f.archived; }).length;
+      var row = document.createElement('button');
+      row.type = 'button'; row.className = 'sec-row';
+      row.innerHTML = '<span class="sec-ic">' + ic('folder', 20) + '</span><span class="sec-name">' + esc(sec.name) + '</span><span class="sec-cnt">' + toBn(count) + ' files</span>' + ic('chevRight', 18);
+      row.onclick = function(){
+        showView('library');
+        setTimeout(function(){
+          var el = $('lib-sec-' + sec.id);
+          if(el && el.scrollIntoView) el.scrollIntoView({ block: 'start' });
+        }, 50);
+      };
+      secBox.appendChild(row);
+    });
+  }
+}
+
+/* ---------- download ---------- */
+function safeFileName(name){
+  var n = String(name || 'file').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_');
+  return n || 'file';
+}
+function downloadTextViaBridge(fileName, text){
+  if(window.Android && window.Android.downloadNote){
+    try { window.Android.downloadNote(fileName, text); toast('Download started'); return true; } catch(e){}
+  }
+  return false;
+}
+function fallbackDownload(fileName, content){
+  try {
+    var blob = new Blob([content], { type: 'text/plain' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = fileName;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 1000);
+  } catch(e){}
+  toast('Download started');
+}
+function downloadFile(fileId){
+  var found = findFile(fileId); if(!found) return;
+  var f = found.file;
+  var fileName = f.type === 'asset' ? f.src.split('/').pop() : safeFileName(f.title) + '.html';
+  if(f.type === 'note'){
+    var html = noteDoc(f);
+    if(!downloadTextViaBridge(fileName, html)) fallbackDownload(fileName, html);
+    return;
+  }
+  if(window.Android){
+    try {
+      if(location.protocol === 'file:'){
+        if(window.Android.downloadAsset){ window.Android.downloadAsset(f.src, fileName); toast('Download started'); return; }
+      } else if(window.Android.downloadUrl){
+        var abs = new URL(f.src, location.href).href;
+        window.Android.downloadUrl(abs, fileName); toast('Download started'); return;
+      }
+    } catch(e){}
+  }
+  var a = document.createElement('a');
+  a.href = f.src; a.download = fileName;
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('Download started');
+}
+
+/* ---------- library ---------- */
+function allTags(){
+  var tags = {};
+  allFiles().forEach(function(f){ (f.tags || []).forEach(function(t){ tags[t] = true; }); });
+  return Object.keys(tags).sort();
+}
+function renderTagChips(){
+  var wrap = $('tag-chips'); if(!wrap) return; wrap.innerHTML = '';
+  var tags = allTags();
+  if(!tags.length) return;
+  var all = document.createElement('button');
+  all.type = 'button'; all.className = 'tag-chip' + (state.tagFilter === '' ? ' on' : '');
+  all.textContent = 'All tags';
+  all.onclick = function(){ state.tagFilter = ''; save(); renderTagChips(); renderSections(); };
+  wrap.appendChild(all);
+  tags.forEach(function(t){
+    var c = document.createElement('button');
+    c.type = 'button'; c.className = 'tag-chip' + (state.tagFilter === t ? ' on' : '');
+    c.textContent = '#' + t;
+    c.onclick = function(){ state.tagFilter = (state.tagFilter === t ? '' : t); save(); renderTagChips(); renderSections(); };
+    wrap.appendChild(c);
+  });
+}
+function sortFiles(files){
+  var arr = files.slice();
+  if(state.sort === 'title'){
+    arr.sort(function(a, b){ return a.title.localeCompare(b.title, 'bn'); });
+  } else if(state.sort === 'progress'){
+    arr.sort(function(a, b){ return ((state.progress[b.id] || {}).pct || 0) - ((state.progress[a.id] || {}).pct || 0); });
+  } else {
+    arr.sort(function(a, b){
+      var ta = (state.progress[a.id] || {}).at || 0, tb = (state.progress[b.id] || {}).at || 0;
+      return tb - ta;
+    });
+  }
+  return arr;
+}
+function renderSections(){
+  var q = ($('search').value || '').trim().toLowerCase();
+  var wrap = $('sections'); wrap.innerHTML = '';
+  wrap.classList.toggle('grid', state.viewMode === 'grid');
+  var anyVisible = false;
+  state.sections.forEach(function(sec, si){
+    var files = sec.files.filter(function(f){
+      if(f.archived && libFilter !== 'arch') return false;
+      if(!f.archived && libFilter === 'arch') return false;
+      if(q && f.title.toLowerCase().indexOf(q) === -1 && (f.tags || []).join(' ').toLowerCase().indexOf(q) === -1) return false;
+      if(libFilter === 'fav' && state.favourites.indexOf(f.id) === -1) return false;
+      if(state.tagFilter && (f.tags || []).indexOf(state.tagFilter) === -1) return false;
+      return true;
+    });
+    files = sortFiles(files);
+    if(q && files.length === 0 && libFilter !== 'arch') return;
+    if(libFilter === 'fav' && files.length === 0) return;
+    if(libFilter === 'arch' && files.length === 0) return;
+    if(libFilter !== 'arch' && files.length === 0 && sec.files.filter(function(f){ return !f.archived; }).length === 0 && !q) {
+      /* show empty section with its header so the user can add to it */
+    }
+    anyVisible = true;
+    var div = document.createElement('div');
+    div.className = 'section';
+    div.id = 'lib-sec-' + sec.id;
+    var visibleCount = sec.files.filter(function(f){ return libFilter === 'arch' ? f.archived : !f.archived; }).length;
+    var head = '<div class="sec-head"><h2>' + ic('folder', 17) + ' ' + esc(sec.name) + ' <span class="cnt">(' + toBn(visibleCount) + ')</span></h2>' +
+      '<button type="button" class="mini-btn" data-act="up" title="Up">' + ic('chevUp', 16) + '</button>' +
+      '<button type="button" class="mini-btn" data-act="down" title="Down">' + ic('chevDown', 16) + '</button>' +
+      '<button type="button" class="mini-btn" data-act="rename" title="Rename">' + ic('edit', 15) + '</button>' +
+      '<button type="button" class="mini-btn danger" data-act="del" title="Delete">' + ic('trash', 15) + '</button></div>';
+    div.innerHTML = head;
+    var btns = div.querySelectorAll('.mini-btn');
+    btns[0].onclick = function(){ moveSection(si, -1); };
+    btns[1].onclick = function(){ moveSection(si, 1); };
+    btns[2].onclick = function(){ renameSection(si); };
+    btns[3].onclick = function(){ deleteSection(si); };
+    if(files.length === 0){
+      var e = document.createElement('div'); e.className = 'empty';
+      e.textContent = libFilter === 'arch' ? 'Nothing archived in this section.' : 'No files in this section yet.';
+      div.appendChild(e);
+    }
+    files.forEach(function(f){
+      div.appendChild(fileCard(f, sec.id));
+    });
+    wrap.appendChild(div);
+  });
+  if(!anyVisible){
+    var n = document.createElement('div'); n.className = 'empty';
+    n.textContent = libFilter === 'fav'
+      ? 'No favourite files — tap the star on a card and it will appear here.'
+      : libFilter === 'arch' ? 'Nothing archived yet.'
+      : 'Nothing found.';
+    wrap.appendChild(n);
+  }
+  renderHlSearchResults(q);
+}
+function fileCard(f, secId){
+  var card = document.createElement('div'); card.className = 'card';
+  card.setAttribute('data-fid', f.id);
+  var isFav = state.favourites.indexOf(f.id) !== -1;
+  var prog = state.progress[f.id] || { pct: 0 };
+  var finished = state.stats.finished.indexOf(f.id) !== -1;
+  var tagsHtml = (f.tags || []).map(function(t){ return '<span class="tag-pill">#' + esc(t) + '</span>'; }).join(' ');
+  var html = '<h3>' + esc(f.title) + (finished ? ' ✓' : '') + '</h3><p>' + esc(f.meta || '') + '</p>' +
+    (tagsHtml ? '<p style="margin-top:6px">' + tagsHtml + '</p>' : '') +
+    (prog.pct > 0 ? '<div class="prog"><i style="width:' + Math.min(100, prog.pct) + '%"></i></div><p style="margin-top:4px">' + toBn(prog.pct) + '% read</p>' : '') +
+    '<div class="card-row">' +
+    '<span class="pill">' + (f.type === 'note' ? 'Note' : 'File') + '</span>' +
+    '<button type="button" class="open-btn">' + ic('bookOpen', 16) + ' Open</button>' +
+    '<button type="button" class="mini-btn fav-btn" title="Favourites" style="color:' + (isFav ? 'var(--gold)' : 'var(--ink2)') + '">' + ic('star', 18, isFav) + '</button>' +
+    '<button type="button" class="mini-btn more-btn" title="More">' + ic('more', 18) + '</button></div><div class="card-row">' +
+    '<select class="move-sel" aria-label="Change section">';
+  state.sections.forEach(function(s){
+    html += '<option value="' + esc(s.id) + '"' + (s.id === secId ? ' selected' : '') + '>' + esc(s.name) + '</option>';
+  });
+  html += '</select>' +
+    '<button type="button" class="mini-btn dl-btn">' + ic('download', 15) + ' Download</button>';
+  if(f.type === 'note') html += '<button type="button" class="mini-btn danger" data-del-note="1">' + ic('trash', 15) + ' Delete</button>';
+  html += '</div>';
+  card.innerHTML = html;
+  card.querySelector('.open-btn').onclick = function(){ openFile(f.id); };
+  card.querySelector('.fav-btn').onclick = function(){ toggleFav(f.id); };
+  card.querySelector('.more-btn').onclick = function(){ showActionSheet(f.id); };
+  card.querySelector('.dl-btn').onclick = function(){ downloadFile(f.id); };
+  card.querySelector('.move-sel').onchange = function(ev){ moveFile(f.id, ev.target.value); };
+  var delBtn = card.querySelector('[data-del-note]');
+  if(delBtn) delBtn.onclick = function(){ deleteNote(f.id); };
+  attachLongPress(card, function(){ showActionSheet(f.id); });
+  return card;
+}
+function attachLongPress(el, fn){
+  var timer = null;
+  function start(ev){
+    if(ev && ev.type === 'mousedown' && ev.button !== 0) return;
+    timer = setTimeout(function(){ timer = null; fn(); }, 600);
+  }
+  function cancel(){ if(timer){ clearTimeout(timer); timer = null; } }
+  el.addEventListener('touchstart', start, { passive: true });
+  el.addEventListener('touchend', cancel);
+  el.addEventListener('touchmove', cancel);
+  el.addEventListener('mousedown', start);
+  el.addEventListener('mouseup', cancel);
+  el.addEventListener('mouseleave', cancel);
+  el.addEventListener('click', cancel);
+}
+function renderHlSearchResults(q){
+  var box = $('hl-search-results'); if(!box) return; box.innerHTML = '';
+  if(!q || q.length < 2) return;
+  var matches = [];
+  Object.keys(state.highlights).forEach(function(fid){
+    (state.highlights[fid] || []).forEach(function(h){
+      if(h.text.toLowerCase().indexOf(q) !== -1 || (h.note || '').toLowerCase().indexOf(q) !== -1){
+        matches.push({ fid: fid, h: h });
+      }
+    });
+  });
+  if(!matches.length) return;
+  var head = document.createElement('div');
+  head.className = 'sec-head';
+  head.innerHTML = '<h2>' + ic('marker', 16) + ' Found in highlights <span class="cnt">(' + toBn(matches.length) + ')</span></h2>';
+  box.appendChild(head);
+  matches.slice(0, 8).forEach(function(m){
+    var item = document.createElement('div'); item.className = 'hl-item';
+    var colorMap = { yellow: '#ffe98a', green: '#b7e4c7', pink: '#ffc9d6' };
+    item.innerHTML = '<div class="src"><span class="dot" style="background:' + (colorMap[m.h.color] || '#ffe98a') + '"></span>' + esc(m.h.fileTitle || '') + '</div>' +
+      '<div class="txt">' + esc(m.h.text) + '</div>';
+    item.onclick = function(){ openFile(m.fid, m.h.id); };
+    box.appendChild(item);
+  });
+}
+function moveSection(i, dir){
+  var j = i + dir;
+  if(j < 0 || j >= state.sections.length) return;
+  var t = state.sections[i]; state.sections[i] = state.sections[j]; state.sections[j] = t;
+  save(); renderSections(); renderNoteSectionOptions();
+}
+function renameSection(i){
+  var sec = state.sections[i];
+  var name = window.prompt('New section name', sec.name);
+  if(name == null) return;
+  name = name.trim();
+  if(!name){ toast('Name cannot be empty'); return; }
+  sec.name = name; save(); renderSections(); renderNoteSectionOptions(); toast('Name changed');
+}
+function deleteSection(i){
+  var sec = state.sections[i];
+  if(!window.confirm('"' + sec.name + '" Delete this section? Its files and notes will be deleted too.')) return;
+  var deletedIds = {};
+  sec.files.forEach(function(f){
+    delete state.highlights[f.id];
+    var fi = state.favourites.indexOf(f.id);
+    if(fi !== -1) state.favourites.splice(fi, 1);
+    deletedIds[f.id] = true;
+  });
+  state.bookmarks = state.bookmarks.filter(function(b){ return !deletedIds[b.fileId]; });
+  if(state.lastOpened && deletedIds[state.lastOpened.fileId]) state.lastOpened = null;
+  state.sections.splice(i, 1);
+  save(); renderSections(); renderHighlights(); renderBookmarks(); renderToday(); renderContinue(); renderNoteSectionOptions(); renderStats(); renderTagChips(); toast('Section deleted');
+}
+function moveFile(fileId, targetSecId){
+  var found = findFile(fileId); if(!found) return;
+  if(found.section.id === targetSecId) return;
+  var target = null;
+  state.sections.forEach(function(s){ if(s.id === targetSecId) target = s; });
+  if(!target) return;
+  found.section.files.splice(found.section.files.indexOf(found.file), 1);
+  target.files.push(found.file);
+  save(); renderSections(); toast('"' + found.file.title + '" → ' + target.name);
+}
+function deleteNote(fileId){
+  var found = findFile(fileId); if(!found) return;
+  if(!window.confirm('"' + found.file.title + '" Delete this note?')) return;
+  removeFileEverywhere(found.file);
+  found.section.files.splice(found.section.files.indexOf(found.file), 1);
+  save(); renderSections(); renderHighlights(); renderBookmarks(); renderToday(); renderContinue(); renderTagChips(); toast('Note deleted');
+}
+function removeFileEverywhere(f){
+  delete state.highlights[f.id];
+  delete state.progress[f.id];
+  var fi = state.favourites.indexOf(f.id);
+  if(fi !== -1) state.favourites.splice(fi, 1);
+  var si = state.stats.finished.indexOf(f.id);
+  if(si !== -1) state.stats.finished.splice(si, 1);
+  state.bookmarks = state.bookmarks.filter(function(b){ return b.fileId !== f.id; });
+  if(state.lastOpened && state.lastOpened.fileId === f.id) state.lastOpened = null;
+}
+function renameFile(fileId){
+  var found = findFile(fileId); if(!found) return;
+  var name = window.prompt('New file name', found.file.title);
+  if(name == null) return;
+  name = name.trim();
+  if(!name){ toast('Name cannot be empty'); return; }
+  found.file.title = name; save(); renderSections(); renderContinue(); toast('Name changed');
+}
+function editFileTags(fileId){
+  var found = findFile(fileId); if(!found) return;
+  var cur = (found.file.tags || []).join(', ');
+  var input = window.prompt('Tags (separate with commas, e.g. weak, revision)', cur);
+  if(input == null) return;
+  found.file.tags = input.split(',').map(function(t){ return t.trim(); }).filter(function(t){ return t.length > 0; });
+  save(); renderSections(); renderTagChips(); toast('Tags saved');
+}
+function toggleArchive(fileId){
+  var found = findFile(fileId); if(!found) return;
+  found.file.archived = !found.file.archived;
+  save(); renderSections();
+  toast(found.file.archived ? 'Archived' : 'Restored from archive');
+}
+
+/* ---------- action sheet ---------- */
+var actionFileId = null;
+function showActionSheet(fileId){
+  var found = findFile(fileId); if(!found) return;
+  actionFileId = fileId;
+  $('action-title').textContent = found.file.title;
+  $('act-fav').innerHTML = state.favourites.indexOf(fileId) !== -1 ? ic('star', 16, true) + ' Remove from favourites' : ic('star', 16) + ' Add to favourites';
+  $('act-archive').innerHTML = found.file.archived ? ic('archive', 16) + ' Restore from archive' : ic('archive', 16) + ' Archive';
+  $('act-delete').style.display = found.file.type === 'note' ? '' : 'none';
+  $('action-sheet').classList.add('on');
+}
+function hideActionSheet(){ $('action-sheet').classList.remove('on'); actionFileId = null; }
+function bindActionSheet(){
+  $('action-close').onclick = hideActionSheet;
+  $('act-open').onclick = function(){ var id = actionFileId; hideActionSheet(); if(id) openFile(id); };
+  $('act-fav').onclick = function(){ var id = actionFileId; hideActionSheet(); if(id) toggleFav(id); };
+  $('act-move').onclick = function(){
+    var id = actionFileId; if(!id) return;
+    var found = findFile(id); hideActionSheet(); if(!found) return;
+    var names = state.sections.map(function(s, i){ return (i + 1) + '. ' + s.name; }).join('\n');
+    var ans = window.prompt('Which section? Enter the number:\n' + names, '1');
+    if(ans == null) return;
+    var idx = parseInt(ans, 10) - 1;
+    if(idx >= 0 && idx < state.sections.length) moveFile(id, state.sections[idx].id);
+  };
+  $('act-rename').onclick = function(){ var id = actionFileId; hideActionSheet(); if(id) renameFile(id); };
+  $('act-tags').onclick = function(){ var id = actionFileId; hideActionSheet(); if(id) editFileTags(id); };
+  $('act-archive').onclick = function(){ var id = actionFileId; hideActionSheet(); if(id) toggleArchive(id); };
+  $('act-download').onclick = function(){ var id = actionFileId; hideActionSheet(); if(id) downloadFile(id); };
+  $('act-finish').onclick = function(){ var id = actionFileId; hideActionSheet(); if(id) markFinished(id); };
+  $('act-delete').onclick = function(){ var id = actionFileId; hideActionSheet(); if(id) deleteNote(id); };
+}
+
+/* ---------- highlights ---------- */
+var hlFilter = { file: 'all', color: 'all', q: '' };
+function allHighlights(){
+  var out = [];
+  Object.keys(state.highlights).forEach(function(fid){
+    (state.highlights[fid] || []).forEach(function(h){
+      out.push({ fid: fid, h: h });
+    });
+  });
+  return out;
+}
+function renderHighlights(){
+  var list = $('hl-list'); list.innerHTML = '';
+  var fileSel = $('hl-filter-file');
+  if(fileSel){
+    var cur = fileSel.value || 'all';
+    fileSel.innerHTML = '<option value="all">All files</option>';
+    allFiles().forEach(function(f){
+      var o = document.createElement('option');
+      o.value = f.id; o.textContent = f.title;
+      fileSel.appendChild(o);
+    });
+    fileSel.value = cur;
+    if(fileSel.value !== cur) fileSel.value = 'all';
+  }
+  var lab = $('hl-labels-now');
+  if(lab) lab.innerHTML = '<span class="dot" style="background:#ffe98a"></span>' + esc(state.hlLabels.yellow) + ' • <span class="dot" style="background:#b7e4c7"></span>' + esc(state.hlLabels.green) + ' • <span class="dot" style="background:#ffc9d6"></span>' + esc(state.hlLabels.pink);
+  var items = allHighlights().filter(function(m){
+    if(hlFilter.file !== 'all' && m.fid !== hlFilter.file) return false;
+    if(hlFilter.color !== 'all' && m.h.color !== hlFilter.color) return false;
+    if(hlFilter.q){
+      var q = hlFilter.q.toLowerCase();
+      if(m.h.text.toLowerCase().indexOf(q) === -1 && (m.h.note || '').toLowerCase().indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+  if(items.length === 0){
+    var e = document.createElement('div'); e.className = 'empty';
+    e.textContent = allHighlights().length === 0
+      ? 'No highlights yet. Open a file, select some text and tap Highlight.'
+      : 'Nothing found with this filter.';
+    list.appendChild(e); return;
+  }
+  items.forEach(function(m){
+    var h = m.h;
+    var item = document.createElement('div'); item.className = 'hl-item';
+    var colorMap = { yellow: '#ffe98a', green: '#b7e4c7', pink: '#ffc9d6' };
+    var label = state.hlLabels[h.color] || h.color;
+    item.innerHTML = '<div class="src"><span class="dot" style="background:' + (colorMap[h.color] || '#ffe98a') + '"></span>' + esc(h.fileTitle || '') + ' • ' + esc(label) + '</div>' +
+      '<div class="txt">' + esc(h.text) + '</div>' +
+      (h.note ? '<div class="note">✎ ' + esc(h.note) + '</div>' : '') +
+      '<div class="row">' +
+      '<button type="button" class="mini-btn" data-act="note">' + ic('edit', 14) + ' Note</button>' +
+      '<button type="button" class="mini-btn danger" data-act="del">' + ic('trash', 14) + ' Delete</button>' +
+      '</div>';
+    item.querySelector('[data-act="note"]').onclick = function(ev){
+      ev.stopPropagation();
+      var note = window.prompt('Note on this highlight (becomes the flashcard question)', h.note || '');
+      if(note == null) return;
+      h.note = note.trim();
+      save(); renderHighlights(); toast('Note saved');
+    };
+    item.querySelector('[data-act="del"]').onclick = function(ev){
+      ev.stopPropagation();
+      deleteHighlight(m.fid, h.id);
+    };
+    item.onclick = function(){ openFile(m.fid, h.id); };
+    list.appendChild(item);
+  });
+}
+function deleteHighlight(fid, hid){
+  var list = state.highlights[fid] || [];
+  state.highlights[fid] = list.filter(function(h){ return h.id !== hid; });
+  if(state.highlights[fid].length === 0) delete state.highlights[fid];
+  delete state.review[hid];
+  delete state.flash[hid];
+  save(); renderHighlights(); renderReview(); renderFlashcards();
+  var doc = null;
+  try { doc = $('reader-frame').contentDocument; } catch(e){}
+  if(doc){
+    var span = doc.querySelector('[data-hid="' + hid + '"]');
+    if(span){
+      var p = span.parentNode;
+      while(span.firstChild) p.insertBefore(span.firstChild, span);
+      p.removeChild(span);
+    }
+  }
+  toast('Highlight deleted');
+}
+function injectHlStyle(doc){
+  if(!doc || !doc.head) return;
+  if(doc.getElementById('aa-hl-style')) return;
+  var st = doc.createElement('style');
+  st.id = 'aa-hl-style';
+  st.textContent = HL_CSS + '\n' + FIND_CSS;
+  doc.head.appendChild(st);
+}
+function applyHighlightsToDoc(doc, fileId){
+  var list = state.highlights[fileId] || [];
+  if(!list.length || !doc || !doc.body) return;
+  var NF = doc.defaultView ? doc.defaultView.NodeFilter : null;
+  list.forEach(function(h){
+    if(doc.querySelector('[data-hid="' + h.id + '"]')) return;
+    var walker = doc.createTreeWalker(doc.body, NF ? NF.SHOW_TEXT : 4, {
+      acceptNode: function(n){
+        if(!n.nodeValue || n.nodeValue.indexOf(h.text) === -1) return NF ? NF.FILTER_REJECT : 2;
+        var p = n.parentNode;
+        if(p && p.closest && p.closest('[data-hid]')) return NF ? NF.FILTER_REJECT : 2;
+        if(p && (p.tagName === 'SCRIPT' || p.tagName === 'STYLE')) return NF ? NF.FILTER_REJECT : 2;
+        return NF ? NF.FILTER_ACCEPT : 1;
+      }
+    });
+    var node = walker.nextNode();
+    if(!node) return;
+    var idx = node.nodeValue.indexOf(h.text);
+    var after = node.splitText(idx);
+    after.splitText(h.text.length);
+    var span = doc.createElement('span');
+    span.className = 'hl-' + h.color;
+    span.setAttribute('data-hid', h.id);
+    after.parentNode.replaceChild(span, after);
+    span.appendChild(after);
+  });
+}
+
+/* ---------- Review 5 (daily resurfacing) ---------- */
+var reviewQueue = [], reviewIdx = 0, reviewDone = [];
+function dueHighlights(){
+  var now = Date.now();
+  return allHighlights().filter(function(m){
+    var r = state.review[m.h.id];
+    return !r || !r.next || r.next <= now;
+  }).sort(function(a, b){
+    var ra = state.review[a.h.id], rb = state.review[b.h.id];
+    return (ra ? ra.next || 0 : 0) - (rb ? rb.next || 0 : 0);
+  });
+}
+function renderReview(){
+  var box = $('review-box'); if(!box) return;
+  var due = dueHighlights();
+  if(!allHighlights().length){
+    box.innerHTML = '<h3>' + ic('refresh', 16) + ' Daily Review 5</h3><p class="hint" style="margin:0">When you highlight, 5 older highlights return here every day — later if you remember, sooner if you forget.</p>';
+    return;
+  }
+  if(reviewQueue.length === 0 || reviewIdx >= reviewQueue.length){
+    if(due.length === 0){
+      box.innerHTML = '<h3>' + ic('refresh', 16) + ' Daily Review 5</h3><p class="hint" style="margin:0">Today’s review is done ✓ — it will come back when new highlights arrive.</p>';
+      return;
+    }
+    reviewQueue = due.slice(0, 5);
+    reviewIdx = 0; reviewDone = [];
+  }
+  var m = reviewQueue[reviewIdx];
+  var colorMap = { yellow: '#ffe98a', green: '#b7e4c7', pink: '#ffc9d6' };
+  var label = state.hlLabels[m.h.color] || m.h.color;
+  box.innerHTML = '<h3>' + ic('refresh', 16) + ' Daily Review 5</h3>' +
+    '<p class="review-quote"><span class="dot" style="background:' + (colorMap[m.h.color] || '#ffe98a') + '"></span>' + esc(m.h.text) + '</p>' +
+    '<p class="review-meta">' + esc(m.h.fileTitle || '') + ' • ' + esc(label) + ' • Card ' + toBn(reviewIdx + 1) + ' / ' + toBn(reviewQueue.length) + '</p>' +
+    '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+    '<button type="button" class="btn" id="rv-know" style="flex:1">' + ic('check', 16) + ' Remember</button>' +
+    '<button type="button" class="btn ghost" id="rv-forgot" style="flex:1">Forgot — show again soon</button>' +
+    '<span class="review-dots" id="rv-dots"></span>' +
+    '</div>';
+  var dots = $('rv-dots');
+  if(dots){
+    dots.innerHTML = reviewQueue.map(function(_, i){
+      var cls = 'dot';
+      if(reviewDone.indexOf(i) !== -1) cls += ' done';
+      else if(i === reviewIdx) cls += ' now';
+      return '<span class="' + cls + '"></span>';
+    }).join('');
+  }
+  $('rv-know').onclick = function(){
+    var r = state.review[m.h.id] || { iv: 0, next: 0 };
+    r.iv = r.iv > 0 ? r.iv * 2 : 1;
+    if(r.iv > 30) r.iv = 30;
+    r.next = Date.now() + r.iv * 24 * 60 * 60 * 1000;
+    state.review[m.h.id] = r;
+    reviewDone.push(reviewIdx); reviewIdx++;
+    save(); renderReview();
+  };
+  $('rv-forgot').onclick = function(){
+    var r = state.review[m.h.id] || { iv: 0, next: 0 };
+    r.iv = 0;
+    r.next = Date.now() + 10 * 60 * 1000;
+    state.review[m.h.id] = r;
+    reviewDone.push(reviewIdx); reviewIdx++;
+    save(); renderReview();
+  };
+}
+
+/* ---------- Flashcards from highlights ---------- */
+var fcQueue = [], fcIdx = 0, fcRevealed = false;
+function flashCards(){
+  return allHighlights().filter(function(m){ return (m.h.note || '').trim().length > 0; });
+}
+function renderFlashcards(){
+  var box = $('fc-box'); if(!box) return;
+  var cards = flashCards();
+  if(!cards.length){
+    box.innerHTML = '<h3>' + ic('layers', 16) + ' Flashcards</h3><p class="hint" style="margin:0">Write a note on a highlight and it becomes a flashcard — note = question, highlight = answer.</p>';
+    return;
+  }
+  if(fcQueue.length === 0 || fcIdx >= fcQueue.length){
+    box.innerHTML = '<h3>' + ic('layers', 16) + ' Flashcards <span style="font-size:.85rem;color:var(--ink2)">(' + toBn(cards.length) + ')</span></h3>' +
+      '<p class="hint" style="margin:0 0 10px">Recall the answer from the note, then check it.</p>' +
+      '<button type="button" class="btn" id="fc-start">' + ic('play', 16) + ' Start flashcards</button>';
+    $('fc-start').onclick = function(){
+      fcQueue = cards.slice(); fcIdx = 0; fcRevealed = false;
+      renderFlashcards();
+    };
+    return;
+  }
+  var m = fcQueue[fcIdx];
+  box.innerHTML = '<h3>' + ic('layers', 16) + ' Flashcards — ' + toBn(fcIdx + 1) + ' / ' + toBn(fcQueue.length) + '</h3>' +
+    '<p style="font-weight:700;margin:0 0 6px">Question: ' + esc(m.h.note) + '</p>' +
+    (fcRevealed
+      ? '<p style="margin:0 0 12px;background:var(--surface2);border-radius:10px;padding:10px 12px">Answer: ' + esc(m.h.text) + '</p>' +
+        '<div class="row" style="display:flex;gap:8px"><button type="button" class="btn" id="fc-know" style="flex:1">' + ic('check', 16) + ' Remembered</button>' +
+        '<button type="button" class="btn ghost" id="fc-forgot" style="flex:1">Forgot</button></div>'
+      : '<button type="button" class="btn" id="fc-reveal">' + ic('eye', 16) + ' Show answer</button>');
+  if(!fcRevealed){
+    $('fc-reveal').onclick = function(){ fcRevealed = true; renderFlashcards(); };
+  } else {
+    $('fc-know').onclick = function(){
+      var r = state.flash[m.h.id] || { iv: 0 };
+      r.iv = r.iv > 0 ? r.iv * 2 : 1;
+      if(r.iv > 30) r.iv = 30;
+      r.next = Date.now() + r.iv * 24 * 60 * 60 * 1000;
+      state.flash[m.h.id] = r;
+      fcIdx++; fcRevealed = false; save(); renderFlashcards();
+    };
+    $('fc-forgot').onclick = function(){
+      state.flash[m.h.id] = { iv: 0, next: Date.now() + 10 * 60 * 1000 };
+      fcIdx++; fcRevealed = false; save(); renderFlashcards();
+    };
+  }
+}
+
+/* ---------- bookmarks (with label & colour) ---------- */
+var BM_COLORS = ['#ffe98a', '#b7e4c7', '#ffc9d6'];
+function renderBookmarks(){
+  var list = $('bm-list'); if(!list) return; list.innerHTML = '';
+  if(!state.bookmarks.length){
+    var e = document.createElement('div'); e.className = 'empty';
+    e.textContent = 'No bookmarks yet. Tap Bookmark while reading a file.';
+    list.appendChild(e); return;
+  }
+  state.bookmarks.forEach(function(b){
+    var item = document.createElement('div'); item.className = 'hl-item';
+    item.innerHTML = '<div class="src"><span class="dot" style="background:' + (b.color || '#ffe98a') + '"></span>' + ic('bookmark', 14) + ' ' + esc(b.label || b.fileTitle) + ' • ' + toBn(b.scrollPct) + '%</div>' +
+      '<div class="txt">' + esc(b.fileTitle) + ' • ' + fmtTime(b.at) + '</div>' +
+      '<div class="row"><button type="button" class="mini-btn" data-act="label">' + ic('edit', 14) + ' Name</button>' +
+      '<button type="button" class="mini-btn danger" data-act="del">' + ic('x', 14) + ' Delete</button></div>';
+    item.querySelector('[data-act="label"]').onclick = function(ev){
+      ev.stopPropagation();
+      var label = window.prompt('Bookmark name', b.label || b.fileTitle);
+      if(label == null) return;
+      b.label = label.trim() || b.fileTitle;
+      save(); renderBookmarks();
+    };
+    item.querySelector('[data-act="del"]').onclick = function(ev){ ev.stopPropagation(); deleteBookmark(b.id); };
+    item.onclick = function(){ openFile(b.fileId, null, b.scrollY); };
+    list.appendChild(item);
+  });
+}
+function deleteBookmark(id){
+  state.bookmarks = state.bookmarks.filter(function(b){ return b.id !== id; });
+  save(); renderBookmarks();
+}
+function captureReaderScroll(){
+  if(!currentFile) return { y: 0, pct: 0 };
+  try {
+    var win = $('reader-frame').contentWindow;
+    var doc = $('reader-frame').contentDocument;
+    if(win && doc){
+      var y = win.scrollY || win.pageYOffset || 0;
+      var max = Math.max(1, doc.documentElement.scrollHeight - win.innerHeight);
+      return { y: y, pct: Math.round(Math.min(100, y / max * 100)) };
+    }
+  } catch(e){}
+  return { y: 0, pct: 0 };
+}
+function saveBookmark(){
+  if(!currentFile) return;
+  var pos = captureReaderScroll();
+  var label = window.prompt('Bookmark name (leave empty for the file name)', currentFile.title);
+  if(label == null) return;
+  var color = BM_COLORS[state.bookmarks.length % BM_COLORS.length];
+  state.bookmarks.unshift({ id: uid('bm'), fileId: currentFile.id, fileTitle: currentFile.title, label: (label || '').trim() || currentFile.title, color: color, scrollY: pos.y, scrollPct: pos.pct, at: Date.now() });
+  save(); renderBookmarks(); toast('Bookmark saved');
+}
+
+/* ---------- reader ---------- */
+var currentFile = null;
+var hlColor = 'yellow';
+var pendingScrollHid = null;
+var readerOpenedAt = 0;
+var ttsSpeaking = false;
+function noteDoc(note){
+  var body;
+  if(/</.test(note.content)){
+    body = note.content;
+  } else {
+    body = esc(note.content).split(/\n+/).map(function(p){ return '<p>' + p.replace(/\n/g, '<br>') + '</p>'; }).join('');
+  }
+  return '<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<style>body{margin:0;padding:20px;font-family:"Hind Siliguri",system-ui,sans-serif;line-height:1.7;background:#faf6ef;color:#2b2620;font-size:16px}h1{font-size:22px;color:#8e2f32}' + HL_CSS + '</style></head>' +
+    '<body><h1>' + esc(note.title) + '</h1>' + body + '</body></html>';
+}
+function readerStyleCss(){
+  var rs = state.readerSettings;
+  var pt = PAGE_THEMES[rs.page] || PAGE_THEMES.light;
+  var font = READER_FONTS[rs.fontFamily] || READER_FONTS.default;
+  var maxW = rs.margin === 'wide' ? '52ch' : rs.margin === 'narrow' ? '78ch' : '62ch';
+  var css = 'body{background:' + pt.bg + '!important;color:' + pt.fg + '!important;font-family:' + font + '!important;font-size:' + rs.fontSize + 'px!important;line-height:' + rs.lineHeight + '!important;}' +
+    'body>*{max-width:' + maxW + ';margin-left:auto!important;margin-right:auto!important}' +
+    'a{color:inherit}';
+  if(rs.focus){
+    css += 'body.aa-focus p,body.aa-focus li,body.aa-focus h1,body.aa-focus h2,body.aa-focus h3,body.aa-focus td{opacity:.32;transition:opacity .2s}body.aa-focus p.aa-now,body.aa-focus li.aa-now,body.aa-focus h1.aa-now,body.aa-focus h2.aa-now,body.aa-focus h3.aa-now{opacity:1}';
+  }
+  return css;
+}
+function applyReaderStyle(doc){
+  if(!doc || !doc.head) return;
+  var st = doc.getElementById('aa-reader-style');
+  if(!st){
+    st = doc.createElement('style');
+    st.id = 'aa-reader-style';
+    doc.head.appendChild(st);
+  }
+  st.textContent = readerStyleCss();
+  if(doc.body){
+    if(state.readerSettings.focus) doc.body.classList.add('aa-focus');
+    else doc.body.classList.remove('aa-focus');
+  }
+}
+function markFocusParagraph(){
+  if(!state.readerSettings.focus) return;
+  try {
+    var doc = $('reader-frame').contentDocument;
+    var win = $('reader-frame').contentWindow;
+    if(!doc || !win) return;
+    var els = doc.querySelectorAll('p,li,h1,h2,h3');
+    var y = (win.scrollY || 0) + (win.innerHeight || 600) * 0.3;
+    var best = null, bestDist = 1e9;
+    for(var i = 0; i < els.length; i++){
+      var r = els[i].getBoundingClientRect();
+      var mid = r.top + (win.scrollY || 0) + r.height / 2;
+      var d = Math.abs(mid - y);
+      if(d < bestDist){ bestDist = d; best = els[i]; }
+    }
+    for(var j = 0; j < els.length; j++) els[j].classList.remove('aa-now');
+    if(best) best.classList.add('aa-now');
+  } catch(e){}
+}
+function openFile(fileId, scrollHid, scrollY){
+  var found = findFile(fileId); if(!found) return;
+  currentFile = found.file;
+  pendingScrollHid = scrollHid || null;
+  readerOpenedAt = Date.now();
+  $('reader-title').textContent = found.file.title;
+  var frame = $('reader-frame');
+  var skel = $('reader-skeleton');
+  if(skel) skel.classList.add('on');
+  stopTts(true);
+  clearFind();
+  setReaderTools(false);
+  syncRotateBtn();
+  frame.onload = function(){
+    var doc = frame.contentDocument;
+    var win = frame.contentWindow;
+    injectHlStyle(doc);
+    applyReaderStyle(doc);
+    applyHighlightsToDoc(doc, found.file.id);
+    if(skel) setTimeout(function(){ skel.classList.remove('on'); }, 350);
+    if(pendingScrollHid && doc){
+      var el = doc.querySelector('[data-hid="' + pendingScrollHid + '"]');
+      if(el && el.scrollIntoView) el.scrollIntoView({ block: 'center' });
+      pendingScrollHid = null;
+    }
+    if(typeof scrollY === 'number' && scrollY > 0 && win){
+      try { win.scrollTo(0, scrollY); } catch(e){}
+    } else {
+      var p = state.progress[found.file.id];
+      if(p && p.y > 0 && win){ try { win.scrollTo(0, p.y); } catch(e){} }
+    }
+    if(win){
+      try {
+        win.addEventListener('scroll', function(){
+          var pos = captureReaderScroll();
+          var bar = $('reader-prog-bar');
+          if(bar) bar.style.width = pos.pct + '%';
+          if(state.readerSettings.focus) markFocusParagraph();
+        });
+      } catch(e){}
+    }
+    markFocusParagraph();
+  };
+  if(found.file.type === 'asset'){
+    frame.removeAttribute('srcdoc');
+    frame.src = found.file.src;
+  } else {
+    frame.removeAttribute('src');
+    frame.srcdoc = noteDoc(found.file);
+  }
+  recordOpen(found.file);
+  $('view-reader').classList.add('active');
+}
+function closeReader(){
+  if(currentFile){
+    var pos = captureReaderScroll();
+    state.progress[currentFile.id] = { y: pos.y, pct: pos.pct, at: Date.now() };
+    if(state.lastOpened && state.lastOpened.fileId === currentFile.id){
+      state.lastOpened.scrollY = pos.y; state.lastOpened.scrollPct = pos.pct;
+    }
+    if(readerOpenedAt){
+      var sec = Math.floor((Date.now() - readerOpenedAt) / 1000);
+      if(sec >= 10) recordReadingSeconds(sec);
+      readerOpenedAt = 0;
+    }
+    if(pos.pct >= 95 && state.stats.finished.indexOf(currentFile.id) === -1){
+      state.stats.finished.push(currentFile.id);
+    }
+    save();
+  }
+  stopTts(true);
+  resetRotate();
+  $('view-reader').classList.remove('active');
+  currentFile = null;
+  renderContinue(); renderSections(); renderStats(); renderHome();
+}
+function doHighlight(){
+  if(!currentFile) return;
+  var frame = $('reader-frame');
+  var doc = frame.contentDocument, win = frame.contentWindow;
+  if(!doc || !win) return;
+  var sel = win.getSelection();
+  if(!sel || sel.rangeCount === 0 || sel.isCollapsed){ toast('Select some text first'); return; }
+  var text = sel.toString().trim();
+  if(!text){ toast('Select some text first'); return; }
+  if(text.length > 500){ toast('Select a smaller part'); return; }
+  var range = sel.getRangeAt(0);
+  var hid = uid('h');
+  var span = doc.createElement('span');
+  span.className = 'hl-' + hlColor;
+  span.setAttribute('data-hid', hid);
+  try { range.surroundContents(span); }
+  catch(e){
+    try { span.appendChild(range.extractContents()); range.insertNode(span); }
+    catch(e2){ toast('This part cannot be highlighted'); return; }
+  }
+  sel.removeAllRanges();
+  (state.highlights[currentFile.id] = state.highlights[currentFile.id] || []).push({ id: hid, text: text, color: hlColor, fileTitle: currentFile.title, note: '' });
+  save(); renderHighlights(); renderReview(); renderFlashcards(); toast('Highlight saved');
+}
+function clearFileHighlights(){
+  if(!currentFile) return;
+  var doc = $('reader-frame').contentDocument;
+  if(!doc) return;
+  if(!window.confirm('Delete all highlights in this file?')) return;
+  var spans = doc.querySelectorAll('[data-hid]');
+  for(var i = 0; i < spans.length; i++){
+    var s = spans[i], p = s.parentNode;
+    while(s.firstChild) p.insertBefore(s.firstChild, s);
+    p.removeChild(s);
+  }
+  (state.highlights[currentFile.id] || []).forEach(function(h){ delete state.review[h.id]; delete state.flash[h.id]; });
+  delete state.highlights[currentFile.id];
+  save(); renderHighlights(); renderReview(); renderFlashcards(); toast('Highlight deleted');
+}
+
+/* ---------- find in file ---------- */
+var findMatches = [], findIdx = -1;
+function clearFind(){
+  findMatches = []; findIdx = -1;
+  try {
+    var doc = $('reader-frame').contentDocument;
+    if(doc){
+      var marks = doc.querySelectorAll('mark.aa-find');
+      for(var i = 0; i < marks.length; i++){
+        var m = marks[i], p = m.parentNode;
+        while(m.firstChild) p.insertBefore(m.firstChild, m);
+        p.removeChild(m);
+      }
+      if(doc.body) doc.body.normalize();
+    }
+  } catch(e){}
+  var bar = $('find-bar');
+  if(bar) bar.classList.remove('on');
+  var cnt = $('find-count');
+  if(cnt) cnt.textContent = '';
+}
+function runFind(){
+  clearFind();
+  var q = ($('find-input').value || '').trim();
+  if(!q || !currentFile) return;
+  var doc = null;
+  try { doc = $('reader-frame').contentDocument; } catch(e){}
+  if(!doc || !doc.body) return;
+  var lower = q.toLowerCase();
+  var NF = doc.defaultView ? doc.defaultView.NodeFilter : null;
+  var walker = doc.createTreeWalker(doc.body, NF ? NF.SHOW_TEXT : 4, {
+    acceptNode: function(n){
+      if(!n.nodeValue || n.nodeValue.toLowerCase().indexOf(lower) === -1) return NF ? NF.FILTER_REJECT : 2;
+      var p = n.parentNode;
+      if(p && (p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.tagName === 'MARK')) return NF ? NF.FILTER_REJECT : 2;
+      return NF ? NF.FILTER_ACCEPT : 1;
+    }
+  });
+  var nodes = [];
+  var node;
+  while((node = walker.nextNode())) nodes.push(node);
+  var made = 0;
+  nodes.forEach(function(n){
+    if(made >= 200) return;
+    var text = n.nodeValue;
+    var idx = text.toLowerCase().indexOf(lower);
+    while(idx !== -1 && made < 200){
+      var after = n.splitText(idx);
+      var rest = after.splitText(q.length);
+      var mark = doc.createElement('mark');
+      mark.className = 'aa-find';
+      after.parentNode.replaceChild(mark, after);
+      mark.appendChild(after);
+      findMatches.push(mark);
+      made++;
+      n = rest;
+      idx = n.nodeValue.toLowerCase().indexOf(lower);
+    }
+  });
+  var cnt = $('find-count');
+  if(cnt) cnt.textContent = findMatches.length ? toBn(findMatches.length) + ' matches' : 'No matches';
+  if(findMatches.length) jumpFind(0);
+}
+function jumpFind(dir){
+  if(!findMatches.length) return;
+  if(findIdx >= 0 && findMatches[findIdx]) findMatches[findIdx].classList.remove('aa-find-now');
+  if(dir === 0) findIdx = 0;
+  else findIdx = (findIdx + dir + findMatches.length) % findMatches.length;
+  var m = findMatches[findIdx];
+  if(m){
+    m.classList.add('aa-find-now');
+    if(m.scrollIntoView) m.scrollIntoView({ block: 'center' });
+  }
+  var cnt = $('find-count');
+  if(cnt) cnt.textContent = toBn(findIdx + 1) + ' / ' + toBn(findMatches.length);
+}
+
+/* ---------- text-to-speech & word search ---------- */
+function speakReader(){
+  if(ttsSpeaking){ stopTts(); return; }
+  if(!window.speechSynthesis){ toast('Read aloud is not available on this phone'); return; }
+  var doc = null;
+  try { doc = $('reader-frame').contentDocument; } catch(e){}
+  if(!doc || !doc.body){ toast('Open a file first'); return; }
+  var text = '';
+  try {
+    var win = $('reader-frame').contentWindow;
+    var sel = win && win.getSelection ? win.getSelection().toString().trim() : '';
+    text = sel || doc.body.innerText || doc.body.textContent || '';
+  } catch(e){ text = ''; }
+  text = text.replace(/\s+/g, ' ').trim();
+  if(!text){ toast('No readable text found'); return; }
+  text = text.slice(0, 5000);
+  try {
+    var u = new window.SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB';
+    u.onend = function(){ ttsSpeaking = false; syncTtsBtn(); };
+    u.onerror = function(){ ttsSpeaking = false; syncTtsBtn(); };
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+    ttsSpeaking = true; syncTtsBtn();
+    toast('Reading aloud…');
+  } catch(e){ toast('Could not read aloud'); }
+}
+function stopTts(silent){
+  if(window.speechSynthesis){
+    try { window.speechSynthesis.cancel(); } catch(e){}
+  }
+  if(ttsSpeaking && !silent) toast('Stopped');
+  ttsSpeaking = false; syncTtsBtn();
+}
+function syncTtsBtn(){
+  var b = $('tts-btn'); if(b) b.innerHTML = ttsSpeaking ? ic('stop', 15) + ' Stop' : ic('volume', 15) + ' Read aloud';
+  var b2 = $('aa-tts-btn'); if(b2) b2.innerHTML = ttsSpeaking ? ic('stop', 15) + ' Stop' : ic('volume', 15) + ' Read aloud';
+}
+function searchSelection(){
+  var doc = null, win = null;
+  try { doc = $('reader-frame').contentDocument; win = $('reader-frame').contentWindow; } catch(e){}
+  var word = '';
+  if(win && win.getSelection){
+    try { word = win.getSelection().toString().trim(); } catch(e){}
+  }
+  if(!word){ toast('Select a word first'); return; }
+  word = word.split(/\s+/).slice(0, 4).join(' ');
+  var url = 'https://www.google.com/search?q=' + encodeURIComponent(word);
+  try {
+    var w = window.open(url, '_blank');
+    if(!w){
+      var a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    toast('Searching the web: ' + word);
+  } catch(e){ toast('Could not open the web search'); }
+}
+
+/* ---------- reader settings UI ---------- */
+function syncReaderSettingsUI(){
+  var rs = state.readerSettings;
+  [['page-seg', 'data-page', rs.page], ['aa-page-seg', 'data-page', rs.page]].forEach(function(cfg){
+    var seg = $(cfg[0]); if(!seg) return;
+    seg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute(cfg[1]) === cfg[2]); });
+  });
+  [['lh-seg', 'data-lh', String(rs.lineHeight)], ['aa-lh-seg', 'data-lh', String(rs.lineHeight)]].forEach(function(cfg){
+    var seg = $(cfg[0]); if(!seg) return;
+    seg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute(cfg[1]) === cfg[2]); });
+  });
+  var ms = $('aa-margin-seg');
+  if(ms) ms.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-margin') === rs.margin); });
+  var fs1 = $('reader-font-sel'); if(fs1) fs1.value = rs.fontFamily;
+  var fs2 = $('aa-font-sel'); if(fs2) fs2.value = rs.fontFamily;
+  var range = $('aa-size-range'); if(range) range.value = rs.fontSize;
+  var now = $('aa-size-now'); if(now) now.textContent = toBn(rs.fontSize) + 'px';
+  var fb = $('focus-btn'); if(fb) fb.innerHTML = rs.focus ? ic('target', 15) + ' Focus: On' : ic('target', 15) + ' Focus';
+  var fb2 = $('aa-focus-btn'); if(fb2) fb2.innerHTML = rs.focus ? ic('target', 15) + ' Focus mode: On' : ic('target', 15) + ' Focus mode';
+}
+function setReaderSetting(key, value){
+  state.readerSettings[key] = value;
+  save(); syncReaderSettingsUI();
+  try {
+    var doc = $('reader-frame').contentDocument;
+    if(doc) applyReaderStyle(doc);
+  } catch(e){}
+  if(key === 'focus') markFocusParagraph();
+}
+
+/* ---------- export & backup ---------- */
+function highlightsAsText(){
+  var lines = ['Ahmed Adhyayan — My Highlights', ''];
+  var items = allHighlights();
+  if(!items.length) return 'No highlights yet.';
+  var byFile = {};
+  items.forEach(function(m){
+    (byFile[m.fid] = byFile[m.fid] || []).push(m.h);
+  });
+  Object.keys(byFile).forEach(function(fid){
+    var f = findFile(fid);
+    lines.push('## ' + (f ? f.file.title : 'File'));
+    byFile[fid].forEach(function(h){
+      var label = state.hlLabels[h.color] || h.color;
+      lines.push('- [' + label + '] ' + h.text + (h.note ? ' — Note: ' + h.note : ''));
+    });
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+function exportHighlights(){
+  var text = highlightsAsText();
+  if(!downloadTextViaBridge('ahmed-adhyayan-highlights.txt', text)) fallbackDownload('ahmed-adhyayan-highlights.txt', text);
+}
+function copyHighlightsForEliza(){
+  var text = highlightsAsText();
+  function done(){ toast('Copied — send it to Elizá on WhatsApp'); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e){ toast('Copy failed'); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+}
+function exportBackup(){
+  var name = 'ahmed-adhyayan-backup-' + todayKey() + '.json';
+  var json = JSON.stringify(state, null, 2);
+  if(!downloadTextViaBridge(name, json)) fallbackDownload(name, json);
+}
+function importBackupJSON(json){
+  var data;
+  try { data = JSON.parse(json); } catch(e){ return 'This file is not valid'; }
+  if(!data || !Array.isArray(data.sections)) return 'This is not an Ahmed Adhyayan backup';
+  state = data;
+  save();
+  load();
+  ensureDefaultFiles();
+  save();
+  applyAppearance(); renderProfile(); renderToday(); renderStats(); renderSections(); renderContinue();
+  renderHighlights(); renderBookmarks(); renderReview(); renderFlashcards(); renderTagChips(); renderNoteSectionOptions();
+  $('custom-css').value = state.customCss || '';
+  return null;
+}
+
+/* ---------- add note ---------- */
+function renderNoteSectionOptions(){
+  var sel = $('note-section'); sel.innerHTML = '';
+  state.sections.forEach(function(s){
+    var o = document.createElement('option');
+    o.value = s.id; o.textContent = s.name;
+    sel.appendChild(o);
+  });
+}
+function saveNote(){
+  var title = $('note-title').value.trim();
+  var content = $('note-content').value.trim();
+  if(!title){ toast('Enter a title'); return; }
+  if(!content){ toast('Text is empty'); return; }
+  var secId = $('note-section').value;
+  var target = state.sections[0];
+  state.sections.forEach(function(s){ if(s.id === secId) target = s; });
+  target.files.push(migrateFile({ id: uid('n'), title: title, meta: 'Note', type: 'note', content: content }));
+  save();
+  $('note-title').value = ''; $('note-content').value = '';
+  renderSections(); renderTagChips(); showView('home'); toast('Note saved');
+}
+
+/* ---------- daily routine ---------- */
+var routineLoaded = false;
+function routineSrc(){
+  return location.protocol === 'file:' ? 'daily-routine.html' : 'assets/daily-routine.html';
+}
+function loadRoutine(){
+  if(routineLoaded) return; routineLoaded = true;
+  var f = $('routine-frame');
+  if(f) f.src = routineSrc();
+}
+
+/* ---------- reader toolbar (collapsed by default) ---------- */
+function setReaderTools(open){
+  var tools = document.querySelectorAll('.hl-tools');
+  for(var i = 0; i < tools.length; i++) tools[i].classList.toggle('on', !!open);
+  var btn = $('tools-toggle');
+  if(btn) btn.classList.toggle('on', !!open);
+}
+function toggleReaderTools(){
+  var tools = document.querySelectorAll('.hl-tools');
+  var open = tools.length > 0 && !tools[0].classList.contains('on');
+  setReaderTools(open);
+}
+
+/* ---------- reader rotate (native bridge; hidden when no bridge) ---------- */
+var readerRotated = false, readerRotateUsed = false;
+function hasRotateBridge(){ return !!(window.Android && window.Android.setOrientation); }
+function syncRotateBtn(){
+  var b = $('rotate-btn'); if(!b) return;
+  b.style.display = hasRotateBridge() ? '' : 'none';
+  b.classList.toggle('on', readerRotated);
+}
+function toggleRotate(){
+  if(!hasRotateBridge()) return;
+  readerRotated = !readerRotated;
+  readerRotateUsed = true;
+  try { window.Android.setOrientation(readerRotated ? 'landscape' : 'portrait'); } catch(e){}
+  syncRotateBtn();
+}
+function resetRotate(){
+  if(!readerRotateUsed) return;
+  readerRotateUsed = false;
+  readerRotated = false;
+  try { if(window.Android && window.Android.setOrientation) window.Android.setOrientation('auto'); } catch(e){}
+  syncRotateBtn();
+}
+
+/* ---------- navigation ---------- */
+function showView(name){
+  var views = ['home', 'library', 'routine', 'highlights', 'add', 'settings'];
+  views.forEach(function(v){
+    var el = $('view-' + v);
+    if(el) el.classList.toggle('active', v === name);
+  });
+  var navBtns = document.querySelectorAll('#bottom-nav button');
+  for(var i = 0; i < navBtns.length; i++) navBtns[i].classList.toggle('on', navBtns[i].getAttribute('data-view') === name);
+  if(name === 'highlights'){ renderHighlights(); renderBookmarks(); renderReview(); renderFlashcards(); }
+  if(name === 'add') renderNoteSectionOptions();
+  if(name === 'home'){ renderHome(); }
+  if(name === 'library'){ renderToday(); renderStats(); renderContinue(); }
+  if(name === 'routine'){ loadRoutine(); }
+  try { window.scrollTo(0, 0); } catch(e){}
+}
+
+/* ---------- events ---------- */
+function bindEvents(){
+  document.querySelectorAll('#bottom-nav button').forEach(function(b){
+    b.onclick = function(){ showView(b.getAttribute('data-view')); };
+  });
+  $('search').addEventListener('input', renderSections);
+  var hs = $('home-search');
+  if(hs) hs.addEventListener('input', function(){
+    var q = hs.value;
+    var s2 = $('search'); s2.value = q;
+    showView('library'); renderSections();
+    try { s2.focus(); s2.setSelectionRange(s2.value.length, s2.value.length); } catch(e){}
+  });
+  $('refresh-btn').onclick = function(){ try { window.location.reload(); } catch(e){} };
+  $('profile-head-btn').onclick = function(){ showView('settings'); var b = $('profile-block'); if(b){ try { b.scrollIntoView({ block: 'start' }); } catch(e){} } };
+  $('pick-photo-btn').onclick = function(){ var i = $('photo-input'); if(i) i.click(); };
+  $('photo-input').addEventListener('change', function(ev){ var f = ev.target.files && ev.target.files[0]; if(f) handlePhotoFile(f); ev.target.value = ''; });
+  $('remove-photo-btn').onclick = function(){ state.profile.photo = ''; save(); renderProfile(); toast('Profile photo removed'); };
+  $('add-section-btn').onclick = function(){
+    var name = $('new-section-name').value.trim();
+    if(!name){ toast('Enter a section name'); return; }
+    state.sections.push({ id: uid('sec'), name: name, files: [] });
+    save(); $('new-section-name').value = '';
+    renderSections(); renderNoteSectionOptions(); toast('Section added');
+  };
+  $('theme-toggle').onclick = function(){
+    state.themeId = isDarkTheme(state.themeId) ? 'cream' : 'nord';
+    save(); applyAppearance();
+  };
+  $('sort-sel').onchange = function(){ state.sort = $('sort-sel').value; save(); renderSections(); };
+  $('view-list-btn').onclick = function(){ state.viewMode = 'list'; save(); renderSections(); };
+  $('view-grid-btn').onclick = function(){ state.viewMode = 'grid'; save(); renderSections(); };
+  $('reader-back').onclick = closeReader;
+  $('tools-toggle').onclick = toggleReaderTools;
+  $('rotate-btn').onclick = toggleRotate;
+  $('reader-bookmark').onclick = saveBookmark;
+  $('reader-download').onclick = function(){ if(currentFile) downloadFile(currentFile.id); };
+  document.querySelectorAll('#filter-chips .chip').forEach(function(c){
+    c.onclick = function(){
+      libFilter = c.getAttribute('data-filter');
+      document.querySelectorAll('#filter-chips .chip').forEach(function(x){ x.classList.toggle('on', x === c); });
+      renderSections();
+    };
+  });
+  $('hl-apply').onclick = doHighlight;
+  $('hl-clear').onclick = clearFileHighlights;
+  document.querySelectorAll('.cdot').forEach(function(c){
+    c.onclick = function(){
+      hlColor = c.getAttribute('data-color');
+      document.querySelectorAll('.cdot').forEach(function(x){ x.classList.toggle('on', x === c); });
+    };
+  });
+  $('aa-open-btn').onclick = function(){ syncReaderSettingsUI(); $('aa-sheet').classList.add('on'); };
+  $('aa-close').onclick = function(){ $('aa-sheet').classList.remove('on'); };
+  $('aa-focus-btn').onclick = function(){ setReaderSetting('focus', !state.readerSettings.focus); };
+  $('focus-btn').onclick = function(){ setReaderSetting('focus', !state.readerSettings.focus); };
+  $('tts-btn').onclick = speakReader;
+  $('aa-tts-btn').onclick = speakReader;
+  $('word-search-btn').onclick = searchSelection;
+  $('find-open-btn').onclick = function(){ $('find-bar').classList.add('on'); var i = $('find-input'); if(i) i.focus(); };
+  $('find-close').onclick = clearFind;
+  $('find-input').addEventListener('input', runFind);
+  $('find-next').onclick = function(){ jumpFind(1); };
+  $('find-prev').onclick = function(){ jumpFind(-1); };
+  $('hl-filter-file').onchange = function(){ hlFilter.file = $('hl-filter-file').value; renderHighlights(); };
+  $('hl-filter-color').onchange = function(){ hlFilter.color = $('hl-filter-color').value; renderHighlights(); };
+  $('hl-search').addEventListener('input', function(){ hlFilter.q = $('hl-search').value.trim(); renderHighlights(); });
+  $('hl-labels-btn').onclick = function(){
+    var y = window.prompt('What does yellow mean?', state.hlLabels.yellow);
+    if(y == null) return;
+    var g = window.prompt('What does green mean?', state.hlLabels.green);
+    if(g == null) return;
+    var p = window.prompt('What does pink mean?', state.hlLabels.pink);
+    if(p == null) return;
+    state.hlLabels.yellow = (y || '').trim() || 'Important';
+    state.hlLabels.green = (g || '').trim() || 'Definition';
+    state.hlLabels.pink = (p || '').trim() || 'Revision';
+    save(); renderHighlights(); toast('Colour names changed');
+  };
+  $('save-note-btn').onclick = saveNote;
+  $('save-profile-btn').onclick = function(){
+    var name = $('set-name').value.trim();
+    if(!name){ toast('Name cannot be empty'); return; }
+    state.profile.name = name;
+    state.profile.userId = $('set-id').value.trim();
+    save(); renderProfile(); toast('Profile saved');
+  };
+  $('font-minus').onclick = function(){ stepFont(-1); };
+  $('font-plus').onclick = function(){ stepFont(1); };
+  [['page-seg', 'page'], ['aa-page-seg', 'page']].forEach(function(cfg){
+    var seg = $(cfg[0]);
+    if(seg) seg.querySelectorAll('button').forEach(function(b){
+      b.onclick = function(){ setReaderSetting('page', b.getAttribute('data-page')); };
+    });
+  });
+  [['lh-seg', 'lineHeight'], ['aa-lh-seg', 'lineHeight']].forEach(function(cfg){
+    var seg = $(cfg[0]);
+    if(seg) seg.querySelectorAll('button').forEach(function(b){
+      b.onclick = function(){ setReaderSetting('lineHeight', parseFloat(b.getAttribute('data-lh'))); };
+    });
+  });
+  var ms = $('aa-margin-seg');
+  if(ms) ms.querySelectorAll('button').forEach(function(b){
+    b.onclick = function(){ setReaderSetting('margin', b.getAttribute('data-margin')); };
+  });
+  $('reader-font-sel').onchange = function(){ setReaderSetting('fontFamily', $('reader-font-sel').value); };
+  $('aa-font-sel').onchange = function(){ setReaderSetting('fontFamily', $('aa-font-sel').value); };
+  $('aa-size-range').addEventListener('input', function(){ setReaderSetting('fontSize', parseInt($('aa-size-range').value, 10)); });
+  $('apply-css-btn').onclick = function(){
+    state.customCss = $('custom-css').value;
+    save(); applyAppearance(); toast('Style applied');
+  };
+  $('clear-css-btn').onclick = function(){
+    state.customCss = ''; $('custom-css').value = '';
+    save(); applyAppearance(); toast('Custom style removed');
+  };
+  $('add-theme-btn').onclick = function(){
+    var raw = $('custom-theme-json').value.trim();
+    if(!raw){ toast('Paste the theme JSON first'); return; }
+    var t;
+    try { t = JSON.parse(raw); } catch(e){ toast('JSON is not valid'); return; }
+    if(!t.name || !t.bg || !t.accent){ toast('Name, bg and accent are required'); return; }
+    t.id = 'custom-' + Date.now().toString(36);
+    t.custom = true;
+    t.fam = 'Custom theme';
+    t.sw = [t.bg, t.accent, t.surface2 || t.bg, t.ink || '#2B2118'];
+    state.customThemes.push(t);
+    state.themeId = t.id;
+    save(); applyAppearance(); $('custom-theme-json').value = '';
+    toast('Theme added');
+  };
+  $('export-theme-btn').onclick = function(){
+    var t = themeById(state.themeId) || {};
+    var out = { name: (t.name || 'My theme') + ' (copy)', bg: t.bg, surface: t.surface, surface2: t.surface2, ink: t.ink, ink2: t.ink2, line: t.line, accent: t.accent, accentSoft: t.accentSoft, radius: t.radius };
+    var text = JSON.stringify(out, null, 2);
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('Theme copied'); }, function(){ $('custom-theme-json').value = text; toast('Pasted it into the box below'); });
+    } else {
+      $('custom-theme-json').value = text; toast('Pasted it into the box below');
+    }
+  };
+  $('export-hl-btn').onclick = exportHighlights;
+  $('copy-hl-btn').onclick = copyHighlightsForEliza;
+  $('export-backup-btn').onclick = exportBackup;
+  $('restore-file').addEventListener('change', function(ev){
+    var file = ev.target.files && ev.target.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var err = importBackupJSON(String(reader.result || ''));
+      toast(err || 'Backup restored');
+    };
+    reader.onerror = function(){ toast('Could not read the file'); };
+    reader.readAsText(file);
+  });
+  $('reset-btn').onclick = function(){
+    if(!window.confirm('Really reset the whole app? All notes, highlights and settings will be deleted.')) return;
+    store.remove(KEY);
+    window.location.reload();
+  };
+  bindActionSheet();
+}
+function stepFont(dir){
+  var i = FONT_STEPS.indexOf(state.fontSize);
+  if(i < 0) i = 0;
+  var j = i + dir;
+  if(j < 0) j = 0;
+  if(j >= FONT_STEPS.length) j = FONT_STEPS.length - 1;
+  state.fontSize = FONT_STEPS[j];
+  save(); applyAppearance();
+}
+
+/* ---------- init ---------- */
+window.__aa = {
+  getState: function(){ return state; },
+  ensureDefaultFiles: ensureDefaultFiles,
+  applyHighlightsToDoc: applyHighlightsToDoc,
+  injectHlStyle: injectHlStyle,
+  noteDoc: noteDoc,
+  downloadFile: downloadFile,
+  toggleFav: toggleFav,
+  saveBookmark: saveBookmark,
+  recordOpen: recordOpen,
+  applyTheme: applyTheme,
+  setReaderSetting: setReaderSetting,
+  importBackupJSON: importBackupJSON,
+  exportBackup: exportBackup,
+  highlightsAsText: highlightsAsText,
+  runFind: runFind,
+  clearFind: clearFind,
+  renderReview: renderReview,
+  renderFlashcards: renderFlashcards,
+  toggleArchive: toggleArchive,
+  showActionSheet: showActionSheet,
+  THEMES: THEMES,
+  openFile: openFile,
+  closeReader: closeReader,
+  setReaderTools: setReaderTools,
+  toggleRotate: toggleRotate,
+  hasRotateBridge: hasRotateBridge,
+  loadRoutine: loadRoutine,
+  routineSrc: routineSrc,
+  renderProfile: renderProfile,
+  handlePhotoFile: handlePhotoFile,
+  speakReader: speakReader
+};
+load();
+ensureDefaultFiles();
+save();
+applyAppearance();
+renderProfile();
+renderDateLine();
+renderToday();
+renderStats();
+renderSections();
+renderContinue();
+renderHighlights();
+renderBookmarks();
+renderReview();
+renderFlashcards();
+renderTagChips();
+renderNoteSectionOptions();
+$('custom-css').value = state.customCss || '';
+$('sort-sel').value = state.sort;
+bindEvents();
+showView('home');
+})();
+</script>
+</body>
+</html>

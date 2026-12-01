@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conjunctions — Self Test Set 1 (70 Questions)</title>
+<style>
+:root{--bg:#f7f3ea;--bg2:#efe8d8;--card:#fffdf7;--ink:#1c2430;--ink2:#4a5462;--line:#ddd3bd;--gold:#b07d10;--gold-soft:#f3e5c3;--ok:#1e7d32;--ok-soft:#e0f2e2;--bad:#b3261e;--bad-soft:#fbe3e1;--hl-bg:#fff3c4;--shadow:0 2px 10px rgba(60,45,10,.08)}
+*{box-sizing:border-box}
+body{margin:0;font-size:16px;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+.hero{padding:34px 0 8px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:4px 14px;background:var(--gold-soft)}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:14px 0 6px}
+.sub{font-size:clamp(15px,2.6vw,19px);color:var(--ink2);max-width:680px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;line-height:1.1}
+.stat span{font-size:13px;color:var(--ink2)}
+.src{margin-top:14px;font-size:13.5px;color:var(--ink2)}
+.controls{margin:22px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.score{font-size:18px;font-weight:700}
+.score small{font-weight:400;color:var(--ink2);font-size:14px}
+.bar{height:10px;background:var(--bg2);border-radius:99px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .3s}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.act{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.act:hover{border-color:var(--gold)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px;box-shadow:var(--shadow)}
+.q-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qn{font-weight:800;font-size:15px;color:var(--gold)}
+.qtag{display:none;font-size:13px;color:var(--ink2);background:var(--bg2);border-radius:99px;padding:3px 10px}
+.q.answered .qtag{display:inline-block}
+.stem{font-size:18px;font-weight:600;margin:12px 0 14px}
+.opts{display:grid;grid-template-columns:1fr;gap:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;width:100%}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt:disabled{cursor:default}
+.ol{font-weight:800;flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:14px;background:var(--card)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.correct .ol{border-color:var(--ok);background:var(--ok);color:#fff}
+.opt.wrong-pick{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong-pick .ol{border-color:var(--bad);background:var(--bad);color:#fff}
+.exp{margin-top:14px;border-top:1.5px dashed var(--line);padding-top:12px;font-size:16px;line-height:1.7}
+.exp-t{font-weight:700;display:block;margin:0 0 4px}
+.exp-t.bad{color:var(--bad);margin-top:10px}
+.why{margin:0}
+.hl{background:var(--hl-bg);padding:0 3px;border-radius:4px}
+.wrong-list{margin:6px 0 0;padding-left:20px}
+.wrong-list li{margin:4px 0}
+.rev-sec{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.rev-sec h2{margin:0 0 4px;font-size:22px}
+.rev-sec h3{margin:18px 0 6px;color:var(--gold);font-size:16px}
+.rev{margin:0;padding-left:20px}
+.rev li{margin:5px 0}
+.note{margin-top:16px;font-size:13.5px;color:var(--ink2)}
+@media(max-width:560px){.stem{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="kicker">Conjunctions · Self Test · Set 1</span>
+    <h1>Conjunctions — Self Test Set 1</h1>
+    <p class="sub">৭০টি প্রশ্ন — বইয়ের ২২টি রুল আর PYQ-র সব টাইপ থেকে বানানো, একটাই সেটে পুরো চ্যাপ্টার। অপশনে চাপ দিলেই সাথে সাথে উত্তর আর ব্যাখ্যা — রুল না পড়েই শুধু প্রশ্ন আর ব্যাখ্যা সলভ করলেই পুরো টপিক শেষ হবে।</p>
+    <div class="stats">
+      <div class="stat"><b>৭০</b><span>প্রশ্ন</span></div>
+      <div class="stat"><b>২২</b><span>রুল কার্ড</span></div>
+      <div class="stat"><b>৩৭</b><span>বাড়তি টাইপ</span></div>
+      <div class="stat"><b>Varsity</b><span>স্ট্যান্ডার্ড</span></div>
+    </div>
+    <p class="src">সূত্র: English Bichitra (Joykoly Publications) — “Some Important Conjunctions” অধ্যায় (pp. 168–173)। প্রশ্নগুলো নতুন করে বানানো, বইয়ের রুল আর প্রশ্নের টাইপ অনুযায়ী। প্রতিটি ব্যাখ্যায় পুরো রুলটাই লেখা আছে — আলাদা করে রুল পড়তে হবে না।</p>
+  </div>
+  <div class="controls">
+    <div class="score">স্কোর: <span id="score">0</span> / 70 <small>· উত্তর দিয়েছ: <span id="answered">0</span> / 70</small></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="btns">
+      <button type="button" class="act" id="showAll">সব উত্তর ও ব্যাখ্যা দেখো</button>
+      <button type="button" class="act" id="reset">↺ আবার শুরু</button>
+    </div>
+  </div>
+  
+<section class="q" id="q1" data-ans="1">
+  <div class="q-head"><span class="qn">Q1</span><span class="qtag">সময়ের দল · Since — সময় (duration)</span></div>
+  <p class="stem">Five years have passed ___ I last saw her.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">because</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">since</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">before</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">after</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Present Perfect + since + Past Indefinite</b> — এটাই since-এর duration জুটি। &#x27;have passed&#x27; (present perfect) আছে, তাই পরে <b class="hl">since + past indefinite</b> (I last saw) বসবে। Since মানে এখানে &#x27;থেকে&#x27; — কাজটা শুরু হওয়ার মুহূর্ত থেকে সময় গুনছে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) after</b> — after-এর পরে past indefinite বসলেও &#x27;have passed&#x27;-এর জুটি since-ই; after দিয়ে duration বোঝায় না।</li><li><b>C) before</b> — before মানে &#x27;আগে&#x27;, এখানে &#x27;থেকে&#x27; অর্থ লাগবে।</li><li><b>A) because</b> — because কারণ বোঝায়, সময় বোঝায় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q2" data-ans="0">
+  <div class="q-head"><span class="qn">Q2</span><span class="qtag">সময়ের দল · Since — কারণ (যেহেতু)</span></div>
+  <p class="stem">___ it was raining, we stayed at home.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Since</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">In case</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Despite</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Because of</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Since = যেহেতু</b> — কারণ বোঝাতে since-এর পরে পূর্ণ clause বসে। &#x27;It was raining&#x27; একটি পূর্ণ clause, তাই since বসবে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Despite</b> — despite-এর পরে noun phrase লাগে, clause নয়।</li><li><b>D) Because of</b> — because of-এর পরেও noun phrase লাগে (&#x27;because of the rain&#x27; হতো), clause নয়।</li><li><b>B) In case</b> — in case মানে &#x27;যদি&#x27;, সতর্কতা বোঝায়, কারণ নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q3" data-ans="3">
+  <div class="q-head"><span class="qn">Q3</span><span class="qtag">সময়ের দল · While — যখন / চলাকালে</span></div>
+  <p class="stem">I was reading a book ___ my brother was playing.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">as soon as</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">unless</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">until</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">while</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">দুটি কাজ একসাথে চলছিল</b> — এমন ক্ষেত্রে while বসে, আর দুই পাশেই continuous tense থাকে। &#x27;was reading&#x27; আর &#x27;was playing&#x27; — দুটোই চলমান।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) as soon as</b> — as soon as মানে &#x27;যেইমাত্র&#x27;, একটা ঘটতেই আরেকটা — একসাথে চলা বোঝায় না।</li><li><b>C) until</b> — until মানে &#x27;যতক্ষণ না&#x27;, সময়ের সীমা বোঝায়।</li><li><b>B) unless</b> — unless মানে &#x27;যদি না&#x27;, শর্ত বোঝায়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q4" data-ans="2">
+  <div class="q-head"><span class="qn">Q4</span><span class="qtag">সময়ের দল · Till / Until — পর্যন্ত</span></div>
+  <p class="stem">Wait ___ I call you.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">unless</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">so that</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">until</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">because</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Until = যতক্ষণ না</b> — সময়ের সীমা বোঝাতে until বসে। &#x27;আমি ডাকা পর্যন্ত অপেক্ষা করো&#x27; — until-এর clause-এ কোনো negative word বসে না।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) unless</b> — unless শর্ত বোঝায় (&#x27;যদি না&#x27;), সময়ের সীমা নয়।</li><li><b>D) because</b> — because কারণ বোঝায়।</li><li><b>B) so that</b> — so that উদ্দেশ্য বোঝায় (&#x27;যাতে&#x27;), সময়ের সীমা নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q5" data-ans="3">
+  <div class="q-head"><span class="qn">Q5</span><span class="qtag">সময়ের দল · As soon as — যেইমাত্র</span></div>
+  <p class="stem">___ I reached home, it started raining.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">No sooner had</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">As long as</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Hardly had</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">As soon as</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">As soon as = যেইমাত্র</b> — একটা ঘটতেই আরেকটা ঘটে। দুই অংশে একই tense থাকে। &#x27;I reached home&#x27; (past) — তাই &#x27;as soon as I reached home&#x27; — গঠন সোজা, inversion লাগে না।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) No sooner had</b> — No sooner-এর পরে inversion লাগে (&#x27;No sooner had I reached home than…&#x27;) — এখানে &#x27;I reached&#x27; সোজা order-এ আছে, তাই বসবে না।</li><li><b>C) Hardly had</b> — Hardly-এর পরেও inversion লাগে (&#x27;Hardly had I reached…&#x27;)।</li><li><b>B) As long as</b> — as long as মানে &#x27;যতক্ষণ&#x27;, শর্ত বোঝায়, &#x27;যেইমাত্র&#x27; নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q6" data-ans="0">
+  <div class="q-head"><span class="qn">Q6</span><span class="qtag">সময়ের দল · No sooner…than — হতে না হতেই</span></div>
+  <p class="stem">No sooner had he arrived ___ the meeting started.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">than</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">when</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">as</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">before</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">No sooner-এর জুটি শুধুই than</b> — কখনোই when/before নয়। বাক্য had দিয়ে উল্টে (inversion) শুরু হয়: No sooner + had + Subject + V₃ + than + Subject + V₂।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) when</b> — when বসে Scarcely/Hardly-এর সাথে, No sooner-এর সাথে নয়।</li><li><b>D) before</b> — before-ও Scarcely/Hardly-এর জুটি, No sooner-এর নয়।</li><li><b>C) as</b> — as-এর এই জুটিতে কোনো কাজ নেই।</li></ul>
+  </div>
+</section>
+<section class="q" id="q7" data-ans="2">
+  <div class="q-head"><span class="qn">Q7</span><span class="qtag">সময়ের দল · Hardly…when — হতে না হতেই</span></div>
+  <p class="stem">Hardly had we reached the station ___ the train left.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">than</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">if</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">when</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">as</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Hardly/Scarcely-এর জুটি when/before</b> — than কখনোই নয়। গঠন: Hardly + had + Subject + V₃ + when/before + Subject + V₂।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) than</b> — than শুধু No sooner-এর সাথে বসে, Hardly-এর সাথে নয় — এটাই পরীক্ষার সবচেয়ে বড় ফাঁদ।</li><li><b>D) as</b> — as এই জুটিতে বসে না।</li><li><b>B) if</b> — if শর্ত বোঝায়, &#x27;হতে না হতেই&#x27; নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q8" data-ans="3">
+  <div class="q-head"><span class="qn">Q8</span><span class="qtag">সময়ের দল · As — যখন / যেহেতু</span></div>
+  <p class="stem">___ the weather was fine, we went out for a walk.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">In spite of</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Despite</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Unless</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">As</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">As = যেহেতু</b> — কারণ বোঝাতে as-এর পরে পূর্ণ clause বসে। &#x27;The weather was fine&#x27; একটি clause, তাই as বসবে। As একাই তিন চরিত্র — কারণ, সময়, শর্ত — কোনটা, তা বুঝতে পুরো বাক্যের অর্থ পড়ো।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Despite</b> — despite-এর পরে noun phrase লাগে, clause নয়।</li><li><b>A) In spite of</b> — in spite of-এর পরেও noun phrase লাগে।</li><li><b>C) Unless</b> — unless মানে &#x27;যদি না&#x27;, শর্ত বোঝায়, কারণ নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q9" data-ans="2">
+  <div class="q-head"><span class="qn">Q9</span><span class="qtag">বিপরীতের দল · Although — যদিও</span></div>
+  <p class="stem">___ he is rich, he is unhappy.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Despite</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">But</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Although</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">In spite of</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Although-এর পরে পূর্ণ clause বসে</b> — &#x27;he is rich&#x27; একটি clause। Although বিপরীতধর্মী দুটি clause জোড়া লাগায়।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) Despite</b> — despite-এর পরে noun phrase লাগে (&#x27;despite his richness&#x27; হতো), clause নয়।</li><li><b>D) In spite of</b> — in spite of-এর পরেও noun phrase লাগে।</li><li><b>B) But</b> — but দিয়ে subordinate clause শুরু হয় না; but দুটি সমান clause-কে জোড়ে (&#x27;He is rich but unhappy&#x27; হতো)।</li></ul>
+  </div>
+</section>
+<section class="q" id="q10" data-ans="3">
+  <div class="q-head"><span class="qn">Q10</span><span class="qtag">বিপরীতের দল · Although একাই যথেষ্ট</span></div>
+  <p class="stem">Which one is the correct sentence?</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Although he tried hard, but he failed.</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Although he tried hard, so he failed.</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Although he tried hard, and he failed.</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Although he tried hard, he failed.</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Although একাই যথেষ্ট</b> — although থাকলে বাক্যে আর but, so বা and বসে না। &#x27;Although he tried hard, he failed&#x27; — এটাই সঠিক।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) but</b> — although-এর সাথে but বসে না, এটাই পরীক্ষার সবচেয়ে পরিচিত ফাঁদ।</li><li><b>B) so</b> — although-এর সাথে so-ও বসে না।</li><li><b>C) and</b> — although-এর সাথে and-ও বাড়তি, ভুল।</li></ul>
+  </div>
+</section>
+<section class="q" id="q11" data-ans="2">
+  <div class="q-head"><span class="qn">Q11</span><span class="qtag">বিপরীতের দল · Despite / In spite of + noun</span></div>
+  <p class="stem">___ his illness, he attended the class.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">But</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Although</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Despite</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Though</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Despite / In spite of-এর পরে noun phrase বসে</b> — &#x27;his illness&#x27; একটি noun phrase। তাই despite বসবে। Clause থাকলে although লাগত।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Although</b> — although-এর পরে clause লাগে (&#x27;although he was ill&#x27; হতো), noun phrase নয়।</li><li><b>D) Though</b> — though-এর পরেও clause লাগে।</li><li><b>A) But</b> — but এখানে কোনো কাজে আসে না; but দুটি clause জোড়ে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q12" data-ans="1">
+  <div class="q-head"><span class="qn">Q12</span><span class="qtag">বিপরীতের দল · And / But — এবং / কিন্তু</span></div>
+  <p class="stem">He is poor ___ honest.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">so</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">but</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">and</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">because</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Poor বনাম honest — সরাসরি বিপরীত ভাব</b>, তাই but বসবে। But দুটি বিপরীত ধারণা জোড়া লাগায়।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) and</b> — and যোগের অর্থ দেয়, বিপরীত বোঝায় না।</li><li><b>D) because</b> — because কারণ বোঝায়, এখানে কারণ নেই।</li><li><b>A) so</b> — so ফলাফল বোঝায়, বিপরীত নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q13" data-ans="3">
+  <div class="q-head"><span class="qn">Q13</span><span class="qtag">বিপরীতের দল · Nevertheless — তথাপি</span></div>
+  <p class="stem">It was raining heavily; ___, we went out.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">so</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">therefore</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">because</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">nevertheless</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Nevertheless = তথাপি / তবুও</b> — বৃষ্টি সত্ত্বেও বেরিয়ে গেলাম — বিপরীত ভাব, তাই nevertheless। Nevertheless বাক্যের মাঝে বা শেষে বসে, আগের কথার উল্টো ফল দেখায়।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) therefore</b> — therefore ফলাফল বোঝায় (&#x27;তাই&#x27;), এখানে ফল নয়, উল্টো কাজ হয়েছে।</li><li><b>C) because</b> — because কারণ বোঝায়, এখানে কারণ নেই।</li><li><b>A) so</b> — so-ও ফলাফল বোঝায়, বিপরীত নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q14" data-ans="0">
+  <div class="q-head"><span class="qn">Q14</span><span class="qtag">কারণ ও ফলাফলের দল · Therefore — তাই / ফলে</span></div>
+  <p class="stem">He worked hard; ___, he succeeded.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">therefore</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">nevertheless</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">although</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">unless</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Therefore = তাই / ফলে</b> — কঠোর পরিশ্রমের ফল সাফল্য। আগের clause কারণ, পরেরটা ফল — তাই therefore।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) nevertheless</b> — nevertheless বিপরীত বোঝায় (&#x27;তবুও&#x27;), এখানে উল্টো কিছু ঘটেনি।</li><li><b>C) although</b> — although subordinate conjunction, এখানে দুটি আলাদা বাক্যের মাঝে বসে না।</li><li><b>D) unless</b> — unless শর্ত বোঝায় (&#x27;যদি না&#x27;)।</li></ul>
+  </div>
+</section>
+<section class="q" id="q15" data-ans="1">
+  <div class="q-head"><span class="qn">Q15</span><span class="qtag">কারণ ও ফলাফলের দল · So … that — এত … যে</span></div>
+  <p class="stem">It was ___ hot that we could not go out.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">very</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">so</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">too</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">such</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Noun না থাকলে so + adjective + that</b> — &#x27;hot&#x27; একটি adjective, তার পরে কোনো noun নেই, তাই so। দুটোর পরেই ফলাফলে that আসে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) such</b> — such-এর পরে (a/an) + adjective + noun লাগে — এখানে noun নেই, তাই such বসবে না।</li><li><b>A) very</b> — very-এর পরে that দিয়ে ফল বোঝানো যায় না।</li><li><b>C) too</b> — too-এর পরে to + verb হয় (&#x27;too hot to go out&#x27;), that নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q16" data-ans="2">
+  <div class="q-head"><span class="qn">Q16</span><span class="qtag">কারণ ও ফলাফলের দল · Such … that — এমন … যে</span></div>
+  <p class="stem">It was ___ a hot day that we stayed indoors.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">too</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">so</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">such</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">very</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Noun থাকলে such + (a/an) + adjective + noun + that</b> — &#x27;a hot day&#x27;-তে noun (day) আছে, তাই such।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) so</b> — so-এর পরে সরাসরি adjective বসে, a/an + noun থাকে না — &#x27;so a hot day&#x27; ভুল।</li><li><b>D) very</b> — very-এর পরে that দিয়ে ফল বোঝানো যায় না।</li><li><b>A) too</b> — too-এর পরে to + verb হয়, that নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q17" data-ans="1">
+  <div class="q-head"><span class="qn">Q17</span><span class="qtag">কারণ ও ফলাফলের দল · So বনাম Such — noun দেখো</span></div>
+  <p class="stem">She is ___ a brilliant student that everyone admires her.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">very</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">such</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">much</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">so</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Noun দেখো</b> — &#x27;a brilliant student&#x27;-তে noun (student) আছে, তাই such + a + adjective + noun + that। এটাই so বনাম such চেনার একমাত্র উপায়: noun থাকলে such, না থাকলে so।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) so</b> — so-এর পরে a/an + noun বসে না — &#x27;so a brilliant student&#x27; ভুল।</li><li><b>A) very</b> — very দিয়ে that-ফল বোঝানো যায় না।</li><li><b>C) much</b> — much এখানে কোনো কাজে আসে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q18" data-ans="1">
+  <div class="q-head"><span class="qn">Q18</span><span class="qtag">জোড়া শব্দের দল · Either … or — হয় … অথবা</span></div>
+  <p class="stem">You can take ___ the bus or the train.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">not only</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">either</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">both</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">neither</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Either … or = হয় … অথবা</b> — দুটির মধ্যে একটি বেছে নেওয়া বোঝায়। Either-এর জুটি সবসময় or।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) neither</b> — neither-এর জুটি nor, আর অর্থ &#x27;না … না&#x27; — এখানে বেছে নেওয়া বোঝাচ্ছে।</li><li><b>C) both</b> — both-এর জুটি and (&#x27;both … and&#x27;) — or-এর সাথে বসে না।</li><li><b>A) not only</b> — not only-এর জুটি but also, or নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q19" data-ans="2">
+  <div class="q-head"><span class="qn">Q19</span><span class="qtag">জোড়া শব্দের দল · Neither … nor — verb agreement</span></div>
+  <p class="stem">Neither the teacher nor the students ___ present.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">was</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">is</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">were</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">has been</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Neither … nor-এ verb বসে কাছের subject অনুযায়ী</b> — &#x27;the students&#x27; (plural) কাছের subject, তাই plural verb &#x27;were&#x27;। এটাই পরীক্ষার ফাঁদ: প্রথম subject (teacher, singular) দেখে was বসালে ভুল।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) was</b> — was singular; কাছের subject &#x27;students&#x27; plural, তাই was ভুল।</li><li><b>B) is</b> — is-ও singular, আর tense-ও মেলে না।</li><li><b>D) has been</b> — has been singular, তাই ভুল।</li></ul>
+  </div>
+</section>
+<section class="q" id="q20" data-ans="3">
+  <div class="q-head"><span class="qn">Q20</span><span class="qtag">জোড়া শব্দের দল · Neither … nor — না … না</span></div>
+  <p class="stem">He speaks ___ English nor French.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">either</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">not only</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">both</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">neither</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Neither … nor = না … না</b> — দুটোই না বোঝাতে neither-এর জুটি nor। &#x27;He speaks neither English nor French&#x27; — কোনোটাই বলে না।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) either</b> — either-এর জুটি or, nor নয়।</li><li><b>C) both</b> — both-এর জুটি and, অর্থ &#x27;দুটোই&#x27; — এখানে উল্টো অর্থ।</li><li><b>B) not only</b> — not only-এর জুটি but also, nor নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q21" data-ans="1">
+  <div class="q-head"><span class="qn">Q21</span><span class="qtag">জোড়া শব্দের দল · Not only … but also — parallel</span></div>
+  <p class="stem">She is not only intelligent ___ hardworking.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">but</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">but also</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">and also</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">also</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Not only … but also — জুটি পূর্ণ রাখতে হয়, আর দুই পাশ parallel হতে হয়</b> — &#x27;intelligent&#x27; (adjective) আর &#x27;hardworking&#x27; (adjective) — দুটোই একই ধরনের শব্দ, তাই but also।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) and also</b> — &#x27;not only … and also&#x27; বলে কোনো জুটি নেই।</li><li><b>A) but</b> — শুধু but দিলে জুটি অসম্পূর্ণ থাকে — &#x27;but also&#x27; লাগবে।</li><li><b>D) also</b> — শুধু also দিলে &#x27;but&#x27; ছাড়া জুটি ভাঙে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q22" data-ans="2">
+  <div class="q-head"><span class="qn">Q22</span><span class="qtag">জোড়া শব্দের দল · Not only — inversion</span></div>
+  <p class="stem">Not only ___ late, he also forgot his books.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">does he come</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">he came</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">did he come</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">he did come</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Not only বাক্যের শুরুতে থাকলে inversion হয়</b> — auxiliary verb subject-এর আগে চলে আসে: Not only + did + Subject + Verb। তাই &#x27;Not only did he come late…&#x27;।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) he came</b> — inversion ছাড়া সোজা order ভুল — Not only শুরুতে থাকলে auxiliary আগে আসতেই হবে।</li><li><b>D) he did come</b> — এটাও সোজা order, inversion হয়নি।</li><li><b>A) does he come</b> — does বর্তমান কালের, এখানে past (&#x27;forgot&#x27;) চলছে, tense মেলে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q23" data-ans="1">
+  <div class="q-head"><span class="qn">Q23</span><span class="qtag">জোড়া শব্দের দল · Or — অথবা / নইলে</span></div>
+  <p class="stem">Hurry up, ___ you will miss the bus.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">and</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">or</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">so</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">but</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Or = নইলে</b> — &#x27;তাড়াতাড়ি করো, নইলে বাস মিস করবে&#x27; — সতর্কতা বোঝাতে or বসে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) and</b> — and যোগের অর্থ দেয়, সতর্কতা নয়।</li><li><b>D) but</b> — but বিপরীত বোঝায়, এখানে বিপরীত নেই।</li><li><b>C) so</b> — so ফলাফল বোঝায় (&#x27;তাই&#x27;), সতর্কতা নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q24" data-ans="3">
+  <div class="q-head"><span class="qn">Q24</span><span class="qtag">শর্তের দল · Unless — যদি না</span></div>
+  <p class="stem">You will fail ___ you study hard.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">though</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">if</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">because</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">unless</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Unless = if … not</b> — &#x27;যদি না পড়ো, ফেল করবে&#x27; — Unless নিজেই negative, তাই unless-এর clause-এ আবার not/no বসে না।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) if</b> — &#x27;if you study hard&#x27; মানে &#x27;যদি পড়ো&#x27; — অর্থ উল্টে যেত, ফেলের শর্ত হতো পড়া!</li><li><b>C) because</b> — because কারণ বোঝায়, শর্ত নয়।</li><li><b>A) though</b> — though বিপরীত বোঝায়, শর্ত নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q25" data-ans="2">
+  <div class="q-head"><span class="qn">Q25</span><span class="qtag">শর্তের দল · Unless — double negative নয়</span></div>
+  <p class="stem">Unless you ___ hard, you cannot succeed.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">worked</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">will work</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">work</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">do not work</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Unless নিজেই negative</b> — তাই তার clause-এ আবার not বসালে double negative হয়ে ভুল হয়। &#x27;Unless you work hard&#x27; — শুধু work বসবে, &#x27;do not work&#x27; নয়।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) do not work</b> — unless-এর সাথে আবার not — double negative, এটাই পরীক্ষার ফাঁদ।</li><li><b>B) will work</b> — শর্তের clause-এ (if/unless-এর পরে) will বসে না।</li><li><b>A) worked</b> — past tense এখানে চলে না; সাধারণ শর্তে present indefinite লাগে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q26" data-ans="2">
+  <div class="q-head"><span class="qn">Q26</span><span class="qtag">শর্তের দল · In case — যদি (সতর্কতা)</span></div>
+  <p class="stem">Take an umbrella ___ it rains.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">although</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">because</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">in case</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">unless</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">In case = যদি (সতর্কতার জন্য)</b> — &#x27;বৃষ্টি হলে যাতে ভিজতে না হয়, ছাতা নাও&#x27; — আগাম সতর্কতা বোঝাতে in case। If শর্ত বোঝায়, in case সতর্কতা বোঝায় — এটাই পার্থক্য।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) unless</b> — unless মানে &#x27;যদি না&#x27; — অর্থ উল্টে যেত।</li><li><b>A) although</b> — although বিপরীত বোঝায়, সতর্কতা নয়।</li><li><b>B) because</b> — because কারণ বোঝায় (&#x27;বৃষ্টি হচ্ছে বলে&#x27;), আগাম সতর্কতা নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q27" data-ans="1">
+  <div class="q-head"><span class="qn">Q27</span><span class="qtag">শর্তের দল · Otherwise — অন্যথায়</span></div>
+  <p class="stem">Study regularly; ___, you will fail.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">moreover</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">otherwise</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">however</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">therefore</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Otherwise = অন্যথায় / নইলে</b> — &#x27;নিয়মিত পড়ো, নইলে ফেল করবে&#x27; — নির্দেশ না মানলে খারাপ ফল বোঝাতে otherwise।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) therefore</b> — therefore ফলাফল বোঝায় (&#x27;তাই&#x27;), &#x27;নইলে&#x27; নয়।</li><li><b>A) moreover</b> — moreover মানে &#x27;অধিকন্তু&#x27;, নতুন তথ্য যোগ করে — সতর্কতা নয়।</li><li><b>C) however</b> — however বিপরীত বোঝায় (&#x27;তবে&#x27;), &#x27;নইলে&#x27; নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q28" data-ans="1">
+  <div class="q-head"><span class="qn">Q28</span><span class="qtag">তুলনা ও কল্পনার দল · As … as — …এর মতো</span></div>
+  <p class="stem">He is as brave ___ a lion.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">so</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">as</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">than</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">like</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">As … as = …এর মতো (হ্যাঁ-বোধক)</b> — &#x27;সিংহের মতো সাহসী&#x27; — তুলনায় as … as জুটি পূর্ণ রাখতে হয়: as + adjective + as।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) than</b> — than বসে comparative-এর সাথে (&#x27;braver than&#x27;), as … as-এর সাথে নয়।</li><li><b>A) so</b> — so … as বসে না-বোধক বাক্যে (&#x27;not so brave as&#x27;), হ্যাঁ-বোধকে নয়।</li><li><b>D) like</b> — like-এর পরে noun বসে (&#x27;like a lion&#x27; হতো), as … as জুটিতে like চলে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q29" data-ans="2">
+  <div class="q-head"><span class="qn">Q29</span><span class="qtag">তুলনা ও কল্পনার দল · So … as — না-বোধক</span></div>
+  <p class="stem">He is not so rich ___ his brother.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">so</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">than</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">as</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">like</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">So … as = …এর মতো (না-বোধক)</b> — বইয়ের নিয়ম: হ্যাঁ-বোধকে as … as, না-বোধকে so … as। &#x27;He is not so rich as his brother&#x27; — not থাকায় so … as।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) than</b> — than বসে comparative-এর সাথে (&#x27;richer than&#x27;), so … as-এর সাথে নয়।</li><li><b>D) like</b> — like তুলনা বোঝালেও so … as জুটিতে বসে না।</li><li><b>A) so</b> — &#x27;not so rich so&#x27; বলে কোনো গঠন নেই।</li></ul>
+  </div>
+</section>
+<section class="q" id="q30" data-ans="0">
+  <div class="q-head"><span class="qn">Q30</span><span class="qtag">তুলনা ও কল্পনার দল · As if — যেন</span></div>
+  <p class="stem">He talks ___ he knew everything.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">as if</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">as</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">like</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">if</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">As if = যেন</b> — &#x27;যেন সব জানে&#x27; — অবাস্তব কল্পনা বোঝাতে as if। আর as if-এর পরে tense এক ধাপ পেছনে যায়: আগে present (&#x27;talks&#x27;) থাকলে পরে past (&#x27;knew&#x27;)।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) as</b> — শুধু as দিয়ে &#x27;যেন&#x27; বোঝানো যায় না; as কারণ বা সময় বোঝায়।</li><li><b>C) like</b> — like-এর পরে noun বসে (&#x27;like an expert&#x27; হতো), clause নয়।</li><li><b>D) if</b> — শুধু if শর্ত বোঝায়, কল্পনা নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q31" data-ans="0">
+  <div class="q-head"><span class="qn">Q31</span><span class="qtag">তুলনা ও কল্পনার দল · As if — tense এক ধাপ পেছনে</span></div>
+  <p class="stem">He behaved as if he ___ the owner of the house.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">were</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">is</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">has been</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">will be</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">As if মানেই tense এক ধাপ পেছনে</b> — আগে past (&#x27;behaved&#x27;) থাকলে পরে past perfect বা subjunctive past (&#x27;were&#x27;)। &#x27;যেন বাড়ির মালিক&#x27; — অবাস্তব কল্পনা, তাই were।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) is</b> — is বর্তমান কাল; as if-এর পরে বর্তমান বসে না, tense পেছাতে হয়।</li><li><b>C) has been</b> — has been-ও বর্তমান perfect, কল্পনার tense নয়।</li><li><b>D) will be</b> — will be ভবিষ্যৎ; as if-এর পরে ভবিষ্যৎ বসে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q32" data-ans="0">
+  <div class="q-head"><span class="qn">Q32</span><span class="qtag">তুলনা ও কল্পনার দল · The same … as — হুবহু একই</span></div>
+  <p class="stem">This pen is the same ___ mine.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">as</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">than</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">like</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">to</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">The same … as = হুবহু একই (একই ধরন)</b> — &#x27;আমার কলমের হুবহু একই&#x27; — the same-এর জুটি as।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) than</b> — than বসে comparative-এর সাথে, the same-এর সাথে নয়।</li><li><b>C) like</b> — like তুলনা বোঝালেও the same … as জুটিতে বসে না।</li><li><b>D) to</b> — &#x27;the same to&#x27; বলে কোনো গঠন নেই।</li></ul>
+  </div>
+</section>
+<section class="q" id="q33" data-ans="1">
+  <div class="q-head"><span class="qn">Q33</span><span class="qtag">তুলনা ও কল্পনার দল · The same … that — একই জিনিস</span></div>
+  <p class="stem">This is the same house ___ we lived in ten years ago.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">than</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">that</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">as</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">like</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">The same … that = একই জিনিস (identical)</b> — যে বাড়িতে দশ বছর আগে থাকতাম, হুবহু সেই বাড়িটাই — একই জিনিস বোঝাতে that। একই ধরন বোঝাতে as, একই জিনিস বোঝাতে that — এটাই পার্থক্য।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) as</b> — as বসে একই ধরন বোঝাতে (&#x27;the same as&#x27;), একই নির্দিষ্ট জিনিস বোঝাতে that লাগে।</li><li><b>A) than</b> — than বসে comparative-এর সাথে।</li><li><b>D) like</b> — like এই জুটিতে বসে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q34" data-ans="1">
+  <div class="q-head"><span class="qn">Q34</span><span class="qtag">অন্যান্য · Amidst + noun</span></div>
+  <p class="stem">___ the noise of the city, she found a quiet corner to read.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Nevertheless</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Amidst</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Since</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Although</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Amidst = মাঝে — Amidst + noun phrase</b>। &#x27;the noise of the city&#x27; একটি noun phrase, তার আগে amidst বসে &#x27;শহরের কোলাহলের মাঝে&#x27; অর্থ দেয়।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) Although</b> — although-এর পরে clause লাগে, noun phrase নয়।</li><li><b>C) Since</b> — since কারণ বা সময় বোঝায়, &#x27;মাঝে&#x27; নয়।</li><li><b>A) Nevertheless</b> — nevertheless = তবুও, noun phrase-এর আগে বসে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q35" data-ans="2">
+  <div class="q-head"><span class="qn">Q35</span><span class="qtag">অন্যান্য · Conjunction চেনা — and</span></div>
+  <p class="stem">In the sentence &#x27;Rahim went home and slept&#x27;, the word &#x27;and&#x27; is a/an:</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Preposition</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Conjunction</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Interjection</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">and দুটি সমান অংশকে জোড়া লাগায়</b> — &#x27;went home&#x27; আর &#x27;slept&#x27; দুটি verb phrase-কে জোড়ে। তাই and একটি conjunction (coordinating conjunction)।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) Preposition</b> — preposition-এর পরে noun বসে (&#x27;in the house&#x27;), and-এর পরে বসে না।</li><li><b>D) Interjection</b> — interjection আবেগ প্রকাশ করে (&#x27;Oh!&#x27;, &#x27;Alas!&#x27;), and তা নয়।</li><li><b>B) Adverb</b> — adverb verb-কে modify করে, and দুটি অংশ জোড়ে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q36" data-ans="3">
+  <div class="q-head"><span class="qn">Q36</span><span class="qtag">তুলনা ও কল্পনার দল · As = মতো</span></div>
+  <p class="stem">Nothing feels so wonderful ___ a morning walk in the village.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">than</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">for</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">like</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">as</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">so … as = …এর মতো</b> — &#x27;so wonderful as a morning walk&#x27; — তুলনায় as … as জুটি। &#x27;as&#x27; এখানে &#x27;মতো&#x27; অর্থে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) than</b> — than বসে comparative-এর সাথে (&#x27;more wonderful than&#x27;), so … as-এর সাথে নয়।</li><li><b>C) like</b> — like-এর পরে সরাসরি noun বসে (&#x27;like a walk&#x27; হতো), so … as জুটিতে like চলে না।</li><li><b>B) for</b> — for এখানে কোনো কাজে আসে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q37" data-ans="2">
+  <div class="q-head"><span class="qn">Q37</span><span class="qtag">জোড়া শব্দের দল · As long as = যতক্ষণ</span></div>
+  <p class="stem">You can use my bike ___ you return it by evening.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">as much as</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">as far as</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">as long as</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">as soon as</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">As long as = যতক্ষণ / যদি শর্ত মানা হয়</b> — &#x27;সন্ধ্যার মধ্যে ফেরত দিলে বাইক ব্যবহার করতে পারো&#x27; — শর্ত বোঝাতে as long as।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) as much as</b> — as much as পরিমাণ বোঝায় (&#x27;যতটা&#x27;), শর্ত নয়।</li><li><b>D) as soon as</b> — as soon as মানে &#x27;যেইমাত্র&#x27;, শর্ত নয়।</li><li><b>B) as far as</b> — as far as মানে &#x27;যতদূর&#x27;, শর্ত নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q38" data-ans="3">
+  <div class="q-head"><span class="qn">Q38</span><span class="qtag">জোড়া শব্দের দল · As well as = এবং</span></div>
+  <p class="stem">A computer is chosen for its speed ___ its low price.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">the same as</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">as</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">as well</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">as well as</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">As well as = এবং / ছাড়াও</b> — &#x27;গতির জন্য যেমন, কম দামের জন্যও&#x27; — দুটি গুণ যোগ করতে as well as। As well as-এর পরে noun বসে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) the same as</b> — the same as মানে &#x27;হুবহু একই&#x27;, যোগ বোঝায় না।</li><li><b>C) as well</b> — as well মানে &#x27;ও&#x27;, বাক্যের শেষে বসে, মাঝে noun-এর আগে নয়।</li><li><b>B) as</b> — শুধু as দিয়ে যোগ বোঝানো যায় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q39" data-ans="0">
+  <div class="q-head"><span class="qn">Q39</span><span class="qtag">কারণ ও ফলাফলের দল · Because + clause</span></div>
+  <p class="stem">Nobody knew the answer ___ the question was very difficult.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">because</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">because of</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">despite</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">although</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Because = কারণ — Because-এর পরে পূর্ণ clause বসে</b> — &#x27;the question was very difficult&#x27; একটি clause, আর এটাই না-জানার কারণ।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) because of</b> — because of-এর পরে noun phrase লাগে (&#x27;because of the difficulty&#x27; হতো), clause নয়।</li><li><b>D) although</b> — although বিপরীত বোঝায়; কঠিন হওয়া না-জানার কারণ, বিপরীত নয়।</li><li><b>C) despite</b> — despite-এর পরে noun phrase লাগে, clause নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q40" data-ans="2">
+  <div class="q-head"><span class="qn">Q40</span><span class="qtag">কারণ ও ফলাফলের দল · Because of + noun</span></div>
+  <p class="stem">___ the rain, the match was cancelled.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Because</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Although</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Because of</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Despite</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Because of = কারণে — Because of-এর পরে noun phrase বসে</b> — &#x27;the rain&#x27; একটি noun phrase। Because-এর পরে clause লাগত (&#x27;because it rained&#x27; হতো)।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) Because</b> — because-এর পরে clause লাগে, noun phrase নয়।</li><li><b>D) Despite</b> — despite মানে &#x27;সত্ত্বেও&#x27;, কারণ নয় — অর্থ উল্টে যেত।</li><li><b>B) Although</b> — although-এর পরে clause লাগে, আর অর্থও বিপরীত বোঝায়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q41" data-ans="3">
+  <div class="q-head"><span class="qn">Q41</span><span class="qtag">অন্যান্য · Besides = ছাড়াও</span></div>
+  <p class="stem">He knows English. ___, he knows French.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">But</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">However</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Hence</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Besides</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Besides = ছাড়াও / এছাড়াও</b> — নতুন তথ্য যোগ করতে besides বসে — &#x27;ইংরেজি জানে, এছাড়াও ফরাসি জানে&#x27;।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) However</b> — however বিপরীত বোঝায় (&#x27;তবে&#x27;), যোগ নয়।</li><li><b>A) But</b> — but বিপরীত বোঝায়, নতুন গুণ যোগ করে না।</li><li><b>C) Hence</b> — hence মানে &#x27;তাই / সুতরাং&#x27;, ফল বোঝায়, যোগ নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q42" data-ans="2">
+  <div class="q-head"><span class="qn">Q42</span><span class="qtag">জোড়া শব্দের দল · Both … and</span></div>
+  <p class="stem">Choose the correct sentence:</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Both Rahim as well as Karim are coming.</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Both Rahim and Karim as well as Mina are coming.</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Both Rahim and Karim are coming.</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Both Rahim, Karim are coming.</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Both-এর জুটি and</b> — &#x27;Both … and&#x27; — as well as কখনোই both-এর সাথে বসে না। &#x27;Both Rahim and Karim are coming&#x27; — এটাই সঠিক।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) as well as</b> — both-এর সাথে as well as বসে না, and বসে — এটাই পরীক্ষার ফাঁদ।</li><li><b>D) comma</b> — both-এর পরে দুটি নামের মাঝে and লাগে, কমা নয়।</li><li><b>B) and as well as</b> — এক বাক্যে both … and … as well as — জুটি ভেঙে যায়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q43" data-ans="3">
+  <div class="q-head"><span class="qn">Q43</span><span class="qtag">অন্যান্য · But for = ছাড়া</span></div>
+  <p class="stem">___ your help, I would have failed the exam.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">But</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">With</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">In spite of</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">But for</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">But for = ছাড়া / না থাকলে</b> — &#x27;তোমার সাহায্য ছাড়া আমি ফেল করতাম&#x27; — শর্ত বোঝাতে but for + noun। এর পরে would have + V₃ আসে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) But</b> — but দিয়ে এই শর্ত বোঝানো যায় না; but দুটি clause জোড়ে।</li><li><b>B) With</b> — &#x27;with your help&#x27; মানে &#x27;তোমার সাহায্যে&#x27; — অর্থ উল্টো হয়ে যেত।</li><li><b>C) In spite of</b> — in spite of মানে &#x27;সত্ত্বেও&#x27;, এখানে &#x27;ছাড়া&#x27; অর্থ লাগবে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q44" data-ans="2">
+  <div class="q-head"><span class="qn">Q44</span><span class="qtag">কারণ ও ফলাফলের দল · Consequently = ফলে</span></div>
+  <p class="stem">The price of rice is rising; ___, poor people are suffering.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">despite</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">but</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">consequently</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">however</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Consequently = ফলে / তাই</b> — দাম বাড়ার ফল কষ্ট — আগেরটা কারণ, পরেরটা ফল, তাই consequently (therefore-এর formal রূপ)।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) but</b> — but বিপরীত বোঝায়, ফল নয়।</li><li><b>D) however</b> — however-ও বিপরীত বোঝায় (&#x27;তবে&#x27;)।</li><li><b>A) despite</b> — despite-এর পরে noun phrase লাগে, আর অর্থও &#x27;সত্ত্বেও&#x27;।</li></ul>
+  </div>
+</section>
+<section class="q" id="q45" data-ans="1">
+  <div class="q-head"><span class="qn">Q45</span><span class="qtag">বিপরীতের দল · Despite + V-ing</span></div>
+  <p class="stem">Despite ___ regularly, he could not improve his English.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">practised</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">practising</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">he has practised</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">practise</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Despite-এর পরে V-ing বসে</b> — Despite + V-ing / noun phrase। &#x27;Despite practising regularly&#x27; — despite-এর পরে কখনোই পূর্ণ clause বা &#x27;of&#x27; বসে না।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) he has practised</b> — despite-এর পরে clause বসে না, V-ing বা noun লাগে।</li><li><b>D) practise</b> — V₁ বসে না, V-ing লাগে।</li><li><b>A) practised</b> — V₂/V₃ বসে না, V-ing লাগে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q46" data-ans="1">
+  <div class="q-head"><span class="qn">Q46</span><span class="qtag">অন্যান্য · During + সময়</span></div>
+  <p class="stem">Choose the correct sentence:</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">As our vacation, we went to Cox&#x27;s Bazar.</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">During our vacation, we went to Cox&#x27;s Bazar.</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">While our vacation, we went to Cox&#x27;s Bazar.</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">When our vacation, we went to Cox&#x27;s Bazar.</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">During = চলাকালে — During-এর পরে সময়ের noun phrase বসে</b> — &#x27;our vacation&#x27; একটি সময়ের noun phrase, তাই during। When/while/as-এর পরে clause লাগে, noun phrase নয়।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) When</b> — when-এর পরে clause লাগে (&#x27;when we were on vacation&#x27; হতো), noun phrase নয়।</li><li><b>C) While</b> — while-এর পরেও clause লাগে।</li><li><b>A) As</b> — as-এর পরেও clause লাগে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q47" data-ans="0">
+  <div class="q-head"><span class="qn">Q47</span><span class="qtag">বিপরীতের দল · Even though + clause</span></div>
+  <p class="stem">___ it was raining, they played football.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Even though</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Despite</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Nevertheless</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">In spite of</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Even though = যদিও — Even though-এর পরে পূর্ণ clause বসে</b> — &#x27;it was raining&#x27; একটি clause। Although-এর চেয়ে জোরালো বিপরীত বোঝায়।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Despite</b> — despite-এর পরে noun phrase লাগে, clause নয়।</li><li><b>C) Nevertheless</b> — nevertheless = তবুও, বাক্যের মাঝে বা শেষে বসে, শুরুতে clause-এর আগে নয়।</li><li><b>D) In spite of</b> — in spite of-এর পরেও noun phrase লাগে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q48" data-ans="1">
+  <div class="q-head"><span class="qn">Q48</span><span class="qtag">বিপরীতের দল · However = তবে</span></div>
+  <p class="stem">He is rich. ___, he is not happy.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Notwithstanding</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">However</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Despite</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">So</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">However = তবে / কিন্তু</b> — আগের কথার বিপরীত ভাব দেখাতে however বাক্যের শুরুতে বসে (পরে কমা)। &#x27;ধনী, তবে সুখী নয়&#x27;।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) So</b> — so ফলাফল বোঝায় (&#x27;তাই&#x27;), বিপরীত নয়।</li><li><b>A) Notwithstanding</b> — notwithstanding মানে &#x27;সত্ত্বেও&#x27;, এর পরে noun বসে (&#x27;notwithstanding his wealth&#x27; হতো)।</li><li><b>C) Despite</b> — despite-এর পরে noun phrase লাগে, এখানে পূর্ণ বাক্য শুরু হচ্ছে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q49" data-ans="2">
+  <div class="q-head"><span class="qn">Q49</span><span class="qtag">শর্তের দল · If + শর্ত</span></div>
+  <p class="stem">___ you work hard, you will succeed.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Whether</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Unless</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">If</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Lest</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">If + Present Indefinite, Subject + will + Verb</b> — এটাই first conditional-এর গঠন: শর্ত (present) + ফল (will)। &#x27;যদি পরিশ্রম করো, সফল হবে&#x27;।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Unless</b> — unless মানে &#x27;যদি না&#x27; — অর্থ উল্টে যেত।</li><li><b>D) Lest</b> — lest মানে &#x27;যাতে না&#x27;, ভয়ের অর্থ দেয়; এর পরে should + V₁ লাগে।</li><li><b>A) Whether</b> — whether মানে &#x27;কি না&#x27;, প্রশ্ন বা সন্দেহ বোঝায়, শর্ত নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q50" data-ans="1">
+  <div class="q-head"><span class="qn">Q50</span><span class="qtag">অন্যান্য · In accordance with = অনুসারে</span></div>
+  <p class="stem">___ the rules, students must wear uniforms.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Instead of</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">In accordance with</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">However</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">In spite of</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">In accordance with = অনুসারে / মোতাবেক</b> — নিয়ম অনুসারে কাজ করা বোঝাতে এই phrase বসে, এর পরে noun বসে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) In spite of</b> — in spite of মানে &#x27;সত্ত্বেও&#x27;, অনুসারে নয়।</li><li><b>A) Instead of</b> — instead of মানে &#x27;পরিবর্তে&#x27;, অনুসারে নয়।</li><li><b>C) However</b> — however বিপরীত বোঝায়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q51" data-ans="1">
+  <div class="q-head"><span class="qn">Q51</span><span class="qtag">অন্যান্য · In that = কারণে</span></div>
+  <p class="stem">He is respected ___ he always helps others.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">that</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">in that</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">for which</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">which</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">In that = কারণে / এই অর্থে যে</b> — &#x27;তিনি সম্মানিত, কারণে যে তিনি সবসময় সাহায্য করেন&#x27; — কারণের ব্যাখ্যা দিতে in that + clause বসে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) which</b> — which এখানে কোনো কাজে আসে না; which relative pronoun, কারণ বোঝায় না।</li><li><b>C) for which</b> — for which মানে &#x27;যার জন্য&#x27;, কারণের ব্যাখ্যা নয়।</li><li><b>A) that</b> — শুধু that দিয়ে কারণের ব্যাখ্যা বোঝানো যায় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q52" data-ans="2">
+  <div class="q-head"><span class="qn">Q52</span><span class="qtag">অন্যান্য · Is that = এই যে</span></div>
+  <p class="stem">The main problem ___ people do not save money.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">which is</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">that</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">is that</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">in that</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">The main problem is that + clause</b> — &#x27;আসল সমস্যা এই যে মানুষ টাকা জমায় না&#x27; — is that দিয়ে পরের clause-টাকে সমস্যা হিসেবে দেখানো হয়।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) which is</b> — which is এখানে বসে না; গঠন ভেঙে যায়।</li><li><b>B) that</b> — শুধু that দিলে &#x27;problem that people…&#x27; — অর্থ দাঁড়ায় না।</li><li><b>D) in that</b> — in that কারণের ব্যাখ্যা দেয়, এখানে সমস্যার বর্ণনা লাগবে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q53" data-ans="3">
+  <div class="q-head"><span class="qn">Q53</span><span class="qtag">শর্তের দল · Lest + should + V₁</span></div>
+  <p class="stem">Walk fast lest you ___ the train.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">must miss</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">will miss</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">may miss</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">should miss</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Lest = যাতে না — Lest-এর পরে should + V₁ বসে</b> — &#x27;যাতে ট্রেন মিস না করো, দ্রুত হাঁটো&#x27;। Lest নিজেই negative, তাই এর পরে not বসে না।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) must miss</b> — lest-এর পরে should বসে, must নয়।</li><li><b>C) may miss</b> — lest-এর পরে may-ও চলে না, should-ই নিয়ম।</li><li><b>B) will miss</b> — lest-এর clause-এ will বসে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q54" data-ans="1">
+  <div class="q-head"><span class="qn">Q54</span><span class="qtag">অন্যান্য · Let alone = তো দূরের কথা</span></div>
+  <p class="stem">He cannot afford a bicycle, ___ a car.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">no question</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">let alone</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">what</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">how</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Let alone = তো দূরের কথা</b> — ছোট জিনিসটাই পারে না, বড়টা তো দূরের কথা — &#x27;সাইকেলই কিনতে পারে না, গাড়ি তো দূরের কথা&#x27;।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) what</b> — what এখানে কোনো কাজে আসে না।</li><li><b>A) no question</b> — &#x27;no question&#x27; এই গঠনে বসে না।</li><li><b>D) how</b> — how এখানে কোনো কাজে আসে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q55" data-ans="3">
+  <div class="q-head"><span class="qn">Q55</span><span class="qtag">তুলনা ও কল্পনার দল · Like = conjunction</span></div>
+  <p class="stem">Identify the conjunction in the sentence: &#x27;He behaves like he owns the place.&#x27;</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">owns</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">behaves</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">He</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">like</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Like এখানে conjunction — Like + clause (&#x27;he owns the place&#x27;)</b> — দুটি অংশকে &#x27;যেন&#x27; অর্থে জোড়া লাগায়। পরীক্ষায় like-কে conjunction হিসেবে চেনাতে আসে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) He</b> — he একটি pronoun (subject), conjunction নয়।</li><li><b>B) behaves</b> — behaves মূল verb, conjunction নয়।</li><li><b>A) owns</b> — owns একটি verb, conjunction নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q56" data-ans="1">
+  <div class="q-head"><span class="qn">Q56</span><span class="qtag">অন্যান্য · Moreover = এছাড়াও</span></div>
+  <p class="stem">She is intelligent; ___, she is hardworking.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">however</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">moreover</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">because</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">but</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Moreover = এছাড়াও / অধিকন্তু</b> — আগের গুণের সাথে নতুন গুণ যোগ করতে moreover বসে — &#x27;বুদ্ধিমতী, এছাড়াও পরিশ্রমী&#x27;।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) however</b> — however বিপরীত বোঝায় (&#x27;তবে&#x27;), যোগ নয়।</li><li><b>D) but</b> — but বিপরীত বোঝায়, নতুন গুণ যোগ করে না।</li><li><b>C) because</b> — because কারণ বোঝায়, যোগ নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q57" data-ans="3">
+  <div class="q-head"><span class="qn">Q57</span><span class="qtag">অন্যান্য · No choice but to + V₁</span></div>
+  <p class="stem">The road was closed, so we had no choice ___ take the long way home.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">yet</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">and</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">or</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">but</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">No choice but to + Verb</b> — &#x27;লম্বা রাস্তা ধরা ছাড়া উপায় ছিল না&#x27; — no choice-এর পরে but to বসে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) and</b> — &#x27;no choice and to&#x27; বলে কোনো গঠন নেই।</li><li><b>C) or</b> — or এখানে বসে না; no choice-এর জুটি but।</li><li><b>A) yet</b> — yet এখানে কোনো কাজে আসে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q58" data-ans="2">
+  <div class="q-head"><span class="qn">Q58</span><span class="qtag">সময়ের দল · Not until … that</span></div>
+  <p class="stem">It was not until the rain stopped ___ we started the match.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">then</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">and</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">that</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">when</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">It was not until … that …</b> — &#x27;বৃষ্টি না থামা পর্যন্ত খেলা শুরু হয়নি&#x27; — not until-এর জুটি that। গঠন: It was not until + সময় + that + বাক্য।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) when</b> — not until-এর সাথে when বসে না, that বসে।</li><li><b>B) and</b> — and এখানে কোনো কাজে আসে না।</li><li><b>A) then</b> — then এখানে বসে না; not until-এর জুটি that।</li></ul>
+  </div>
+</section>
+<section class="q" id="q59" data-ans="0">
+  <div class="q-head"><span class="qn">Q59</span><span class="qtag">সময়ের দল · Past Perfect — আগের কাজ</span></div>
+  <p class="stem">She said that she ___ the book before the exam.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">had read</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">reads</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">has read</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">read</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Past Perfect = had + V₃ — অতীতের দুটি কাজের মধ্যে আগেরটা past perfect</b> — পরীক্ষার আগেই বই পড়া শেষ হয়েছিল, তাই had read। Said (past) — তার আগের কাজ, তাই past perfect।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) has read</b> — has read বর্তমান perfect; অতীতের রিপোর্টিং-এ চলে না।</li><li><b>D) read</b> — read (past indefinite) দিলে কোনটা আগে ঘটেছে বোঝা যায় না।</li><li><b>B) reads</b> — reads বর্তমান কাল, এখানে চলে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q60" data-ans="1">
+  <div class="q-head"><span class="qn">Q60</span><span class="qtag">শর্তের দল · Should&#x27;ve = করা উচিত ছিল</span></div>
+  <p class="stem">I failed the test. I ___ studied harder.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">will&#x27;ve</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">should&#x27;ve</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">can&#x27;ve</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">must&#x27;ve</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Should&#x27;ve = should have + V₃ — করা উচিত ছিল (কিন্তু করিনি)</b> — আফসোস বোঝাতে should have + V₃। &#x27;আরও কঠোর পড়া উচিত ছিল&#x27;।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) must&#x27;ve</b> — must&#x27;ve মানে &#x27;নিশ্চয়ই করেছি&#x27; (অনুমান), আফসোস নয়।</li><li><b>A) will&#x27;ve</b> — will&#x27;ve এই গঠনে বসে না।</li><li><b>C) can&#x27;ve</b> — can&#x27;ve বলে কোনো সঠিক গঠন নেই।</li></ul>
+  </div>
+</section>
+<section class="q" id="q61" data-ans="2">
+  <div class="q-head"><span class="qn">Q61</span><span class="qtag">সময়ের দল · Since — দ্বিতীয় জুটি</span></div>
+  <p class="stem">Five years passed since he ___ the village.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">has left</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">left</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">had left</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">leaves</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Past Indefinite + since + Past Perfect</b> — since-এর দ্বিতীয় জুটি। &#x27;passed&#x27; (past indefinite) আছে, তাই পরে since + past perfect (had left) বসবে। প্রথম জুটি: Present Perfect + since + Past Indefinite — দুটোই duration বোঝায়।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) left</b> — left (past indefinite) দিলে জুটি ভাঙে; passed-এর পরে had left লাগে।</li><li><b>A) has left</b> — has left বর্তমান perfect, অতীতের জুটিতে চলে না।</li><li><b>D) leaves</b> — leaves বর্তমান কাল, এখানে চলে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q62" data-ans="2">
+  <div class="q-head"><span class="qn">Q62</span><span class="qtag">কারণ ও ফলাফলের দল · So as not to + V₁</span></div>
+  <p class="stem">She walked quietly ___ wake the baby.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">not to</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">to not</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">so as not to</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">so as to not</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">So as not to + V₁ = যাতে না</b> — উদ্দেশ্য (negative) বোঝাতে so as not to বসে — &#x27;বাচ্চা যাতে না জাগে, আস্তে হাঁটল&#x27;।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) to not</b> — &#x27;to not wake&#x27; ভুল গঠন; not বসে to-এর আগে: &#x27;so as not to&#x27;।</li><li><b>D) so as to not</b> — &#x27;so as to not&#x27; ভুল; সঠিক &#x27;so as not to&#x27;।</li><li><b>A) not to</b> — শুধু &#x27;not to&#x27; দিলে উদ্দেশ্যের &#x27;so as&#x27; অংশ থাকে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q63" data-ans="0">
+  <div class="q-head"><span class="qn">Q63</span><span class="qtag">কারণ ও ফলাফলের দল · So that = যাতে</span></div>
+  <p class="stem">He works hard ___ he can support his family.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">so that</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">for</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">because</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">while</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">So that = যাতে — উদ্দেশ্য বোঝাতে so that + clause</b> — &#x27;যাতে পরিবারকে সাহায্য করতে পারে, কঠোর পরিশ্রম করে&#x27;। So that-এর পরে can/may + Verb বসে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) for</b> — for এখানে উদ্দেশ্য বোঝায় না।</li><li><b>C) because</b> — because কারণ বোঝায় — এখানে উদ্দেশ্য, কারণ নয়।</li><li><b>D) while</b> — while সময় বোঝায়, উদ্দেশ্য নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q64" data-ans="0">
+  <div class="q-head"><span class="qn">Q64</span><span class="qtag">বিপরীতের দল · Still = তবুও</span></div>
+  <p class="stem">He was tired; ___, he finished the work.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">still</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">then</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">when</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">and</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Still = তবুও</b> — ক্লান্ত সত্ত্বেও কাজ শেষ করল — বিপরীত ভাব, তাই still। Still বাক্যের মাঝে বসে আগের কথার উল্টো ফল দেখায় (nevertheless-এর মতো)।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) then</b> — then মানে &#x27;তারপর&#x27;, বিপরীত নয়।</li><li><b>C) when</b> — when সময় বোঝায়।</li><li><b>D) and</b> — and যোগের অর্থ দেয়, বিপরীত নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q65" data-ans="0">
+  <div class="q-head"><span class="qn">Q65</span><span class="qtag">কারণ ও ফলাফলের দল · Thereby = যার ফলে</span></div>
+  <p class="stem">She practised daily, ___ improving her English quickly.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">thereby</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">despite</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">as a consequence</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">though</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Thereby = যার ফলে — Thereby + V-ing</b> — &#x27;নিয়মিত অনুশীলন করে, যার ফলে ইংরেজি দ্রুত ভালো হলো&#x27; — ফল বোঝাতে thereby + V-ing।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) despite</b> — despite মানে &#x27;সত্ত্বেও&#x27;, ফল নয়।</li><li><b>C) as a consequence</b> — as a consequence-এর পরে of + noun লাগে (&#x27;as a consequence of…&#x27;), V-ing নয়।</li><li><b>D) though</b> — though বিপরীত বোঝায়, ফল নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q66" data-ans="1">
+  <div class="q-head"><span class="qn">Q66</span><span class="qtag">বিপরীতের দল · Though + clause</span></div>
+  <p class="stem">___ the task was difficult, she completed it on time.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">As</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Though</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Because</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Since</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Though = যদিও — Though-এর পরে পূর্ণ clause বসে</b> — &#x27;কাজটা কঠিন ছিল, তবু সময়মতো শেষ করল&#x27; — বিপরীত ভাব, তাই though (although-এর মতো, তবে although-এর চেয়ে informal)।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Because</b> — because কারণ বোঝায়; কঠিন হওয়া শেষ করার কারণ নয়, বরং বাধা।</li><li><b>A) As</b> — as = যেহেতু হলে কারণ বোঝাত, এখানে বিপরীত লাগবে।</li><li><b>D) Since</b> — since-ও কারণ বোঝায়, বিপরীত নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q67" data-ans="0">
+  <div class="q-head"><span class="qn">Q67</span><span class="qtag">শর্তের দল · What if = কেমন হয়?</span></div>
+  <p class="stem">The bus is late. ___, we take a rickshaw?</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">What if</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">As if</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Would rather</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">What&#x27;s it like</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">What if = কেমন হয়? / যদি…? — বিকল্প প্রস্তাব দিতে What if + clause</b> — &#x27;বাস দেরি করছে, রিকশা নিলে কেমন হয়?&#x27;।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) As if</b> — as if মানে &#x27;যেন&#x27;, প্রস্তাব নয়।</li><li><b>C) Would rather</b> — would rather মানে &#x27;বরং ভালো&#x27;, প্রশ্নের গঠন নয়।</li><li><b>D) What&#x27;s it like</b> — what&#x27;s it like মানে &#x27;কেমন&#x27;, প্রস্তাব নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q68" data-ans="0">
+  <div class="q-head"><span class="qn">Q68</span><span class="qtag">সময়ের দল · When = যখন</span></div>
+  <p class="stem">We will start ___ the teacher arrives.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">when</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">while</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">until</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">as long as</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">When = যখন — When + Present Indefinite, will + Verb</b> — ভবিষ্যতের ঘটনার সময় বোঝাতে when-এর clause-এ present indefinite বসে (&#x27;arrives&#x27;), will নয়।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) while</b> — while মানে &#x27;যখন / চলাকালে&#x27; — দুটি কাজ একসাথে চললে while; এখানে একটা ঘটনার পর আরেকটা শুরু।</li><li><b>C) until</b> — until মানে &#x27;যতক্ষণ না&#x27; — &#x27;until the teacher arrives&#x27; দিলে অর্থ দাঁড়ায় না।</li><li><b>D) as long as</b> — as long as শর্ত বোঝায়, সময় নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q69" data-ans="1">
+  <div class="q-head"><span class="qn">Q69</span><span class="qtag">সময়ের দল · Whenever = যখনই</span></div>
+  <p class="stem">Choose the correct sentence:</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">When birds who fly south in winter, they travel in flocks.</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Whenever birds fly south in winter, they travel in flocks.</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">When birds flying south in winter, they travel in flocks.</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Whenever flying birds south in winter, they travel in flocks.</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Whenever = যখনই (every time) — Whenever + Subject + Verb</b> — &#x27;যখনই পাখিরা দক্ষিণে ওড়ে, দল বেঁধে যায়&#x27; — প্রতিবার ঘটে, তাই whenever। When birds who fly / When birds flying — গঠনই ভুল।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) When birds who fly</b> — &#x27;when birds who fly&#x27; ভুল গঠন; when-এর পরে who বসে না।</li><li><b>C) When birds flying</b> — &#x27;when birds flying&#x27; অসম্পূর্ণ গঠন।</li><li><b>D) Whenever flying birds</b> — &#x27;whenever flying birds&#x27; — subject-verb নেই, গঠন ভুল।</li></ul>
+  </div>
+</section>
+<section class="q" id="q70" data-ans="2">
+  <div class="q-head"><span class="qn">Q70</span><span class="qtag">শর্তের দল · Even if … otherwise</span></div>
+  <p class="stem">You must finish the medicine ___ you feel better ___, the fever will come back.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">unless, and</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">so that, or</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">even if, otherwise</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">although, so that</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Even if … otherwise — Even if = এমনকি যদিও, otherwise = নইলে</b> — &#x27;ভালো লাগলেও পুরো ওষুধ শেষ করতে হবে; নইলে জ্বর ফিরে আসবে&#x27; — even if শর্ত, otherwise খারাপ ফল।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) although, so that</b> — although-এর পরে so that বসে না; জুটি মেলে না।</li><li><b>B) so that, or</b> — so that উদ্দেশ্য বোঝায়, এখানে শর্ত লাগবে।</li><li><b>A) unless, and</b> — unless মানে &#x27;যদি না&#x27; — অর্থ উল্টে যেত।</li></ul>
+  </div>
+</section>
+  <section class="rev-sec">
+    <h2>📖 Quick Revision — সব রুল এক নজরে</h2>
+    <p class="sub">পরীক্ষা শেষে পড়ার জন্য — সব রুল সংক্ষেপে।</p>
+    <h3>সময়ের দল</h3><ul class="rev"><li><b>Since — সময়</b> — Present Perfect + since + Past Indefinite · Past Indefinite + since + Past Perfect</li><li><b>Since — কারণ</b> — Since = যেহেতু — পরে পূর্ণ clause</li><li><b>While</b> — দুটি কাজ একসাথে চললে while — দুই পাশে continuous</li><li><b>Till / Until</b> — Until = যতক্ষণ না — until-এর clause-এ negative বসে না</li><li><b>As soon as</b> — যেইমাত্র — দুই অংশে একই tense, inversion লাগে না</li><li><b>No sooner…than</b> — No sooner + had + Sub + V₃ + than + Sub + V₂ — than শুধু No sooner-এর</li><li><b>Scarcely / Hardly…when</b> — Scarcely/Hardly + had + Sub + V₃ + when/before + Sub + V₂ — than নয়</li><li><b>As</b> — As = যেহেতু / যখন / শর্ত — একাই তিন চরিত্র</li></ul><h3>বিপরীতের দল</h3><ul class="rev"><li><b>Although</b> — Although-এর পরে clause — সাথে but/so/and বসে না</li><li><b>Despite / In spite of</b> — পরে noun phrase / V-ing — clause থাকলে although</li><li><b>And / But</b> — বিপরীত ভাব জোড়ে but</li><li><b>Nevertheless</b> — তথাপি / তবুও — আগের কথার উল্টো ফল</li></ul><h3>কারণ ও ফলাফলের দল</h3><ul class="rev"><li><b>Therefore</b> — তাই / ফলে — আগেরটা কারণ, পরেরটা ফল</li><li><b>So … that</b> — Noun না থাকলে so + adjective + that</li><li><b>Such … that</b> — Noun থাকলে such + (a/an) + adjective + noun + that</li></ul><h3>জোড়া শব্দের দল</h3><ul class="rev"><li><b>Either … or</b> — হয় … অথবা — দুটির একটি</li><li><b>Neither … nor</b> — না … না — verb বসে কাছের subject অনুযায়ী</li><li><b>Not only … but also</b> — জুটি পূর্ণ + দুই পাশ parallel — শুরুতে থাকলে inversion</li><li><b>Or</b> — অথবা / নইলে — সতর্কতা বোঝায়</li></ul><h3>শর্তের দল</h3><ul class="rev"><li><b>Unless</b> — Unless = if … not — নিজেই negative, তাই clause-এ not নয়</li><li><b>In case</b> — যদি (সতর্কতার জন্য) — If শর্ত, In case সতর্কতা</li><li><b>Otherwise</b> — অন্যথায় / নইলে — না মানলে খারাপ ফল</li></ul><h3>তুলনা ও কল্পনার দল</h3><ul class="rev"><li><b>As … as</b> — হ্যাঁ-বোধকে as … as</li><li><b>So … as</b> — না-বোধকে so … as</li><li><b>As if / As though</b> — যেন — tense এক ধাপ পেছনে যায়</li><li><b>The same … as / that</b> — একই ধরন → as · একই জিনিস → that</li></ul><h3>বাড়তি টাইপ (PYQ থেকে)</h3><ul class="rev"><li><b>Amidst</b> — মাঝে — Amidst + noun phrase</li><li><b>Because / Because of</b> — Because + clause · Because of + noun phrase</li><li><b>Besides / Moreover</b> — ছাড়াও / এছাড়াও — নতুন তথ্য যোগ করে</li><li><b>Both … and</b> — Both-এর জুটি and — as well as নয়</li><li><b>But for</b> — ছাড়া / না থাকলে — but for + noun</li><li><b>Consequently / Thereby</b> — ফলে / যার ফলে — thereby + V-ing</li><li><b>During</b> — চলাকালে — During + সময়ের noun phrase</li><li><b>Even though / Though</b> — যদিও — পরে পূর্ণ clause</li><li><b>However / Still</b> — তবে / তবুও — বিপরীত ভাব</li><li><b>If</b> — If + Present, will + Verb — first conditional</li><li><b>In accordance with</b> — অনুসারে / মোতাবেক — পরে noun</li><li><b>In that / Is that</b> — কারণে / এই যে — কারণের ব্যাখ্যা / সমস্যার বর্ণনা</li><li><b>Lest</b> — যাতে না — lest + should + V₁</li><li><b>Let alone</b> — তো দূরের কথা</li><li><b>Like</b> — conjunction হিসেবে — Like + clause</li><li><b>No choice but to</b> — ছাড়া উপায় নেই — no choice but to + V₁</li><li><b>Not until … that</b> — না … পর্যন্ত — not until-এর জুটি that</li><li><b>Past Perfect</b> — had + V₃ — অতীতের আগের কাজ</li><li><b>Should&#x27;ve</b> — করা উচিত ছিল — should have + V₃</li><li><b>Since — দ্বিতীয় জুটি</b> — Past Indefinite + since + Past Perfect</li><li><b>So as not to</b> — যাতে না — so as not to + V₁</li><li><b>So that</b> — যাতে — so that + can/may + Verb</li><li><b>What if</b> — কেমন হয়? — বিকল্প প্রস্তাব</li><li><b>When / Whenever</b> — যখন / যখনই — when-এর clause-এ present, whenever = every time</li><li><b>As long as</b> — যতক্ষণ — শর্ত বোঝায়</li><li><b>As well as</b> — এবং / ছাড়াও — পরে noun</li><li><b>As = মতো</b> — so … as — তুলনায় &#x27;মতো&#x27;</li><li><b>Even if … otherwise</b> — এমনকি যদিও … নইলে</li><li><b>Conjunction চেনা</b> — and দুটি সমান অংশ জোড়ে — preposition/interjection/adverb নয়</li></ul>
+  </section>
+  <p class="note">একটাই সেট — ৭০টি প্রশ্ন। বইয়ের ২২টি রুল আর PYQ-র সব টাইপ এতেই আছে — এই সেটেই চ্যাপ্টার শেষ।</p>
+</div>
+<script>
+(function(){
+var total = document.querySelectorAll('.q').length;
+var correct = 0, answered = 0;
+function update(){
+  document.getElementById('score').textContent = correct;
+  document.getElementById('answered').textContent = answered;
+  document.getElementById('bar').style.width = (answered/total*100) + '%';
+}
+document.querySelectorAll('.q').forEach(function(sec){
+  var ans = parseInt(sec.getAttribute('data-ans'), 10);
+  sec.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (sec.classList.contains('answered')) return;
+      sec.classList.add('answered');
+      answered++;
+      var pick = parseInt(btn.getAttribute('data-i'), 10);
+      sec.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if (parseInt(b.getAttribute('data-i'), 10) === ans) b.classList.add('correct');
+      });
+      if (pick === ans) { correct++; }
+      else { btn.classList.add('wrong-pick'); }
+      sec.querySelector('.exp').hidden = false;
+      update();
+    });
+  });
+});
+document.getElementById('showAll').addEventListener('click', function(){
+  document.querySelectorAll('.q').forEach(function(sec){
+    sec.classList.add('answered');
+    sec.querySelectorAll('.opt').forEach(function(b){
+      b.disabled = true;
+      if (parseInt(b.getAttribute('data-i'), 10) === parseInt(sec.getAttribute('data-ans'), 10)) b.classList.add('correct');
+    });
+    sec.querySelector('.exp').hidden = false;
+  });
+  this.disabled = true;
+});
+document.getElementById('reset').addEventListener('click', function(){
+  correct = 0; answered = 0; update();
+  document.querySelectorAll('.q').forEach(function(sec){
+    sec.classList.remove('answered');
+    sec.querySelectorAll('.opt').forEach(function(b){ b.disabled = false; b.classList.remove('correct','wrong-pick'); });
+    sec.querySelector('.exp').hidden = true;
+  });
+  document.getElementById('showAll').disabled = false;
+});
+update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clause &amp; Phrase — Self Test Set 1 (53 Questions)</title>
+<style>
+:root{--bg:#f7f3ea;--bg2:#efe8d8;--card:#fffdf7;--ink:#1c2430;--ink2:#4a5462;--line:#ddd3bd;--gold:#b07d10;--gold-soft:#f3e5c3;--ok:#1e7d32;--ok-soft:#e0f2e2;--bad:#b3261e;--bad-soft:#fbe3e1;--hl-bg:#fff3c4;--shadow:0 2px 10px rgba(60,45,10,.08)}
+*{box-sizing:border-box}
+body{margin:0;font-size:16px;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+.hero{padding:34px 0 8px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:4px 14px;background:var(--gold-soft)}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:14px 0 6px}
+.sub{font-size:clamp(15px,2.6vw,19px);color:var(--ink2);max-width:680px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;line-height:1.1}
+.stat span{font-size:13px;color:var(--ink2)}
+.src{margin-top:14px;font-size:13.5px;color:var(--ink2)}
+.controls{margin:22px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.score{font-size:18px;font-weight:700}
+.score small{font-weight:400;color:var(--ink2);font-size:14px}
+.bar{height:10px;background:var(--bg2);border-radius:99px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .3s}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.act{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.act:hover{border-color:var(--gold)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px;box-shadow:var(--shadow)}
+.q-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qn{font-weight:800;font-size:15px;color:var(--gold)}
+.qtag{display:none;font-size:13px;color:var(--ink2);background:var(--bg2);border-radius:99px;padding:3px 10px}
+.q.answered .qtag{display:inline-block}
+.stem{font-size:18px;font-weight:600;margin:12px 0 14px}
+.opts{display:grid;grid-template-columns:1fr;gap:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;width:100%}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt:disabled{cursor:default}
+.ol{font-weight:800;flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:14px;background:var(--card)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.correct .ol{border-color:var(--ok);background:var(--ok);color:#fff}
+.opt.wrong-pick{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong-pick .ol{border-color:var(--bad);background:var(--bad);color:#fff}
+.exp{margin-top:14px;border-top:1.5px dashed var(--line);padding-top:12px;font-size:16px;line-height:1.7}
+.exp-t{font-weight:700;display:block;margin:0 0 4px}
+.exp-t.bad{color:var(--bad);margin-top:10px}
+.why{margin:0}
+.hl{background:var(--hl-bg);padding:0 3px;border-radius:4px}
+.wrong-list{margin:6px 0 0;padding-left:20px}
+.wrong-list li{margin:4px 0}
+.rev-sec{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.rev-sec h2{margin:0 0 4px;font-size:22px}
+.rev-sec h3{margin:18px 0 6px;color:var(--gold);font-size:16px}
+.rev{margin:0;padding-left:20px}
+.rev li{margin:5px 0}
+.note{margin-top:16px;font-size:13.5px;color:var(--ink2)}
+@media(max-width:560px){.stem{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="kicker">Clause &amp; Phrase · Self Test · Set 1</span>
+    <h1>Clause &amp; Phrase — Self Test Set 1</h1>
+    <p class="sub">৫৩টি প্রশ্ন — বইয়ের ১৬টি রুল কার্ড আর PYQ-র সব টাইপ থেকে বানানো, একটাই সেটে পুরো চ্যাপ্টার। অপশনে চাপ দিলেই সাথে সাথে উত্তর আর ব্যাখ্যা — রুল না পড়েই শুধু প্রশ্ন আর ব্যাখ্যা সলভ করলেই পুরো টপিক শেষ হবে। প্রশ্নে __...__ চিহ্ন দিয়ে underline করা অংশ বোঝানো হয়েছে।</p>
+    <div class="stats">
+      <div class="stat"><b>৫৩</b><span>প্রশ্ন</span></div>
+      <div class="stat"><b>২২</b><span>রুল কার্ড</span></div>
+      <div class="stat"><b>১৬</b><span>রুল কার্ড</span></div>
+      <div class="stat"><b>Varsity</b><span>স্ট্যান্ডার্ড</span></div>
+    </div>
+    <p class="src">সূত্র: English Bichitra (Joykoly Publications) — “Some Important Conjunctions” অধ্যায় (pp. 168–173)। প্রশ্নগুলো নতুন করে বানানো, বইয়ের রুল আর প্রশ্নের টাইপ অনুযায়ী (English Bichitra Ch 11, pp. 174–188)। প্রতিটি ব্যাখ্যায় পুরো রুলটাই লেখা আছে — আলাদা করে রুল পড়তে হবে না।</p>
+  </div>
+  <div class="controls">
+    <div class="score">স্কোর: <span id="score">0</span> / 53 <small>· উত্তর দিয়েছ: <span id="answered">0</span> / 53</small></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="btns">
+      <button type="button" class="act" id="showAll">সব উত্তর ও ব্যাখ্যা দেখো</button>
+      <button type="button" class="act" id="reset">↺ আবার শুরু</button>
+    </div>
+  </div>
+  
+<section class="q" id="q1" data-ans="1">
+  <div class="q-head"><span class="qn">Q1</span><span class="qtag">Embedded Question · Embedded Question: Wh + S + V</span></div>
+  <p class="stem">He asked me ___ I was going.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">where I am going</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">where I was going</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">where am I going</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">where was I going</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Embedded Question-এ inversion হয় না — গঠন সবসময় Wh-word + Subject + Verb</b>। &#x27;asked&#x27; (past) থাকায় পরে past tense — &#x27;where I was going&#x27;। প্রশ্নের গঠন (Where was I going?) এখানে চলে না।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) where was I going</b> — inversion হয়েছে — embedded question-এ inversion চলে না।</li><li><b>C) where am I going</b> — &#x27;asked&#x27; past, তাই am চলে না।</li><li><b>A) where I am going</b> — &#x27;asked&#x27; past, তাই am চলে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q2" data-ans="0">
+  <div class="q-head"><span class="qn">Q2</span><span class="qtag">Embedded Question · Embedded Question: সঠিক বাক্য</span></div>
+  <p class="stem">Select the correct sentence:</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Do you know what time it is?</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Do you know that what time is it?</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Do you know what time is it?</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Do you know what is the time?</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Embedded Question-এ inversion হয় না — Do you know + what time it is?</b> Wh-word-এর পরে Subject (it) তারপর Verb (is) — এটাই সঠিক গঠন। Principal clause interrogative হলে শেষে question mark।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) what time is it?</b> — inversion হয়েছে — embedded question-এ inversion চলে না।</li><li><b>D) what is the time?</b> — এটাও inversion, আর গঠনও ভুল।</li><li><b>B) that what time is it?</b> — that + inversion — দুটোই ভুল।</li></ul>
+  </div>
+</section>
+<section class="q" id="q3" data-ans="3">
+  <div class="q-head"><span class="qn">Q3</span><span class="qtag">Embedded Question · Embedded Question: Wh + S + V</span></div>
+  <p class="stem">I don&#x27;t know ___ he will come.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">when will</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">when does</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">will when</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">when</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Embedded Question — Wh-word + Subject + Verb</b>। &#x27;when he will come&#x27; — when-এর পরে subject (he) তারপর verb (will come), inversion নেই।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) when will</b> — &#x27;when will he come&#x27; — inversion, embedded question-এ চলে না।</li><li><b>C) will when</b> — গঠনই ভুল।</li><li><b>B) when does</b> — &#x27;when does he will come&#x27; — does + will একসাথে বসে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q4" data-ans="2">
+  <div class="q-head"><span class="qn">Q4</span><span class="qtag">Embedded Question · Embedded Question: Wh + S + V</span></div>
+  <p class="stem">She wondered ___ he had left the place.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">why did</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">why does</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">why</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">why had</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Embedded Question — Wh-word + Subject + Verb</b>। &#x27;why he had left&#x27; — why-এর পরে subject (he) তারপর verb (had left), inversion নেই। Wondered (past) থাকায় had left।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) why did</b> — &#x27;why did he had left&#x27; — did + had একসাথে বসে না, আর inversion-ও ভুল।</li><li><b>D) why had</b> — &#x27;why had he left&#x27; — inversion হয়েছে।</li><li><b>B) why does</b> — &#x27;why does he had left&#x27; — does + had বসে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q5" data-ans="3">
+  <div class="q-head"><span class="qn">Q5</span><span class="qtag">Embedded Question · Embedded Question: Passive</span></div>
+  <p class="stem">Do you know when ___?</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">will the result be announced</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">will be the result announced</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">the result will announced</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">the result will be announced</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Embedded Question (passive) — Wh-word + Subject + be + V₃</b>। &#x27;when the result will be announced&#x27; — inversion নেই, passive গঠন (will be + announced) ঠিক আছে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) will the result be announced</b> — inversion হয়েছে — embedded question-এ inversion চলে না।</li><li><b>C) the result will announced</b> — will-এর পরে be নেই — passive গঠন ভাঙা।</li><li><b>B) will be the result announced</b> — গঠনই ভুল।</li></ul>
+  </div>
+</section>
+<section class="q" id="q6" data-ans="0">
+  <div class="q-head"><span class="qn">Q6</span><span class="qtag">Embedded Question · Embedded Question: how much</span></div>
+  <p class="stem">I am trying to calculate ___ the trip will cost.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">how much</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">how much will</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">how much does</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">how many</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Embedded Question — how much + Subject + Verb</b>। টাকা uncountable, তাই how much। &#x27;how much the trip will cost&#x27; — inversion নেই।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) how much will</b> — &#x27;how much will the trip cost&#x27; — inversion, embedded question-এ চলে না।</li><li><b>D) how many</b> — how many countable-এর সাথে বসে, টাকার সাথে নয়।</li><li><b>C) how much does</b> — &#x27;how much does the trip will cost&#x27; — does + will একসাথে বসে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q7" data-ans="2">
+  <div class="q-head"><span class="qn">Q7</span><span class="qtag">Embedded Question · Embedded Question: if / whether</span></div>
+  <p class="stem">She asked me ___ I would stay or not.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">that</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">why</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">if</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">what</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">if / whether + Subject + Verb — &#x27;or not&#x27; থাকলে if/whether লাগে</b>। &#x27;She asked me if I would stay or not&#x27; — ask-এর পর yes/no প্রশ্নে if বসে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) that</b> — ask-এর পরে that-clause বসে না।</li><li><b>D) what</b> — &#x27;what I would stay&#x27; — অর্থ দাঁড়ায় না।</li><li><b>B) why</b> — &#x27;why I would stay or not&#x27; — or not-এর সাথে why মেলে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q8" data-ans="3">
+  <div class="q-head"><span class="qn">Q8</span><span class="qtag">Noun Clause · Noun Clause — Subject</span></div>
+  <p class="stem">__What she wants__ is a new dress. The underlined clause is a/an —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adverb clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Noun clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Verb-কে what দিয়ে প্রশ্ন করো — উত্তর clause হলে noun clause</b>। &#x27;What is a new dress?&#x27; — &#x27;What she wants&#x27; বাক্যের subject হিসেবে বসেছে, তাই noun clause।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Adjective clause</b> — adjective clause কোনো noun-কে modify করে; এখানে clause-টাই subject।</li><li><b>A) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে subject।</li><li><b>C) Principal clause</b> — principal clause স্বাধীনভাবে অর্থ দেয়; &#x27;What she wants&#x27; একা অর্থ দেয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q9" data-ans="2">
+  <div class="q-head"><span class="qn">Q9</span><span class="qtag">Noun Clause · Noun Clause — Subject (That)</span></div>
+  <p class="stem">__That the earth is round__ is a known fact. The underlined clause is a/an —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adverb clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">That + Subject + Verb — noun clause as subject</b>। &#x27;That the earth is round&#x27; বাক্যের subject হিসেবে বসেছে — subject-এর স্থলে that-clause বসলে তা noun clause।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে clause-টাই subject।</li><li><b>D) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে subject।</li><li><b>B) Principal clause</b> — &#x27;That the earth is round&#x27; একা অর্থ দেয় না, subordinate।</li></ul>
+  </div>
+</section>
+<section class="q" id="q10" data-ans="3">
+  <div class="q-head"><span class="qn">Q10</span><span class="qtag">Noun Clause · Noun Clause — Object</span></div>
+  <p class="stem">She did not tell me __where she had gone__. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Noun clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Verb-কে what দিয়ে প্রশ্ন করো — tell-কে what দিয়ে প্রশ্ন করলে উত্তর আসে &#x27;where she had gone&#x27;</b> — verb-এর object হিসেবে বসেছে, তাই noun clause।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে tell-এর object।</li><li><b>B) Adverb clause</b> — adverb clause সময়/স্থান/কারণ বোঝায়; এখানে object।</li><li><b>C) Principal clause</b> — &#x27;where she had gone&#x27; একা অর্থ দেয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q11" data-ans="2">
+  <div class="q-head"><span class="qn">Q11</span><span class="qtag">Noun Clause · Noun Clause — Object</span></div>
+  <p class="stem">I know __who he is__. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adverb clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">know-কে what দিয়ে প্রশ্ন করো — উত্তর &#x27;who he is&#x27;</b> — verb-এর object হিসেবে বসেছে, তাই noun clause। Who দিয়ে শুরু হলেও এটা adjective clause নয়, কারণ কোনো noun-কে modify করছে না।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে know-এর object।</li><li><b>D) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে object।</li><li><b>A) Principal clause</b> — &#x27;who he is&#x27; একা অর্থ দেয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q12" data-ans="1">
+  <div class="q-head"><span class="qn">Q12</span><span class="qtag">Noun Clause · Noun Clause — Complement</span></div>
+  <p class="stem">The problem is __that we have no money__. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adverb clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Subject + be verb + noun clause — subject complement</b>। &#x27;The problem is that we have no money&#x27; — be verb-এর পরে clause-টা subject-এর complement হিসেবে বসেছে, তাই noun clause।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে complement।</li><li><b>D) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে complement।</li><li><b>A) Principal clause</b> — &#x27;that we have no money&#x27; একা অর্থ দেয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q13" data-ans="3">
+  <div class="q-head"><span class="qn">Q13</span><span class="qtag">Noun Clause · Noun Clause — Appositive</span></div>
+  <p class="stem">The fact __that the earth moves round the sun__ is true. The underlined part is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Adverb clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Noun clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Fact / news / dream / report-এর পর that-clause = appositive noun clause</b>। &#x27;that the earth moves round the sun&#x27; — fact-এর বিষয়বস্তু ব্যাখ্যা করছে, কোনো noun-কে modify করছে না — তাই noun clause। এটাই পরীক্ষার ফাঁদ: that দেখে adjective clause ভাবা যাবে না।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে fact-এর বিষয়বস্তু ব্যাখ্যা হচ্ছে, modify নয়।</li><li><b>C) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে appositive।</li><li><b>A) Principal clause</b> — &#x27;that the earth moves round the sun&#x27; একা অর্থ দেয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q14" data-ans="0">
+  <div class="q-head"><span class="qn">Q14</span><span class="qtag">Noun Clause · Noun Clause — Appositive</span></div>
+  <p class="stem">The report __that the bridge has collapsed__ shocked everyone. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Adverb clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Principal clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Report / news / fact-এর পর that-clause = appositive noun clause</b>। &#x27;that the bridge has collapsed&#x27; — report-এর বিষয়বস্তু ব্যাখ্যা করছে, তাই noun clause।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে report-এর বিষয়বস্তু ব্যাখ্যা হচ্ছে।</li><li><b>C) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে appositive।</li><li><b>D) Principal clause</b> — &#x27;that the bridge has collapsed&#x27; একা অর্থ দেয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q15" data-ans="1">
+  <div class="q-head"><span class="qn">Q15</span><span class="qtag">Noun Clause · Noun Clause — Preposition-এর Object</span></div>
+  <p class="stem">He is confident of __what he can do__. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adverb clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adjective clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Preposition + noun clause — preposition-এর object</b>। &#x27;of what he can do&#x27; — of preposition-এর object হিসেবে clause বসেছে, তাই noun clause।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে preposition-এর object।</li><li><b>A) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে object।</li><li><b>C) Principal clause</b> — &#x27;what he can do&#x27; একা অর্থ দেয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q16" data-ans="2">
+  <div class="q-head"><span class="qn">Q16</span><span class="qtag">Noun Clause · Nominal That-Clause</span></div>
+  <p class="stem">It is believed __that he is innocent__. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adverb clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">It is believed that + clause — nominal that-clause</b>। &#x27;It&#x27; এখানে dummy subject; আসল subject &#x27;that he is innocent&#x27; — that-clause subject/object হলে nominal, তাই noun clause।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে that-clause-টাই আসল subject।</li><li><b>D) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে nominal।</li><li><b>A) Principal clause</b> — &#x27;that he is innocent&#x27; একা অর্থ দেয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q17" data-ans="1">
+  <div class="q-head"><span class="qn">Q17</span><span class="qtag">Noun Clause · Noun Clause as Subject — That</span></div>
+  <p class="stem">___ he is a good man is known to all. Which word correctly begins the sentence?</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Which</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">That</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Who</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">What</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Noun clause as subject-এর শুরুতে &#x27;That&#x27; লাগে</b>। &#x27;That he is a good man is known to all&#x27; — that-clause subject। That ছাড়া বাক্যটা শুরুই হয় না।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) What</b> — &#x27;What he is a good man&#x27; — অর্থ দাঁড়ায় না।</li><li><b>A) Which</b> — &#x27;Which he is a good man&#x27; — গঠন ভুল।</li><li><b>C) Who</b> — &#x27;Who he is a good man&#x27; — গঠন ভুল।</li></ul>
+  </div>
+</section>
+<section class="q" id="q18" data-ans="3">
+  <div class="q-head"><span class="qn">Q18</span><span class="qtag">Adjective Clause · Adjective Clause — who</span></div>
+  <p class="stem">The boy __who broke the window__ was punished. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Adverb clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adjective clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Noun-এর পরে who + Verb — adjective clause</b>। &#x27;who broke the window&#x27; — boy-কে modify করছে (কোন ছেলে? যে জানালা ভেঙেছে) — তাই adjective clause।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Noun clause</b> — noun clause noun-এর মতো কাজ করে (subject/object); এখানে boy-কে modify করছে।</li><li><b>C) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে noun-কে modify করছে।</li><li><b>A) Principal clause</b> — &#x27;who broke the window&#x27; একা অর্থ দেয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q19" data-ans="0">
+  <div class="q-head"><span class="qn">Q19</span><span class="qtag">Adjective Clause · Adjective Clause — whom</span></div>
+  <p class="stem">The man __whom you met yesterday__ is my uncle. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Principal clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Noun-এর পরে whom + Verb — adjective clause</b>। &#x27;whom you met yesterday&#x27; — man-কে modify করছে (কোন মানুষ? যাকে তুমি দেখেছিলে) — তাই adjective clause। Whom object হিসেবে বসেছে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Noun clause</b> — noun clause subject/object হিসেবে বসে; এখানে man-কে modify করছে।</li><li><b>B) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে noun-কে modify করছে।</li><li><b>D) Principal clause</b> — &#x27;whom you met yesterday&#x27; একা অর্থ দেয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q20" data-ans="0">
+  <div class="q-head"><span class="qn">Q20</span><span class="qtag">Adjective Clause · Adjective Clause — which</span></div>
+  <p class="stem">This is the book __which I bought yesterday__. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Adverb clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Noun clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Noun-এর পরে which + Verb — adjective clause</b>। &#x27;which I bought yesterday&#x27; — book-কে modify করছে (কোন বই? যেটা কাল কিনেছি) — তাই adjective clause।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) Noun clause</b> — noun clause subject/object হিসেবে বসে; এখানে book-কে modify করছে।</li><li><b>C) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে noun-কে modify করছে।</li><li><b>B) Principal clause</b> — &#x27;which I bought yesterday&#x27; একা অর্থ দেয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q21" data-ans="1">
+  <div class="q-head"><span class="qn">Q21</span><span class="qtag">Adjective Clause · Adjective Clause — that (thing)</span></div>
+  <p class="stem">I have read the book ___ you lent me.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">who</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">that</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">what</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">where</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Antecedent (thing) + that + Verb — adjective clause</b>। Book জিনিস, তাই that। &#x27;I have read the book that you lent me&#x27; — that-clause book-কে modify করছে।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) what</b> — what-এর পরে clause বসে না; what নিজেই noun-এর কাজ করে।</li><li><b>A) who</b> — who ব্যক্তির জন্য, book জিনিস।</li><li><b>D) where</b> — where স্থানের জন্য, book জিনিস নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q22" data-ans="1">
+  <div class="q-head"><span class="qn">Q22</span><span class="qtag">Adjective Clause · Adjective Clause — when</span></div>
+  <p class="stem">This is the time __when he comes home__. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adverb clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Noun (time) + when + clause — adjective clause</b>। &#x27;when he comes home&#x27; — time-কে modify করছে (কোন সময়? যখন সে বাড়ি আসে) — তাই adjective clause। ফাঁদ: when দেখে adverb clause ভাবা যাবে না — এখানে when-clause noun-কে modify করছে, verb-কে নয়।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Noun clause</b> — noun clause subject/object হিসেবে বসে; এখানে time-কে modify করছে।</li><li><b>D) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে time noun-কে modify করছে।</li><li><b>A) Principal clause</b> — &#x27;when he comes home&#x27; একা অর্থ দেয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q23" data-ans="0">
+  <div class="q-head"><span class="qn">Q23</span><span class="qtag">Adjective Clause · Adjective Clause — why</span></div>
+  <p class="stem">Do you know the reason __why he left__? The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adverb clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Noun (reason) + why + clause — adjective clause</b>। &#x27;why he left&#x27; — reason-কে modify করছে (কোন কারণ? কেন সে চলে গেল) — তাই adjective clause।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Noun clause</b> — noun clause subject/object হিসেবে বসে; এখানে reason-কে modify করছে।</li><li><b>D) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে reason noun-কে modify করছে।</li><li><b>C) Principal clause</b> — &#x27;why he left&#x27; একা অর্থ দেয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q24" data-ans="3">
+  <div class="q-head"><span class="qn">Q24</span><span class="qtag">Adjective Clause · Restrictive Adjective Clause</span></div>
+  <p class="stem">The book __that is on the table__ is mine. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adverb clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Non-restrictive adjective clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Restrictive adjective clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Restrictive adjective clause — কমা নেই, that দিয়ে শুরু, noun-কে চেনাতে অপরিহার্য</b>। &#x27;that is on the table&#x27; না থাকলে কোন বই বোঝা যেত না — তাই restrictive।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Non-restrictive</b> — non-restrictive-তে কমা থাকে (which দিয়ে, অতিরিক্ত তথ্য) — এখানে কমা নেই।</li><li><b>C) Noun clause</b> — noun clause subject/object হিসেবে বসে; এখানে book-কে modify করছে।</li><li><b>A) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে noun-কে modify করছে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q25" data-ans="3">
+  <div class="q-head"><span class="qn">Q25</span><span class="qtag">Adjective Clause · Adjective Clause — that</span></div>
+  <p class="stem">The house __that we built last year__ is very big. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adjective clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Noun-এর পরে that + Verb — adjective clause</b>। &#x27;that we built last year&#x27; — house-কে modify করছে (কোন বাড়ি? যেটা গত বছর বানিয়েছি) — তাই adjective clause।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Noun clause</b> — noun clause subject/object হিসেবে বসে; এখানে house-কে modify করছে।</li><li><b>B) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে noun-কে modify করছে।</li><li><b>A) Principal clause</b> — &#x27;that we built last year&#x27; একা অর্থ দেয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q26" data-ans="0">
+  <div class="q-head"><span class="qn">Q26</span><span class="qtag">Adverb Clause · Adverb Clause of Time — when</span></div>
+  <p class="stem">I will call you __when I reach home__. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adverb clause of time</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb clause of place</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adjective clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">When + clause — সময় বোঝালে adverb clause of time</b>। &#x27;when I reach home&#x27; — call-কে modify করছে (কখন ফোন করব? বাড়ি পৌঁছে) — তাই adverb clause of time।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Noun clause</b> — noun clause subject/object হিসেবে বসে; এখানে সময় বোঝাচ্ছে।</li><li><b>D) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে verb-কে modify করছে।</li><li><b>B) Adverb clause of place</b> — place মানে স্থান; এখানে সময় বোঝাচ্ছে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q27" data-ans="1">
+  <div class="q-head"><span class="qn">Q27</span><span class="qtag">Adverb Clause · Adverb Clause of Time — while</span></div>
+  <p class="stem">__While I was walking__, I saw a snake. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb clause of time</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adverb clause of place</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">While + clause — চলমান সময় বোঝালে adverb clause of time</b>। &#x27;While I was walking&#x27; — saw-কে modify করছে (কখন দেখলাম? হাঁটার সময়) — তাই adverb clause of time।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) Adverb clause of place</b> — place মানে স্থান; এখানে সময় বোঝাচ্ছে।</li><li><b>A) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে verb-কে modify করছে।</li><li><b>C) Noun clause</b> — noun clause subject/object হিসেবে বসে; এখানে সময় বোঝাচ্ছে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q28" data-ans="1">
+  <div class="q-head"><span class="qn">Q28</span><span class="qtag">Adverb Clause · Adverb Clause of Place — where</span></div>
+  <p class="stem">Stay __where you are__. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb clause of place</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Adverb clause of time</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Noun clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Where + clause — স্থান বোঝালে adverb clause of place</b>। &#x27;where you are&#x27; — stay-কে modify করছে (কোথায় থাকব? যেখানে আছো) — তাই adverb clause of place।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Adverb clause of time</b> — time মানে সময়; এখানে স্থান বোঝাচ্ছে।</li><li><b>A) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে verb-কে modify করছে।</li><li><b>D) Noun clause</b> — noun clause subject/object হিসেবে বসে; এখানে স্থান বোঝাচ্ছে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q29" data-ans="2">
+  <div class="q-head"><span class="qn">Q29</span><span class="qtag">Adverb Clause · Adverb Clause of Condition — unless</span></div>
+  <p class="stem">__Unless you work hard__, you will fail. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb clause of time</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Adverb clause of condition</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adjective clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Unless / If + clause — শর্ত বোঝালে adverb clause of condition</b>। &#x27;Unless you work hard&#x27; — শর্ত (যদি পরিশ্রম না করো) — তাই adverb clause of condition।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Adverb clause of time</b> — time মানে সময়; এখানে শর্ত বোঝাচ্ছে।</li><li><b>D) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে শর্ত বোঝাচ্ছে।</li><li><b>A) Noun clause</b> — noun clause subject/object হিসেবে বসে; এখানে শর্ত বোঝাচ্ছে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q30" data-ans="0">
+  <div class="q-head"><span class="qn">Q30</span><span class="qtag">Adverb Clause · Adverb Clause of Cause — because</span></div>
+  <p class="stem">__Because it was raining__, we stayed home. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adverb clause of cause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb clause of time</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Noun clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Because + clause — কারণ বোঝালে adverb clause of cause</b>। &#x27;Because it was raining&#x27; — stayed home-এর কারণ — তাই adverb clause of cause।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Adverb clause of time</b> — time মানে সময়; এখানে কারণ বোঝাচ্ছে।</li><li><b>C) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে কারণ বোঝাচ্ছে।</li><li><b>D) Noun clause</b> — noun clause subject/object হিসেবে বসে; এখানে কারণ বোঝাচ্ছে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q31" data-ans="0">
+  <div class="q-head"><span class="qn">Q31</span><span class="qtag">Adverb Clause · Adverb Clause of Purpose — so that</span></div>
+  <p class="stem">He works hard __so that he can succeed__. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adverb clause of purpose</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb clause of cause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Noun clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">So that + clause — উদ্দেশ্য বোঝালে adverb clause of purpose</b>। &#x27;so that he can succeed&#x27; — works hard-এর উদ্দেশ্য (যাতে সফল হতে পারে) — তাই adverb clause of purpose।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Adverb clause of cause</b> — cause মানে কারণ; এখানে উদ্দেশ্য বোঝাচ্ছে, কারণ নয়।</li><li><b>C) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে উদ্দেশ্য বোঝাচ্ছে।</li><li><b>D) Noun clause</b> — noun clause subject/object হিসেবে বসে; এখানে উদ্দেশ্য বোঝাচ্ছে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q32" data-ans="0">
+  <div class="q-head"><span class="qn">Q32</span><span class="qtag">Adverb Clause · Adverb Clause of Contrast — though</span></div>
+  <p class="stem">__Though he is poor__, he is honest. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adverb clause of contrast</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb clause of cause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Noun clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Though / Although + clause — বিপরীত ভাব বোঝালে adverb clause of contrast</b>। &#x27;Though he is poor&#x27; — গরিব হয়েও সৎ — বিপরীত ভাব — তাই adverb clause of contrast।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Adverb clause of cause</b> — cause মানে কারণ; এখানে বিপরীত ভাব বোঝাচ্ছে।</li><li><b>C) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে বিপরীত ভাব বোঝাচ্ছে।</li><li><b>D) Noun clause</b> — noun clause subject/object হিসেবে বসে; এখানে বিপরীত ভাব বোঝাচ্ছে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q33" data-ans="1">
+  <div class="q-head"><span class="qn">Q33</span><span class="qtag">Clause-এর প্রকার · Principal Clause</span></div>
+  <p class="stem">I know __that he will come__. The principal clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">he will come</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">I know</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">that he will come</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">I know that</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Principal clause — স্বাধীনভাবে অর্থ প্রকাশ করতে পারে</b>। &#x27;I know&#x27; একা অর্থ দেয় (আমি জানি) — এটাই principal clause। &#x27;that he will come&#x27; subordinate — একা অর্থ দেয় না।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) that he will come</b> — এটা subordinate clause — একা অর্থ দেয় না।</li><li><b>A) he will come</b> — এটা subordinate-এর অংশ মাত্র।</li><li><b>D) I know that</b> — that-সহ principal নয়; that subordinate-এর marker।</li></ul>
+  </div>
+</section>
+<section class="q" id="q34" data-ans="1">
+  <div class="q-head"><span class="qn">Q34</span><span class="qtag">Clause-এর প্রকার · Subordinate Clause</span></div>
+  <p class="stem">Which part of the sentence &#x27;She said that she was ill&#x27; is a subordinate clause?</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">She said</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">that she was ill</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">she was</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">She said that</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Subordinate clause — principal clause ছাড়া সম্পূর্ণ অর্থ দেয় না</b>। &#x27;that she was ill&#x27; — that দিয়ে শুরু, একা অর্থ দেয় না — এটাই subordinate clause।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) She said</b> — এটা principal clause — একা অর্থ দেয়।</li><li><b>C) she was</b> — এটা subordinate-এর অংশ মাত্র।</li><li><b>D) She said that</b> — that-সহ principal নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q35" data-ans="3">
+  <div class="q-head"><span class="qn">Q35</span><span class="qtag">Clause-এর প্রকার · Co-ordinate Clause</span></div>
+  <p class="stem">He came home, __and I left__. The underlined clause is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Subordinate clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Co-ordinate clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Co-ordinate clause — and/but/or দিয়ে যুক্ত স্বাধীন clause</b>। &#x27;and I left&#x27; — and দিয়ে যুক্ত, নিজে স্বাধীনভাবে অর্থ দেয় (আমি চলে গেলাম) — তাই co-ordinate clause।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) Noun clause</b> — noun clause subject/object হিসেবে বসে; এখানে স্বাধীন clause।</li><li><b>B) Subordinate clause</b> — subordinate একা অর্থ দেয় না; &#x27;I left&#x27; একা অর্থ দেয়।</li><li><b>C) Principal clause</b> — principal একা থাকে; and দিয়ে যুক্ত হলে co-ordinate হয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q36" data-ans="0">
+  <div class="q-head"><span class="qn">Q36</span><span class="qtag">Reduced Clause · Reduced Adjective Clause — Active (V-ing)</span></div>
+  <p class="stem">The man ___ in the corner is my teacher.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">standing</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">stands</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">is standing</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">who standing</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Reduced adjective clause (active) — Relative Pronoun + be উঠে গিয়ে V-ing</b>। &#x27;The man who is standing in the corner&#x27; → &#x27;The man standing in the corner&#x27; — active হলে V-ing।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) is standing</b> — reduced হলে be (is) উঠে যায় — &#x27;is standing&#x27; বসে না।</li><li><b>B) stands</b> — V₁ বসে না, V-ing লাগে।</li><li><b>D) who standing</b> — who থাকলে be লাগে (&#x27;who is standing&#x27; হতো) — who + V-ing হয় না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q37" data-ans="3">
+  <div class="q-head"><span class="qn">Q37</span><span class="qtag">Reduced Clause · Reduced Adjective Clause — Passive (V3)</span></div>
+  <p class="stem">The letter ___ yesterday was very important.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">write</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">was written</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">writing</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">written</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Reduced adjective clause (passive) — Relative Pronoun + be উঠে গিয়ে V₃</b>। &#x27;The letter which was written yesterday&#x27; → &#x27;The letter written yesterday&#x27; — passive হলে V₃।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) writing</b> — writing active (V-ing) — চিঠি নিজে লেখে না, লেখা হয় — passive লাগবে।</li><li><b>B) was written</b> — reduced হলে be (was) উঠে যায়।</li><li><b>A) write</b> — V₁ বসে না, V₃ লাগে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q38" data-ans="0">
+  <div class="q-head"><span class="qn">Q38</span><span class="qtag">Reduced Clause · After + having been + V3 (Passive)</span></div>
+  <p class="stem">After ___ punished by the teacher, the boy cried.</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">having been</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">has been</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">was</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">is</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">After + having been + V₃ (passive)</b> — শাস্তি পাওয়ার কাজটা আগে শেষ, তারপর কান্না — passive reduced গঠন: having been + V₃।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) was</b> — &#x27;After was punished&#x27; — গঠন ভুল; after-এর পরে V-ing বা having been লাগে।</li><li><b>D) is</b> — &#x27;After is punished&#x27; — গঠন ভুল।</li><li><b>B) has been</b> — &#x27;After has been punished&#x27; — গঠন ভুল।</li></ul>
+  </div>
+</section>
+<section class="q" id="q39" data-ans="3">
+  <div class="q-head"><span class="qn">Q39</span><span class="qtag">Phrase · Noun Phrase — Subject</span></div>
+  <p class="stem">__Reading books__ is my hobby. The underlined phrase is a/an —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Prepositional phrase</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb phrase</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Adjective phrase</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Noun phrase</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Phrase as subject = noun phrase</b>। &#x27;Reading books&#x27; বাক্যের subject হিসেবে বসেছে (gerund phrase) — subject-এর স্থলে phrase বসলে তা noun phrase।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Adjective phrase</b> — adjective phrase noun-কে modify করে; এখানে subject।</li><li><b>B) Adverb phrase</b> — adverb phrase verb-কে modify করে; এখানে subject।</li><li><b>A) Prepositional phrase</b> — prepositional phrase preposition দিয়ে শুরু হয়; এখানে gerund।</li></ul>
+  </div>
+</section>
+<section class="q" id="q40" data-ans="1">
+  <div class="q-head"><span class="qn">Q40</span><span class="qtag">Phrase · Noun Phrase — Object</span></div>
+  <p class="stem">I like __reading novels__. The underlined phrase is a/an —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adverb phrase</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Noun phrase</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Prepositional phrase</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adjective phrase</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Verb-এর object হিসেবে বসা phrase = noun phrase</b>। &#x27;reading novels&#x27; — like-এর object — তাই noun phrase।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>D) Adjective phrase</b> — adjective phrase noun-কে modify করে; এখানে object।</li><li><b>A) Adverb phrase</b> — adverb phrase verb-কে modify করে; এখানে object।</li><li><b>C) Prepositional phrase</b> — prepositional phrase preposition দিয়ে শুরু হয়; এখানে gerund।</li></ul>
+  </div>
+</section>
+<section class="q" id="q41" data-ans="1">
+  <div class="q-head"><span class="qn">Q41</span><span class="qtag">Phrase · Adjective Phrase — modifies noun</span></div>
+  <p class="stem">A man __with a long beard__ came here. The underlined phrase is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Noun phrase</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adjective phrase</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Adverb phrase</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Principal clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Noun-কে modify করা phrase = adjective phrase</b>। &#x27;with a long beard&#x27; — man-কে modify করছে (কোন মানুষ? লম্বা দাড়িওয়ালা) — তাই adjective phrase।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) Noun phrase</b> — noun phrase subject/object হিসেবে বসে; এখানে man-কে modify করছে।</li><li><b>C) Adverb phrase</b> — adverb phrase verb-কে modify করে; এখানে noun-কে modify করছে।</li><li><b>D) Principal clause</b> — এটা phrase, clause নয় — subject + finite verb নেই।</li></ul>
+  </div>
+</section>
+<section class="q" id="q42" data-ans="3">
+  <div class="q-head"><span class="qn">Q42</span><span class="qtag">Phrase · Adjective Phrase — modifies noun</span></div>
+  <p class="stem">The book __on the table__ is mine. The underlined phrase is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adverb phrase</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Principal clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun phrase</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adjective phrase</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Noun-কে modify করা phrase = adjective phrase</b>। &#x27;on the table&#x27; — book-কে modify করছে (কোন বই? টেবিলের ওপরেরটা) — তাই adjective phrase। গঠনে prepositional হলেও কাজে adjective — functionally দেখো।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Noun phrase</b> — noun phrase subject/object হিসেবে বসে; এখানে book-কে modify করছে।</li><li><b>A) Adverb phrase</b> — adverb phrase verb-কে modify করে; এখানে noun-কে modify করছে।</li><li><b>B) Principal clause</b> — এটা phrase, clause নয়।</li></ul>
+  </div>
+</section>
+<section class="q" id="q43" data-ans="3">
+  <div class="q-head"><span class="qn">Q43</span><span class="qtag">Phrase · Adverb Phrase — Time</span></div>
+  <p class="stem">He will come __tomorrow morning__. The underlined phrase is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Noun phrase</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adjective phrase</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Prepositional phrase</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adverb phrase</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Verb-কে modify করা phrase = adverb phrase</b>। &#x27;tomorrow morning&#x27; — come-কে modify করছে (কখন আসবে?) — সময় বোঝায়, তাই adverb phrase।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) Noun phrase</b> — noun phrase subject/object হিসেবে বসে; এখানে সময় বোঝাচ্ছে।</li><li><b>B) Adjective phrase</b> — adjective phrase noun-কে modify করে; এখানে verb-কে modify করছে।</li><li><b>C) Prepositional phrase</b> — prepositional phrase preposition দিয়ে শুরু হয়; এখানে preposition নেই।</li></ul>
+  </div>
+</section>
+<section class="q" id="q44" data-ans="0">
+  <div class="q-head"><span class="qn">Q44</span><span class="qtag">Phrase · Adverb Phrase — Manner</span></div>
+  <p class="stem">She sings __very sweetly__. The underlined phrase is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adverb phrase</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Noun phrase</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Prepositional phrase</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adjective phrase</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Verb-কে modify করা phrase = adverb phrase</b>। &#x27;very sweetly&#x27; — sings-কে modify করছে (কেমন গায়? খুব মিষ্টি করে) — ধরন বোঝায়, তাই adverb phrase।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Noun phrase</b> — noun phrase subject/object হিসেবে বসে; এখানে ধরন বোঝাচ্ছে।</li><li><b>D) Adjective phrase</b> — adjective phrase noun-কে modify করে; এখানে verb-কে modify করছে।</li><li><b>C) Prepositional phrase</b> — prepositional phrase preposition দিয়ে শুরু হয়; এখানে preposition নেই।</li></ul>
+  </div>
+</section>
+<section class="q" id="q45" data-ans="0">
+  <div class="q-head"><span class="qn">Q45</span><span class="qtag">Phrase · Prepositional Phrase</span></div>
+  <p class="stem">The book is __on the table__. The underlined phrase is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Prepositional phrase</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb phrase</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun phrase</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adjective phrase</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Preposition + Noun = Prepositional Phrase</b>। &#x27;on the table&#x27; — on (preposition) + the table (noun) — তাই prepositional phrase।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Noun phrase</b> — noun phrase-এ preposition থাকে না।</li><li><b>D) Adjective phrase</b> — adjective phrase-এর কাজ noun-কে modify করা; এখানে গঠন prepositional।</li><li><b>B) Adverb phrase</b> — adverb phrase-এ preposition থাকে না।</li></ul>
+  </div>
+</section>
+<section class="q" id="q46" data-ans="0">
+  <div class="q-head"><span class="qn">Q46</span><span class="qtag">Phrase · Prepositional Phrase — Function: Adjective</span></div>
+  <p class="stem">The beggar __in front of the gate__ is blind. The underlined phrase is functionally a/an —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adjective phrase</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb phrase</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun phrase</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Prepositional phrase</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Functionally দেখো, form-এ নয়</b>। &#x27;in front of the gate&#x27; গঠনে prepositional, কিন্তু কাজে beggar-কে modify করছে (কোন ভিক্ষুক? গেটের সামনেরটা) — তাই functionally adjective phrase। এটাই পরীক্ষার ফাঁদ।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Noun phrase</b> — noun phrase subject/object হিসেবে বসে; এখানে beggar-কে modify করছে।</li><li><b>B) Adverb phrase</b> — adverb phrase verb-কে modify করে; এখানে noun-কে modify করছে।</li><li><b>D) Prepositional phrase</b> — গঠনে prepositional হলেও প্রশ্নে functionally চাওয়া হয়েছে — কাজের নামই উত্তর।</li></ul>
+  </div>
+</section>
+<section class="q" id="q47" data-ans="0">
+  <div class="q-head"><span class="qn">Q47</span><span class="qtag">Phrase · Infinitive Phrase</span></div>
+  <p class="stem">He wants __to be a doctor__. The underlined phrase is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Infinitive phrase</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adjective phrase</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun phrase</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adverb phrase</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">To + Verb = Infinitive Phrase</b>। &#x27;to be a doctor&#x27; — to + be — wants-এর object হিসেবে বসেছে, তাই infinitive phrase।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Noun phrase</b> — noun phrase-এ to + verb থাকে না; এটা infinitive phrase।</li><li><b>B) Adjective phrase</b> — adjective phrase noun-কে modify করে; এখানে to + verb।</li><li><b>D) Adverb phrase</b> — adverb phrase verb-কে modify করে; এখানে to + verb।</li></ul>
+  </div>
+</section>
+<section class="q" id="q48" data-ans="0">
+  <div class="q-head"><span class="qn">Q48</span><span class="qtag">Phrase · Infinitive Phrase — Post-modifier</span></div>
+  <p class="stem">She is ready __to go now__. The underlined phrase is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Infinitive phrase</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb phrase</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun phrase</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adjective phrase</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Adjective + to + Verb = Infinitive Phrase (post-modifier)</b>। &#x27;to go now&#x27; — ready (adjective)-এর পরে বসে তাকে সম্পূর্ণ করছে — তাই infinitive phrase।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Noun phrase</b> — noun phrase-এ to + verb থাকে না; এটা infinitive phrase।</li><li><b>D) Adjective phrase</b> — adjective phrase noun-কে modify করে; এখানে to + verb।</li><li><b>B) Adverb phrase</b> — adverb phrase verb-কে modify করে; এখানে to + verb।</li></ul>
+  </div>
+</section>
+<section class="q" id="q49" data-ans="0">
+  <div class="q-head"><span class="qn">Q49</span><span class="qtag">Phrase · Interjectional Phrase</span></div>
+  <p class="stem">__What a surprise__! You are here. The underlined part is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Interjectional phrase</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Adverb phrase</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun phrase</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adjective phrase</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Interjectional Phrase — বাক্য থেকে আলাদা, আবেগ প্রকাশ করে, শেষে (!) চিহ্ন</b>। &#x27;What a surprise!&#x27; — বিস্ময় প্রকাশ করছে, বাক্যের অন্য অংশের সাথে grammatical সম্পর্ক নেই — তাই interjectional phrase।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Noun phrase</b> — noun phrase subject/object হিসেবে বসে; এখানে আবেগ প্রকাশ করছে।</li><li><b>D) Adjective phrase</b> — adjective phrase noun-কে modify করে; এখানে আবেগ প্রকাশ করছে।</li><li><b>B) Adverb phrase</b> — adverb phrase verb-কে modify করে; এখানে আবেগ প্রকাশ করছে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q50" data-ans="3">
+  <div class="q-head"><span class="qn">Q50</span><span class="qtag">অন্যান্য · Phrase vs Clause</span></div>
+  <p class="stem">Which of the following is a clause?</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">in the morning</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">to go home</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">very quickly</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">when he comes</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Clause = Subject + Finite Verb</b>। &#x27;when he comes&#x27; — subject (he) + finite verb (comes) আছে — তাই clause। বাকিগুলোতে subject + finite verb নেই, তাই phrase।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) in the morning</b> — এতে subject + verb নেই — phrase।</li><li><b>B) to go home</b> — infinitive phrase — subject + finite verb নেই।</li><li><b>C) very quickly</b> — adverb phrase — subject + verb নেই।</li></ul>
+  </div>
+</section>
+<section class="q" id="q51" data-ans="0">
+  <div class="q-head"><span class="qn">Q51</span><span class="qtag">অন্যান্য · Parallel Structure</span></div>
+  <p class="stem">I like reading books __and writing poems__. The underlined part shows —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Parallel structure</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Noun clause</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Adjective clause</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adverb clause</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Parallel structure — and-এর দুই পাশে একই form</b>। &#x27;reading books and writing poems&#x27; — দুই পাশেই V-ing — সমান্তরাল গঠন, তাই parallel structure।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>B) Noun clause</b> — noun clause-এ subject + finite verb থাকে; এখানে V-ing phrase।</li><li><b>C) Adjective clause</b> — adjective clause noun-কে modify করে; এখানে parallel form।</li><li><b>D) Adverb clause</b> — adverb clause verb-কে modify করে; এখানে parallel form।</li></ul>
+  </div>
+</section>
+<section class="q" id="q52" data-ans="1">
+  <div class="q-head"><span class="qn">Q52</span><span class="qtag">অন্যান্য · As much as — Conjunctional Phrase</span></div>
+  <p class="stem">He eats __as much as__ he can. The underlined phrase is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Adjective phrase</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Conjunctional phrase</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Noun phrase</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adverb phrase</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">As much as = conjunctional phrase — দুটি clause যুক্ত করে</b>। &#x27;He eats as much as he can&#x27; — as much as দুটি clause-কে জোড়া লাগায় — তাই conjunctional phrase।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>C) Noun phrase</b> — noun phrase subject/object হিসেবে বসে; এখানে clause যুক্ত করছে।</li><li><b>A) Adjective phrase</b> — adjective phrase noun-কে modify করে; এখানে clause যুক্ত করছে।</li><li><b>D) Adverb phrase</b> — adverb phrase verb-কে modify করে; এখানে clause যুক্ত করছে।</li></ul>
+  </div>
+</section>
+<section class="q" id="q53" data-ans="1">
+  <div class="q-head"><span class="qn">Q53</span><span class="qtag">অন্যান্য · Because of + Noun Phrase</span></div>
+  <p class="stem">He failed __because of his carelessness__. The underlined phrase is —</p>
+  <div class="opts"><button type="button" class="opt" data-i="0"><span class="ol">A</span><span class="ot">Noun phrase</span></button><button type="button" class="opt" data-i="1"><span class="ol">B</span><span class="ot">Prepositional phrase</span></button><button type="button" class="opt" data-i="2"><span class="ol">C</span><span class="ot">Adjective phrase</span></button><button type="button" class="opt" data-i="3"><span class="ol">D</span><span class="ot">Adverb phrase</span></button></div>
+  <div class="exp" hidden>
+    <p class="why"><span class="exp-t">✓ কেন সঠিক</span><b class="hl">Because of + Noun Phrase — because of একটি preposition-এর মতো কাজ করে</b>। &#x27;because of his carelessness&#x27; — because of + noun phrase — গঠনে prepositional phrase, অর্থে কারণ।</p>
+    <p class="exp-t bad">✗ কেন ভুল</p>
+    <ul class="wrong-list"><li><b>A) Noun phrase</b> — &#x27;because of&#x27; ছাড়া শুধু noun phrase হতো; because of-সহ prepositional phrase।</li><li><b>C) Adjective phrase</b> — adjective phrase noun-কে modify করে; এখানে কারণ বোঝাচ্ছে।</li><li><b>D) Adverb phrase</b> — adverb phrase-এ because of থাকে না।</li></ul>
+  </div>
+</section>
+  <section class="rev-sec">
+    <h2>📖 Quick Revision — সব রুল এক নজরে</h2>
+    <p class="sub">পরীক্ষা শেষে পড়ার জন্য — সব রুল সংক্ষেপে।</p>
+    <h3>Clause-এর প্রকার</h3><ul class="rev"><li><b>Principal Clause</b> — একা অর্থ দেয় — স্বাধীন</li><li><b>Subordinate Clause</b> — একা অর্থ দেয় না — that/after/because দিয়ে শুরু</li><li><b>Co-ordinate Clause</b> — and/but/or দিয়ে যুক্ত স্বাধীন clause</li></ul><h3>Noun Clause</h3><ul class="rev"><li><b>চেনার উপায়</b> — verb-কে what দিয়ে প্রশ্ন করো — উত্তর clause হলে noun clause</li><li><b>Subject</b> — That/Wh + S + V — বাক্যের subject</li><li><b>Object</b> — verb-এর object — know/tell/ask-এর পরে</li><li><b>Complement</b> — be verb-এর পরে — subject complement</li><li><b>Appositive</b> — fact/news/dream/report + that — বিষয়বস্তু ব্যাখ্যা করে</li><li><b>Preposition-এর Object</b> — preposition + noun clause</li><li><b>Nominal That-Clause</b> — It is believed that + clause — it dummy subject</li></ul><h3>Adjective Clause</h3><ul class="rev"><li><b>who / whom</b> — ব্যক্তি — who subject, whom object</li><li><b>which / that</b> — জিনিস — which/that + Verb</li><li><b>where / when / why</b> — স্থান/সময়/কারণ — noun-কে modify করে</li><li><b>Restrictive</b> — কমা নেই, that দিয়ে শুরু — noun চেনাতে অপরিহার্য</li></ul><h3>Adverb Clause</h3><ul class="rev"><li><b>Time</b> — when/while/after — কখন?</li><li><b>Place</b> — where/wherever — কোথায়?</li><li><b>Condition</b> — if/unless — শর্ত</li><li><b>Cause</b> — because/as — কারণ</li><li><b>Purpose</b> — so that — উদ্দেশ্য</li><li><b>Contrast</b> — though/although — বিপরীত</li></ul><h3>Embedded Question</h3><ul class="rev"><li><b>গঠন</b> — Wh-word + Subject + Verb — inversion নয়</li><li><b>Passive</b> — Wh + S + be + V₃</li><li><b>how much</b> — uncountable — how much</li><li><b>if / whether</b> — or not থাকলে if/whether</li></ul><h3>Reduced Clause</h3><ul class="rev"><li><b>Active</b> — Relative Pronoun + be উঠে গিয়ে V-ing</li><li><b>Passive</b> — Relative Pronoun + be উঠে গিয়ে V₃</li><li><b>After</b> — After + having been + V₃ (passive)</li></ul><h3>Phrase</h3><ul class="rev"><li><b>Noun Phrase</b> — subject/object/complement হিসেবে বসে</li><li><b>Adjective Phrase</b> — noun-কে modify করে — functionally দেখো</li><li><b>Adverb Phrase</b> — verb-কে modify করে — সময়/স্থান/ধরন</li><li><b>Prepositional Phrase</b> — Preposition + Noun — কাজে adjective/adverb হতে পারে</li><li><b>Infinitive Phrase</b> — To + Verb — post-modifier / object</li><li><b>Interjectional Phrase</b> — বাক্য থেকে আলাদা + (!) — আবেগ</li></ul><h3>অন্যান্য</h3><ul class="rev"><li><b>Clause vs Phrase</b> — Clause = Subject + Finite Verb</li><li><b>Parallel Structure</b> — and-এর দুই পাশে একই form</li><li><b>As much as</b> — দুটি clause যুক্ত করে — conjunctional phrase</li><li><b>Because of</b> — because of + noun phrase — কারণ</li></ul>
+  </section>
+  <p class="note">একটাই সেট — ৫৩টি প্রশ্ন। বইয়ের ১৬টি রুল কার্ড আর PYQ-র সব টাইপ এতেই আছে — এই সেটেই চ্যাপ্টার শেষ।</p>
+</div>
+<script>
+(function(){
+var total = document.querySelectorAll('.q').length;
+var correct = 0, answered = 0;
+function update(){
+  document.getElementById('score').textContent = correct;
+  document.getElementById('answered').textContent = answered;
+  document.getElementById('bar').style.width = (answered/total*100) + '%';
+}
+document.querySelectorAll('.q').forEach(function(sec){
+  var ans = parseInt(sec.getAttribute('data-ans'), 10);
+  sec.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (sec.classList.contains('answered')) return;
+      sec.classList.add('answered');
+      answered++;
+      var pick = parseInt(btn.getAttribute('data-i'), 10);
+      sec.querySelectorAll('.opt').forEach(function(b){
+        b.disabled = true;
+        if (parseInt(b.getAttribute('data-i'), 10) === ans) b.classList.add('correct');
+      });
+      if (pick === ans) { correct++; }
+      else { btn.classList.add('wrong-pick'); }
+      sec.querySelector('.exp').hidden = false;
+      update();
+    });
+  });
+});
+document.getElementById('showAll').addEventListener('click', function(){
+  document.querySelectorAll('.q').forEach(function(sec){
+    sec.classList.add('answered');
+    sec.querySelectorAll('.opt').forEach(function(b){
+      b.disabled = true;
+      if (parseInt(b.getAttribute('data-i'), 10) === parseInt(sec.getAttribute('data-ans'), 10)) b.classList.add('correct');
+    });
+    sec.querySelector('.exp').hidden = false;
+  });
+  this.disabled = true;
+});
+document.getElementById('reset').addEventListener('click', function(){
+  correct = 0; answered = 0; update();
+  document.querySelectorAll('.q').forEach(function(sec){
+    sec.classList.remove('answered');
+    sec.querySelectorAll('.opt').forEach(function(b){ b.disabled = false; b.classList.remove('correct','wrong-pick'); });
+    sec.querySelector('.exp').hidden = true;
+  });
+  document.getElementById('showAll').disabled = false;
+});
+update();
+})();
+</script>
+</body>
+</html>
