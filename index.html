@@ -90,7 +90,7 @@
   .check-row{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:.95rem}
   .check-row input{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto}
 
-  /* ---------- landscape (v4.8: full-app rotation) ----------
+  /* ---------- landscape (Version 1: full-app rotation) ----------
      No orientation lock anywhere (manifest has no screenOrientation; the
      reader Rotate button only ever sets an explicit orientation while
      reading and hands back to the sensor ("auto") on close). In landscape
@@ -473,8 +473,8 @@
     </div>
     <div class="set-block" id="about-block">
       <h3>About RishúX</h3>
-      <p id="about-version" style="margin:0 0 6px"><b>RishúX v4.8</b> — 1 December 2026</p>
-      <p class="hint" style="margin:0 0 6px">What is new in v4.8: Library — recently-added row, quick jump to any section, bulk select (favourite / archive / move), Recently added and Most read sorting. Add New — tags at add time, duplicate-title check, save an imported file into the library, add from a web link. Settings — About card, library defaults, assistant switches, storage info, clear highlights for one file, backup reminder. Header — RishúX on the left, live date &amp; time on the right. Full-app rotation: the whole app follows the phone into landscape, with a wider layout, 3-up grid cards and centred sheets.</p>
+      <p id="about-version" style="margin:0 0 6px"><b>RishúX Version 1</b> — 1 December 2026</p>
+      <p class="hint" style="margin:0 0 6px">What is new in Version 1: Auto-update fixed — the app now picks up new versions automatically when online, and works offline when data is off. Library — recently-added row, quick jump to any section, bulk select (favourite / archive / move), Recently added and Most read sorting. Add New — tags at add time, duplicate-title check, save an imported file into the library, add from a web link. Settings — About card, library defaults, assistant switches, storage info, clear highlights for one file, backup reminder. Header — RishúX on the left, live date &amp; time on the right. Full-app rotation: the whole app follows the phone into landscape, with a wider layout, 3-up grid cards and centred sheets.</p>
       <p class="hint" id="storage-info" style="margin:6px 0 0"></p>
     </div>
     <div class="set-block">
@@ -981,7 +981,7 @@ function defaultState(){
     lastBackupAt: null
   };
 }
-var APP_VERSION = '4.8';
+var APP_VERSION = '1.0';
 var state;
 function migrateFile(f){
   if(!f) return f;
@@ -2644,7 +2644,7 @@ function openImportedFile(file){
 }
 
 
-/* ---------- v4.8: library — jump, recently added, bulk select ---------- */
+/* ---------- Version 1: library — jump, recently added, bulk select ---------- */
 var libSelecting = false;
 var libSelected = {};
 function recentAddedFiles(){
@@ -2725,7 +2725,7 @@ function libBulkMove(){
   toast(ids.length + ' file' + (ids.length === 1 ? '' : 's') + ' moved to ' + dest.name);
 }
 
-/* ---------- v4.8: settings — storage info, backup reminder, per-file highlight clear ---------- */
+/* ---------- Version 1: settings — storage info, backup reminder, per-file highlight clear ---------- */
 function storageInfoText(){
   var bytes = 0;
   try { bytes = (store.get(KEY) || '').length; } catch(e){}
@@ -3765,7 +3765,7 @@ window.__aa = {
   handleCustomFontFile: handleCustomFontFile,
   removeCustomFont: removeCustomFont,
   applyCustomFontFace: applyCustomFontFace,
-  /* v4.8 */
+  /* Version 1 */
   APP_VERSION: APP_VERSION,
   formatHeaderDateTime: formatHeaderDateTime,
   renderDateLine: renderDateLine,
