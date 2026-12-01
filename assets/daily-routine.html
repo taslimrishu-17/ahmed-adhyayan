@@ -17,43 +17,12 @@
   --chip:#f5efe3; --radius:18px;
   --shadow:0 1px 3px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.05);
 }
-[data-theme="sage"]{ --bg:#f2f7f0; --bg2:#f8fcf6; --card:#fff; --card2:#eef6ec; --line:#d9e8d4; --chip:#e6f0e2; --green:#14532d; }
-[data-theme="sky"]{ --bg:#eff6ff; --bg2:#f8fbff; --card:#fff; --card2:#eaf2fe; --line:#dbeafe; --chip:#e0eaff; }
-[data-theme="dark"]{ --bg:#0f1512; --bg2:#131a16; --card:#1a221d; --card2:#1e2922; --ink:#f5f0e6; --muted:#a8a29e; --line:#2a352e; --line2:#243029; --chip:#243029; --shadow:0 1px 3px rgba(0,0,0,.3); }
 *{box-sizing:border-box} html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans","Hind Siliguri",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font-family:inherit;cursor:pointer;min-height:40px}
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 16px 90px}
 
-/* TOP BAR */
-.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1060px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
-.logo{width:36px;height:36px;border-radius:10px;background:var(--green);color:#fef3c7;display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:19px;flex:none}
-.topbar h1{font-size:16px;margin:0;line-height:1.1;font-weight:700;letter-spacing:-.02em}
-.topbar p{margin:1px 0 0;font-size:12px;color:var(--muted)}
-.top-actions{margin-left:auto;display:flex;gap:6px;align-items:center}
-.theme-dot{width:36px;height:36px;border-radius:999px;border:2px solid var(--line);display:grid;place-items:center;background:var(--card);font-size:15px;padding:0}
-.theme-dot.active{border-color:var(--green)}
-.icon-btn{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:16px;padding:0}
-
-/* HERO STRIP */
-.hero{padding:18px 0 6px;display:grid;grid-template-columns:1.35fr .85fr;gap:14px}
-@media(max-width:720px){.hero{grid-template-columns:1fr}}
-.hero-main{background:var(--green);color:#fefce8;border-radius:22px;padding:20px 20px 18px;position:relative;overflow:hidden}
-.hero-main::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;border:28px solid rgba(254,243,199,.14)}
-.hero-main small{letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700;opacity:.75}
-.hero-main h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:32px;line-height:1.05;margin:8px 0 6px;max-width:420px}
-.hero-main p{margin:0;font-size:14px;line-height:1.55;opacity:.88;max-width:480px}
-.hero-stats{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}
-.hstat b{font-size:20px;display:block;line-height:1} .hstat span{font-size:12px;opacity:.75}
-.count-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
-.count-card small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
-.count-num{font-family:"DM Serif Display",serif;font-size:52px;line-height:1;margin:6px 0 2px;color:var(--green)}
-[data-theme="dark"] .count-num{color:#fde68a}
-.count-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
-.mini-progress{height:8px;background:var(--line2);border-radius:999px;overflow:hidden;margin-top:12px}
-.mini-progress i{display:block;height:100%;background:var(--green);border-radius:999px}
 
 /* TABS */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;padding:14px 0 4px}
@@ -142,14 +111,6 @@ a{color:inherit}
 .bar-row label span{color:var(--muted);font-weight:500}
 .bar{height:9px;background:var(--line2);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;border-radius:999px;background:var(--green)}
 
-/* FACILITIES */
-.fac-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:520px){.fac-grid{grid-template-columns:1fr}}
-.fac{border:1px solid var(--line2);background:var(--card2);border-radius:16px;padding:14px}
-.fac b{font-size:14px;display:flex;gap:8px;align-items:center}
-.fac p{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
-.fac button{margin-top:10px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 12px;font-size:12px;font-weight:700;min-height:34px}
-
 /* TIMER */
 .timer-display{font-family:"DM Serif Display",serif;font-size:42px;text-align:center;line-height:1;margin:8px 0}
 .timer-btns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
@@ -173,47 +134,34 @@ a{color:inherit}
 .cd-row:first-of-type{border-top:0} .cd-row b{white-space:nowrap}
 .cd-row span{color:var(--muted);font-size:13px}
 
-.bottom-cta{margin-top:18px;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.18)}
-.bottom-cta p{margin:0;font-size:13px;line-height:1.45;opacity:.85} .bottom-cta b{font-size:14px}
-.bottom-cta button{margin-left:auto;flex:none;background:#fde68a;color:#1c1917;border:0;border-radius:999px;padding:0 16px;font-weight:700;font-size:13px}
-.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px;text-align:center}
+/* ADD STUDY SCHEDULER */
+.add-study-btn{background:var(--green);color:#fff;border:1px solid var(--green);border-radius:999px;padding:0 16px;font-size:13px;font-weight:700;min-height:40px}
+.modal-overlay{position:fixed;inset:0;background:rgba(20,16,10,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:640px){.modal-overlay{align-items:center;padding:20px}}
+.modal-card{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+@media(min-width:640px){.modal-card{border-radius:22px}}
+.modal-card h3{margin:0;font-size:19px;letter-spacing:-.02em}
+.modal-card .sub{margin:4px 0 14px;font-size:13px;color:var(--muted);line-height:1.5}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:44px;font:inherit;font-size:14px;background:var(--bg2);color:var(--ink)}
+.field-row{display:flex;gap:8px}.field-row .field{flex:1}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45}
+.plan-box{border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:12px 14px;margin-top:6px}
+.plan-row{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line2);font-size:14px;line-height:1.4}
+.plan-row:first-of-type{border-top:0}
+.plan-row time{flex:none;width:88px;font-weight:700;color:var(--green);font-size:13px}
+.plan-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:8px}
+.form-err{font-size:13px;color:var(--rose);font-weight:600;margin-top:8px;line-height:1.5}
+.modal-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn-primary{background:var(--green);color:#fff;border:1px solid var(--green);border-radius:999px;padding:0 18px;font-weight:700;font-size:14px}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 16px;font-weight:600;font-size:14px}
 .hidden{display:none!important}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-in">
-  <div class="logo">R</div>
-  <div><h1>Daily Routine</h1><p>Tuesday, 1 December 2026 &nbsp;·&nbsp; Study day 06:00 — 06:00</p></div>
-  <div class="top-actions">
-    <button class="theme-dot active" data-set-theme="cream" title="Warm Cream" aria-label="Warm Cream theme">☀</button>
-    <button class="theme-dot" data-set-theme="sage" title="Sage" aria-label="Sage theme">🌿</button>
-    <button class="theme-dot" data-set-theme="sky" title="Sky" aria-label="Sky theme">◐</button>
-    <button class="theme-dot" data-set-theme="dark" title="Dark" aria-label="Dark theme">☾</button>
-  </div>
-</div></header>
-
 <div class="wrap">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-main">
-      <small>Calendar Upgrade — Ready to Set</small>
-      <h2>Your whole month, on one calendar.</h2>
-      <p>Every date opens its real assignments from your Daily Routine list — all 35 assignments, 28 November to 9 December — plus the key revision dates and the DU exam after them.</p>
-      <div class="hero-stats">
-        <div class="hstat"><b id="statDone">0 / 5</b><span>Today done — 1 Dec</span></div>
-        <div class="hstat"><b>35</b><span>Assignments · 28 Nov – 9 Dec</span></div>
-        <div class="hstat"><b>Dec 19</b><span>DU B-Unit exam</span></div>
-      </div>
-    </div>
-    <div class="count-card">
-      <small>Next Exam Countdown</small>
-      <div class="count-num">18 days</div>
-      <p><strong style="color:var(--ink)">DU B-Unit — Sat, 19 Dec 2026</strong><br>11:00 AM – 12:30 PM. Revision lightens in the final week by design.</p>
-      <div class="mini-progress"><i id="heroProgBar" style="width:0%"></i></div>
-      <p style="margin-top:8px">Overall progress — <strong style="color:var(--ink)" id="heroProgText">0% (0 / 35 assignments)</strong></p>
-    </div>
-  </section>
-
   <!-- TABS -->
   <nav class="tabs" aria-label="Routine sections">
     <button class="tab active" data-tab="today">Today's Study</button>
@@ -221,7 +169,6 @@ a{color:inherit}
     <button class="tab" data-tab="week">Weekly Routine</button>
     <button class="tab" data-tab="backlog">Backlog</button>
     <button class="tab" data-tab="progress">Progress</button>
-    <button class="tab" data-tab="past">Past Study</button>
     <button class="tab" data-tab="countdown">Countdown</button>
   </nav>
 
@@ -265,6 +212,7 @@ a{color:inherit}
         </div>
         <div id="taskList"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <button class="add-study-btn" data-open-add-study>+ Add Study</button>
           <button class="today-btn" id="addAdvance">+ Advance Study</button>
           <button class="today-btn" id="showBacklogBtn">Backlog (<span id="backlogCount">4</span>) ▾</button>
         </div>
@@ -275,7 +223,7 @@ a{color:inherit}
 
       <!-- ALL STUDY / ASSIGNMENTS -->
       <section class="panel" id="allPanel">
-        <div class="panel-head"><div><h3>Which Study on Which Day</h3><p>The full assignment list behind the calendar — all 35 assignments, exactly as listed in your Daily Routine, 28 November to 9 December.</p></div><span class="badge">35 assignments</span></div>
+        <div class="panel-head"><div><h3>Which Study on Which Day</h3><p id="assignDesc">The full assignment list behind the calendar — all 35 assignments, exactly as listed in your Daily Routine, 28 November to 9 December.</p></div><span class="badge" id="assignBadge">35 assignments</span><button class="add-study-btn" data-open-add-study>+ Add Study</button></div>
         <div id="assignList"></div>
         <div class="assign"><time>Thu 10 Dec</time><div><strong>Bangla — Full Revision (key date)</strong><span>All 12 prose + all 12 poetry revised by 10 Dec. Revision day — no new assignment from the 35-item list falls on this date.</span></div></div>
         <div class="assign"><time>Sat 12 Dec</time><div><strong>December Scope — Closes (key date)</strong><span>All other work finishes 11 Dec; 12 Dec is final revision only.</span></div></div>
@@ -284,29 +232,17 @@ a{color:inherit}
         <div id="addedAssigns"></div>
       </section>
 
-      <!-- FACILITIES -->
-      <section class="panel">
-        <div class="panel-head"><div><h3>New Facilities in This Upgrade</h3><p>What the calendar format adds on top of the old list-only routine.</p></div></div>
-        <div class="fac-grid">
-          <div class="fac"><b>📅 Month Calendar</b><p>Full month at a glance — due dates, exams and heavy / light days visible before the week starts.</p></div>
-          <div class="fac"><b>🗓 Week Strip</b><p>One-tap Week view for planning the next 7 days without losing today's list underneath.</p></div>
-          <div class="fac"><b>↪ Auto Carry-Forward</b><p>Anything left unticked moves to the next day automatically — same card, same style, tick preserved when a task moves.</p><button onclick="document.getElementById('backlogBox').classList.toggle('hidden')">Preview Backlog</button></div>
-          <div class="fac"><b>⚖ GK in Parts</b><p>সাধারণ জ্ঞান is split into ভাগ ১–৪ with the old / new page ranges, plus the dated 5 Dec revision sets — exactly as listed in the 35 assignments.</p></div>
-          <div class="fac"><b>📋 Real Dated List</b><p>Every date opens its actual assignments from the 35-item list — 28 Nov to 9 Dec, including all six বিরোচন exams on 4 Dec. No placeholder days.</p></div>
-          <div class="fac"><b>✓ MCQ Counts Kept</b><p>Exam items keep their real counts from the list — e.g. বাগধারা মূল ১২০০টি • MCQ ৫০০টি, শব্দার্থ মূল ৯০০টি • MCQ ৩২৬টি.</p></div>
-        </div>
-      </section>
     </div>
 
     <div>
       <!-- PROGRESS -->
       <section class="panel">
-        <div class="panel-head"><div><h3>Progress</h3><p>Counted from the 35 real assignments</p></div></div>
+        <div class="panel-head"><div><h3>Progress</h3><p id="progHeadNote">Counted from the 35 real assignments</p></div></div>
         <div class="ring-row">
           <div class="ring"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="var(--line2)" stroke-width="9"/><circle id="ringFg" cx="42" cy="42" r="36" fill="none" stroke="#14532d" stroke-width="9" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226"/></svg><b id="ringPct">0%</b></div>
-          <div><strong style="font-size:15px">All 35 assignments</strong><p style="margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.5">Tick any assignment on any date — this ring, the bars below and the header count are all counted from those ticks. In the live app they stay saved across updates.</p></div>
+          <div><strong style="font-size:15px" id="progTotalLabel">All 35 assignments</strong><p style="margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.5">Tick any assignment on any date — the ring and the bars below are counted from those ticks.</p></div>
         </div>
-        <div class="bar-row"><label>All assignments · 28 Nov – 9 Dec <span id="barAllTxt">0 / 35</span></label><div class="bar"><i id="barAll" style="width:0%"></i></div></div>
+        <div class="bar-row"><label><span id="barAllLabel">All assignments · 28 Nov – 9 Dec</span> <span id="barAllTxt">0 / 35</span></label><div class="bar"><i id="barAll" style="width:0%"></i></div></div>
         <div class="bar-row"><label>বিরোচন exams · Fri 4 Dec <span id="barExamTxt">0 / 6</span></label><div class="bar"><i id="barExam" style="width:0%;background:#b45309"></i></div></div>
         <div class="bar-row"><label>সাধারণ জ্ঞান items <span id="barGkTxt">0 / 8</span></label><div class="bar"><i id="barGk" style="width:0%;background:#1e40af"></i></div></div>
         <div class="bar-row"><label>English Written · Units ৯–১০ <span id="barEngTxt">0 / 10</span></label><div class="bar"><i id="barEng" style="width:0%;background:#9f1239"></i></div></div>
@@ -324,9 +260,8 @@ a{color:inherit}
 
       <!-- COUNTDOWNS -->
       <section class="panel">
-        <div class="panel-head"><div><h3>Countdown — Exams Only</h3><p>Application dates stay on the university cards, not here.</p></div></div>
+        <div class="panel-head"><div><h3>Countdown</h3></div></div>
         <div class="cd-row"><div><strong>DU B-Unit</strong><br><span>Sat, 19 Dec 2026 · 11:00 AM</span></div><b>18 days</b></div>
-        <p style="font-size:13px;color:var(--muted);line-height:1.55;margin:10px 0 0">Study deadlines (5 Dec backlog, 10 Dec Bangla revision, 12 Dec scope close) are tracked on the calendar and in the assignment list above — this list stays exams only, by your rule.</p>
       </section>
 
       <!-- WEEKLY PATTERN -->
@@ -341,8 +276,46 @@ a{color:inherit}
     </div>
   </div>
 
-  <div class="bottom-cta"><div><b>Ready — waiting for your word.</b><p>This calendar upgrade is prepared and checked. It will be set into the app only when you say to set it — nothing changes in the live app from this preview.</p></div><button id="readyBtn">Understood</button></div>
-  <p class="note">Preview build · UI in English, study titles as-is · Study day runs 06:00 to 06:00 · No hour labels on tasks, by your rule.</p>
+  <!-- ADD STUDY MODAL -->
+  <div class="modal-overlay hidden" id="addStudyModal" role="dialog" aria-modal="true" aria-labelledby="addStudyTitle">
+    <div class="modal-card">
+      <h3 id="addStudyTitle">Add Study — Smart Scheduler</h3>
+      <p class="sub">Give the topic and its due date. The scheduler spreads it a little every day from today, in parallel with your other work, and finishes before the due date — nothing from this study is placed on the due day itself.</p>
+      <div class="field">
+        <label for="asName">Study / topic name</label>
+        <input id="asName" type="text" placeholder="e.g. Vocabulary — Group Verb — Chapter ৭">
+      </div>
+      <div class="field">
+        <label for="asDue">Due date (submission date)</label>
+        <input id="asDue" type="date">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="asSize">Size (optional)</label>
+          <input id="asSize" type="number" min="1" step="1" placeholder="e.g. 27">
+        </div>
+        <div class="field">
+          <label for="asSizeType">Size type</label>
+          <select id="asSizeType"><option value="pages">Pages</option><option value="chapters">Chapters</option><option value="items">Items</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="asRev">Revision passes (optional)</label>
+        <input id="asRev" type="number" min="1" step="1" placeholder="Leave empty for no revision">
+        <p class="hint">Only added if you state a number here. Any revision passes are arranged before the due date — never on the due day. Leave empty and there is no revision at all.</p>
+      </div>
+      <div id="asError" class="form-err hidden"></div>
+      <div id="asPlan" class="hidden">
+        <div class="plan-box"><div id="asPlanRows"></div><div class="plan-note" id="asPlanNote"></div></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="asPlanBtn">Plan My Study</button>
+        <button class="btn-primary" id="asSaveBtn" disabled>Save to Routine</button>
+        <button class="btn-ghost" id="asCancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script>
@@ -410,6 +383,7 @@ function parseISO(s){ var p=s.split("-"); return new Date(+p[0], +p[1]-1, +p[2])
 function toISO(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function tasksFor(iso){ return ASSIGNMENTS.filter(function(a){ return a.date===iso; }); }
 function subjectOf(a){
+  if(a.subj) return a.subj;
   if(a.title.indexOf("সাধারণ জ্ঞান")===0) return "GK";
   if(a.title.indexOf("ক্যাপসুল")===0) return "Capsule";
   if(a.title.indexOf("English")===0) return "English";
@@ -427,6 +401,7 @@ function dayInfo(iso){
     if(exams){ pill="exam"; pillText="Exam"; dots=["r","g"]; }
     else if(subs){ pill="due"; pillText="Due"; dots=["g","o"]; }
     else dots=["g"];
+    if(tasks.some(function(t){return t.rev}) && dots.indexOf("b")===-1) dots.push("b");
     if(iso===TODAY_ISO) label="Today — "+label;
   } else if(key){ label=key.label; pill=key.pill||null; pillText=key.pillText||""; dots=key.dots||[]; }
   else if(iso>"2026-12-12" && iso<"2026-12-19"){ label="Light revision"; dots=["b"]; }
@@ -435,6 +410,28 @@ function dayInfo(iso){
   return {label:label, pill:pill, pillText:pillText, dots:dots, key:key};
 }
 function fmtDateShort(iso){ var d=parseISO(iso); return DAY_NAMES[d.getDay()].slice(0,3)+" "+d.getDate()+" "+MONTH_NAMES[d.getMonth()].slice(0,3); }
+
+// ---------- ADD STUDY: scheduler tasks saved in the routine's localStorage store ----------
+var ADDED_KEY="dailyRoutine.addedTasks.v1";
+var addedTasks=[];
+function loadAdded(){
+  try{
+    var raw=localStorage.getItem(ADDED_KEY); if(!raw) return;
+    var data=JSON.parse(raw); if(!data||!Array.isArray(data.tasks)) return;
+    data.tasks.forEach(function(t){
+      if(t&&t.id&&t.date&&t.title){ t.added=true; t.kind=t.kind||"study"; addedTasks.push(t); ASSIGNMENTS.push(t); }
+    });
+    (data.done||[]).forEach(function(id){ doneIds[id]=true; });
+    (data.backlogDone||[]).forEach(function(id){ backlogDone[id]=true; });
+    ASSIGNMENTS.sort(function(x,y){ return x.date<y.date?-1:(x.date>y.date?1:0); });
+  }catch(e){}
+}
+function persistAdded(){
+  try{
+    localStorage.setItem(ADDED_KEY, JSON.stringify({tasks:addedTasks, done:Object.keys(doneIds), backlogDone:Object.keys(backlogDone)}));
+  }catch(e){}
+}
+loadAdded();
 
 // ---------- CALENDAR RENDER ----------
 function renderCalendar(){
@@ -493,7 +490,8 @@ function selectDay(iso){
   else if(tasks.length){ badge.textContent='Planned'; }
   else { badge.textContent=info.pillText||'No assignments'; }
   if(tasks.length){
-    sub.textContent=tasks.length+(tasks.length===1?' assignment':' assignments')+' for this date — from the 35-item Daily Routine list.';
+    var anyAdded=tasks.some(function(t){return t.added});
+    sub.textContent=tasks.length+(tasks.length===1?' assignment':' assignments')+' for this date — '+(anyAdded?'from your Daily Routine list, including studies added with Add Study.':'from the 35-item Daily Routine list.');
   } else if(info.key){ sub.textContent=info.key.info; }
   else if(iso>'2026-12-12'&&iso<'2026-12-19'){ sub.textContent='Light revision period before the DU B-Unit exam. No assignment from the 35-item list falls on this date.'; }
   else { sub.textContent='No assignment from the 35-item list falls on this date.'; }
@@ -523,9 +521,11 @@ function renderTasks(tasks, info){
     var subj=document.createElement('span'); subj.className='chip'; subj.textContent=subjectOf(t); meta.appendChild(subj);
     var typ=document.createElement('span'); typ.className='chip'+(t.kind==='exam'?' pri':''); typ.textContent=typeOf(t); meta.appendChild(typ);
     var dt=document.createElement('span'); dt.className='chip duec'; dt.textContent='Date: '+fmtDateShort(t.date); meta.appendChild(dt);
+    if(t.rev){ var rv=document.createElement('span'); rv.className='chip'; rv.textContent='Revision'; meta.appendChild(rv); }
+    if(t.due){ var dc=document.createElement('span'); dc.className='chip duec'; dc.textContent='Due: '+fmtDateShort(t.due); meta.appendChild(dc); }
     row.querySelector('.check').addEventListener('click',function(){
       if(doneIds[t.id]) delete doneIds[t.id]; else doneIds[t.id]=true;
-      row.classList.toggle('done'); updateProgress();
+      row.classList.toggle('done'); persistAdded(); updateProgress();
     });
     row.querySelector('.timer-btn').addEventListener('click',function(){ document.getElementById('timerDisplay').scrollIntoView({behavior:'smooth',block:'center'}); startTimer(); });
     list.appendChild(row);
@@ -542,10 +542,6 @@ function updateProgress(){
   var pct=total?Math.round(done/total*100):0;
   document.getElementById('ringPct').textContent=pct+'%';
   document.getElementById('ringFg').style.strokeDashoffset=String(226-(226*pct/100));
-  document.getElementById('heroProgBar').style.width=pct+'%';
-  document.getElementById('heroProgText').textContent=pct+'% ('+done+' / '+total+' assignments)';
-  var today=tasksFor(TODAY_ISO);
-  document.getElementById('statDone').textContent=countDone(today)+' / '+today.length;
   setBar('barAll','barAllTxt',done,total);
   var exams=ASSIGNMENTS.filter(function(a){return a.kind==='exam'});
   setBar('barExam','barExamTxt',countDone(exams),exams.length);
@@ -579,7 +575,7 @@ function renderBacklog(){
     row.querySelector('.t-note').textContent=b.detail;
     row.querySelector('.check').addEventListener('click',function(){
       if(backlogDone[b.id]) delete backlogDone[b.id]; else backlogDone[b.id]=true;
-      row.classList.toggle('done');
+      row.classList.toggle('done'); persistAdded();
     });
     box.appendChild(row);
   });
@@ -600,7 +596,7 @@ document.getElementById('prevMonth').addEventListener('click',function(){ viewMo
 document.getElementById('nextMonth').addEventListener('click',function(){ viewMonth++; if(viewMonth>11){viewMonth=0;viewYear++;} renderCalendar(); });
 
 // ---------- TABS (scroll targets) ----------
-var TAB_TARGETS={today:'todayPanel',all:'allPanel',week:'weekStrip',backlog:'todayPanel',progress:null,countdown:null,past:'allPanel'};
+var TAB_TARGETS={today:'todayPanel',all:'allPanel',week:'weekStrip',backlog:'todayPanel',progress:null,countdown:null};
 document.querySelectorAll('[data-tab]').forEach(function(b){
   b.addEventListener('click',function(){
     document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.remove('active')}); b.classList.add('active');
@@ -635,15 +631,6 @@ document.getElementById('searchInput').addEventListener('input',applyFilter);
 document.getElementById('subjectFilter').addEventListener('change',applyFilter);
 document.getElementById('typeFilter').addEventListener('change',applyFilter);
 
-// ---------- THEMES ----------
-document.querySelectorAll('[data-set-theme]').forEach(function(b){
-  b.addEventListener('click',function(){
-    document.querySelectorAll('[data-set-theme]').forEach(function(x){x.classList.remove('active')}); b.classList.add('active');
-    var t=b.dataset.setTheme;
-    if(t==='cream') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme',t);
-  });
-});
-
 // ---------- TIMER ----------
 var timerSecs=25*60, timerInt=null, running=false;
 function fmt(s){ var m=Math.floor(s/60), ss=s%60; return (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss; }
@@ -658,15 +645,172 @@ document.getElementById('timerReset').addEventListener('click',function(){ stopT
 // ---------- ADD ASSIGNMENT (in-session preview) ----------
 document.getElementById('addAssignBtn').addEventListener('click',function(){
   var v=document.getElementById('newAssign').value.trim(); if(!v) return;
-  var div=document.createElement('div'); div.className='assign'; div.innerHTML='<time>New</time><div><strong></strong><span>Added in this preview session — it joins the real assignment list when the upgrade is set in the app.</span></div>';
+  var div=document.createElement('div'); div.className='assign'; div.innerHTML='<time>New</time><div><strong></strong><span>Added just now.</span></div>';
   div.querySelector('strong').textContent=v;
   document.getElementById('addedAssigns').appendChild(div);
   document.getElementById('newAssign').value='';
 });
-document.getElementById('readyBtn').addEventListener('click',function(){ this.textContent='Ready ✓'; });
+
+// ---------- META TEXTS (counts + date range follow the data, incl. added studies) ----------
+function shortRange(iso){ var d=parseISO(iso); return d.getDate()+" "+MONTH_NAMES[d.getMonth()].slice(0,3); }
+function longRange(iso){ var d=parseISO(iso); return d.getDate()+" "+MONTH_NAMES[d.getMonth()]; }
+function refreshMeta(){
+  var n=ASSIGNMENTS.length; if(!n) return;
+  var dates=ASSIGNMENTS.map(function(a){return a.date}).sort();
+  var min=dates[0], max=dates[dates.length-1];
+  var anyAdded=ASSIGNMENTS.some(function(a){return a.added});
+  document.getElementById('assignBadge').textContent=n+' assignments';
+  document.getElementById('assignDesc').textContent=anyAdded
+    ? 'The full assignment list behind the calendar — '+n+' assignments, '+longRange(min)+' to '+longRange(max)+', including the studies you added with Add Study.'
+    : 'The full assignment list behind the calendar — all '+n+' assignments, exactly as listed in your Daily Routine, '+longRange(min)+' to '+longRange(max)+'.';
+  document.getElementById('progHeadNote').textContent=anyAdded?('Counted from all '+n+' assignments'):('Counted from the '+n+' real assignments');
+  document.getElementById('progTotalLabel').textContent='All '+n+' assignments';
+  document.getElementById('barAllLabel').textContent='All assignments · '+shortRange(min)+' – '+shortRange(max);
+}
+
+// ---------- ADD STUDY: SMART SCHEDULER ----------
+// Rules: start today (06:00 study day = TODAY_ISO); a little every available day, in parallel
+// with other due work; finish BEFORE the due date — the due day never gets a task from this
+// study, and never a revision. Revisions exist only when a count is stated, placed before the
+// due date. Exam/key dates (KEY_DATES, any day holding an exam) and days already carrying
+// 4+ tasks are skipped; if days run short, parts merge so everything still lands in time.
+// Generated names are topic + part/range only — never the word "পড়া", never hour labels.
+var pendingPlan=null;
+function nextIdNum(){
+  var max=0;
+  ASSIGNMENTS.forEach(function(a){ var m=/^a(\d+)$/.exec(a.id); if(m) max=Math.max(max,parseInt(m[1],10)); });
+  return max+1;
+}
+function blockedReason(iso){
+  if(KEY_DATES[iso]) return "key date";
+  var ts=tasksFor(iso);
+  if(ts.some(function(t){return t.kind==="exam"})) return "exam day";
+  if(ts.length>=4) return "full day";
+  return null;
+}
+function detectSubj(name){
+  if(name.indexOf("সাধারণ জ্ঞান")===0) return "GK";
+  if(name.indexOf("ক্যাপসুল")===0) return "Capsule";
+  if(name.indexOf("English")===0) return "English";
+  if(name.indexOf("Vocabulary")===0) return "Vocabulary";
+  if(/^[\u0980-\u09FF]/.test(name)) return "Bangla";
+  return "Study";
+}
+function planStudy(name, dueISO, size, sizeType, revCount){
+  var days=[], d=parseISO(TODAY_ISO), end=parseISO(dueISO);
+  while(d<end){ days.push(toISO(d)); d.setDate(d.getDate()+1); }
+  var avail=[], blocked=[];
+  days.forEach(function(iso){ if(blockedReason(iso)) blocked.push(iso); else avail.push(iso); });
+  if(!avail.length) return { error:"No available day before that due date — every day in between is an exam or key date, or already has 4 or more tasks. Pick a later due date." };
+  var slots=avail.length, revSlots=0, notes=[];
+  if(revCount>0){
+    revSlots=Math.min(revCount, Math.max(0, slots-1));
+    if(revSlots<revCount) notes.push("Only "+revSlots+" of the "+revCount+" revision passes fit before the due date, so the study days were kept first.");
+  }
+  var mainDays=avail.slice(0, slots-revSlots), revDays=avail.slice(slots-revSlots);
+  var parts=[];
+  if(size>0){
+    var P=Math.min(mainDays.length, size);
+    var base=Math.floor(size/P), rem=size%P, ranges=[], start=1, i, len;
+    for(i=0;i<P;i++){ len=base+(i<rem?1:0); ranges.push([start, start+len-1]); start+=len; }
+    ranges.forEach(function(r, idx){
+      var dayIdx=(P===1)?0:Math.round(idx*(mainDays.length-1)/(P-1));
+      var unit=(sizeType==="pages") ? (r[0]===r[1] ? "p. "+r[0] : "pp. "+r[0]+"–"+r[1])
+             : (sizeType==="chapters") ? (r[0]===r[1] ? "Chapter "+r[0] : "Chapters "+r[0]+"–"+r[1])
+             : (r[0]===r[1] ? "Item "+r[0] : "Items "+r[0]+"–"+r[1]);
+      parts.push({ date:mainDays[dayIdx], title:name+" — Part "+(idx+1)+" ("+unit+")", rev:false, detail:"" });
+    });
+    if(size>mainDays.length) notes.push("The size was merged into "+P+" daily parts so everything still finishes before the due date.");
+  } else {
+    mainDays.forEach(function(iso, idx){ parts.push({ date:iso, title:name+" — Part "+(idx+1), rev:false, detail:"" }); });
+  }
+  revDays.forEach(function(iso, j){
+    parts.push({ date:iso, title:name+" — Revision "+(j+1), rev:true, detail:"Revision pass "+(j+1)+" of "+revCount+" — whole topic." });
+  });
+  parts.sort(function(x,y){ return x.date<y.date?-1:(x.date>y.date?1:0); });
+  if(blocked.length) notes.push("Skipped "+blocked.map(fmtDateShort).join(", ")+" — exam and key dates, and days that already have 4 or more tasks, stay light.");
+  return { parts:parts, notes:notes, dueISO:dueISO, name:name };
+}
+var addModal=document.getElementById('addStudyModal');
+function openAddStudy(){
+  addModal.classList.remove('hidden');
+  var n=document.getElementById('asName'); if(n) n.focus();
+}
+function closeAddStudy(){ addModal.classList.add('hidden'); }
+function invalidatePlan(){
+  pendingPlan=null;
+  document.getElementById('asPlan').classList.add('hidden');
+  document.getElementById('asSaveBtn').disabled=true;
+  document.getElementById('asError').classList.add('hidden');
+}
+function showPlanError(msg){
+  var e=document.getElementById('asError'); e.textContent=msg; e.classList.remove('hidden');
+  document.getElementById('asPlan').classList.add('hidden');
+  document.getElementById('asSaveBtn').disabled=true;
+  pendingPlan=null;
+}
+document.querySelectorAll('[data-open-add-study]').forEach(function(b){ b.addEventListener('click', openAddStudy); });
+document.getElementById('asCancelBtn').addEventListener('click', closeAddStudy);
+addModal.addEventListener('click', function(ev){ if(ev.target===addModal) closeAddStudy(); });
+document.addEventListener('keydown', function(ev){ if(ev.key==="Escape" && !addModal.classList.contains('hidden')) closeAddStudy(); });
+['asName','asDue','asSize','asSizeType','asRev'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', invalidatePlan);
+  document.getElementById(id).addEventListener('change', invalidatePlan);
+});
+document.getElementById('asPlanBtn').addEventListener('click', function(){
+  var name=document.getElementById('asName').value.trim();
+  var dueISO=document.getElementById('asDue').value;
+  var sizeRaw=document.getElementById('asSize').value.trim();
+  var sizeType=document.getElementById('asSizeType').value;
+  var revRaw=document.getElementById('asRev').value.trim();
+  if(!name){ showPlanError("Give the study / topic name first."); return; }
+  if(!dueISO){ showPlanError("Pick the due date (submission date)."); return; }
+  if(dueISO<=TODAY_ISO){ showPlanError("The due date must be after today — the study has to finish before its due day, and the due day itself stays free."); return; }
+  var size=0;
+  if(sizeRaw!==""){ size=parseInt(sizeRaw,10); if(!(size>0)){ showPlanError("Size must be a whole number of 1 or more — or leave it empty."); return; } }
+  var rev=0;
+  if(revRaw!==""){ rev=parseInt(revRaw,10); if(!(rev>0)){ showPlanError("Revision passes must be a whole number of 1 or more — or leave the field empty for no revision."); return; } }
+  var plan=planStudy(name, dueISO, size, sizeType, rev);
+  if(plan.error){ showPlanError(plan.error); return; }
+  pendingPlan=plan;
+  document.getElementById('asError').classList.add('hidden');
+  var rows=document.getElementById('asPlanRows'); rows.innerHTML='';
+  plan.parts.forEach(function(p){
+    var row=document.createElement('div'); row.className='plan-row';
+    var time=document.createElement('time'); time.textContent=fmtDateShort(p.date);
+    var span=document.createElement('span'); span.textContent=p.title;
+    row.appendChild(time); row.appendChild(span); rows.appendChild(row);
+  });
+  var last=plan.parts[plan.parts.length-1];
+  var note=plan.parts.length+(plan.parts.length===1?" part":" parts")+" · finishes "+fmtDateShort(last.date)+", before the due date "+fmtDateShort(plan.dueISO)+". Nothing is placed on the due day itself.";
+  if(plan.notes.length) note+=" "+plan.notes.join(" ");
+  document.getElementById('asPlanNote').textContent=note;
+  document.getElementById('asPlan').classList.remove('hidden');
+  document.getElementById('asSaveBtn').disabled=false;
+});
+document.getElementById('asSaveBtn').addEventListener('click', function(){
+  if(!pendingPlan) return;
+  var n=nextIdNum();
+  var subj=detectSubj(pendingPlan.name);
+  pendingPlan.parts.forEach(function(p){
+    var t={ id:"a"+(n++), date:p.date, kind:"study", title:p.title, detail:p.detail||"", due:pendingPlan.dueISO, rev:!!p.rev, subj:subj, added:true };
+    ASSIGNMENTS.push(t); addedTasks.push(t);
+  });
+  ASSIGNMENTS.sort(function(x,y){ return x.date<y.date?-1:(x.date>y.date?1:0); });
+  persistAdded();
+  refreshMeta(); renderCalendar(); renderAssignList();
+  var firstDate=pendingPlan.parts[0].date;
+  pendingPlan=null;
+  document.getElementById('asName').value=''; document.getElementById('asDue').value='';
+  document.getElementById('asSize').value=''; document.getElementById('asRev').value='';
+  invalidatePlan(); closeAddStudy();
+  selectDay(firstDate);
+});
 
 // INIT
-renderCalendar(); renderAssignList(); renderBacklog(); renderTasks(tasksFor(TODAY_ISO), dayInfo(TODAY_ISO)); renderTimer();
+var dueMinD=parseISO(TODAY_ISO); dueMinD.setDate(dueMinD.getDate()+1);
+document.getElementById('asDue').min=toISO(dueMinD);
+renderCalendar(); renderAssignList(); renderBacklog(); renderTasks(tasksFor(TODAY_ISO), dayInfo(TODAY_ISO)); renderTimer(); refreshMeta();
 </script>
 </body>
 </html>
