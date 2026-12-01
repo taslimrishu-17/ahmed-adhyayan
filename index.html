@@ -42,7 +42,13 @@
   /* ---------- header ---------- */
   header{padding:20px 18px 14px;border-bottom:1.5px solid var(--line);background:var(--bg)}
   .head-row{display:flex;align-items:center;gap:12px}
-  .tagline{margin:10px 0 0;color:var(--ink2);font-size:.92rem}
+  .brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+  .tagline{margin:0;color:var(--ink);font-size:1.3rem;font-weight:800;display:flex;align-items:center;gap:8px}
+  .date-chip{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:6px 10px;text-align:right;box-shadow:var(--shadow)}
+  .date-chip svg{color:var(--gold);flex:0 0 auto}
+  .date-chip-text{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
+  .date-chip-date{font-size:.8rem;font-weight:700;color:var(--ink);letter-spacing:.02em}
+  .date-chip-time{font-size:.85rem;font-weight:800;color:var(--accent)}
   .profile-head{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:none;padding:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
   .avatar{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;overflow:hidden}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block}
@@ -50,7 +56,6 @@
   .who .name{display:block;font-weight:800;font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .who .uid{display:block;font-size:.85rem;color:var(--ink2)}
   .icon-btn{flex:0 0 auto;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.9rem;color:var(--ink)}
-  .date-line{margin:4px 0 0;color:var(--ink2);font-size:.85rem;letter-spacing:.05em}
   .today-strip{font-size:.92rem;color:var(--ink2);background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;margin:0 0 14px;text-align:center}
   .stats-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin:0 0 16px}
   .stats-card .row{display:flex;gap:8px}
@@ -75,6 +80,33 @@
   .tag-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
   .tag-chip{background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem;color:var(--ink)}
   .tag-chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  .lib-jump{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+  .jump-chip{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700;color:var(--ink)}
+  .lib-bulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--accent-soft);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 14px}
+  .lib-bulk[hidden]{display:none}
+  .lib-bulk select{flex:1;min-width:120px;padding:8px 10px;font-size:.9rem}
+  #lib-bulk-count{font-weight:700;font-size:.9rem;color:var(--accent)}
+  .sel-check{width:20px;height:20px;accent-color:var(--accent);margin:0 0 8px}
+  .check-row{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:.95rem}
+  .check-row input{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto}
+
+  /* ---------- landscape (v4.8: full-app rotation) ----------
+     No orientation lock anywhere (manifest has no screenOrientation; the
+     reader Rotate button only ever sets an explicit orientation while
+     reading and hands back to the sensor ("auto") on close). In landscape
+     the content column widens, grid cards go 3-up, bottom sheets centre
+     instead of stretching edge to edge, and the routine frame fits the
+     shorter viewport height. */
+  @media (orientation:landscape){
+    main{max-width:860px}
+    header{padding:14px 18px 10px}
+    .avatar{width:38px;height:38px;font-size:1.1rem}
+    #sections.grid .card{width:calc(33.333% - 7px)}
+    .sheet{left:50%;right:auto;transform:translateX(-50%);width:min(680px,100%)}
+    .tools-grid{grid-template-columns:repeat(6,1fr)}
+    #routine-frame{min-height:300px}
+    #ai-msgs{max-height:30vh}
+  }
 
   /* ---------- layout / views ---------- */
   main{max-width:760px;margin:0 auto;padding:18px 16px 104px}
@@ -264,6 +296,10 @@
 <body>
 <div id="splash"><img data-logo alt="RishúX logo"><div class="splash-name">RishúX</div></div>
 <header>
+  <div class="brand-row">
+    <p class="tagline"><img class="brand-logo" data-logo alt="RishúX logo">RishúX</p>
+    <div class="date-chip" id="date-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="date-chip-text"><span class="date-chip-date" id="date-line"></span><span class="date-chip-time" id="time-line"></span></span></div>
+  </div>
   <div class="head-row">
     <button type="button" class="profile-head" id="profile-head-btn" title="Open profile settings">
       <span class="avatar" id="avatar">T</span>
@@ -275,8 +311,6 @@
     <button class="icon-btn" id="refresh-btn" type="button" title="Check for a new version"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
     <button class="icon-btn" id="theme-toggle" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark</button>
   </div>
-  <p class="tagline"><img class="brand-logo" data-logo alt="RishúX logo">RishúX — My Study Library</p>
-  <p class="date-line" id="date-line"></p>
 </header>
 
 <main>
@@ -304,13 +338,26 @@
         <option value="recent">Sort: Recently read</option>
         <option value="title">Sort: Name (A–Z)</option>
         <option value="progress">Sort: Progress</option>
+        <option value="added">Sort: Recently added</option>
+        <option value="most">Sort: Most read</option>
       </select>
       <button type="button" class="mini-btn" id="view-list-btn" title="List"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg> List</button>
       <button type="button" class="mini-btn" id="view-grid-btn" title="Grid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg> Grid</button>
       <button type="button" class="mini-btn" id="open-file-btn" title="Open a TXT, Markdown or HTML file"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Open file</button>
+      <button type="button" class="mini-btn" id="lib-select-btn" title="Select several files at once">Select</button>
       <input id="import-file-input" type="file" accept=".txt,.md,.html,.htm,text/plain,text/html" hidden>
     </div>
     <div class="tag-chips" id="tag-chips"></div>
+    <div class="lib-jump" id="lib-jump"></div>
+    <div id="lib-recent-added"></div>
+    <div class="lib-bulk" id="lib-bulk-bar" hidden>
+      <span id="lib-bulk-count">0 selected</span>
+      <button type="button" class="mini-btn" id="lib-bulk-fav">Favourite</button>
+      <button type="button" class="mini-btn" id="lib-bulk-arch">Archive</button>
+      <select id="lib-bulk-move" aria-label="Move selected to section"></select>
+      <button type="button" class="mini-btn" id="lib-bulk-move-btn">Move</button>
+      <button type="button" class="mini-btn" id="lib-bulk-done">Done</button>
+    </div>
     <div class="hl-search-res" id="hl-search-results"></div>
     <div id="sections"></div>
     <div class="add-sec">
@@ -364,7 +411,34 @@
       <textarea id="note-content" placeholder="Write here…"></textarea>
       <p class="hint">Plain text becomes paragraphs; HTML is shown as-is.</p>
     </div>
+    <div class="field">
+      <label for="note-tags">Tags (optional, comma separated)</label>
+      <input id="note-tags" type="text" placeholder="e.g. tense, revision, exam">
+    </div>
+    <p class="hint" id="note-dup-warning" hidden style="color:var(--danger);font-weight:700"></p>
     <button class="btn" id="save-note-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Save</button>
+    <div class="set-block" id="add-confirm" hidden style="margin-top:16px">
+      <p id="add-confirm-text" style="margin:0 0 12px;font-weight:700"></p>
+      <div style="display:flex;gap:8px">
+        <button class="btn" id="add-confirm-open" type="button" style="flex:1">Open it</button>
+        <button class="btn ghost" id="add-confirm-again" type="button" style="flex:1">Add another</button>
+      </div>
+    </div>
+    <div class="set-block" style="margin-top:16px">
+      <h3>Import a file into the library</h3>
+      <p class="hint" style="margin:0 0 12px">A .txt, .md or .html file (up to 300 KB) is saved into the chosen section, so it stays in the library and in backups. Larger files: use Library &gt; Open file to read them for this session.</p>
+      <button class="btn ghost" id="add-import-btn" type="button">Choose a file to save</button>
+      <input id="add-import-input" type="file" accept=".txt,.md,.html,.htm,text/plain,text/html" hidden>
+    </div>
+    <div class="set-block" style="margin-top:16px">
+      <h3>Add from a link</h3>
+      <div class="field">
+        <label for="note-url">Web link (http:// or https://)</label>
+        <input id="note-url" type="url" placeholder="https://example.com/notes.html">
+        <p class="hint">Needs internet. The page text is saved on this device; the original site is not linked live.</p>
+      </div>
+      <button class="btn ghost" id="add-url-btn" type="button">Save link as a file</button>
+    </div>
   </section>
 
   <!-- ===== Settings ===== -->
@@ -396,6 +470,44 @@
         <button class="btn" id="add-theme-btn" type="button" style="flex:1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg> Add theme</button>
         <button class="btn ghost" id="export-theme-btn" type="button" style="flex:1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy current theme</button>
       </div>
+    </div>
+    <div class="set-block" id="about-block">
+      <h3>About RishúX</h3>
+      <p id="about-version" style="margin:0 0 6px"><b>RishúX v4.8</b> — 1 December 2026</p>
+      <p class="hint" style="margin:0 0 6px">What is new in v4.8: Library — recently-added row, quick jump to any section, bulk select (favourite / archive / move), Recently added and Most read sorting. Add New — tags at add time, duplicate-title check, save an imported file into the library, add from a web link. Settings — About card, library defaults, assistant switches, storage info, clear highlights for one file, backup reminder. Header — RishúX on the left, live date &amp; time on the right. Full-app rotation: the whole app follows the phone into landscape, with a wider layout, 3-up grid cards and centred sheets.</p>
+      <p class="hint" id="storage-info" style="margin:6px 0 0"></p>
+    </div>
+    <div class="set-block">
+      <h3>Library defaults</h3>
+      <div class="field"><label for="set-default-sort">Default sort</label>
+        <select id="set-default-sort">
+          <option value="recent">Recently read</option>
+          <option value="title">Name (A–Z)</option>
+          <option value="progress">Progress</option>
+          <option value="added">Recently added</option>
+          <option value="most">Most read</option>
+        </select>
+      </div>
+      <div class="field"><label>Default view</label>
+        <div class="seg" id="set-default-view">
+          <button type="button" data-view="list">List</button>
+          <button type="button" data-view="grid">Grid</button>
+        </div>
+      </div>
+    </div>
+    <div class="set-block">
+      <h3>Assistant</h3>
+      <label class="check-row"><input type="checkbox" id="pref-ai-fab" checked> Show the assistant button</label>
+      <label class="check-row"><input type="checkbox" id="pref-ai-voice" checked> Spoken replies for voice commands</label>
+      <label class="check-row"><input type="checkbox" id="pref-backup-reminder" checked> Remind me to back up</label>
+    </div>
+    <div class="set-block">
+      <h3>Data &amp; storage</h3>
+      <p class="hint" id="last-backup-line" style="margin:0 0 12px">Last backup: Never</p>
+      <div class="field"><label for="clear-hl-file">Clear highlights for one file</label>
+        <select id="clear-hl-file"></select>
+      </div>
+      <button class="btn ghost" id="clear-hl-file-btn" type="button">Clear that file's highlights</button>
     </div>
     <div class="set-block">
       <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg> Reading Settings (Default)</h3>
@@ -767,10 +879,19 @@ function toBn(n){ return String(n); }
 function fmtTime(ts){ try { return new Date(ts).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch(e){ return ''; } }
 function todayKey(d){ var x = d || new Date(); return x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); }
 function dateKeyOffset(days){ var d = new Date(); d.setDate(d.getDate() - days); return todayKey(d); }
+function formatHeaderDateTime(d){
+  var date = d || new Date();
+  var dateStr = '', timeStr = '';
+  try { dateStr = date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+  catch(e){ dateStr = date.toDateString(); }
+  try { timeStr = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }); }
+  catch(e){ try { timeStr = date.toLocaleTimeString(); } catch(e2){ timeStr = ''; } }
+  return { date: dateStr, time: timeStr };
+}
 function renderDateLine(){
-  var el = $('date-line'); if(!el) return;
-  try { el.textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
-  catch(e){ el.textContent = new Date().toDateString(); }
+  var f = formatHeaderDateTime(new Date());
+  var el = $('date-line'); if(el) el.textContent = f.date;
+  var tl = $('time-line'); if(tl) tl.textContent = f.time;
 }
 function uid(p){ return (p || 'id') + Date.now().toString(36) + Math.floor(Math.random() * 1000); }
 var toastTimer = null;
@@ -855,14 +976,18 @@ function defaultState(){
     flash: {},
     sort: 'recent',
     viewMode: 'list',
-    tagFilter: ''
+    tagFilter: '',
+    prefs: { showAiFab: true, assistantVoice: true, backupReminder: true },
+    lastBackupAt: null
   };
 }
+var APP_VERSION = '4.8';
 var state;
 function migrateFile(f){
   if(!f) return f;
   if(!Array.isArray(f.tags)) f.tags = [];
   if(typeof f.archived !== 'boolean') f.archived = false;
+  if(typeof f.addedAt !== 'number') f.addedAt = 0;
   return f;
 }
 function load(){
@@ -903,6 +1028,11 @@ function load(){
   if(!state.sort) state.sort = 'recent';
   if(!state.viewMode) state.viewMode = 'list';
   if(typeof state.tagFilter !== 'string') state.tagFilter = '';
+  if(!state.prefs) state.prefs = { showAiFab: true, assistantVoice: true, backupReminder: true };
+  if(typeof state.prefs.showAiFab !== 'boolean') state.prefs.showAiFab = true;
+  if(typeof state.prefs.assistantVoice !== 'boolean') state.prefs.assistantVoice = true;
+  if(typeof state.prefs.backupReminder !== 'boolean') state.prefs.backupReminder = true;
+  if(typeof state.lastBackupAt === 'undefined') state.lastBackupAt = null;
   state.sections.forEach(function(s){ s.files.forEach(migrateFile); });
 }
 function save(){ try { store.set(KEY, JSON.stringify(state)); } catch(e){} }
@@ -1282,6 +1412,18 @@ function sortFiles(files){
     arr.sort(function(a, b){ return a.title.localeCompare(b.title, 'bn'); });
   } else if(state.sort === 'progress'){
     arr.sort(function(a, b){ return ((state.progress[b.id] || {}).pct || 0) - ((state.progress[a.id] || {}).pct || 0); });
+  } else if(state.sort === 'added'){
+    arr.sort(function(a, b){
+      var ta = (a.addedAt || 0) || (state.progress[a.id] || {}).at || 0;
+      var tb = (b.addedAt || 0) || (state.progress[b.id] || {}).at || 0;
+      return tb - ta;
+    });
+  } else if(state.sort === 'most'){
+    arr.sort(function(a, b){
+      var pa = (state.progress[a.id] || {}).pct || 0, pb = (state.progress[b.id] || {}).pct || 0;
+      if(pb !== pa) return pb - pa;
+      return ((state.progress[b.id] || {}).at || 0) - ((state.progress[a.id] || {}).at || 0);
+    });
   } else {
     arr.sort(function(a, b){
       var ta = (state.progress[a.id] || {}).at || 0, tb = (state.progress[b.id] || {}).at || 0;
@@ -1345,6 +1487,7 @@ function renderSections(){
       : 'Nothing found.';
     wrap.appendChild(n);
   }
+  renderLibJump(); renderRecentAdded(); renderLibBulkMoveOptions(); updateLibBulkCount();
   renderHlSearchResults(q);
 }
 function fileCard(f, secId){
@@ -1371,6 +1514,14 @@ function fileCard(f, secId){
   if(f.type === 'note') html += '<button type="button" class="mini-btn danger" data-del-note="1">' + ic('trash', 15) + ' Delete</button>';
   html += '</div>';
   card.innerHTML = html;
+  if(libSelecting){
+    var cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.className = 'sel-check';
+    cb.checked = !!libSelected[f.id];
+    cb.setAttribute('aria-label', 'Select ' + f.title);
+    cb.onchange = function(){ if(cb.checked) libSelected[f.id] = true; else delete libSelected[f.id]; updateLibBulkCount(); };
+    card.insertBefore(cb, card.firstChild);
+  }
   card.querySelector('.open-btn').onclick = function(){ if(f.type === 'pdf'){ downloadFile(f.id); } else { openFile(f.id); } };
   card.querySelector('.fav-btn').onclick = function(){ toggleFav(f.id); };
   card.querySelector('.more-btn').onclick = function(){ showActionSheet(f.id); };
@@ -2492,6 +2643,142 @@ function openImportedFile(file){
   return true;
 }
 
+
+/* ---------- v4.8: library — jump, recently added, bulk select ---------- */
+var libSelecting = false;
+var libSelected = {};
+function recentAddedFiles(){
+  return allFiles().filter(function(f){ return (f.addedAt || 0) > 0 && !f.archived; })
+    .sort(function(a, b){ return (b.addedAt || 0) - (a.addedAt || 0); }).slice(0, 8);
+}
+function renderRecentAdded(){
+  var box = $('lib-recent-added'); if(!box) return; box.innerHTML = '';
+  var rec = recentAddedFiles();
+  if(!rec.length) return;
+  var h = document.createElement('div'); h.className = 'row-label'; h.textContent = 'Recently added';
+  box.appendChild(h);
+  var strip = document.createElement('div'); strip.className = 'row-strip';
+  rec.forEach(function(f){ strip.appendChild(miniCard(f)); });
+  box.appendChild(strip);
+}
+function renderLibJump(){
+  var wrap = $('lib-jump'); if(!wrap) return; wrap.innerHTML = '';
+  state.sections.forEach(function(sec){
+    var n = sec.files.filter(function(f){ return !f.archived; }).length;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'jump-chip';
+    b.textContent = sec.name + ' (' + n + ')';
+    b.onclick = function(){
+      var el = $('lib-sec-' + sec.id);
+      if(el && el.scrollIntoView) el.scrollIntoView({ block: 'start' });
+    };
+    wrap.appendChild(b);
+  });
+}
+function renderLibBulkMoveOptions(){
+  var sel = $('lib-bulk-move'); if(!sel) return; sel.innerHTML = '';
+  state.sections.forEach(function(s){
+    var o = document.createElement('option'); o.value = s.id; o.textContent = s.name;
+    sel.appendChild(o);
+  });
+}
+function updateLibBulkCount(){
+  var c = $('lib-bulk-count'); if(c) c.textContent = Object.keys(libSelected).length + ' selected';
+}
+function toggleLibSelectMode(){
+  libSelecting = !libSelecting;
+  if(!libSelecting) libSelected = {};
+  var bar = $('lib-bulk-bar'); if(bar) bar.hidden = !libSelecting;
+  var b = $('lib-select-btn'); if(b) b.textContent = libSelecting ? 'Cancel' : 'Select';
+  renderSections();
+}
+function libSelectedIds(){ return Object.keys(libSelected); }
+function libBulkFavourite(){
+  var ids = libSelectedIds();
+  if(!ids.length){ toast('Select a file first'); return; }
+  ids.forEach(function(id){ if(state.favourites.indexOf(id) === -1) state.favourites.push(id); });
+  save(); renderSections(); toast(ids.length + ' file' + (ids.length === 1 ? '' : 's') + ' favourited');
+}
+function libBulkArchive(){
+  var ids = libSelectedIds();
+  if(!ids.length){ toast('Select a file first'); return; }
+  ids.forEach(function(id){ var found = findFile(id); if(found) found.file.archived = true; });
+  save(); libSelected = {}; renderSections();
+  toast(ids.length + ' file' + (ids.length === 1 ? '' : 's') + ' archived');
+}
+function libBulkMove(){
+  var ids = libSelectedIds();
+  var target = $('lib-bulk-move') ? $('lib-bulk-move').value : '';
+  if(!ids.length){ toast('Select a file first'); return; }
+  if(!target) return;
+  var dest = null;
+  state.sections.forEach(function(s){ if(s.id === target) dest = s; });
+  if(!dest) return;
+  ids.forEach(function(id){
+    var found = findFile(id);
+    if(found && found.section.id !== target){
+      found.section.files.splice(found.section.files.indexOf(found.file), 1);
+      dest.files.push(found.file);
+    }
+  });
+  save(); libSelected = {}; renderSections();
+  toast(ids.length + ' file' + (ids.length === 1 ? '' : 's') + ' moved to ' + dest.name);
+}
+
+/* ---------- v4.8: settings — storage info, backup reminder, per-file highlight clear ---------- */
+function storageInfoText(){
+  var bytes = 0;
+  try { bytes = (store.get(KEY) || '').length; } catch(e){}
+  var files = allFiles();
+  var notes = files.filter(function(f){ return f.type === 'note'; }).length;
+  return files.length + ' files \u2022 ' + notes + ' notes \u2022 ' + allHighlights().length +
+    ' highlights \u2022 ' + state.bookmarks.length + ' bookmarks \u2022 ' +
+    (bytes / 1024).toFixed(1) + ' KB saved on this device';
+}
+function renderSettingsInfo(){
+  var info = $('storage-info'); if(info) info.textContent = storageInfoText();
+  var line = $('last-backup-line');
+  if(line){
+    var txt = 'Last backup: ' + (state.lastBackupAt
+      ? new Date(state.lastBackupAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+      : 'Never');
+    if(state.prefs && state.prefs.backupReminder){
+      if(!state.lastBackupAt) txt += ' \u2014 Back up your notes and highlights so you never lose them.';
+      else if(Date.now() - state.lastBackupAt > 14 * 24 * 3600 * 1000) txt += ' \u2014 More than 14 days old. Time for a fresh backup.';
+    }
+    line.textContent = txt;
+  }
+  var sel = $('clear-hl-file');
+  if(sel){
+    sel.innerHTML = '';
+    allFiles().forEach(function(f){
+      var n = (state.highlights[f.id] || []).length;
+      var o = document.createElement('option');
+      o.value = f.id; o.textContent = f.title + ' (' + n + ' highlights)';
+      sel.appendChild(o);
+    });
+  }
+  var ds = $('set-default-sort'); if(ds) ds.value = state.sort;
+  var dv = $('set-default-view');
+  if(dv) dv.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-view') === state.viewMode); });
+  var fab = $('pref-ai-fab'); if(fab) fab.checked = !(state.prefs && state.prefs.showAiFab === false);
+  var av = $('pref-ai-voice'); if(av) av.checked = !(state.prefs && state.prefs.assistantVoice === false);
+  var br = $('pref-backup-reminder'); if(br) br.checked = !(state.prefs && state.prefs.backupReminder === false);
+}
+function applyPrefs(){
+  var f = $('ai-fab');
+  if(f) f.style.display = (state.prefs && state.prefs.showAiFab === false) ? 'none' : '';
+}
+function clearFileHighlights(fileId){
+  var found = findFile(fileId); if(!found) return false;
+  var n = (state.highlights[fileId] || []).length;
+  state.highlights[fileId] = [];
+  save(); renderHighlights(); renderSettingsInfo();
+  toast(n ? n + ' highlight' + (n === 1 ? '' : 's') + ' cleared from ' + found.file.title
+          : 'No highlights in ' + found.file.title);
+  return true;
+}
+
 /* ---------- export & backup ---------- */
 function highlightsAsText(){
   var lines = ['RishúX — My Highlights', ''];
@@ -2531,6 +2818,7 @@ function copyHighlightsForEliza(){
   } else fallback();
 }
 function exportBackup(){
+  state.lastBackupAt = Date.now(); save(); renderSettingsInfo();
   var name = 'ahmed-adhyayan-backup-' + todayKey() + '.json';
   var json = JSON.stringify(state, null, 2);
   if(!downloadTextViaBridge(name, json)) fallbackDownload(name, json);
@@ -2559,6 +2847,28 @@ function renderNoteSectionOptions(){
     sel.appendChild(o);
   });
 }
+function findDuplicateNote(title, secId){
+  var t = String(title || '').trim().toLowerCase();
+  if(!t) return null;
+  var out = null;
+  state.sections.forEach(function(s){
+    if(secId && s.id !== secId) return;
+    s.files.forEach(function(f){ if(String(f.title || '').trim().toLowerCase() === t) out = f; });
+  });
+  return out;
+}
+function parseNoteTags(raw){
+  return String(raw || '').split(',').map(function(x){ return x.trim(); })
+    .filter(function(x){ return x.length > 0; }).slice(0, 8);
+}
+function showAddConfirm(file){
+  var box = $('add-confirm'); if(!box) return;
+  box.hidden = false;
+  var t = $('add-confirm-text');
+  if(t) t.textContent = '\u201c' + file.title + '\u201d saved to the library.';
+  var open = $('add-confirm-open');
+  if(open) open.onclick = function(){ openFile(file.id); };
+}
 function saveNote(){
   var title = $('note-title').value.trim();
   var content = $('note-content').value.trim();
@@ -2567,10 +2877,70 @@ function saveNote(){
   var secId = $('note-section').value;
   var target = state.sections[0];
   state.sections.forEach(function(s){ if(s.id === secId) target = s; });
-  target.files.push(migrateFile({ id: uid('n'), title: title, meta: 'Note', type: 'note', content: content }));
+  var warn = $('note-dup-warning');
+  if(findDuplicateNote(title, target.id)){
+    if(warn){ warn.hidden = false; warn.textContent = 'A note called \u201c' + title + '\u201d already exists in ' + target.name + '. Change the title to save a new one.'; }
+    toast('That title already exists in this section');
+    return;
+  }
+  if(warn) warn.hidden = true;
+  var tags = parseNoteTags($('note-tags') ? $('note-tags').value : '');
+  var f = migrateFile({ id: uid('n'), title: title, meta: 'Note', type: 'note', content: content, tags: tags, addedAt: Date.now() });
+  target.files.push(f);
   save();
   $('note-title').value = ''; $('note-content').value = '';
-  renderSections(); renderTagChips(); showView('home'); toast('Note saved');
+  if($('note-tags')) $('note-tags').value = '';
+  renderSections(); renderTagChips(); showAddConfirm(f); toast('Note saved');
+}
+function saveImportedFile(file, secId){
+  if(!file) return false;
+  var name = file.name || 'Imported file';
+  if(file.size && file.size > 300000){ toast('That file is too large to save in the library (300 KB max) — use Open file to read it for this session instead'); return false; }
+  var isHtml = /(\.html?|\.htm)$/i.test(name);
+  var isText = /(\.txt|\.md|\.markdown)$/i.test(name);
+  if(!isHtml && !isText){ toast('Save a .txt, .md or .html file'); return false; }
+  var target = state.sections[0];
+  state.sections.forEach(function(s){ if(s.id === secId) target = s; });
+  var rd = new FileReader();
+  rd.onload = function(){
+    var content;
+    if(isHtml){
+      var body = sanitizeImportedHtml(String(rd.result || ''));
+      content = '<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>' + body + '</body></html>';
+    } else {
+      content = textToHtml(String(rd.result || ''), name);
+    }
+    var f = migrateFile({ id: uid('imp'), title: name.replace(/\.[^.]+$/, ''), meta: 'Imported file', type: 'import', content: content, addedAt: Date.now() });
+    target.files.push(f); save(); renderSections(); renderTagChips(); showAddConfirm(f);
+    toast('Imported file saved to ' + target.name);
+  };
+  rd.onerror = function(){ toast('Could not read the file'); };
+  rd.readAsText(file);
+  return true;
+}
+function addFromUrl(url, secId){
+  var u = String(url || '').trim();
+  if(!/^https?:\/\//i.test(u)){ toast('Paste a full link starting with http:// or https://'); return false; }
+  if(typeof fetch !== 'function'){ toast('Links need an internet connection'); return false; }
+  var target = state.sections[0];
+  state.sections.forEach(function(s){ if(s.id === secId) target = s; });
+  return fetch(u).then(function(res){
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    return res.text();
+  }).then(function(text){
+    var title = u.replace(/^https?:\/\//, '').replace(/\/$/, '').split('/').pop() || u;
+    try { title = decodeURIComponent(title).replace(/[-_]+/g, ' ').replace(/\.[^.]+$/, ''); } catch(e){}
+    var content = /<\s*html|<\s*body/i.test(text)
+      ? '<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>' + sanitizeImportedHtml(text) + '</body></html>'
+      : textToHtml(text, title);
+    var f = migrateFile({ id: uid('imp'), title: title || 'Saved link', meta: 'Saved from link', type: 'import', content: content, addedAt: Date.now() });
+    target.files.push(f); save(); renderSections(); renderTagChips(); showAddConfirm(f);
+    toast('Link saved to ' + target.name);
+    return true;
+  }).catch(function(){
+    toast('Could not fetch that link — check the URL or try again online');
+    return false;
+  });
 }
 
 /* ---------- daily routine ---------- */
@@ -2648,6 +3018,7 @@ function showView(name){
   if(name === 'add') renderNoteSectionOptions();
   if(name === 'home'){ renderHome(); }
   if(name === 'library'){ renderToday(); renderStats(); renderContinue(); }
+  if(name === 'settings'){ renderSettingsInfo(); }
   if(name === 'routine'){ loadRoutine(); }
   try { window.scrollTo(0, 0); } catch(e){}
 }
@@ -2762,6 +3133,23 @@ function bindEvents(){
     save(); renderHighlights(); toast('Colour names changed');
   };
   $('save-note-btn').onclick = saveNote;
+  $('lib-select-btn').onclick = toggleLibSelectMode;
+  $('lib-bulk-fav').onclick = libBulkFavourite;
+  $('lib-bulk-arch').onclick = libBulkArchive;
+  $('lib-bulk-move-btn').onclick = libBulkMove;
+  $('lib-bulk-done').onclick = toggleLibSelectMode;
+  $('add-url-btn').onclick = function(){ addFromUrl($('note-url').value, $('note-section').value); };
+  $('add-import-btn').onclick = function(){ var i = $('add-import-input'); if(i) i.click(); };
+  $('add-import-input').addEventListener('change', function(ev){ var f = ev.target.files && ev.target.files[0]; if(f) saveImportedFile(f, $('note-section').value); ev.target.value = ''; });
+  $('add-confirm-again').onclick = function(){ var b = $('add-confirm'); if(b) b.hidden = true; var t = $('note-title'); if(t) t.focus(); };
+  $('set-default-sort').onchange = function(){ state.sort = $('set-default-sort').value; save(); var s = $('sort-sel'); if(s) s.value = state.sort; renderSections(); };
+  $('set-default-view').querySelectorAll('button').forEach(function(b){
+    b.onclick = function(){ state.viewMode = b.getAttribute('data-view'); save(); renderSections(); renderSettingsInfo(); };
+  });
+  $('pref-ai-fab').onchange = function(){ state.prefs.showAiFab = $('pref-ai-fab').checked; save(); applyPrefs(); };
+  $('pref-ai-voice').onchange = function(){ state.prefs.assistantVoice = $('pref-ai-voice').checked; save(); };
+  $('pref-backup-reminder').onchange = function(){ state.prefs.backupReminder = $('pref-backup-reminder').checked; save(); renderSettingsInfo(); };
+  $('clear-hl-file-btn').onclick = function(){ var sel = $('clear-hl-file'); if(sel) clearFileHighlights(sel.value); };
   $('save-profile-btn').onclick = function(){
     var name = $('set-name').value.trim();
     if(!name){ toast('Name cannot be empty'); return; }
@@ -3009,7 +3397,7 @@ function aiStopTimer(silent){
 function setAiPanel(open){
   $('ai-sheet').classList.toggle('on', !!open);
   $('ai-backdrop').classList.toggle('on', !!open);
-  var f = $('ai-fab'); if(f) f.style.display = open ? 'none' : '';
+  var f = $('ai-fab'); if(f) f.style.display = open ? 'none' : ((state.prefs && state.prefs.showAiFab === false) ? 'none' : '');
   if(open){
     aiGreet();
     aiSuggest('');
@@ -3133,6 +3521,7 @@ function aiOnVoiceResult(text){ aiListening = false; syncAiFab(); if(text) aiHan
 function aiOnVoiceError(code){ aiListening = false; syncAiFab(); toast('শোনা যায়নি — আবার চেষ্টা করো'); }
 /* Spoken confirmation (voice commands only — hands-free). */
 function aiSpeak(text){
+  if(state && state.prefs && state.prefs.assistantVoice === false) return;
   try {
     if(!window.speechSynthesis) return;
     window.speechSynthesis.cancel();
@@ -3375,14 +3764,34 @@ window.__aa = {
   openImportedFile: openImportedFile,
   handleCustomFontFile: handleCustomFontFile,
   removeCustomFont: removeCustomFont,
-  applyCustomFontFace: applyCustomFontFace
+  applyCustomFontFace: applyCustomFontFace,
+  /* v4.8 */
+  APP_VERSION: APP_VERSION,
+  formatHeaderDateTime: formatHeaderDateTime,
+  renderDateLine: renderDateLine,
+  recentAddedFiles: recentAddedFiles,
+  renderLibJump: renderLibJump,
+  renderRecentAdded: renderRecentAdded,
+  toggleLibSelectMode: toggleLibSelectMode,
+  libSelectedIds: libSelectedIds,
+  libBulkFavourite: libBulkFavourite,
+  libBulkArchive: libBulkArchive,
+  libBulkMove: libBulkMove,
+  findDuplicateNote: findDuplicateNote,
+  parseNoteTags: parseNoteTags,
+  saveImportedFile: saveImportedFile,
+  addFromUrl: addFromUrl,
+  storageInfoText: storageInfoText,
+  renderSettingsInfo: renderSettingsInfo,
+  applyPrefs: applyPrefs,
+  clearFileHighlights: clearFileHighlights
 };
 load();
 ensureDefaultFiles();
 save();
 applyAppearance();
 renderProfile();
-renderDateLine();
+renderDateLine(); setInterval(renderDateLine, 1000);
 renderToday();
 renderStats();
 renderSections();
@@ -3395,6 +3804,7 @@ renderTagChips();
 renderNoteSectionOptions();
 $('custom-css').value = state.customCss || '';
 $('sort-sel').value = state.sort;
+applyPrefs(); renderSettingsInfo();
 bindEvents();
 syncHlStyleUI();
 syncReaderSettingsUI();
