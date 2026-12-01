@@ -105,6 +105,7 @@
     .sheet{left:50%;right:auto;transform:translateX(-50%);width:min(680px,100%)}
     .tools-grid{grid-template-columns:repeat(6,1fr)}
     #routine-frame{min-height:300px}
+    #tracker-frame{min-height:300px}
     #ai-msgs{max-height:30vh}
   }
 
@@ -115,6 +116,7 @@
 
   /* ---------- daily routine ---------- */
   #routine-frame{width:100%;height:calc(100vh - 150px);min-height:420px;border:0;display:block;background:var(--surface)}
+  #tracker-frame{width:100%;height:calc(100vh - 150px);min-height:420px;border:0;display:block;background:var(--surface)}
   .search{margin:0 0 16px}
 
   /* ---------- sections & cards ---------- */
@@ -369,6 +371,11 @@
   <!-- ===== Daily Routine ===== -->
   <section class="view" id="view-routine">
     <iframe id="routine-frame" title="Daily Routine"></iframe>
+  </section>
+
+  <!-- ===== Admission Deadline Tracker ===== -->
+  <section class="view" id="view-tracker">
+    <iframe id="tracker-frame" title="Admission Deadline Tracker"></iframe>
   </section>
 
   <!-- ===== Highlights & Notes ===== -->
@@ -740,6 +747,7 @@
   <button type="button" data-view="home" class="on"><span class="pill"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="nav-label">Home</span></button>
   <button type="button" data-view="library"><span class="pill"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="nav-label">Library</span></button>
   <button type="button" data-view="routine"><span class="pill"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><span class="nav-label">Routine</span></button>
+  <button type="button" data-view="tracker"><span class="pill"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg><span class="nav-label">Tracker</span></button>
   <button type="button" data-view="highlights"><span class="pill"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span class="nav-label">Highlights</span></button>
   <button type="button" data-view="add"><span class="pill"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span class="nav-label">Add New</span></button>
   <button type="button" data-view="settings"><span class="pill"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg><span class="nav-label">Settings</span></button>
@@ -2954,6 +2962,17 @@ function loadRoutine(){
   if(f) f.src = routineSrc();
 }
 
+/* ---------- admission deadline tracker ---------- */
+var trackerLoaded = false;
+function trackerSrc(){
+  return location.protocol === 'file:' ? 'admission-tracker.html' : 'assets/admission-tracker.html';
+}
+function loadTracker(){
+  if(trackerLoaded) return; trackerLoaded = true;
+  var f = $('tracker-frame');
+  if(f) f.src = trackerSrc();
+}
+
 /* ---------- reader toolbar: floating bottom sheet (2026-12-01 redesign) ----------
    The sheet is a fixed overlay with a dim backdrop; it never pushes the
    reading text down (supersedes the old auto-collapse fix, removed). */
@@ -3007,7 +3026,7 @@ function resetRotate(){
 
 /* ---------- navigation ---------- */
 function showView(name){
-  var views = ['home', 'library', 'routine', 'highlights', 'add', 'settings'];
+  var views = ['home', 'library', 'routine', 'tracker', 'highlights', 'add', 'settings'];
   views.forEach(function(v){
     var el = $('view-' + v);
     if(el) el.classList.toggle('active', v === name);
@@ -3020,6 +3039,7 @@ function showView(name){
   if(name === 'library'){ renderToday(); renderStats(); renderContinue(); }
   if(name === 'settings'){ renderSettingsInfo(); }
   if(name === 'routine'){ loadRoutine(); }
+  if(name === 'tracker'){ loadTracker(); }
   try { window.scrollTo(0, 0); } catch(e){}
 }
 
@@ -3727,6 +3747,8 @@ window.__aa = {
   hasRotateBridge: hasRotateBridge,
   loadRoutine: loadRoutine,
   routineSrc: routineSrc,
+  loadTracker: loadTracker,
+  trackerSrc: trackerSrc,
   renderProfile: renderProfile,
   handlePhotoFile: handlePhotoFile,
   speakReader: speakReader,

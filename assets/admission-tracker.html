@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Admission Deadline Tracker — Upgraded Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f6f3ec; --bg2:#efe9db; --card:#fffdf8; --card2:#faf6ec;
+  --ink:#1c2430; --ink2:#4a5568; --ink3:#718096;
+  --line:#e3dcc9; --line2:#d5cdb4;
+  --acc:#0e6b5c; --acc-d:#0a5246; --acc-soft:#e2f1ec; --acc-grad:#0e6b5c; --acc-grad2:#12836e; --acc-deep:#0d3f36; --on-acc:#ffffff;
+  --amber:#b45309; --amber-soft:#fdf0dc;
+  --blue:#1d4ed8; --blue-soft:#e3ebfd;
+  --red:#b91c1c; --red-soft:#fde8e8;
+  --grey-soft:#eceae2;
+  --gold:#c9a227;
+  --shadow:0 10px 30px rgba(28,36,48,.08);
+  --shadow-sm:0 2px 10px rgba(28,36,48,.06);
+  --r-lg:20px; --r-md:14px; --r-sm:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10151d; --bg2:#0c1016; --card:#1a212d; --card2:#161d28;
+    --ink:#eef2f7; --ink2:#b7c2d0; --ink3:#8494a7;
+    --line:#2b3648; --line2:#37455c;
+    --acc:#3ec9ae; --acc-d:#7fe0cb; --acc-soft:#12352e; --on-acc:#0b1512;
+    --amber:#f2b04a; --amber-soft:#3a2c12;
+    --blue:#7aa5ff; --blue-soft:#1c2c52;
+    --red:#ff8a8a; --red-soft:#3d1d1d;
+    --grey-soft:#232c3a;
+    --gold:#e3c34f;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+    --shadow-sm:0 2px 10px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);color:var(--ink);
+  font-family:"Manrope","Hind Siliguri",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.bn{font-family:"Hind Siliguri","Manrope",sans-serif}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),a.chipbtn{min-height:2.25rem}
+a{color:var(--acc)}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 16px 64px}
+h1,h2,h3{margin:0}
+
+/* ---------- header ---------- */
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.kicker::before{content:"";width:26px;height:2px;background:var(--gold);border-radius:2px}
+h1.title{font-family:"Newsreader",Georgia,serif;font-size:clamp(30px,5.4vw,44px);line-height:1.08;font-weight:700;margin:10px 0 8px}
+.sub{color:var(--ink2);font-size:15px;line-height:1.6;max-width:720px;margin:0}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta-chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink2);box-shadow:var(--shadow-sm)}
+.meta-chip b{color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.open{background:#16a34a}.dot.closed{background:#94a3b8}.dot.exam{background:var(--blue)}.dot.warn{background:var(--amber)}
+@media (prefers-color-scheme: dark){ .dot.open{background:#4ade80} }
+
+/* ---------- tab nav (normal flow, never sticky) ---------- */
+.tabnav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.tabbtn{border:1px solid var(--line2);background:var(--card);color:var(--ink2);border-radius:12px;
+  padding:10px 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  transition:background .25s ease,color .25s ease,border-color .25s ease,transform .15s ease}
+.tabbtn:active{transform:scale(.97)}
+.tabbtn[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc);box-shadow:var(--shadow-sm)}
+.tabbtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- views ---------- */
+.view{display:none}
+.view.active{display:block;animation:viewIn .38s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+section.block{margin-top:26px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-family:"Newsreader",Georgia,serif;font-size:26px;font-weight:700}
+.sec-head .n{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.1em}
+.sec-sub{color:var(--ink2);font-size:14px;line-height:1.6;margin:0 0 16px;max-width:760px}
+
+/* ---------- hero countdown ---------- */
+.hero{margin-top:8px;background:linear-gradient(135deg,var(--acc-deep),var(--acc-grad) 55%,var(--acc-grad2));color:#eefaf5;
+  border-radius:var(--r-lg);padding:26px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
+  border:34px solid rgba(255,255,255,.07);pointer-events:none}
+.hero .h-kick{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.hero h2{font-family:"Newsreader",Georgia,serif;font-size:clamp(24px,4.4vw,34px);margin:8px 0 4px;font-weight:700}
+.hero p{margin:0;color:rgba(255,255,255,.85);font-size:14.5px;line-height:1.6;max-width:640px}
+.cd{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;position:relative;z-index:1}
+.cd-cell{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;
+  min-width:76px;padding:12px 10px 9px;text-align:center}
+.cd-num{font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;display:block}
+.cd-num.tick{animation:pop .45s ease}
+@keyframes pop{0%{transform:translateY(4px);opacity:.4}100%{transform:translateY(0);opacity:1}}
+.cd-lab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:5px;display:block}
+.hero .ring-wrap{display:flex;align-items:center;gap:16px;margin-top:18px;position:relative;z-index:1}
+.ring{width:64px;height:64px;flex:none}
+.ring circle{fill:none;stroke-width:6}
+.ring .track{stroke:rgba(255,255,255,.18)}
+.ring .prog{stroke:#ffd968;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset 1s linear}
+.ring-txt{font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.55}
+.ring-txt b{color:#fff}
+
+/* stat tiles */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;box-shadow:var(--shadow-sm);text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+.stat .big{font-family:"Newsreader",Georgia,serif;font-size:30px;font-weight:700;color:var(--acc);display:block;line-height:1.1}
+.stat .lab{font-size:13px;color:var(--ink2);font-weight:600;line-height:1.45;display:block;margin-top:3px}
+button.stat{transition:transform .15s ease,box-shadow .2s ease}
+button.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+
+/* what's new */
+.new-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.new-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;box-shadow:var(--shadow-sm)}
+.new-card .ic{width:38px;height:38px;border-radius:11px;background:var(--acc-soft);display:grid;place-items:center;margin-bottom:10px}
+.new-card .ic svg{width:20px;height:20px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.new-card h3{font-size:15px;font-weight:800;margin-bottom:5px}
+.new-card p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.55}
+.tag-new{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--amber-soft);color:var(--amber);border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+
+/* controls */
+.controls{margin:6px 0 4px}
+.search{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--card);
+  font:inherit;font-size:15px;color:var(--ink)}
+.search:focus{outline:2px solid var(--acc);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chipbtn{border:1px solid var(--line2);background:var(--card);color:var(--ink2);border-radius:999px;
+  padding:8px 15px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chipbtn[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.chipbtn .cnt{font-size:11.5px;background:var(--grey-soft);border-radius:999px;padding:1px 7px;color:var(--ink2)}
+.chipbtn[aria-pressed="true"] .cnt{background:rgba(255,255,255,.25);color:inherit}
+
+/* university list cards — compact, tap to open */
+.uni-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:16px}
+.uni{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;
+  animation:rise .5s ease both;transition:transform .18s ease,box-shadow .22s ease,border-color .22s ease}
+.uni:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line2)}
+.uni:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.uni:active{transform:scale(.99)}
+.uni:nth-child(2){animation-delay:.05s}.uni:nth-child(3){animation-delay:.1s}.uni:nth-child(4){animation-delay:.15s}
+.uni:nth-child(5){animation-delay:.2s}.uni:nth-child(6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.uni-top{display:flex;align-items:flex-start;gap:12px}
+.serial{font-family:"Newsreader",Georgia,serif;font-size:22px;font-weight:700;color:var(--gold);line-height:1;padding-top:2px}
+.uni h3{font-size:17px;font-weight:800;line-height:1.3}
+.uni .full{font-size:12.5px;color:var(--ink3);font-weight:600;margin-top:2px}
+.pill{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;
+  border-radius:999px;padding:5px 11px;letter-spacing:.02em}
+.pill.open{background:var(--acc-soft);color:var(--acc-d)}
+.pill.closed{background:var(--grey-soft);color:var(--ink2)}
+.pill.exam{background:var(--blue-soft);color:var(--blue)}
+.pill.warn{background:var(--amber-soft);color:var(--amber)}
+.pill .pdot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.open .pdot{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.kv{display:grid;gap:7px;font-size:13.5px}
+.kv div{display:flex;gap:9px;line-height:1.5}
+.kv .k{flex:none;width:74px;font-weight:800;color:var(--ink3);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.kv .v{color:var(--ink)}
+.kv .v small{display:block;color:var(--ink2);font-size:12.5px}
+.open-hint{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13.5px;color:var(--acc)}
+.open-hint .arr{transition:transform .2s ease}
+.uni:hover .open-hint .arr{transform:translateX(4px)}
+.mine{font-size:11.5px;font-weight:800;background:var(--amber-soft);color:var(--amber);border-radius:999px;padding:4px 10px}
+.empty-msg{display:none;background:var(--card);border:1px dashed var(--line2);border-radius:var(--r-md);padding:22px;text-align:center;color:var(--ink2);font-size:14.5px;margin-top:16px}
+
+/* detail view */
+.back-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--card);color:var(--ink);
+  border-radius:11px;padding:10px 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:16px}
+.back-btn:hover{border-color:var(--acc);color:var(--acc)}
+.detail-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-sm)}
+.detail-card h2{font-family:"Newsreader",Georgia,serif;font-size:clamp(24px,4vw,32px);font-weight:700;margin:6px 0 2px}
+.lbl{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;border-radius:5px;padding:2px 7px;background:var(--acc-soft);color:var(--acc-d)}
+.lbl.old{background:var(--grey-soft);color:var(--ink2)}
+.kv-det{display:grid}
+.kv-det .row{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.55;font-size:14px}
+.kv-det .row:first-child{padding-top:2px}
+.kv-det .row:last-child{border-bottom:none;padding-bottom:0}
+.kv-det .k{flex:none;width:82px;font-weight:800;color:var(--ink3);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;padding-top:3px}
+.kv-det .v{color:var(--ink)}
+.kv-det .v small{display:block;color:var(--ink2);font-size:12.5px;margin-top:2px;line-height:1.5}
+.det-sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--shadow-sm);margin-top:14px}
+.det-sec h3{font-size:16.5px;font-weight:800;line-height:1.4;margin:0}
+.det-sec .lbl + h3{margin-top:9px}
+.det-sec p{margin:10px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.8}
+.det-sec p b{color:var(--ink)}
+.det-sec .site-row{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.site-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;text-decoration:none;
+  border:1px solid var(--line2);border-radius:10px;padding:8px 13px;color:var(--acc);background:var(--card2)}
+.prevnext{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.prevnext button{flex:1;min-width:140px;border:1px solid var(--line2);background:var(--card);border-radius:12px;padding:12px 14px;
+  font:inherit;font-size:13.5px;font-weight:800;color:var(--ink);cursor:pointer;text-align:center}
+.prevnext button:hover{border-color:var(--acc);color:var(--acc)}
+.prevnext button:disabled{opacity:.4;cursor:default}
+.prevnext button:disabled:hover{border-color:var(--line2);color:var(--ink)}
+
+/* countdown list */
+.cd-list{display:grid;gap:10px}
+.cd-row{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;
+  display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-sm);flex-wrap:wrap;animation:rise .45s ease both}
+.cd-row .when{flex:none;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:74px}
+.cd-row .when .d{font-family:"Newsreader",Georgia,serif;font-size:22px;font-weight:700;line-height:1}
+.cd-row .when .m{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-top:3px}
+.cd-row .what{flex:1;min-width:180px}
+.cd-row .what b{font-size:15px}
+.cd-row .what small{display:block;color:var(--ink2);font-size:13px;margin-top:2px;line-height:1.5}
+.days{flex:none;text-align:right}
+.days .n{font-size:24px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1}
+.days .l{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.days.soon .n{color:var(--amber)}
+.days.done .n{color:var(--ink3);font-size:15px}
+
+/* tools */
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);max-width:640px}
+.tool h3{font-size:17px;font-weight:800;margin-bottom:4px}
+.tool .tp{font-size:13.5px;color:var(--ink2);line-height:1.55;margin:0 0 14px}
+.gpa-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gpa-grid label{font-size:12.5px;font-weight:800;color:var(--ink2);display:grid;gap:6px}
+.gpa-grid input{padding:11px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);font:inherit;font-size:16px;color:var(--ink);width:100%}
+.gpa-grid input:focus{outline:2px solid var(--acc)}
+.check-btn{margin-top:12px;width:100%;background:var(--acc);color:var(--on-acc);border:none;border-radius:11px;padding:12px;
+  font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.check-out{margin-top:14px;display:grid;gap:7px}
+.check-row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:9px 12px;border-radius:10px;background:var(--card2);border:1px solid var(--line)}
+.check-row .ok{font-weight:800;color:var(--acc)}
+.check-row .no{font-weight:800;color:var(--red)}
+.check-row .req{color:var(--ink3);font-size:12px;display:block}
+.fee-list{display:grid;gap:7px}
+.fee-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card2);cursor:pointer;font-size:13.5px}
+.fee-row input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+.fee-row .amt{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.fee-total{margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;background:var(--acc-soft);
+  border-radius:12px;padding:13px 15px}
+.fee-total .t{font-size:13px;font-weight:800;color:var(--acc-d);text-transform:uppercase;letter-spacing:.06em}
+.fee-total .v{font-size:24px;font-weight:800;color:var(--acc-d);font-variant-numeric:tabular-nums}
+.fee-note{font-size:12.5px;color:var(--ink3);line-height:1.55;margin-top:10px}
+
+/* cross-stream */
+.cross-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.cross{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;box-shadow:var(--shadow-sm)}
+.cross h3{font-size:15px;font-weight:800;margin-bottom:6px}
+.cross p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.6}
+.cross .big{font-family:"Newsreader",Georgia,serif;font-size:30px;font-weight:700;color:var(--acc);display:block;margin-bottom:2px}
+
+/* timeline */
+.tl{position:relative;margin-left:8px;padding-left:26px;border-left:2px solid var(--line2);display:grid;gap:16px}
+.tl-item{position:relative;animation:rise .45s ease both}
+.tl-item::before{content:"";position:absolute;left:-33px;top:4px;width:12px;height:12px;border-radius:50%;
+  background:var(--card);border:3px solid var(--acc)}
+.tl-item.past::before{border-color:var(--line2)}
+.tl-item.warn::before{border-color:var(--amber)}
+.tl-item .td{font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--acc);text-transform:uppercase}
+.tl-item.past .td{color:var(--ink3)} .tl-item.warn .td{color:var(--amber)}
+.tl-item p{margin:3px 0 0;font-size:14px;line-height:1.6;color:var(--ink)}
+.tl-item p small{color:var(--ink2)}
+
+.ready{margin-top:30px;background:var(--card);border:1.5px dashed var(--gold);border-radius:var(--r-lg);padding:20px 22px}
+.ready h2{font-family:"Newsreader",Georgia,serif;font-size:22px;margin-bottom:6px}
+.ready p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.65}
+footer{margin-top:34px;color:var(--ink3);font-size:12.5px;line-height:1.6;text-align:center}
+@media (prefers-reduced-motion: reduce){
+  .view.active,.uni,.cd-row,.tl-item{animation:none}
+  .cd-num.tick,.pill.open .pdot{animation:none}
+  .uni:hover,.stat:hover{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="kicker">Ahmed Adhyayan · App Module Preview</span>
+  <h1 class="title">Admission Deadline Tracker</h1>
+  <p class="sub">The same tracker, reorganised — no new universities, no new data. Instead of one long crammed page, everything now sits in its own section: pick a tab, open one university at a time, and each facility lives on its own screen. UI in English; Bangla subject names stay in Bangla, exactly as in your books and circulars.</p>
+  <div class="meta-row">
+    <span class="meta-chip"><span class="dot open"></span><b id="mOpen">3</b>&nbsp;applications open now</span>
+    <span class="meta-chip"><span class="dot exam"></span>Next exam:&nbsp;<b>DU B-unit · 19 Dec 2026</b></span>
+    <span class="meta-chip">Snapshot checked&nbsp;<b>1 December 2026</b></span>
+  </div>
+
+  <!-- TAB NAV -->
+  <nav class="tabnav" role="tablist" aria-label="Tracker sections">
+    <button class="tabbtn" role="tab" data-view="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button>
+    <button class="tabbtn" role="tab" data-view="unis" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>Universities</button>
+    <button class="tabbtn" role="tab" data-view="countdown" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Countdown</button>
+    <button class="tabbtn" role="tab" data-view="eligibility" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>Eligibility</button>
+    <button class="tabbtn" role="tab" data-view="fees" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Fees</button>
+    <button class="tabbtn" role="tab" data-view="cross" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Cross-stream</button>
+    <button class="tabbtn" role="tab" data-view="timeline" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M8 3v4m8-4v4M3 9h18M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/></svg>Timeline</button>
+  </nav>
+
+  <!-- ============ VIEW: HOME ============ -->
+  <div class="view active" id="view-home" role="tabpanel">
+    <div class="hero" role="region" aria-label="Countdown to DU B-unit exam">
+      <span class="h-kick">Next exam · Exam countdowns only</span>
+      <h2>DU B-unit — <span id="heroDay">Saturday</span> 19 December 2026</h2>
+      <p>11:00 AM – 12:30 PM · B Unit: Arts, Law &amp; Social Sciences. Admit card from 7 December 2026. After this, the next test is JnU A-unit on 1 January 2027 in Dhaka.</p>
+      <div class="cd">
+        <div class="cd-cell"><span class="cd-num" id="cdD">–</span><span class="cd-lab">Days</span></div>
+        <div class="cd-cell"><span class="cd-num" id="cdH">–</span><span class="cd-lab">Hours</span></div>
+        <div class="cd-cell"><span class="cd-num" id="cdM">–</span><span class="cd-lab">Minutes</span></div>
+        <div class="cd-cell"><span class="cd-num" id="cdS">–</span><span class="cd-lab">Seconds</span></div>
+      </div>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 64 64" aria-hidden="true">
+          <circle class="track" cx="32" cy="32" r="27"></circle>
+          <circle class="prog" id="ringProg" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6"></circle>
+        </svg>
+        <p class="ring-txt" id="ringTxt">Counting from today, <b>1 December 2026</b> — the ring fills as the exam gets closer.</p>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <button class="stat" type="button" data-goto="unis"><span class="big">11</span><span class="lab">Universities — one card each, tap to open</span></button>
+      <button class="stat" type="button" data-goto="unis"><span class="big" id="statOpen">3</span><span class="lab">Applications open right now</span></button>
+      <button class="stat" type="button" data-goto="countdown"><span class="big">30</span><span class="lab">Confirmed exam dates on the countdown list</span></button>
+      <button class="stat" type="button" data-goto="fees"><span class="big">৳1,320</span><span class="lab">Your confirmed plan — RU A only</span></button>
+      <button class="stat" type="button" data-goto="cross"><span class="big">1,106</span><span class="lab">JU seats a humanities student can contest</span></button>
+    </div>
+
+    <section class="block" aria-labelledby="newH">
+      <div class="sec-head"><span class="n">UPGRADE</span><h2 id="newH">What changed in this version</h2></div>
+      <p class="sec-sub">Same content, new organisation. The old tracker was one long lump; this version gives every part room to breathe. Nothing here is set into the live app yet; it goes in only when you say so.</p>
+      <div class="new-grid">
+        <div class="new-card">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
+          <h3>Separate sections<span class="tag-new">New</span></h3>
+          <p>Home, Universities, Countdown, Eligibility, Fees, Cross-stream, Timeline — each facility is its own screen, reached from the tab row. No more scrolling through one endless page.</p>
+        </div>
+        <div class="new-card">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div>
+          <h3>One card per university<span class="tag-new">New</span></h3>
+          <p>The list shows a clean summary card for each of the 11 — status, window, exam, fee. Tap a card and only that university’s full details open, with a Back button and previous / next navigation.</p>
+        </div>
+        <div class="new-card">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Live status engine<span class="tag-new">New</span></h3>
+          <p>Every card works out its own status from the dates — Open now, Closed, Exam announced, Conflicting. JnU, JU and BUP show a pulsing “Open now · আবেদন চলছে” badge automatically.</p>
+        </div>
+        <div class="new-card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
+          <h3>Animated countdowns</h3>
+          <p>A ticking countdown with a progress ring on Home, and the full exam-only countdown list on its own tab. Application dates stay on the cards and timeline — the countdown holds exams only, as you set it.</p>
+        </div>
+        <div class="new-card">
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+          <h3>Search + filters</h3>
+          <p>On the Universities tab: find a university by name, or filter by status — open now, closed, exam announced, conflicting.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ready">
+      <h2>Ready when you are</h2>
+      <p>This reorganised tracker is prepared as a standalone preview. It has <b>not</b> been added to the Ahmed Adhyayan app — when you say the word, it goes in as the app’s Admission Tracker section with this same layout, data and facilities, and the daily check keeps its dates current from then on.</p>
+    </div>
+  </div>
+
+  <!-- ============ VIEW: UNIVERSITIES ============ -->
+  <div class="view" id="view-unis" role="tabpanel">
+    <section class="block" style="margin-top:8px" aria-labelledby="uniH">
+      <div class="sec-head"><span class="n">01 — 11</span><h2 id="uniH">All universities</h2></div>
+      <p class="sec-sub">Eleven entries, humanities routes only, in your serial order — GST last, as a single cluster entry. Tap any card to open that university’s full details on their own screen. A date is shown as firm only when a university notice or a named official supports it.</p>
+      <div class="controls">
+        <input class="search" id="searchBox" type="search" placeholder="Search a university — e.g. JnU, Rajshahi, GST…" aria-label="Search universities" />
+        <div class="chips" role="group" aria-label="Filter by status">
+          <button class="chipbtn" data-filter="all" aria-pressed="true">All <span class="cnt">11</span></button>
+          <button class="chipbtn" data-filter="open" aria-pressed="false">Open now <span class="cnt" id="cntOpen">3</span></button>
+          <button class="chipbtn" data-filter="closed" aria-pressed="false">Closed <span class="cnt">2</span></button>
+          <button class="chipbtn" data-filter="exam" aria-pressed="false">Exam announced <span class="cnt">3</span></button>
+          <button class="chipbtn" data-filter="warn" aria-pressed="false">Conflicting <span class="cnt">3</span></button>
+        </div>
+      </div>
+      <div class="uni-grid" id="uniGrid"></div>
+      <div class="empty-msg" id="emptyMsg">No university matches that search — check the spelling, or choose the “All” filter.</div>
+    </section>
+  </div>
+
+  <!-- ============ VIEW: UNIVERSITY DETAIL ============ -->
+  <div class="view" id="view-detail" role="tabpanel">
+    <button class="back-btn" id="backBtn" type="button">← All universities</button>
+    <div id="detailBody"></div>
+    <div class="prevnext">
+      <button id="prevUni" type="button">← Previous</button>
+      <button id="nextUni" type="button">Next →</button>
+    </div>
+  </div>
+
+  <!-- ============ VIEW: COUNTDOWN ============ -->
+  <div class="view" id="view-countdown" role="tabpanel">
+    <section class="block" style="margin-top:8px" aria-labelledby="cdH">
+      <div class="sec-head"><span class="n">EXAMS</span><h2 id="cdH">Exam countdowns</h2></div>
+      <p class="sec-sub">Exams only — no application dates in this list. Only announced, confirmed exam dates count down; where sources conflict, the row says so instead of counting down to a guess.</p>
+      <div class="cd-list" id="cdList"></div>
+    </section>
+  </div>
+
+  <!-- ============ VIEW: ELIGIGIBILITY ============ -->
+  <div class="view" id="view-eligibility" role="tabpanel">
+    <section class="block" style="margin-top:8px" aria-labelledby="elH">
+      <div class="sec-head"><span class="n">TOOL</span><h2 id="elH">Eligibility checker</h2></div>
+      <p class="sec-sub">One checker for the whole tracker. Nothing you type is saved or sent anywhere — it is worked out on this page only.</p>
+      <div class="tool">
+        <h3>GPA eligibility checker</h3>
+        <p class="tp">For a humanities (মানবিক) student. Enter both GPAs — every figure is checked with the 4th subject included, the way the circulars count it.</p>
+        <div class="gpa-grid">
+          <label>SSC GPA <input id="sscIn" type="number" inputmode="decimal" min="0" max="5" step="0.01" placeholder="e.g. 4.50" /></label>
+          <label>HSC GPA <input id="hscIn" type="number" inputmode="decimal" min="0" max="5" step="0.01" placeholder="e.g. 4.80" /></label>
+        </div>
+        <button class="check-btn" id="checkBtn" type="button">Check where I qualify</button>
+        <div class="check-out" id="checkOut" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ VIEW: FEES ============ -->
+  <div class="view" id="view-fees" role="tabpanel">
+    <section class="block" style="margin-top:8px" aria-labelledby="feeH">
+      <div class="sec-head"><span class="n">TOOL</span><h2 id="feeH">Fee planner</h2></div>
+      <p class="sec-sub">The same fee table as the tracker, now interactive. Nothing is saved — tick, check the total, and it resets when you leave.</p>
+      <div class="tool">
+        <h3>Application fees</h3>
+        <p class="tp">Tick only the universities you will actually apply to — the total below adds up just those, and nothing else. Your confirmed plan, RU A, starts ticked.</p>
+        <div class="fee-list" id="feeList"></div>
+        <div class="fee-total"><span class="t">Your total</span><span class="v" id="feeTotal">৳0</span></div>
+        <p class="fee-note">Includes JU’s 1.2% service charge. BUP and CoU service charges are extra where they apply. KU’s fee is the 2025–26 figure carried forward — KU C may be ৳1,300 (+৳300).</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ VIEW: CROSS-STREAM ============ -->
+  <div class="view" id="view-cross" role="tabpanel">
+    <section class="block" style="margin-top:8px" aria-labelledby="crossH">
+      <div class="sec-head"><span class="n">CROSS-STREAM</span><h2 id="crossH">Beyond the humanities units</h2></div>
+      <p class="sec-sub">For all 11 universities: which subjects a humanities student can get from units outside their own stream — the headline figures, each labelled by session. NOT FOUND is shown as জানা যায়নি on the detail cards.</p>
+      <div class="cross-grid">
+        <div class="cross"><span class="big">51 seats</span><h3>DU Science (Ka) — 2025–26 অনুযায়ী</h3><p>Only 4 departments open to humanities: <span class="bn">গণিত</span> 3, <span class="bn">পরিসংখ্যান</span> 3, <span class="bn">মনোবিজ্ঞান</span> 20, <span class="bn">ভূগোল ও পরিবেশ</span> 25. Separate paper: Bangla, English, ICT + one of Maths / Statistics / Psychology / Economics / Geography.</p></div>
+        <div class="cross"><span class="big">1,106</span><h3>JU — no stream cap</h3><p>Seats a humanities student can contest across JU’s units — the most open cross-stream route of all 11. Exams run 10–21 January 2027 on the JU campus, Savar only.</p></div>
+        <div class="cross"><span class="big">B only</span><h3>GST cluster — A &amp; C closed</h3><p>For humanities students the GST test is the B unit only (19 March 2027). A (Science) and C (Business) are closed to humanities. One test, 23 member universities for 2026–27.</p></div>
+        <div class="cross"><span class="big">8.00</span><h3>DU IBA — the GPA trap</h3><p>IBA (BBA) needs a total of 8.00 with 3.50 in each exam — higher than DU B-unit’s 7.50 / 3.00. 120 seats, open to all streams on merit. Fee ৳1,500.</p></div>
+        <div class="cross"><span class="big">25 seats</span><h3>DU Business (Ga) — 2025–26 অনুযায়ী</h3><p>All 9 departments are reachable, but humanities holds only 25 seats. Condition: GPA ≥ 3.00 in HSC 200-mark Economics or Statistics.</p></div>
+        <div class="cross"><span class="big">40 seats</span><h3>RU Science (C) — 2026–27 নিশ্চিত</h3><p>Non-science students compete for just 3 departments: <span class="bn">ভূগোল ও পরিবেশ অধ্যয়ন</span> 10, <span class="bn">মনোবিজ্ঞান</span> 20, <span class="bn">শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান</span> 10 — on a separate Bangla / English / GK paper.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ VIEW: TIMELINE ============ -->
+  <div class="view" id="view-timeline" role="tabpanel">
+    <section class="block" style="margin-top:8px" aria-labelledby="tlH">
+      <div class="sec-head"><span class="n">TIMELINE</span><h2 id="tlH">Key dates</h2></div>
+      <p class="sec-sub">Every key date — windows, admit cards, exams — in date order. Past dates dim automatically.</p>
+      <div class="tl" id="tlList"></div>
+    </section>
+  </div>
+
+  <footer>
+    Data snapshot checked 1 December 2026, from the Admission Deadline Tracker’s verified records (university circulars and named-official reports) — reorganised only, nothing added. Dates can change — the university’s own notice is always final. Figures labelled 2025–26 are last session’s, carried forward until the 2026–27 circular publishes them.
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+function D(s){ return new Date(s); }
+
+/* ================= VIEW SWITCHING ================= */
+var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabbtn"));
+function showView(name){
+  Array.prototype.forEach.call(document.querySelectorAll(".view"), function(v){ v.classList.remove("active"); });
+  var el = document.getElementById("view-"+name);
+  if(el){ el.classList.remove("active"); void el.offsetWidth; el.classList.add("active"); }
+  tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-view")===name ? "true":"false"); });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+tabs.forEach(function(t){ t.addEventListener("click", function(){ showView(t.getAttribute("data-view")); }); });
+Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function(b){
+  b.addEventListener("click", function(){ showView(b.getAttribute("data-goto")); });
+});
+
+/* ================= UNIVERSITY DATA (verified snapshot, 1 Dec 2026) ================= */
+var UNIS = [
+ { id:"du", n:"01", short:"DU", name:"University of Dhaka", line:"B Unit: Arts, Law & Social Sciences",
+   apply:{from:"2026-11-11T12:00:00", to:"2026-11-28T23:59:59"}, applyTxt:"11 – 28 November 2026",
+   applyNote:"Opened 12:00 PM 11 Nov · closed midnight 28 Nov (extended by 3 days)",
+   admit:"From 7 December 2026 — B unit. The only university with an admit-card date announced.",
+   examTxt:"B-unit: Sat 19 Dec 2026, 11:00 AM – 12:30 PM",
+   fee:"B unit ৳1,200 · IBA ৳1,500",
+   site:"https://admission.eis.du.ac.bd", siteTxt:"admission.eis.du.ac.bd",
+   details:[
+     ["2026–27 নিশ্চিত","<b>Eligibility (humanities):</b> SSC 2021–2024, HSC 2026 only — no second-timers. B-unit (Kha): total GPA <b>7.50</b>, minimum <b>3.00</b> in each, 4th subject included. IBA: total <b>8.00</b>, 3.50 each. Fine Arts: 6.50 / 3.00."],
+     ["2026–27 নিশ্চিত","<b>Marks — B unit:</b> Bangla MCQ 15 + Written 20 = 35 · English 15 + 20 = 35 · GK MCQ 30. Merit 120 = test 100 + GPA 20. Negative −0.25 per wrong MCQ. Pass: total 40, with MCQ minimums Bangla 5, English 5, GK 10 and written minimum 11."],
+     ["2025–26 অনুযায়ী","<b>Seats — B unit:</b> 2,934 total, of which humanities 1,694. Cross-stream: Science (Ka) gives humanities only 51 seats in 4 departments; Business (Ga) 25 seats, needing HSC Economics/Statistics GPA ≥ 3.00."]
+   ]},
+ { id:"ru", n:"02", short:"RU", name:"University of Rajshahi", line:"A (Humanities) · B (Business) · C (Science)",
+   apply:{from:"2026-11-15T12:00:00", to:"2026-11-30T23:59:59"}, applyTxt:"15 – 30 November 2026",
+   applyNote:"Opened 12:00 PM 15 Nov · closed 11:59 PM 30 Nov",
+   admit:"Not announced yet",
+   examTxt:"B 12 Feb · C 13 Feb · A 20 Feb 2027 — 8 regional centres",
+   fee:"A ৳1,320 · B ৳1,100 · C ৳1,320 (10% service charge included)",
+   site:"https://admission.ru.ac.bd", siteTxt:"admission.ru.ac.bd", mine:"Your plan: RU A only — ৳1,320",
+   details:[
+     ["2026–27 নিশ্চিত","<b>Eligibility:</b> HSC 2025 &amp; 2026 — second-timers allowed. Your own stream’s GPA rule follows you into every unit: humanities needs <b>3.00</b> in each of SSC &amp; HSC, total <b>6.50</b> (4th subject included). All three streams may apply to all three units."],
+     ["2026–27 নিশ্চিত","<b>Marks — A unit:</b> MCQ only, 100 marks, 80 questions, 1 hour. Bangla 35 + English 35 + GK 30. Each correct answer 1.25, negative −0.25. Pass 40. No GPA marks added. Syllabus: HSC 2025 &amp; 2026 board syllabus."],
+     ["2026–27 নিশ্চিত","<b>Cross-stream:</b> B unit holds 31 humanities seats of 544; C unit gives non-science students 40 seats in 3 departments only. English, Law and Law &amp; Land Administration add a 50-mark written test for the top 1,500 MCQ passers."]
+   ]},
+ { id:"bup", n:"03", short:"BUP", name:"Bangladesh University of Professionals", line:"Admission by faculty",
+   apply:{from:"2026-12-01T00:00:00", to:"2027-01-05T23:59:59"}, applyTxt:"1 December 2026 – 5 January 2027",
+   applyNote:"Online · fee ৳1,200 per faculty (one fee covers FST/FET/FMS), non-refundable · HSC 2025 &amp; 2026",
+   admit:"From 11 January 2027 · eligible-candidate list 10 January 2027",
+   examTxt:"FASS 16 Jan · FST/FET 22 Jan · FSSS 22 Jan · FBS 23 Jan · FMS 23 Jan 2027 — Dhaka only",
+   fee:"৳1,200 per faculty",
+   site:"https://admission.bup.edu.bd", siteTxt:"admission.bup.edu.bd",
+   details:[
+     ["2026–27 নিশ্চিত","<b>Eligibility (combined SSC+HSC total only — no separate minimums in the circular):</b> FASS — humanities <b>7.50</b>; FSSS — humanities <b>8.00</b>; FBS — humanities <b>7.50</b>. FASS English needs at least ‘A−’ in English in both SSC and HSC. Science-only: FST, FET, FMS (9.00)."],
+     ["2026–27 নিশ্চিত","<b>Marks:</b> FASS &amp; FSSS — 100 MCQ in 1 hour: English 40 + GK 40 + Bangla 20, same paper for all streams. Negative marking <b>−0.50</b> per wrong answer. Final merit: MCQ 55% + HSC 25% + SSC 20%."]
+   ]},
+ { id:"cu", n:"04", short:"CU", name:"University of Chittagong", line:"Units A, B, C, D + B1, B2, D1",
+   apply:{from:"2026-12-10T00:00:00", to:"2027-01-10T23:59:59"}, applyTxt:"10 December 2026 – 10 January 2027",
+   applyNote:"Confirmed by Pro-VC (Academic) Prof. Dr Mohammad Al-Amin (The Daily Star, 16 Nov 2026). Fee payment until 12 January 2027.",
+   admit:"Not announced yet",
+   examTxt:"C 29 Jan · A 30 Jan · B1 3 Feb · B2 4 Feb · B 5 Feb · D 6 Feb · D1 8 Feb 2027",
+   fee:"B ৳1,000 · D ৳1,000",
+   site:"https://admission.cu.ac.bd", siteTxt:"admission.cu.ac.bd",
+   details:[
+     ["Note","<b>Humanities route:</b> B and D units. A unit (science) is closed to humanities. The ৳1,000 fee rests on a 2026–27 secondary summary and the 2025–26 figure — not yet verified from CU’s own PDF."]
+   ]},
+ { id:"cou", n:"05", short:"CoU", name:"Cumilla University", line:"Units A, B, C",
+   status:"warn", applyTxt:"Conflicting: 10 – 31 Dec 2026 vs from 1 Jan 2027",
+   applyNote:"Sources differ — do not plan payment around either date yet.",
+   admit:"Not announced yet",
+   examTxt:"A 5 Feb (11:00 AM) · B 6 Feb (3:00 PM) · C 7 Feb 2027 — Cumilla, Chattogram, Rajshahi",
+   fee:"৳1,000 · C unit priced in the fee list",
+   site:"https://cou.ac.bd", siteTxt:"cou.ac.bd",
+   details:[
+     ["2026–27 নিশ্চিত","<b>Seats:</b> 1,070 total — A 360 · B 470 · C 240. Exam: 100 marks, MCQ. A unit is science-only; B (6 Feb, 3:00 PM) is the humanities day."],
+     ["Note","<b>Caution:</b> secondary guides say a candidate may apply to only one unit — verify this in the 2026–27 circular when it publishes."]
+   ]},
+ { id:"ku", n:"06", short:"KU", name:"Khulna University", line:"Units A, B, C, D",
+   status:"exam", applyTxt:"Not announced yet", applyNote:"",
+   admit:"Not announced yet",
+   examTxt:"A &amp; B 4 Feb · C &amp; D 5 Feb 2027 (revised 10 Nov 2026)",
+   fee:"C ৳1,000 — 2025–26 figure carried forward",
+   site:"https://admission.ku.ac.bd", siteTxt:"admission.ku.ac.bd",
+   details:[
+     ["Note","<b>Humanities route:</b> KU C is open to humanities students. KU A &amp; B sit on 4 February; C &amp; D on 5 February."],
+     ["2025–26 অনুযায়ী","<b>Fees:</b> KU’s figures are last session’s, carried forward; C unit may be ৳1,300 (+৳300). No 2026–27 application window announced yet."]
+   ]},
+ { id:"hstu", n:"07", short:"HSTU", name:"Hajee Mohammad Danesh Sci. & Tech. University", line:"D Unit: English, Economics, Sociology & Development Studies",
+   status:"warn", applyTxt:"Not announced yet", applyNote:"",
+   admit:"Not announced yet",
+   examTxt:"24 – 28 Jan 2027 — conflicting, weakly sourced",
+   fee:"D unit priced in the fee list",
+   site:"https://hstu.ac.bd/admission", siteTxt:"hstu.ac.bd/admission",
+   details:[
+     ["Note","<b>Why conflicting:</b> the 24–28 January window rests on a single press notice and sits against the directive that tests run after 1 February 2027. Treat it as unconfirmed until HSTU’s own circular appears."],
+     ["Note","<b>Humanities route:</b> the D unit — English, Economics, Sociology and Development Studies."]
+   ]},
+ { id:"ju", n:"08", short:"JU", name:"Jahangirnagar University", line:"Tests on JU campus, Savar only",
+   apply:{from:"2026-11-22T00:00:00", to:"2026-12-15T23:59:59"}, applyTxt:"22 November – 15 December 2026",
+   applyNote:"Closes 11:59 PM on 15 Dec. Fees: A/B/C/D ৳800 · E ৳700 · C-1 &amp; IBA-JU ৳600, plus 1.2% service charge.",
+   admit:"Downloadable from 25 December 2026",
+   examTxt:"10 – 21 January 2027 — all days except Fridays, Saturdays &amp; public holidays; unit-wise dates to come",
+   fee:"B ৳800 · C ৳800 (+1.2% service charge)",
+   site:"https://admission.juniv.edu", siteTxt:"admission.juniv.edu",
+   details:[
+     ["2026–27 নিশ্চিত","<b>Scale:</b> 1,848 seats in 37 departments and institutes across 7 units (A, B, C, C-1, D, E, IBA-JU). Law is now admitted through the B unit."],
+     ["Cross-stream","<b>No stream cap:</b> a humanities student can contest <b>1,106 seats</b> across JU’s units — the widest cross-stream opening of all 11 universities."]
+   ]},
+ { id:"jnu", n:"09", short:"JnU", name:"Jagannath University", line:"Own test, 5 units (A–E), all in Dhaka",
+   apply:{from:"2026-11-25T12:00:00", to:"2026-12-10T23:59:59"}, applyTxt:"25 November – 10 December 2026",
+   applyNote:"12:00 noon 25 Nov – 11:59 PM 10 Dec. Official circular signed 11 Nov 2026.",
+   admit:"Not announced yet",
+   examTxt:"A 1 Jan · E 8 Jan · B 15 Jan · C 22 Jan · D 23 Jan 2027 — MCQ 10:00–11:00 AM (E 10:00–11:30 AM)",
+   fee:"B ৳1,200 · C ৳1,200 · D ৳1,200",
+   site:"https://jnuadmission.com", siteTxt:"jnuadmission.com",
+   details:[
+     ["Verified","<b>Portal:</b> the circular’s admission.jnu.ac.bd redirects to <b>jnuadmission.com</b> — the same official portal (JnU crest, Undergraduate Admission Test 2026–27). It is genuine, not an alternate site."],
+          ["2026–27 নিশ্চিত (JnU ভর্তি নির্দেশিকা, ২৫ নভেম্বর ২০২৬)","<b>Seats:</b> <b>2,957</b> total — A 888 · B 825 · C 546 · D 635 · E 63 — 142 more than 2025–26 (2,815). Only A (science) is closed to humanities. Some secondary sites list a ৳1,000 fee; the official notice (11 Nov 2026) says ৳1,200 for A–D and ৳1,500 for E."],
+     ["2026–27 নিশ্চিত","<b>GPA minima (each exam / total):</b> A 3.00 / 7.00 · B 3.00 / 6.00 · C 3.00 / 6.50 · D 3.00 / 6.00 · E 2.75 / 5.50. Versus earlier press reports, the per-exam minimum rose from 2.75 to 3.00 for B and D, and from 2.50 to 2.75 for E."],
+     ["2026–27 নিশ্চিত","<b>Quota:</b> quota claims are taken <b>after</b> the test result, at the subject-choice stage — not in the first application (JnU notice, 29 Nov 2026). Quota candidates need at least 24 out of 72 in the test and at least 6 marks in each subject."]
+   ]},
+ { id:"sust", n:"10", short:"SUST", name:"Shahjalal University of Science and Technology", line:"B Unit open to humanities students",
+   status:"warn", applyTxt:"Not announced yet", applyNote:"",
+   admit:"Not announced yet",
+   examTxt:"Conflicting: 17 – 18 Jan 2027 (SUST notice, 1 Nov 2026) vs the post-1-Feb directive",
+   fee:"—",
+   site:"https://sust.edu", siteTxt:"sust.edu",
+   details:[
+     ["Note","<b>Why conflicting:</b> SUST’s own notice says 17–18 January 2027; the 9 Nov 2026 decision puts all tests after 1 February 2027. No confirmed date yet — do not plan travel around either."],
+     ["Note","<b>Humanities route:</b> the B unit. SUST has no dedicated admission portal URL verified yet."]
+   ]},
+ { id:"gst", n:"11", short:"GST", name:"GST Cluster Admission", line:"One admission test · 23 member universities for 2026–27",
+   status:"exam", applyTxt:"Not announced yet — the 2026–27 GST circular has not been published",
+   applyNote:"", admit:"Not announced yet",
+   examTxt:"B (Humanities) 19 Mar · C &amp; D 20 Mar · A 27 Mar 2027 — 11:00 AM–12:00 PM (D 3:00–4:00 PM)",
+   fee:"—",
+   site:"https://gstadmission.ac.bd", siteTxt:"gstadmission.ac.bd",
+   details:[
+     ["2026–27","<b>One entry only:</b> GST stays a single card — no separate cards for member universities. Three new members join for 2026–27: Bogura University, Thakurgaon University and Meherpur University."],
+     ["Cross-stream","<b>Humanities = B unit only.</b> A (Science) and C (Business) are closed to humanities students."]
+   ]}
+];
+
+function statusOf(u, now){
+  if(u.status) return u.status;
+  if(u.apply){
+    var f=D(u.apply.from), t=D(u.apply.to);
+    if(now>=f && now<=t) return "open";
+    if(now>t) return "closed";
+    return "exam";
+  }
+  return "na";
+}
+var STATUS_META = {
+  open:{label:"Open now · আবেদন চলছে", cls:"open"},
+  closed:{label:"Applications closed", cls:"closed"},
+  exam:{label:"Exam date announced", cls:"exam"},
+  warn:{label:"Conflicting — sources differ", cls:"warn"},
+  na:{label:"Not announced yet", cls:"closed"}
+};
+function pillHtml(st){
+  var m=STATUS_META[st];
+  return "<span class='pill "+m.cls+"'><span class='pdot'></span>"+m.label+"</span>";
+}
+function kvHtml(u){
+  return "<div class='kv'>"
+    +"<div><span class='k'>Apply</span><span class='v'>"+u.applyTxt+(u.applyNote?"<small>"+u.applyNote+"</small>":"")+"</span></div>"
+    +"<div><span class='k'>Admit</span><span class='v'>"+u.admit+"</span></div>"
+    +"<div><span class='k'>Exam</span><span class='v'>"+u.examTxt+"</span></div>"
+    +"<div><span class='k'>Fee</span><span class='v'>"+u.fee+"</span></div>"
+    +"</div>";
+}
+
+/* ---- list cards ---- */
+var grid=document.getElementById("uniGrid");
+function renderCards(){
+  var now=new Date();
+  grid.innerHTML = UNIS.map(function(u, i){
+    var st=statusOf(u,now);
+    return "<article class='uni' role='button' tabindex='0' data-id='"+u.id+"' data-idx='"+i+"' data-status='"+st+"' data-name='"+(u.short+" "+u.name).toLowerCase()+"' aria-label='Open full details for "+u.name+"'>"
+      +"<div class='uni-top'><span class='serial'>"+u.n+"</span><div><h3>"+u.short+" — "+u.name+"</h3><div class='full'>"+u.line+"</div></div>"+pillHtml(st)+"</div>"
+      + kvHtml(u)
+      +(u.mine?"<span class='mine'>"+u.mine+"</span>":"")
+      +"<span class='open-hint'>Full details <span class='arr'>→</span></span>"
+      +"</article>";
+  }).join("");
+  Array.prototype.forEach.call(grid.querySelectorAll(".uni"), function(card){
+    card.addEventListener("click", function(){ openDetail(+card.getAttribute("data-idx")); });
+    card.addEventListener("keydown", function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); openDetail(+card.getAttribute("data-idx")); } });
+  });
+  var openCount = UNIS.filter(function(u){return statusOf(u,now)==="open";}).length;
+  document.getElementById("mOpen").textContent = openCount;
+  document.getElementById("statOpen").textContent = openCount;
+  document.getElementById("cntOpen").textContent = openCount;
+}
+renderCards();
+
+/* ---- detail view ---- */
+var curIdx = 0;
+function kvDetailHtml(u){
+  return "<div class='kv-det'>"
+    +"<div class='row'><span class='k'>Apply</span><span class='v'>"+u.applyTxt+(u.applyNote?"<small>"+u.applyNote+"</small>":"")+"</span></div>"
+    +"<div class='row'><span class='k'>Admit card</span><span class='v'>"+u.admit+"</span></div>"
+    +"<div class='row'><span class='k'>Exam</span><span class='v'>"+u.examTxt+"</span></div>"
+    +"<div class='row'><span class='k'>Fee</span><span class='v'>"+u.fee+"</span></div>"
+    +"</div>";
+}
+function splitDetail(html){
+  var m = html.match(/^<b>([\s\S]*?)<\/b>\s*/);
+  if(m){
+    var t = m[1].replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
+    if(t.length<=130 && /[:.]$/.test(t)){
+      return { title:t.replace(/[:.]$/,""), body:html.slice(m[0].length) };
+    }
+  }
+  return { title:null, body:html };
+}
+function openDetail(i){
+  curIdx = i;
+  var u = UNIS[i], now = new Date(), st = statusOf(u, now);
+  var secs = u.details.map(function(d){
+    var old = (d[0].indexOf("2025")>-1) ? " old" : "";
+    var parts = splitDetail(d[1]);
+    var head = parts.title
+      ? "<span class='lbl"+old+"'>"+d[0]+"</span><h3>"+parts.title+"</h3>"
+      : "<h3>"+d[0]+"</h3>";
+    return "<section class='det-sec'>"+head+"<p>"+parts.body+"</p></section>";
+  }).join("");
+  document.getElementById("detailBody").innerHTML =
+    "<div class='detail-card'>"
+    +"<div class='uni-top'><span class='serial'>"+u.n+"</span>"+pillHtml(st)+"</div>"
+    +"<h2>"+u.short+" — "+u.name+"</h2>"
+    +"<div class='full' style='font-size:13.5px;color:var(--ink3);font-weight:600'>"+u.line+"</div>"
+    +(u.mine?"<div style='margin-top:12px'><span class='mine'>"+u.mine+"</span></div>":"")
+    +"</div>"
+    +"<section class='det-sec'><h3>Key dates &amp; fees</h3>"
+    +"<div style='margin-top:8px'>"+kvDetailHtml(u)+"</div>"
+    +"<div class='site-row'><a class='site-link' href='"+u.site+"' target='_blank' rel='noopener'>Official site · "+u.siteTxt+" ↗</a></div>"
+    +"</section>"
+    + secs;
+  document.getElementById("prevUni").disabled = (i===0);
+  document.getElementById("nextUni").disabled = (i===UNIS.length-1);
+  document.getElementById("prevUni").textContent = i>0 ? "← "+UNIS[i-1].short : "← Previous";
+  document.getElementById("nextUni").textContent = i<UNIS.length-1 ? UNIS[i+1].short+" →" : "Next →";
+  showView("detail");
+}
+document.getElementById("backBtn").addEventListener("click", function(){ showView("unis"); });
+document.getElementById("prevUni").addEventListener("click", function(){ if(curIdx>0) openDetail(curIdx-1); });
+document.getElementById("nextUni").addEventListener("click", function(){ if(curIdx<UNIS.length-1) openDetail(curIdx+1); });
+
+/* ---- search + filter ---- */
+var curFilter="all";
+function applyFilter(){
+  var q=document.getElementById("searchBox").value.trim().toLowerCase();
+  var visible=0;
+  Array.prototype.forEach.call(grid.children, function(card){
+    var okF = (curFilter==="all") || (card.getAttribute("data-status")===curFilter);
+    var okQ = !q || card.getAttribute("data-name").indexOf(q)>-1;
+    var show = okF && okQ;
+    card.style.display = show ? "" : "none";
+    if(show) visible++;
+  });
+  document.getElementById("emptyMsg").style.display = visible? "none":"block";
+}
+document.getElementById("searchBox").addEventListener("input", applyFilter);
+Array.prototype.forEach.call(document.querySelectorAll(".chipbtn"), function(btn){
+  btn.addEventListener("click", function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".chipbtn"), function(b){ b.setAttribute("aria-pressed","false"); });
+    btn.setAttribute("aria-pressed","true");
+    curFilter = btn.getAttribute("data-filter");
+    applyFilter();
+  });
+});
+
+/* ================= EXAM COUNTDOWNS (exams only) ================= */
+var EXAMS = [
+ {label:"DU B-unit", sub:"Dhaka · 11:00 AM – 12:30 PM", date:"2026-12-19T11:00:00"},
+ {label:"JnU A-unit", sub:"Dhaka · MCQ 10:00–11:00 AM", date:"2027-01-01T10:00:00"},
+ {label:"JnU E-unit", sub:"Dhaka · 10:00–11:30 AM (with drawing)", date:"2027-01-08T10:00:00"},
+ {label:"JU admission tests begin", sub:"10–21 Jan 2027 · JU campus, Savar only · unit dates to come", date:"2027-01-10T10:00:00"},
+ {label:"JnU B-unit", sub:"Dhaka · MCQ 10:00–11:00 AM", date:"2027-01-15T10:00:00"},
+ {label:"BUP FASS", sub:"Dhaka · 10:30–11:30 AM", date:"2027-01-16T10:30:00"},
+ {label:"JnU C-unit", sub:"Dhaka · MCQ 10:00–11:00 AM", date:"2027-01-22T10:00:00"},
+ {label:"BUP FST / FET", sub:"Dhaka · 10:30–11:30 AM", date:"2027-01-22T10:30:00"},
+ {label:"BUP FSSS", sub:"Dhaka · 3:30–4:30 PM", date:"2027-01-22T15:30:00"},
+ {label:"JnU D-unit", sub:"Dhaka · MCQ 10:00–11:00 AM", date:"2027-01-23T10:00:00"},
+ {label:"BUP FBS", sub:"Dhaka · 10:30–11:30 AM", date:"2027-01-23T10:30:00"},
+ {label:"BUP FMS (B Pharm)", sub:"Dhaka · 3:30–4:30 PM", date:"2027-01-23T15:30:00"},
+ {label:"CU C-unit", sub:"Chattogram", date:"2027-01-29T11:00:00"},
+ {label:"CU A-unit", sub:"Chattogram", date:"2027-01-30T11:00:00"},
+ {label:"CU B1", sub:"Chattogram", date:"2027-02-03T11:00:00"},
+ {label:"KU A & B", sub:"Khulna", date:"2027-02-04T11:00:00"},
+ {label:"CU B2", sub:"Chattogram", date:"2027-02-04T11:00:00"},
+ {label:"CU B-unit", sub:"Chattogram", date:"2027-02-05T11:00:00"},
+ {label:"KU C & D", sub:"Khulna", date:"2027-02-05T11:00:00"},
+ {label:"CoU A", sub:"11:00 AM · science-only", date:"2027-02-05T11:00:00"},
+ {label:"CoU B-unit", sub:"3:00 PM · Cumilla, Chattogram, Rajshahi", date:"2027-02-06T15:00:00"},
+ {label:"CU D-unit", sub:"Chattogram", date:"2027-02-06T11:00:00"},
+ {label:"CoU C-unit", sub:"Cumilla, Chattogram, Rajshahi", date:"2027-02-07T11:00:00"},
+ {label:"CU D1", sub:"Chattogram", date:"2027-02-08T11:00:00"},
+ {label:"RU B-unit", sub:"8 regional centres", date:"2027-02-12T11:00:00"},
+ {label:"RU C-unit", sub:"8 regional centres", date:"2027-02-13T11:00:00"},
+ {label:"RU A-unit — your exam", sub:"8 regional centres · your confirmed plan: RU A only", date:"2027-02-20T11:00:00"},
+ {label:"GST B-unit (Humanities)", sub:"One test · 23 member universities · 11:00 AM–12:00 PM", date:"2027-03-19T11:00:00"},
+ {label:"GST C & D", sub:"11:00 AM–12:00 PM · D (Architecture) 3:00–4:00 PM", date:"2027-03-20T11:00:00"},
+ {label:"GST A-unit (Science)", sub:"11:00 AM–12:00 PM", date:"2027-03-27T11:00:00"},
+ {label:"HSTU exams", sub:"24–28 Jan 2027 — conflicting, weakly sourced. No countdown: the date is not confirmed.", date:null},
+ {label:"SUST exams", sub:"17–18 Jan 2027 (SUST notice) vs post-1-Feb directive — conflicting. No countdown until confirmed.", date:null}
+];
+var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function renderCountdowns(){
+  var now=new Date();
+  document.getElementById("cdList").innerHTML = EXAMS.map(function(e, idx){
+    var when, daysHtml, cls;
+    if(e.date){
+      var d=D(e.date);
+      when="<div class='d'>"+d.getDate()+"</div><div class='m'>"+MONTHS[d.getMonth()]+" "+d.getFullYear()+"</div>";
+      var diff=Math.floor((d-now)/86400000);
+      if(d<now){ daysHtml="<div class='n'>Done</div><div class='l'>Exam held</div>"; cls="days done"; }
+      else if(diff===0){ daysHtml="<div class='n'>Today</div><div class='l'>Exam day</div>"; cls="days soon"; }
+      else { daysHtml="<div class='n'>"+diff+"</div><div class='l'>"+(diff===1?"day left":"days left")+"</div>"; cls = diff<=20 ? "days soon" : "days"; }
+      return "<div class='cd-row' style='animation-delay:"+Math.min(idx*0.03,0.5)+"s'><div class='when'>"+when+"</div><div class='what'><b>"+e.label+"</b><small>"+e.sub+"</small></div><div class='"+cls+"'>"+daysHtml+"</div></div>";
+    }
+    when="<div class='d'>?</div><div class='m'>Unconfirmed</div>";
+    return "<div class='cd-row'><div class='when'>"+when+"</div><div class='what'><b>"+e.label+"</b><small>"+e.sub+"</small></div><div class='days done'><div class='n'>—</div><div class='l'>No firm date</div></div></div>";
+  }).join("");
+}
+renderCountdowns();
+setInterval(renderCountdowns, 60000);
+
+/* ================= HERO COUNTDOWN ================= */
+var target = D("2026-12-19T11:00:00");
+var startRef = D("2026-12-01T00:00:00");
+var CIRC = 169.6;
+var lastSec = -1;
+function pad(n){ return (n<10?"0":"")+n; }
+function tick(){
+  var now=new Date();
+  var diff = target - now;
+  var dEl=document.getElementById("cdD"),hEl=document.getElementById("cdH"),mEl=document.getElementById("cdM"),sEl=document.getElementById("cdS");
+  if(diff<=0){
+    dEl.textContent="0"; hEl.textContent="00"; mEl.textContent="00"; sEl.textContent="00";
+    document.getElementById("ringTxt").innerHTML="<b>Exam day.</b> DU B-unit — 19 December 2026, 11:00 AM – 12:30 PM.";
+    return;
+  }
+  var days=Math.floor(diff/86400000), hrs=Math.floor(diff%86400000/3600000), min=Math.floor(diff%3600000/60000), sec=Math.floor(diff%60000/1000);
+  function setNum(el,val){
+    var t=String(val);
+    if(el.textContent!==t){ el.textContent=t; el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); }
+  }
+  setNum(dEl,days); setNum(hEl,pad(hrs)); setNum(mEl,pad(min)); setNum(sEl,pad(sec));
+  if(sec!==lastSec){
+    lastSec=sec;
+    var total = target - startRef, done = now - startRef;
+    var p = Math.max(0, Math.min(1, done/total));
+    document.getElementById("ringProg").style.strokeDashoffset = String(CIRC*(1-p));
+    document.getElementById("ringTxt").innerHTML = "<b>"+days+" days</b> to go from today — the ring shows the stretch from 1 December to exam morning, filling as the day comes closer.";
+  }
+}
+document.getElementById("heroDay").textContent = target.toLocaleDateString("en-GB",{weekday:"long"});
+tick(); setInterval(tick, 250);
+
+/* ================= ELIGIBILITY CHECKER (humanities) ================= */
+var RULES = [
+ {name:"DU — B unit (Kha)", req:"Total 7.50 · each ≥ 3.00", tag:"2026–27 নিশ্চিত", test:function(s,h){ return (s+h)>=7.50 && s>=3.00 && h>=3.00; }},
+ {name:"DU — Fine Arts (Cha)", req:"Total 6.50 · each ≥ 3.00", tag:"2026–27 নিশ্চিত", test:function(s,h){ return (s+h)>=6.50 && s>=3.00 && h>=3.00; }},
+ {name:"DU — IBA (BBA)", req:"Total 8.00 · each ≥ 3.50", tag:"2026–27 নিশ্চিত", test:function(s,h){ return (s+h)>=8.00 && s>=3.50 && h>=3.50; }},
+ {name:"RU — A / B / C units", req:"Total 6.50 · each ≥ 3.00 (your own stream’s rule)", tag:"2026–27 নিশ্চিত", test:function(s,h){ return (s+h)>=6.50 && s>=3.00 && h>=3.00; }},
+ {name:"BUP — FASS", req:"Combined SSC+HSC total 7.50 (humanities)", tag:"2026–27 নিশ্চিত", test:function(s,h){ return (s+h)>=7.50; }},
+ {name:"BUP — FBS", req:"Combined SSC+HSC total 7.50 (humanities)", tag:"2026–27 নিশ্চিত", test:function(s,h){ return (s+h)>=7.50; }},
+ {name:"BUP — FSSS", req:"Combined SSC+HSC total 8.00 (humanities)", tag:"2026–27 নিশ্চিত", test:function(s,h){ return (s+h)>=8.00; }},
+ {name:"JnU — A unit", req:"Total 7.00 · each ≥ 3.00", tag:"2026–27 নিশ্চিত", test:function(s,h){ return (s+h)>=7.00 && s>=3.00 && h>=3.00; }},
+ {name:"JnU — B unit", req:"Total 6.00 · each ≥ 3.00", tag:"2026–27 নিশ্চিত", test:function(s,h){ return (s+h)>=6.00 && s>=3.00 && h>=3.00; }},
+ {name:"JnU — C unit", req:"Total 6.50 · each ≥ 3.00", tag:"2026–27 নিশ্চিত", test:function(s,h){ return (s+h)>=6.50 && s>=3.00 && h>=3.00; }},
+ {name:"JnU — D unit", req:"Total 6.00 · each ≥ 3.00", tag:"2026–27 নিশ্চিত", test:function(s,h){ return (s+h)>=6.00 && s>=3.00 && h>=3.00; }},
+ {name:"JnU — E unit", req:"Total 5.50 · each ≥ 2.75", tag:"2026–27 নিশ্চিত", test:function(s,h){ return (s+h)>=5.50 && s>=2.75 && h>=2.75; }}
+];
+document.getElementById("checkBtn").addEventListener("click", function(){
+  var s=parseFloat(document.getElementById("sscIn").value), h=parseFloat(document.getElementById("hscIn").value);
+  var out=document.getElementById("checkOut");
+  if(isNaN(s)||isNaN(h)||s<0||s>5||h<0||h>5){
+    out.innerHTML="<div class='check-row'><span>Enter both GPAs first — each between 0.00 and 5.00.</span></div>";
+    return;
+  }
+  out.innerHTML = RULES.map(function(r){
+    var ok=r.test(s,h);
+    return "<div class='check-row'><span>"+r.name+"<span class='req'>Needs: "+r.req+" · "+r.tag+"</span></span><span class='"+(ok?"ok":"no")+"'>"+(ok?"✓ Qualify":"✗ Not yet")+"</span></div>";
+  }).join("") + "<div class='check-row'><span>Other units (CU, JU, SUST, GST, CoU, KU, HSTU)<span class='req'>Full GPA tables for these are on each university’s detail screen — several 2026–27 circulars had not published them at the 1 Dec snapshot; anything not found is marked জানা যায়নি there.</span></span></div>";
+});
+
+/* ================= FEE PLANNER ================= */
+var FEES = [
+ {name:"DU B", amt:1200, def:false},
+ {name:"RU A — your plan", amt:1320, def:true},
+ {name:"RU C", amt:1320, def:false},
+ {name:"CU B", amt:1000, def:false},
+ {name:"CU D", amt:1000, def:false},
+ {name:"JU B (incl. 1.2% charge)", amt:809.60, def:false},
+ {name:"JU C (incl. 1.2% charge)", amt:809.60, def:false},
+ {name:"JnU B", amt:1200, def:false},
+ {name:"JnU C", amt:1200, def:false},
+ {name:"JnU D", amt:1200, def:false},
+ {name:"CoU C", amt:1000, def:false},
+ {name:"HSTU D", amt:1000, def:false},
+ {name:"KU C (2025–26 figure)", amt:1000, def:false},
+ {name:"BUP FASS", amt:1200, def:false},
+ {name:"BUP FSSS", amt:1200, def:false},
+ {name:"BUP FBS", amt:1200, def:false}
+];
+function fmt(n){ return "৳" + n.toLocaleString("en-IN",{minimumFractionDigits: (n%1?2:0), maximumFractionDigits:2}); }
+var feeList=document.getElementById("feeList");
+feeList.innerHTML = FEES.map(function(f,i){
+  return "<label class='fee-row'><input type='checkbox' data-i='"+i+"'"+(f.def?" checked":"")+" /><span>"+f.name+"</span><span class='amt'>"+fmt(f.amt)+"</span></label>";
+}).join("");
+function feeUpdate(){
+  var total=0;
+  Array.prototype.forEach.call(feeList.querySelectorAll("input"), function(cb){
+    if(cb.checked) total += FEES[+cb.getAttribute("data-i")].amt;
+  });
+  document.getElementById("feeTotal").textContent = fmt(Math.round(total*100)/100);
+}
+feeList.addEventListener("change", feeUpdate);
+feeUpdate();
+
+/* ================= TIMELINE ================= */
+var TL = [
+ {date:"2026-11-11", txt:"<b>DU applications opened</b> — 12:00 PM. <small>Window ran 11–28 Nov after a 3-day extension.</small>"},
+ {date:"2026-11-15", txt:"<b>RU applications opened</b> — 12:00 PM. <small>Closed 11:59 PM, 30 Nov.</small>"},
+ {date:"2026-11-22", txt:"<b>JU applications opened.</b> <small>Closes 11:59 PM, 15 Dec.</small>"},
+ {date:"2026-11-25", txt:"<b>JnU applications opened</b> — 12:00 noon. <small>Closes 11:59 PM, 10 Dec.</small>"},
+ {date:"2026-12-01", txt:"<b>BUP applications opened.</b> <small>Runs to 5 Jan 2027 · ৳1,200 per faculty.</small>"},
+ {date:"2026-12-07", txt:"<b>DU admit cards</b> — from today, B unit."},
+ {date:"2026-12-10", txt:"<b>JnU applications close</b> 11:59 PM · <b>CU applications open</b> (to 10 Jan 2027)."},
+ {date:"2026-12-15", txt:"<b>JU applications close</b> — 11:59 PM."},
+ {date:"2026-12-19", txt:"<b>DU B-unit exam</b> — 11:00 AM – 12:30 PM."},
+ {date:"2026-12-25", txt:"<b>JU admit cards</b> — downloadable from today."},
+ {date:"2027-01-01", txt:"<b>JnU A-unit exam</b> — Dhaka."},
+ {date:"2027-01-05", txt:"<b>BUP applications close.</b>"},
+ {date:"2027-01-10", txt:"<b>JU exams begin</b> (10–21 Jan, Savar campus) · <b>CU applications close</b> (fee payment to 12 Jan) · <b>BUP eligible list</b> published."},
+ {date:"2027-01-11", txt:"<b>BUP admit cards</b> — from today."},
+ {date:"2027-01-16", txt:"<b>BUP FASS exam</b> — 10:30–11:30 AM, Dhaka."},
+ {date:"2027-02-20", txt:"<b>RU A-unit exam</b> — your RU exam day."},
+ {date:"2027-03-19", txt:"<b>GST B-unit (Humanities) exam</b> — one test for 23 universities."}
+];
+var nowD=new Date();
+document.getElementById("tlList").innerHTML = TL.map(function(t, i){
+  var d=D(t.date+"T23:59:59");
+  var past = d < nowD;
+  var label = D(t.date+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",weekday:"short"});
+  return "<div class='tl-item"+(past?" past":"")+(t.warn?" warn":"")+"' style='animation-delay:"+Math.min(i*0.04,0.5)+"s'><div class='td'>"+label+"</div><p>"+t.txt+"</p></div>";
+}).join("");
+})();
+</script>
+</body>
+</html>
