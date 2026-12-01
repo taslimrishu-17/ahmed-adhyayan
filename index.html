@@ -1065,8 +1065,29 @@ function applyAppearance(){
 function applyTheme(id){
   if(!themeById(id)) return;
   state.themeId = id;
-  save(); applyAppearance();
+  save(); applyAppearance(); broadcastTheme();
   toast('Theme changed');
+}
+
+/* ---------- theme broadcast to Routine/Tracker iframes ----------
+   Routine and Tracker are separate files in iframes with their own CSS
+   variables; the shell theme never reached them. On every theme change
+   (and when an iframe loads) the shell sends the resolved palette —
+   getComputedStyle gives the effective values for built-in AND custom
+   themes — so the iframes can mirror it via their own [data-theme]
+   blocks / inline vars. Colours only; no content or data is sent. */
+function themePalette(){
+  var cs = getComputedStyle(document.documentElement);
+  var out = {};
+  ['--bg','--surface','--surface2','--ink','--ink2','--line','--accent','--accent-soft','--danger','--gold','--radius','--shadow','--hero','--hero-ink'].forEach(function(v){ out[v] = cs.getPropertyValue(v).trim(); });
+  return out;
+}
+function broadcastTheme(){
+  var msg = {type:'aa-theme', theme: state.themeId || 'cream', palette: themePalette()};
+  ['routine-frame','tracker-frame'].forEach(function(id){
+    var f = $(id);
+    if(f && f.contentWindow){ try{ f.contentWindow.postMessage(msg, '*'); }catch(e){} }
+  });
 }
 function renderThemeGallery(){
   var g = $('theme-gallery'); if(!g) return;
@@ -2914,7 +2935,7 @@ function routineSrc(){
 function loadRoutine(){
   if(routineLoaded) return; routineLoaded = true;
   var f = $('routine-frame');
-  if(f) f.src = routineSrc();
+  if(f){ f.onload = function(){ broadcastTheme(); }; f.src = routineSrc(); }
 }
 
 /* ---------- admission deadline tracker ---------- */
@@ -2925,7 +2946,7 @@ function trackerSrc(){
 function loadTracker(){
   if(trackerLoaded) return; trackerLoaded = true;
   var f = $('tracker-frame');
-  if(f) f.src = trackerSrc();
+  if(f){ f.onload = function(){ broadcastTheme(); }; f.src = trackerSrc(); }
 }
 
 /* ---------- reader toolbar: floating bottom sheet (2026-12-01 redesign) ----------
@@ -3002,8 +3023,8 @@ function showView(name){
   if(name === 'home'){ renderHome(); }
   if(name === 'library'){ renderToday(); renderStats(); renderContinue(); }
   if(name === 'settings'){ renderSettingsInfo(); }
-  if(name === 'routine'){ loadRoutine(); }
-  if(name === 'tracker'){ loadTracker(); }
+  if(name === 'routine'){ loadRoutine(); broadcastTheme(); }
+  if(name === 'tracker'){ loadTracker(); broadcastTheme(); }
   try { window.scrollTo(0, 0); } catch(e){}
 }
 
