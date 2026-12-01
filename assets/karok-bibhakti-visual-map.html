@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>কারক ও বিভক্তি — সম্পূর্ণ লাইন-বাই-লাইন Visual Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdf6e3; --paper2:#fffaf0; --ink:#1a2420; --muted:#5a665f;
+  --emerald:#0b3d2e; --emerald2:#14532d; --emerald-soft:#e6f0e8;
+  --gold:#b8860b; --gold2:#c9a227; --gold-soft:#fdf0c8;
+  --line:#d8c9a3; --card:#fffdf6; --red:#9b2226; --red-soft:#fdecec;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:"Hind Siliguri",sans-serif; line-height:1.65; font-size:17px;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(11,61,46,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11,61,46,.055) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+h1,h2,h3,.serif{font-family:"Noto Serif Bengali",serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 56px}
+a{color:var(--emerald2)}
+
+/* ---------- Top bar / actions ---------- */
+.topbar{display:flex;gap:10px;justify-content:flex-end;margin-bottom:14px}
+.btn{appearance:none;border:2px solid var(--emerald);background:var(--emerald);color:#fff;font-family:inherit;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--emerald)}
+.btn.small{padding:5px 13px;font-size:13.5px;border-width:1.5px}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--emerald);color:#fdf6e3;border-radius:26px;padding:34px 26px 28px;text-align:center;border-bottom:6px solid var(--gold2);position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"✦";position:absolute;color:rgba(201,162,39,.35);font-size:26px}
+.hero::before{top:14px;left:20px}.hero::after{bottom:12px;right:20px}
+.hero .kicker{letter-spacing:.06em;font-weight:700;color:var(--gold2);font-size:14px}
+.hero h1{margin:8px 0 6px;font-size:clamp(29px,6vw,50px);line-height:1.3;font-weight:900}
+.hero p{margin:0 auto;max-width:680px;color:#e9e2c8;font-size:16.5px}
+.hero .meta{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.hero .meta span{background:rgba(255,255,255,.1);border:1px solid rgba(253,246,227,.35);padding:5px 12px;border-radius:999px;font-size:13.5px;font-weight:600}
+
+/* roadmap */
+.roadmap{display:flex;flex-wrap:wrap;gap:14px 0;padding:18px 2px 4px}
+.roadmap a{flex:1 1 25%;text-align:center;text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:700;position:relative;padding-top:28px;line-height:1.5}
+@media(min-width:720px){.roadmap a{flex-basis:12.5%}}
+.roadmap a::before{content:attr(data-n);position:absolute;top:0;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:var(--gold2);color:#231a00;font-size:12px;display:grid;place-items:center;border:2px solid var(--emerald)}
+.print-tip{display:none;margin-top:12px;background:var(--emerald);color:#fdf6e3;border-radius:14px;padding:14px 16px;font-size:15px;text-align:left}
+.print-tip.show{display:block}
+.print-tip b{color:var(--gold2)}
+
+/* ---------- Visual map ---------- */
+.map{background:var(--card);border:2px solid var(--emerald);border-radius:var(--radius);padding:22px 18px 18px;margin-top:22px;box-shadow:0 6px 0 rgba(11,61,46,.12)}
+.map h2{margin:0 0 4px;text-align:center;color:var(--emerald);font-size:24px}
+.map .sub{text-align:center;color:var(--muted);margin:0 0 16px;font-size:14.5px}
+.map-center{width:150px;height:150px;margin:0 auto;border-radius:50%;background:var(--emerald);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:5px solid var(--gold2);padding:10px}
+.map-center b{font-family:"Noto Serif Bengali",serif;font-size:26px;line-height:1.2}
+.map-center small{font-size:12.5px;color:#e9e2c8;line-height:1.4}
+.map-stem{width:2px;height:26px;background:var(--gold);margin:0 auto}
+.map-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:720px){.map-grid{grid-template-columns:repeat(4,1fr)}}
+.map-node{border:1.5px solid var(--line);border-top:5px solid var(--gold2);border-radius:14px;padding:10px 10px 8px;background:var(--paper2);text-align:center}
+.map-node.special{border-top-color:var(--red);background:var(--red-soft)}
+.map-node b{display:block;font-family:"Noto Serif Bengali",serif;color:var(--emerald);font-size:16.5px;line-height:1.35}
+.map-node.special b{color:var(--red)}
+.map-node span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.map-node em{display:inline-block;font-style:normal;background:var(--emerald-soft);color:var(--emerald);font-weight:700;font-size:12.5px;padding:1px 8px;border-radius:999px;margin-top:5px}
+.map-node.special em{background:#fff;color:var(--red)}
+
+/* ---------- Sections ---------- */
+section{margin-top:34px}
+.sec-head{display:flex;align-items:center;gap:12px;background:var(--emerald);color:#fff;border-radius:14px;padding:12px 16px;border-left:8px solid var(--gold2)}
+.sec-head .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--gold2);color:#231a00;display:grid;place-items:center;font-weight:800;font-family:"Noto Serif Bengali",serif;font-size:18px}
+.sec-head h2{margin:0;font-size:clamp(20px,4.5vw,27px);line-height:1.3}
+.sec-head p{margin:0;font-size:13px;color:#d9d2b2}
+.sec-body{background:var(--card);border:1.5px solid var(--line);border-top:none;border-radius:0 0 var(--radius) var(--radius);padding:20px 18px}
+.sec-body.plain{background:transparent;border:none;padding:18px 0 0}
+.def{background:var(--gold-soft);border:1.5px dashed var(--gold);border-radius:14px;padding:14px 16px;font-size:18px}
+.def b{color:var(--emerald);font-family:"Noto Serif Bengali",serif}
+.def .src{display:block;font-size:13px;color:#6b4e00;font-weight:700;margin-bottom:4px}
+.keyline{margin:12px 0 0;font-size:16.5px}
+.keyline b{color:var(--emerald2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--emerald-soft);border:1.5px solid var(--emerald2);color:var(--emerald);font-weight:700;padding:7px 13px;border-radius:999px;font-size:15px}
+.chip.gold{background:var(--gold-soft);border-color:var(--gold);color:#6b4e00}
+.chip.red{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.note{margin-top:14px;background:#f3efe0;border-radius:12px;padding:12px 14px;font-size:15px;color:#3d443f}
+.note b{color:var(--emerald)}
+
+/* side note for uncommon words */
+.sidenote{margin-top:14px;background:var(--gold-soft);border:1.5px dashed var(--gold);border-radius:12px;padding:11px 14px;font-size:15px;color:#4a3a05}
+.sidenote .sn-title{font-weight:800;color:#6b4e00;font-family:"Noto Serif Bengali",serif}
+.sidenote b{color:#6b4e00}
+
+/* tables */
+.tbl-wrap{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff}
+th{background:var(--emerald);color:#fff;text-align:left;padding:10px 12px;font-family:"Noto Serif Bengali",serif;font-size:16px}
+td{padding:10px 12px;border-top:1px solid #eee3c8;vertical-align:top}
+tr:nth-child(even) td{background:#fffaf0}
+td b{color:var(--emerald)}
+td .q{font-weight:700;color:#6b4e00}
+td.hl{background:var(--red-soft) !important}
+.small{font-size:13.5px;color:var(--muted)}
+
+/* question pills */
+.qline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 0}
+.qline .lbl{font-weight:700;color:var(--muted);font-size:13.5px}
+.qpill{background:var(--gold-soft);border:1px solid var(--gold);color:#6b4e00;font-weight:700;padding:2px 10px;border-radius:999px;font-size:14.5px}
+
+/* detailed subtype cards */
+.subtype{border:1.5px solid var(--line);border-radius:14px;background:var(--paper2);padding:15px 16px 13px;margin-top:16px}
+.subtype>h3{margin:0 0 6px;color:var(--emerald);font-size:20px;line-height:1.35}
+.subtype>h3 .tag{display:inline-block;vertical-align:middle;background:var(--emerald);color:#fff;font-family:"Hind Siliguri",sans-serif;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:6px}
+.subtype p{margin:0 0 8px}
+.subtype .bdef b{color:var(--emerald)}
+.simple{background:var(--emerald-soft);border-radius:10px;padding:10px 13px;font-size:15.5px;margin:0 0 4px}
+.simple b{color:var(--emerald)}
+.ex{margin-top:11px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+.ex .lbl{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.ex .s{font-size:17.5px}
+.ex .s u,.sent u{text-decoration:none;border-bottom:3px solid var(--gold2);font-weight:700;color:var(--emerald)}
+.ex .why{margin:5px 0 0;font-size:14.5px;color:#3d443f}
+.ex .why b{color:var(--emerald2)}
+.trap{margin-top:12px;background:var(--red-soft);border:1px dashed var(--red);border-radius:12px;padding:10px 13px;font-size:14.5px}
+.trap b{color:var(--red)}
+
+/* bibhakti-use rows */
+.bibuse{margin-top:18px}
+.bibuse>h3{margin:0 0 4px;color:var(--emerald);font-size:20px}
+.brow{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.brow:last-child{border-bottom:none}
+.brow .bn{flex:none;background:var(--emerald);color:#fff;font-weight:700;font-size:13.5px;padding:3px 10px;border-radius:999px;margin-top:2px;white-space:nowrap}
+.brow .bn.gold{background:var(--gold2);color:#231a00}
+.brow p{margin:0}
+.brow .xs{font-size:17px}
+.brow .xs u{text-decoration:none;border-bottom:3px solid var(--gold2);font-weight:700;color:var(--emerald)}
+.brow .xw{display:block;font-size:14.5px;color:#3d443f;margin-top:2px}
+
+/* rules */
+.rule-row{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.rule-row:last-child{border-bottom:none}
+.rule-row .rn{flex:none;width:28px;height:28px;border-radius:8px;background:var(--gold2);color:#231a00;font-weight:800;display:grid;place-items:center;font-size:14px;margin-top:2px}
+.rule-row p{margin:0}
+.rule-row .ex{color:var(--emerald);font-weight:700;background:none;border:none;padding:0;margin:0;display:inline}
+
+/* hack steps */
+.steps{display:grid;gap:12px}
+@media(min-width:700px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{border:1.5px solid var(--emerald2);border-radius:14px;padding:14px;background:var(--emerald-soft)}
+.step .sn{font-family:"Noto Serif Bengali",serif;font-size:30px;color:var(--gold);line-height:1;font-weight:900}
+.step h3{margin:4px 0 4px;font-size:17px;color:var(--emerald)}
+.step p{margin:0;font-size:14.5px}
+.warn{margin-top:14px;background:var(--red-soft);border:2px solid var(--red);border-radius:14px;padding:14px 16px}
+.warn h3{margin:0 0 4px;color:var(--red);font-size:18px}
+.warn p{margin:0 0 6px}
+.warn p:last-child{margin-bottom:0}
+
+/* practice tap-to-reveal */
+.pitem{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:13px 15px;margin-top:12px}
+.pitem .pq{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.pitem .pn{flex:none;width:27px;height:27px;border-radius:50%;background:var(--emerald);color:#fff;font-weight:700;display:grid;place-items:center;font-size:13.5px;margin-top:2px}
+.pitem .pt{flex:1 1 220px;font-size:17px}
+.pitem .pt u{text-decoration:none;border-bottom:3px solid var(--gold2);font-weight:700;color:var(--emerald)}
+.pitem .pa{display:none;margin-top:11px;background:var(--emerald);color:#fdf6e3;border-radius:11px;padding:11px 14px;font-size:15.5px}
+.pitem .pa.show{display:block}
+.pitem .pa b{color:var(--gold2)}
+
+/* footer */
+.foot{margin-top:36px;text-align:center;color:var(--muted);font-size:13.5px}
+.foot .rule{width:120px;border-top:3px solid var(--gold2);margin:0 auto 12px}
+.bottom-actions{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+
+@media print{
+  .topbar,.bottom-actions,.roadmap,.print-tip,.pitem .btn{display:none !important}
+  body{background:#fff}
+  .wrap{max-width:100%;padding:0}
+  .pitem .pa{display:block !important}
+  section{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <button class="btn" onclick="togglePrintTip()">📄 সেভ করার নির্দেশনা</button>
+  </div>
+  <div class="print-tip" id="printTip">📄 <b>PDF / প্রিন্ট করতে:</b> এই পেজটা ব্রাউজারে খুলে মেনু (⋮) থেকে <b>Print</b> বা <b>Save as PDF</b> বেছে নাও। পেজটা প্রিন্ট-ফ্রেন্ডলি করে সাজানো — বাটন আর নেভিগেশন প্রিন্টে আসবে না, শুধু পোস্টারটাই আসবে।</div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="kicker">বাংলা ব্যাকরণ • নবম–দশম শ্রেণি • সপ্তম পরিচ্ছেদ</div>
+    <h1>কারক ও বিভক্তি<br>এবং সম্বন্ধ ও সম্বোধন পদ</h1>
+    <p>শুধু হাইলাইট নয় — বইয়ের (Secondary 2018, পৃষ্ঠা ১৪৮–১৫৪) প্রতিটি লাইন ধরে ধরে পূর্ণ ব্যাখ্যা। প্রতিটি কারকের সংজ্ঞা, সব প্রকারভেদ, প্রতিটি প্রকারের বইয়ের উদাহরণ আর “কেন এটাই উত্তর” — ধাপে ধাপে, সহজ ভাষায়।</p>
+    <div class="meta">
+      <span>📖 উৎস: Secondary 2018, পৃষ্ঠা ১৪৮–১৫৪</span>
+      <span>৬টি কারক</span>
+      <span>৭টি বিভক্তি</span>
+      <span>সব প্রকারভেদ + উদাহরণ</span>
+      <span>লাইন-বাই-লাইন ব্যাখ্যা</span>
+    </div>
+  </header>
+
+  <!-- ROADMAP -->
+  <nav class="roadmap" aria-label="অধ্যায়ের ধাপ">
+    <a href="#s1" data-n="১">কারক কী</a>
+    <a href="#s2" data-n="২">বিভক্তি কী</a>
+    <a href="#s3" data-n="৩">বিভক্তির আকৃতি</a>
+    <a href="#s4" data-n="৪">যোগের নিয়ম</a>
+    <a href="#s5" data-n="৫">ম্যাপ</a>
+    <a href="#s6" data-n="৬">কর্তৃকারক</a>
+    <a href="#s7" data-n="৭">কর্মকারক</a>
+    <a href="#s8" data-n="৮">করণকারক</a>
+    <a href="#s9" data-n="৯">সম্প্রদান</a>
+    <a href="#s10" data-n="১০">অপাদান</a>
+    <a href="#s11" data-n="১১">অধিকরণ</a>
+    <a href="#s12" data-n="১২">সম্বন্ধ ও সম্বোধন</a>
+    <a href="#s13" data-n="১৩">পরীক্ষার হ্যাক</a>
+    <a href="#s14" data-n="১৪">Practice</a>
+  </nav>
+
+  <!-- VISUAL MAP -->
+  <div class="map">
+    <h2>🗺️ এক নজরে পুরো ম্যাপ</h2>
+    <p class="sub">মাঝখানে ক্রিয়া — তার চারদিকে নামপদের ৬টি সম্পর্ক (কারক)। সম্বন্ধ পদ ও সম্বোধন পদ এই ম্যাপের বাইরে, কারণ তাদের সঙ্গে ক্রিয়ার সরাসরি সম্পর্ক নেই — তাই তারা কারক নয়।</p>
+    <div class="map-center"><b>ক্রিয়া</b><small>খায় • পড়ে • দেয়<br>কাজ / ঘটনা</small></div>
+    <div class="map-stem"></div>
+    <div class="map-grid">
+      <div class="map-node"><b>কর্তৃকারক</b><span>প্রথমা বিভক্তি</span><em>কে? / কারা?</em></div>
+      <div class="map-node"><b>কর্মকারক</b><span>দ্বিতীয়া বিভক্তি</span><em>কী? / কাকে?</em></div>
+      <div class="map-node"><b>করণকারক</b><span>তৃতীয়া বিভক্তি</span><em>কীসের দ্বারা?</em></div>
+      <div class="map-node"><b>সম্প্রদান কারক</b><span>চতুর্থী বিভক্তি</span><em>কাকে দান?</em></div>
+      <div class="map-node"><b>অপাদান কারক</b><span>পঞ্চমী বিভক্তি</span><em>কোথা থেকে?</em></div>
+      <div class="map-node"><b>অধিকরণ কারক</b><span>সপ্তমী বিভক্তি</span><em>কোথায়? / কখন?</em></div>
+      <div class="map-node special"><b>সম্বন্ধ পদ</b><span>কারক নয় • ষষ্ঠী বিভক্তি</span><em>কার?</em></div>
+      <div class="map-node special"><b>সম্বোধন পদ</b><span>কারক নয় • শূন্য বিভক্তি</span><em>হে! / ওহে!</em></div>
+    </div>
+    <p class="small" style="text-align:center;margin:12px 0 0">📌 মনে রাখো: বিভক্তি ৭টি, কিন্তু কারক ৬টি — ষষ্ঠী বিভক্তি (র / এর) সম্বন্ধ বোঝায়, কোনো কারক নয়।</p>
+  </div>
+
+  <!-- 1 -->
+  <section id="s1">
+    <div class="sec-head"><div class="num">১</div><div><h2>কারক কী?</h2><p>বইয়ের লাইন ধরে — ‘কারক’ শব্দের অর্থ থেকে ছয় কারকের এক-বাক্যের উদাহরণ</p></div></div>
+    <div class="sec-body">
+      <div class="def"><span class="src">📖 বইয়ের লাইন</span>‘কারক’ শব্দটির অর্থ — <b>যা ক্রিয়া সম্পাদন করে</b>। বাক্যস্থিত <b>ক্রিয়াপদের সঙ্গে নামপদের যে সম্পর্ক</b>, তাকে <b>কারক</b> বলে।</div>
+      <p class="keyline">💡 <b>সহজ ভাষায়:</b> বাক্যের কাজটা (ক্রিয়া) ঘটছে — সেই কাজের সঙ্গে বাক্যের বাকি নামপদগুলো (ব্যক্তি, বস্তু, স্থান, সময়…) একেকভাবে জড়িত থাকে। কেউ কাজটা <b>করে</b>, কেউ কাজের <b>ফলটা পায়</b>, কোনোটা দিয়ে কাজটা <b>হয়</b>, কোনো জায়গা <b>থেকে</b> হয়, কোনো জায়গায়/সময়ে হয়। ক্রিয়ার সঙ্গে এই ছয় রকম জড়িত-থাকার সম্পর্কের নামই কারক।</p>
+      <p class="keyline"><b>কারক ছয় প্রকার:</b></p>
+      <div class="chips">
+        <span class="chip">১. কর্তৃকারক</span>
+        <span class="chip">২. কর্মকারক</span>
+        <span class="chip">৩. করণকারক</span>
+        <span class="chip">৪. সম্প্রদান কারক</span>
+        <span class="chip">৫. অপাদান কারক</span>
+        <span class="chip">৬. অধিকরণ কারক</span>
+      </div>
+      <div class="def" style="margin-top:16px"><span class="src">📖 বইয়ের উদাহরণ — একটি বাক্যেই ছয়টি কারক</span>“<b>বেগম সাহেবা</b> <b>প্রতিদিন</b> <b>বাঁকুড়া থেকে</b> <b>নিজ হাতে</b> <b>গরিবদের</b> <b>চাল</b> দিয়েছেন।” — এই একটি বাক্যেই ছয়টি কারক রয়েছে। নিচে লাইন ধরে দেখো, কোন পদের সঙ্গে ক্রিয়া ‘দিয়েছেন’-এর কী সম্বন্ধ:</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>পদ</th><th>ক্রিয়ার সঙ্গে সম্বন্ধ</th><th>কেন? (ব্যাখ্যা)</th></tr></thead>
+          <tbody>
+            <tr><td><b>১. বেগম সাহেবা</b></td><td>কর্তৃসম্বন্ধ</td><td>দেওয়ার কাজটা <b>তিনি নিজে করেছেন</b> — তিনিই কর্তা।</td></tr>
+            <tr><td><b>২. চাল</b></td><td>কর্ম সম্বন্ধ</td><td>‘কী দিয়েছেন?’ — উত্তর: চাল। দেওয়ার কাজের <b>ফল যার ওপর পড়েছে</b>।</td></tr>
+            <tr><td><b>৩. হাতে</b> (নিজ হাতে)</td><td>করণ সম্বন্ধ</td><td>‘কীসের দ্বারা দিয়েছেন?’ — নিজের হাত দিয়ে; হাত এখানে দেওয়ার <b>মাধ্যম/উপায়</b>।</td></tr>
+            <tr><td><b>৪. গরিবদের</b></td><td>সম্প্রদান সম্বন্ধ</td><td>চাল <b>দান করে দেওয়া হয়েছে</b> গরিবদের — ফেরত পাওয়ার প্রশ্ন নেই।</td></tr>
+            <tr><td><b>৫. বাঁকুড়া থেকে</b></td><td>অপাদান সম্বন্ধ</td><td>চাল এসেছে/দেওয়া হয়েছে <b>বাঁকুড়া থেকে</b> — উৎস বা আলাদা-হওয়ার জায়গা।</td></tr>
+            <tr><td><b>৬. প্রতিদিন</b></td><td>অধিকরণ সম্বন্ধ</td><td>‘কখন দিয়েছেন?’ — প্রতিদিন। কাজের <b>সময় (কাল)</b> বোঝাচ্ছে।</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">🧠 <b>এই বাক্যটা মুখস্থ রাখলেই</b> ছয় কারকের একটা করে নমুনা সবসময় হাতে থাকবে — পরীক্ষায় যেকোনো কারক এলে এই বাক্যের সঙ্গে মিলিয়ে ভাবলেই ধরা যাবে।</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <div class="sec-head"><div class="num">২</div><div><h2>বিভক্তি কী?</h2><p>কারক চেনানোর চিহ্ন — বইয়ের সংজ্ঞা ও উদাহরণ ভেঙে ভেঙে</p></div></div>
+    <div class="sec-body">
+      <div class="def"><span class="src">📖 বইয়ের লাইন</span>বাক্যস্থিত একটি শব্দের সঙ্গে অন্য শব্দের অর্থ সংযোগের জন্য <b>শব্দের সঙ্গে যে সকল বর্ণ যুক্ত হয়</b>, তাদের <b>বিভক্তি</b> বলে।</div>
+      <p class="keyline">💡 <b>সহজ ভাষায়:</b> শব্দের গায়ে লেগে থাকা ছোট্ট অংশগুলো — <b>এ, কে, র, য়, তে</b> ইত্যাদি — এগুলোই বিভক্তি। এদের কাজ হলো ক্রিয়াপদের সঙ্গে নামপদের <b>সম্পর্কটা স্থাপন করা</b>, অর্থাৎ কোন পদ কোন কারক, সেটা বুঝিয়ে দেওয়া।</p>
+      <div class="def" style="margin-top:14px"><span class="src">📖 বইয়ের উদাহরণ ভেঙে দেখো</span>বাক্যটিতে প্রতিটি পদের সঙ্গে যুক্ত বিভক্তি আলাদা করে বইয়ে এভাবে দেওয়া হয়েছে:</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>পদ</th><th>ভাগ করে দেখো</th><th>বিভক্তি</th></tr></thead>
+          <tbody>
+            <tr><td><b>ছাত্রে</b></td><td>ছাত্র + এ</td><td><b>এ</b> বিভক্তি</td></tr>
+            <tr><td><b>মা</b></td><td>মা + ০</td><td><b>শূন্য (০)</b> বিভক্তি — কোনো চিহ্ন নেই</td></tr>
+            <tr><td><b>শিশুকে</b></td><td>শিশু + কে</td><td><b>কে</b> বিভক্তি</td></tr>
+            <tr><td><b>চাল</b></td><td>চাল + ০</td><td><b>শূন্য (০)</b> বিভক্তি</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">⚠️ <b>বইয়ের লাইন:</b> “বিভক্তি চিহ্ন স্পষ্ট না হলে সেখানে <b>শূন্য বিভক্তি</b> আছে বলে ধরা হয়।” অর্থাৎ শব্দটা যেমন আছে তেমন থাকলেও বিভক্তি ‘নেই’ নয় — শূন্য বিভক্তি আছে। যেমন: ‘রহিম ভাত খায়’ — রহিমের সঙ্গে কোনো চিহ্ন নেই, তবু সে কর্তৃকারক (শূন্য বিভক্তিতে)।</p>
+      <p class="keyline" style="margin-top:16px"><b>খাঁটি বাংলা শব্দ-বিভক্তি</b> মোট এই কয়টি:</p>
+      <div class="chips">
+        <span class="chip gold">০ (শূন্য)</span>
+        <span class="chip gold">এ</span>
+        <span class="chip gold">(য়)</span>
+        <span class="chip gold">তে</span>
+        <span class="chip gold">কে</span>
+        <span class="chip gold">(রে)</span>
+        <span class="chip gold">র</span>
+        <span class="chip gold">(এর)</span>
+      </div>
+      <p class="note">📖 <b>বইয়ের লাইন:</b> “এ ছাড়া বিভক্তি-স্থানীয় কয়েকটি <b>অব্যয় শব্দও</b> কারক-সম্বন্ধ নির্ণয়ের জন্য বাংলায় প্রচলিত হয়েছে। যেমন — <b>দ্বারা, দিয়ে, হতে, থেকে</b> ইত্যাদি।” অর্থাৎ এরা আসলে বিভক্তি নয়, অব্যয় শব্দ — কিন্তু বিভক্তির জায়গায় বসে কারক চেনায়।</p>
+      <p class="keyline" style="margin-top:16px"><b>বাংলা শব্দ-বিভক্তি সাত প্রকার:</b></p>
+      <div class="chips">
+        <span class="chip gold">১. প্রথমা</span>
+        <span class="chip gold">২. দ্বিতীয়া</span>
+        <span class="chip gold">৩. তৃতীয়া</span>
+        <span class="chip gold">৪. চতুর্থী</span>
+        <span class="chip gold">৫. পঞ্চমী</span>
+        <span class="chip gold">৬. ষষ্ঠী</span>
+        <span class="chip gold">৭. সপ্তমী</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <div class="sec-head"><div class="num">৩</div><div><h2>বিভক্তির আকৃতি</h2><p>বইয়ের পূর্ণ টেবিল — ৭ বিভক্তি × একবচন ও বহুবচন</p></div></div>
+    <div class="sec-body">
+      <p class="keyline" style="margin-top:0">📖 <b>বইয়ের লাইন:</b> “একবচন থেকে বহুবচন ভেদে বিভক্তিগুলোর আকৃতিগত পার্থক্য দেখা যায়।” অর্থাৎ একই বিভক্তি একবচনে এক রকম, বহুবচনে আরেক রকম দেখায়। নিচের টেবিলটা বই থেকে হুবহু সাজানো:</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>বিভক্তি</th><th>একবচন</th><th>বহুবচন</th></tr></thead>
+          <tbody>
+            <tr><td><b>প্রথমা</b></td><td>০, এ, য়, (তে), এরা</td><td>রা, এরা, গণ, গুলো / গুলি</td></tr>
+            <tr><td><b>দ্বিতীয়া</b></td><td>০, এ, য়, কে, রে, তে</td><td>দিগকে, দেরকে, *দিগে, *দেরে</td></tr>
+            <tr><td><b>তৃতীয়া</b></td><td>০, এ, য়, কে, দ্বারা, দিয়ে (দিয়া), কর্তৃক</td><td>দিগের দিয়ে, দিগ কর্তৃক, গুলি দিয়ে, *গুলো দিয়ে, গুলি কর্তৃক, *দের দিয়ে</td></tr>
+            <tr><td><b>চতুর্থী</b></td><td>দ্বিতীয়ার মতো</td><td>দ্বিতীয়ার মতো</td></tr>
+            <tr><td><b>পঞ্চমী</b></td><td>এ, য়, থেকে, *হতে, *চেয়ে, হইতে</td><td>দিগ হইতে, দের হইতে, *দের হতে, *দের থেকে, *দের চেয়ে, গুলির থেকে</td></tr>
+            <tr><td><b>ষষ্ঠী</b></td><td>র, এর</td><td>*দিগের, দের, গুলির, গুলোর, গণের</td></tr>
+            <tr><td><b>সপ্তমী</b></td><td>এ, য়, তে, এতে</td><td>দিগেতে, গুলিতে, গুলোতে, গণে, দিগে, গুলোর মধ্যে</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">📖 <b>বইয়ের টীকা:</b> <b>* (তারকা) চিহ্নিত</b> বিভক্তিরূপগুলো <b>চলিত ভাষায়</b> ব্যবহৃত হয়। আর কৌণিক বন্ধনীতে <b>( )</b> দেওয়া রূপগুলো কম প্রচলিত। পরীক্ষায় টেবিল থেকে সরাসরি প্রশ্ন আসে — “কোনটি তৃতীয়া বিভক্তির বহুবচন?” জাতীয়।</p>
+      <p class="note">👀 <b>প্যাটার্নটা দেখো:</b> বহুবচনে প্রায় সব বিভক্তির আগেই <b>‘দিগ / দের / গুলি / গুলো’</b> বসে — দের, দের দিয়ে, দের হইতে, গুলিতে। শুধু প্রথমায় আসে <b>রা / এরা / গণ</b>।</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <div class="sec-head"><div class="num">৪</div><div><h2>বিভক্তি যোগের নিয়ম</h2><p>বইয়ের চারটি নিয়ম (ক–ঘ) — প্রতিটি উদাহরণসহ ব্যাখ্যা</p></div></div>
+    <div class="sec-body">
+      <div class="rule-row"><div class="rn">ক</div><p><b>অপ্রাণী বা ইতর প্রাণিবাচক</b> শব্দের বহুবচনে <b>‘রা’ যুক্ত হয় না</b>; <b>গুলি / গুলো</b> যুক্ত হয়।<br><span class="ex">যেমন: পাথর + গুলো = পাথরগুলো, গরু + গুলি = গরুগুলি</span><br><span class="small">কেন? ‘রা’ শুধু মানুষ/উন্নত প্রাণীর বহুবচনে বসে। পাথর অপ্রাণী, গরু ইতর (নিম্নশ্রেণির) প্রাণী — তাই এদের সঙ্গে ‘রা’ নয়। “পাথররা” বা “গরুরা” বলা ভুল।</span></p></div>
+      <div class="rule-row"><div class="rn">খ</div><p><b>অপ্রাণিবাচক</b> শব্দের উত্তর <b>‘কে’ বা ‘রে’ বিভক্তি হয় না</b>, শূন্য বিভক্তি হয়।<br><span class="ex">যেমন: কলম দাও।</span><br><span class="small">কেন? ‘কলম’ অপ্রাণী — তাই “কলমকে দাও” নয়, শুধু “কলম দাও”। ‘কে’ বসে প্রাণিবাচক পদের সঙ্গে (যেমন: ছেলেকে ডাকো)।</span></p></div>
+      <div class="rule-row"><div class="rn">গ</div><p><b>স্বরান্ত</b> (স্বরে শেষ হওয়া) শব্দের উত্তর ‘এ’ বিভক্তির স্থলে হয় — <b>‘য়’ বা ‘য়ে’</b>; ‘এ’ স্থানে <b>‘তে’</b> বিভক্তিও যুক্ত হতে পারে।<br><span class="ex">যেমন: মা + এ = মায়ে, ঘোড়া + এ = ঘোড়ায়, পানি + তে = পানিতে</span><br><span class="small">কেন? ‘মা’, ‘ঘোড়া’, ‘পানি’ — সবগুলো স্বরধ্বনিতে শেষ। সরাসরি ‘এ’ বসালে উচ্চারণে টান পড়ে, তাই মাঝখানে ‘য়’ এসে যুক্ত হয়।</span></p></div>
+      <div class="rule-row"><div class="rn">ঘ</div><p><b>অ-কারান্ত ও ব্যঞ্জনান্ত</b> শব্দের উত্তর প্রায়ই ‘রা’ স্থানে <b>‘এরা’</b> হয় এবং ষষ্ঠী বিভক্তির ‘র’ স্থানে <b>‘এর’</b> যুক্ত হয়।<br><span class="ex">যেমন: লোক + রা = লোকেরা, বিড়াল + রা = বিড়ালেরা, মানুষ + এর = মানুষের, লোক + এর = লোকের</span><br><span class="small">কিন্তু — অ-কারান্ত, আ-কারান্ত ও এ-কারান্ত খাঁটি বাংলা শব্দের ষষ্ঠীর একবচনে সবসময় <b>‘র’</b> যুক্ত হয়, ‘এর’ হয় না। যেমন: মামার, ছেলের। (তাই “ছেলের” ঠিক, “ছেলে-এর” আলাদা করে বসে না।)</span></p></div>
+      <p class="note">🧠 <b>এক লাইনে:</b> প্রাণী নয় → ‘রা’ ও ‘কে’ নয়; স্বরে শেষ → ‘য়’ এসে বসে; ব্যঞ্জনে শেষ → ‘এরা’ ও ‘এর’ বসে।</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <div class="sec-head"><div class="num">৫</div><div><h2>কারক ↔ বিভক্তি ম্যাপ</h2><p>কোন কারকে কোন বিভক্তি, কোন প্রশ্নে ধরা পড়ে — এক টেবিলে</p></div></div>
+    <div class="sec-body">
+      <div class="tbl-wrap" style="margin-top:0">
+        <table>
+          <thead><tr><th>কারক</th><th>প্রধান বিভক্তি</th><th>ক্রিয়াকে প্রশ্ন করো</th></tr></thead>
+          <tbody>
+            <tr><td><b>কর্তৃকারক</b></td><td>প্রথমা (শূন্য)</td><td><span class="q">কে? / কারা?</span></td></tr>
+            <tr><td><b>কর্মকারক</b></td><td>দ্বিতীয়া (কে)</td><td><span class="q">কী? / কাকে?</span></td></tr>
+            <tr><td><b>করণকারক</b></td><td>তৃতীয়া (দ্বারা / দিয়ে)</td><td><span class="q">কীসের দ্বারা? / কী উপায়ে?</span></td></tr>
+            <tr><td><b>সম্প্রদান কারক</b></td><td>চতুর্থী (কে — দানের অর্থে)</td><td><span class="q">কাকে দান করা হয়?</span></td></tr>
+            <tr><td><b>অপাদান কারক</b></td><td>পঞ্চমী (হতে / থেকে)</td><td><span class="q">কোথা থেকে? / কী হতে?</span></td></tr>
+            <tr><td><b>অধিকরণ কারক</b></td><td>সপ্তমী (এ / য় / তে)</td><td><span class="q">কোথায়? / কখন?</span></td></tr>
+            <tr><td class="hl"><b style="color:var(--red)">সম্বন্ধ পদ</b></td><td class="hl">কারক নয় — ষষ্ঠী (র / এর)</td><td class="hl"><span class="q">কার? (সরাসরি ক্রিয়ার সঙ্গে সম্পর্ক নেই)</span></td></tr>
+            <tr><td class="hl"><b style="color:var(--red)">সম্বোধন পদ</b></td><td class="hl">কারক নয় — শূন্য বিভক্তি</td><td class="hl"><span class="q">কাকে ডাকা হচ্ছে? (হে! / ওহে!)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">⚠️ <b>সাবধান:</b> উপরের “প্রধান বিভক্তি” হলো স্বাভাবিক নিয়ম। কিন্তু প্রতিটি কারকেই <b>অন্য বিভক্তিও বসতে পারে</b> — কর্তায় কখনো কে, কর্তৃক, র, এ বসে; কর্মে কখনো র বা এ বসে। সেই ব্যতিক্রমগুলোই পরীক্ষায় সবচেয়ে বেশি আসে — তাই পরের প্রতিটি সেকশনে “বিভিন্ন বিভক্তির ব্যবহার” অংশটা লাইন ধরে দেওয়া হলো।</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="s6">
+    <div class="sec-head"><div class="num">৬</div><div><h2>কর্তৃকারক — পূর্ণ ব্যাখ্যা</h2><p>সংজ্ঞা → চেনার প্রশ্ন → ৪ প্রকার (কাজের ধরন অনুযায়ী) → ৩ প্রকার (বাচ্য অনুযায়ী) → সব বিভক্তির ব্যবহার</p></div></div>
+    <div class="sec-body">
+      <div class="def"><span class="src">📖 বইয়ের সংজ্ঞা</span>বাক্যস্থিত যে <b>বিশেষ্য বা সর্বনাম পদ ক্রিয়া সম্পন্ন করে</b>, তা ক্রিয়ার কর্তা বা <b>কর্তৃকারক</b>।</div>
+      <p class="keyline">🔍 <b>চেনার উপায় (বইয়ের লাইন):</b> ক্রিয়ার সঙ্গে <b>‘কে’ বা ‘কারা’</b> যোগ করে প্রশ্ন করলে যে উত্তর পাওয়া যায়, তা-ই কর্তৃকারক।</p>
+      <div class="ex"><span class="lbl">বইয়ের উদাহরণ — প্রশ্ন করে দেখো</span><div class="s"><u>খোকা</u> বই পড়ে। &nbsp;•&nbsp; <u>মেয়েরা</u> ফুল তোলে।</div><p class="why">‘পড়ে’ ক্রিয়াকে ‘<b>কে</b> পড়ে?’ প্রশ্ন করলে উত্তর: খোকা → কর্তৃকারক। ‘তোলে’ ক্রিয়াকে ‘<b>কারা</b> তোলে?’ প্রশ্ন করলে উত্তর: মেয়েরা → কর্তৃকারক।</p></div>
+
+      <h3 style="color:var(--emerald);margin:22px 0 0;font-size:21px">প্রকারভেদ (ক): ক্রিয়া সম্পাদনের বৈচিত্র্য অনুযায়ী — ৪ প্রকার</h3>
+
+      <div class="subtype">
+        <h3>১. মুখ্য কর্তা</h3>
+        <p class="bdef"><b>বইয়ের সংজ্ঞা:</b> যে <b>নিজে নিজেই</b> ক্রিয়া সম্পাদন করে, সে মুখ্য কর্তা।</p>
+        <p class="simple">💡 <b>সহজ ভাষায়:</b> কাজটা যে নিজে করে — মাঝখানে অন্য কেউ তাকে দিয়ে করায় নি, সেও অন্যের প্ররোচনায় করছে না।</p>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ ১</span><div class="s"><u>ছেলেরা</u> ফুটবল খেলছে।</div><p class="why"><b>কেন মুখ্য কর্তা:</b> খেলার কাজটা ছেলেরা <b>নিজেরাই</b> করছে — ‘কারা খেলছে?’ প্রশ্নের উত্তর ছেলেরা, আর কেউ তাদের দিয়ে খেলাচ্ছে না।</p></div>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ ২</span><div class="s"><u>খোকা</u> বই পড়ে।</div><p class="why"><b>কেন মুখ্য কর্তা:</b> পড়ার কাজ খোকা নিজে নিজে করছে — খোকাই পড়ুয়া, খোকাই কর্তা।</p></div>
+      </div>
+
+      <div class="subtype">
+        <h3>২. প্রযোজক কর্তা</h3>
+        <p class="bdef"><b>বইয়ের সংজ্ঞা:</b> মূল কর্তা যখন <b>অন্যকে কোনো কাজে নিয়োজিত করে তা সম্পন্ন করায়</b>, তখন তাকে প্রযোজক কর্তা বলে।</p>
+        <p class="simple">💡 <b>সহজ ভাষায়:</b> নিজে কাজটা হাতে করে না — <b>অন্যকে দিয়ে করিয়ে নেয়</b>। যে করায়, সে-ই প্রযোজক (‘প্রযোজক’ মানে যিনি কাজে লাগান/করান)।</p>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ ১</span><div class="s"><u>শিক্ষক</u> ছাত্রদের ব্যাকরণ পড়াচ্ছেন।</div><p class="why"><b>কেন প্রযোজক:</b> আসল ‘পড়া’র কাজটা করছে ছাত্ররা, কিন্তু তাদের দিয়ে পড়াটা <b>করাচ্ছেন শিক্ষক</b> — ক্রিয়াটা ‘পড়াচ্ছেন’ (করানো-বোধক)। তাই শিক্ষক = প্রযোজক কর্তা।</p></div>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ ২</span><div class="s"><u>রাখাল</u> গরুকে ঘাস খাওয়ায়।</div><p class="why"><b>কেন প্রযোজক:</b> খাওয়ার কাজটা গরুর, কিন্তু খাওয়াচ্ছে রাখাল — রাখাল নিজে ঘাস খাচ্ছে না, গরুকে দিয়ে খাওয়ার কাজটা সম্পন্ন করাচ্ছে।</p></div>
+      </div>
+
+      <div class="subtype">
+        <h3>৩. প্রযোজ্য কর্তা</h3>
+        <p class="bdef"><b>বইয়ের সংজ্ঞা:</b> মূল কর্তার করণীয় কার্য <b>যাকে দিয়ে সম্পাদিত হয়</b>, তাকে প্রযোজ্য কর্তা বলা হয়।</p>
+        <p class="simple">💡 <b>সহজ ভাষায়:</b> প্রযোজকের উল্টো পাশটা — যাকে দিয়ে কাজটা করানো হয়। সে আসল কাজটা হাতে করে, কিন্তু অন্যের করানোতে।</p>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ ১</span><div class="s">রাখাল <u>গরুকে</u> ঘাস খাওয়ায়।</div><p class="why"><b>কেন প্রযোজ্য:</b> বইয়ে এই বাক্যেই জোড়া ধরে দেওয়া — রাখাল (প্রযোজক কর্তা), গরুকে (প্রযোজ্য কর্তা)। ঘাস খাওয়ার কাজটা গরুই করছে, কিন্তু রাখালের করানোতে। একই বাক্য, প্রশ্ন বদলালেই ভূমিকা বদলায়।</p></div>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ ২</span><div class="s">শিক্ষক <u>ছাত্রদের</u> ব্যাকরণ পড়াচ্ছেন।</div><p class="why"><b>কেন প্রযোজ্য:</b> ব্যাকরণ পড়ার আসল কাজটা ছাত্রদের — শিক্ষক তাদের দিয়ে পড়িয়ে নিচ্ছেন। তাই ছাত্ররা এই বাক্যে প্রযোজ্য কর্তা (যদিও অন্য বাক্যে তারা মুখ্য কর্তাও হতে পারে)।</p></div>
+        <div class="trap">🪤 <b>ফাঁদ:</b> প্রযোজক বাক্যে গরুকে/ছাত্রদের দেখতে কর্মের মতো লাগে (কে বিভক্তি আছে!) — কিন্তু এরা কর্ম নয়, <b>প্রযোজ্য কর্তা</b>। চেনার চাবি: ক্রিয়ায় ‘-ানো/করানো’ ভাব থাকলে (খাওয়ায়, পড়াচ্ছেন) যে কাজটা হাতে করছে, সে প্রযোজ্য কর্তা।</div>
+      </div>
+
+      <div class="subtype">
+        <h3>৪. ব্যতিহার কর্তা</h3>
+        <p class="bdef"><b>বইয়ের সংজ্ঞা:</b> কোনো বাক্যে যে <b>দুটি কর্তা একত্রে একজাতীয় ক্রিয়া</b> সম্পাদন করে, তাদের ব্যতিহার কর্তা বলে।</p>
+        <p class="simple">💡 <b>সহজ ভাষায়:</b> দুই পক্ষ <b>মুখোমুখি একই ধরনের কাজ একসঙ্গে</b> করে — লড়াই, খেলা, ঝগড়া জাতীয় কাজে দুজনেই সমান কর্তা। (‘ব্যতিহার’ মানে পারস্পরিক আদান-প্রদান/মুখোমুখি ক্রিয়া।)</p>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ ১</span><div class="s"><u>বাঘে–মহিষে</u> এক ঘাটে জল খায়।</div><p class="why"><b>কেন ব্যতিহার:</b> জল খাওয়ার কাজটা বাঘ ও মহিষ — <b>দুজনেই একসঙ্গে</b> করছে, কেউ প্রধান কেউ গৌণ নয়। দুই কর্তা জোড়া বেঁধে (– দিয়ে যুক্ত) এসেছে।</p></div>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ ২</span><div class="s"><u>রাজায়–রাজায়</u> লড়াই, উলুখাগড়ার প্রাণান্ত।</div><p class="why"><b>কেন ব্যতিহার:</b> লড়াই একা হয় না — দুই রাজাই সমানে লড়ছে, দুজনেই কর্তা। এটা আসলে একটা প্রবাদ: দুই শক্তিশালীর লড়াইয়ে মাঝখানের দুর্বলের প্রাণ যায়।</p></div>
+        <div class="sidenote"><span class="sn-title">📌 শব্দটীকা — উলুখাগড়া:</span> উলুখাগড়া এক জাতের লম্বা ঘাস (খাগড়া গাছ)। প্রবাদটিতে এটি <b>তুচ্ছ, দুর্বল প্রাণীর</b> প্রতীক — রাজাদের লড়াইয়ের চাপে তারই প্রাণান্ত (প্রাণের অবসান/মৃত্যু) ঘটে।</div>
+      </div>
+
+      <h3 style="color:var(--emerald);margin:24px 0 0;font-size:21px">প্রকারভেদ (খ): বাক্যের বাচ্য অনুসারে — ৩ প্রকার</h3>
+      <p class="keyline">বাক্যে কর্তা, কর্ম না ক্রিয়া — কার প্রাধান্য বেশি, সেই অনুযায়ী বাক্যের রূপকে বলে <b>বাচ্য</b>। কর্তা বাচ্যভেদে তিন রূপে আসে:</p>
+
+      <div class="subtype">
+        <h3>১. কর্তৃবাচ্যের কর্তা <span class="tag">কর্তার প্রাধান্য</span></h3>
+        <p class="simple">💡 বাক্যে <b>কর্তাই প্রধান</b> — ক্রিয়া কর্তার পেছনে চলে। আমাদের সাধারণ বাক্যগুলোই এরকম।</p>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ</span><div class="s"><u>পুলিশ</u> চোর ধরে নিয়ে গেছে।</div><p class="why"><b>কেন:</b> ‘ধরে নিয়ে গেছে’ কাজটার কেন্দ্রে পুলিশ — বাক্যটা কর্তাকে ঘিরেই সাজানো, তাই পুলিশ = কর্তৃবাচ্যের কর্তা।</p></div>
+      </div>
+
+      <div class="subtype">
+        <h3>২. ভাববাচ্যের কর্তা <span class="tag">ক্রিয়ার ভাবের প্রাধান্য</span></h3>
+        <p class="simple">💡 বাক্যে কর্তা নয়, <b>কাজ/ঘটনার ভাবটাই প্রধান</b>; কর্তা তখন সাধারণত ষষ্ঠী (আমার, তোমার) বিভক্তিতে আসে।</p>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ</span><div class="s"><u>আমার</u> খাওয়া হবে না।</div><p class="why"><b>কেন:</b> এখানে জোর ‘খাওয়া হবে না’ — ঘটনাটার ওপর, কর্তা ‘আমার’ পেছনে সরে গেছে এবং র (ষষ্ঠী) বিভক্তি নিয়েছে। তবু কর্তা আমিই — তাই এটি ভাববাচ্যের কর্তা।</p></div>
+      </div>
+
+      <div class="subtype">
+        <h3>৩. কর্ম-কর্তৃবাচ্যের কর্তা <span class="tag">কর্মই যেন কর্তা</span></h3>
+        <p class="simple">💡 বাক্যে আসল কর্তা থাকে না — <b>কর্মপদটাই কর্তার আসনে বসে</b> নিজে নিজে কাজ করছে বলে মনে হয়।</p>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ ১</span><div class="s"><u>বাঁশি</u> বাজে।</div><p class="why"><b>কেন:</b> বাঁশি আসলে কর্ম (বাদক বাজায়), কিন্তু বাক্যে বাদক নেই — বাঁশিই যেন নিজে বাজছে, কর্তার জায়গায় বসেছে।</p></div>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ ২</span><div class="s"><u>কলমটি</u> লেখে ভালো।</div><p class="why"><b>কেন:</b> লেখার কর্তা আসলে মানুষ, কলম কর্ম/করণ — তবু বাক্যে কলমটিই ‘লেখে’ ক্রিয়ার কর্তার আসনে। এমন বাচ্যকে কর্ম-কর্তৃবাচ্য বলে।</p></div>
+      </div>
+
+      <div class="bibuse">
+        <h3>📎 কর্তৃকারকে বিভিন্ন বিভক্তির ব্যবহার</h3>
+        <p class="small" style="margin:0 0 6px">কর্তা মানেই শূন্য বিভক্তি নয়! বইয়ে কর্তায় মোট ছয় রকম বিভক্তির ব্যবহার দেখানো হয়েছে — প্রতিটি লাইন ধরে:</p>
+        <div class="brow"><span class="bn">ক) প্রথমা — শূন্য</span><p><span class="xs"><u>হাবিল</u> বই পড়ে।</span><span class="xw">সবচেয়ে সাধারণ রূপ — কর্তার গায়ে কোনো চিহ্ন নেই (০ বিভক্তি)।</span></p></div>
+        <div class="brow"><span class="bn">খ) দ্বিতীয়া — কে</span><p><span class="xs"><u>হাবিলকে</u> যেতে হবে।</span><span class="xw">‘যেতে হবে’ — বাধ্যবাধকতার ক্রিয়ায় কর্তার সঙ্গে কে বসেছে। কে দেখেই কর্ম ভেবো না: যাওয়ার কাজটা হাবিলই করবে, তাই কর্তা।</span></p></div>
+        <div class="brow"><span class="bn">গ) তৃতীয়া — কর্তৃক</span><p><span class="xs"><u>ফেরদৌসী কর্তৃক</u> শাহনামা রচিত হয়েছে।</span><span class="xw">কর্মবাচ্যের বাক্যে কর্তা ‘কর্তৃক/দ্বারা’ নিয়ে আসে। রচনা করেছেন ফেরদৌসীই — তিনিই কর্তা, শুধু বিভক্তি বদলেছে।</span></p></div>
+        <div class="brow"><span class="bn">ঘ) ষষ্ঠী — র</span><p><span class="xs"><u>আমার</u> খাওয়া হয়নি।</span><span class="xw">ভাববাচ্যে কর্তায় র বিভক্তি। ‘আমার’ মানে এখানে সম্বন্ধ নয় — খাওয়ার কাজের কর্তা ‘আমি’-ই, ভাববাচ্যের সাজে এসেছে।</span></p></div>
+        <div class="brow"><span class="bn">ঙ) সপ্তমী — এ</span><p><span class="xs">① <u>গাঁয়ে</u> মানে না, আপনি মোড়ল। ② <u>পাগলে</u> কী না বলে, <u>ছাগলে</u> কী না খায়। ③ <u>বাঘে–মহিষে</u> খানা একঘাটে খাবে না।</span><span class="xw">প্রবাদ-প্রবচনে কর্তায় এ বিভক্তি বসে — বলার কাজ পাগলের, খাওয়ার কাজ ছাগলের; তারা-ই কর্তা। ①-তে ‘আপনি’-ই আসল কর্তা (মোড়ল) — গাঁয়ের লোক তাকে মানে না।</span></p></div>
+        <div class="brow"><span class="bn gold">য় বিভক্তি</span><p><span class="xs"><u>ঘোড়ায়</u> গাড়ি টানে।</span><span class="xw">টানার কাজ ঘোড়ার — কর্তায় য় বিভক্তি (আ-কারান্ত শব্দে এ-এর বদলে য়, নিয়ম-গ মনে করো)।</span></p></div>
+        <div class="brow"><span class="bn gold">রে বিভক্তি</span><p><span class="xs"><u>গরুরে</u> দুধ দেয়।</span><span class="xw">দুধ দেওয়ার ‘কর্তা’ গরু — তার সঙ্গে রে বিভক্তি। কাব্যিক/আঞ্চলিক প্রয়োগে কর্তায় রে-ও আসে।</span></p></div>
+      </div>
+      <div class="sidenote"><span class="sn-title">📌 শব্দটীকা:</span> <b>মোড়ল</b> — গ্রামের মাতব্বর/প্রধান ব্যক্তি। প্রবাদ “গাঁয়ে মানে না, আপনি মোড়ল” মানে: গ্রামের লোক যাকে মানে না, সে নিজেই নিজেকে মোড়ল (নেতা) ভাবে। • <b>ফেরদৌসী</b> — পারস্যের (ইরানের) বিখ্যাত মহাকবি; <b>শাহনামা</b> — তাঁর লেখা বিশ্ববিখ্যাত মহাকাব্য (রাজাদের কাহিনি)।</div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="s7">
+    <div class="sec-head"><div class="num">৭</div><div><h2>কর্মকারক — পূর্ণ ব্যাখ্যা</h2><p>সংজ্ঞা → মুখ্য ও গৌণ কর্ম → ৪ প্রকার → বিভিন্ন বিভক্তির ব্যবহার</p></div></div>
+    <div class="sec-body">
+      <div class="def"><span class="src">📖 বইয়ের সংজ্ঞা</span><b>যাকে আশ্রয় করে</b> কর্তা ক্রিয়া সম্পন্ন করে, তাকে <b>কর্মকারক</b> বলে।</div>
+      <p class="keyline">💡 <b>সহজ ভাষায়:</b> কর্তা কাজটা যার ওপর বা যাকে নিয়ে করে, কাজের ফল যার গায়ে গিয়ে পড়ে — সে-ই কর্ম। চেনার প্রশ্ন: ক্রিয়াকে <b>‘কী?’ বা ‘কাকে?’</b> জিজ্ঞেস করো।</p>
+      <p class="keyline"><b>কর্ম দুই প্রকার: মুখ্য কর্ম ও গৌণ কর্ম।</b> দ্বিকর্মক ক্রিয়ার (দেওয়া, বলা, শেখানো জাতীয়) বাক্যে দুটি কর্ম থাকে:</p>
+      <div class="ex"><span class="lbl">বইয়ের উদাহরণ — দুই কর্ম এক বাক্যে</span><div class="s">বাবা <u>আমাকে</u> (গৌণ কর্ম) একটি <u>কলম</u> (মুখ্য কর্ম) কিনে দিয়েছেন।</div><p class="why"><b>মুখ্য কর্ম = কলম:</b> ‘কী কিনে দিয়েছেন?’ — উত্তর কলম; এটাই প্রধান, যার জন্য পুরো কাজটা। <b>গৌণ কর্ম = আমাকে:</b> ‘কাকে দিয়েছেন?’ — উত্তর আমাকে; কাজটা যার উদ্দেশ্যে/যার জন্য, কিন্তু বস্তু হিসেবে গৌণ।</p></div>
+      <p class="note">📖 <b>বইয়ের নিয়ম:</b> “সাধারণত <b>মুখ্য কর্ম বস্তুবাচক</b> ও <b>গৌণ কর্ম প্রাণিবাচক</b> হয়ে থাকে। বাক্যে সাধারণত কর্মকারকের <b>গৌণ কর্মে বিভক্তি যুক্ত হয়, মুখ্য কর্মে হয় না</b>।” — উপরের বাক্যেই দেখো: ‘আমাকে’-তে কে বিভক্তি আছে, ‘কলম’-এ কোনো বিভক্তি নেই (শূন্য)। এটাই মুখ্য-গৌণ চেনার সবচেয়ে সহজ চাবি।</p>
+
+      <h3 style="color:var(--emerald);margin:22px 0 0;font-size:21px">কর্মকারকের প্রকারভেদ — ক্রিয়ার ধরন অনুযায়ী</h3>
+
+      <div class="subtype">
+        <h3>ক) সকর্মক ক্রিয়ার কর্ম</h3>
+        <p class="simple">💡 যে ক্রিয়ার কাজ সম্পূর্ণ হতে <b>কর্ম লাগেই</b> (কর্ম ছাড়া বাক্য অসম্পূর্ণ লাগে), তাকে সকর্মক ক্রিয়া বলে; তার কর্মই এই প্রকার। যেমন ‘তোলা’ — কী তুলছে, না বললে কথা শেষ হয় না।</p>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ</span><div class="s">শশী <u>ফুল</u> তুলছে।</div><p class="why"><b>কেন:</b> ‘কী তুলছে?’ — ফুল। ‘তুলছে’ সকর্মক ক্রিয়া, ফুল তার কর্ম।</p></div>
+      </div>
+
+      <div class="subtype">
+        <h3>খ) প্রযোজক ক্রিয়ার কর্ম</h3>
+        <p class="simple">💡 করানো-বোধক ক্রিয়ার (শেখানো, খাওয়ানো, পাঠানো) বাক্যে যাকে দিয়ে কাজ করানো হয় — সে একদিকে প্রযোজ্য কর্তা, আবার ক্রিয়ার প্রয়োগের দিক থেকে তাকে প্রযোজক ক্রিয়ার কর্ম হিসেবেও ধরা হয়।</p>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ</span><div class="s"><u>ছেলেটিকে</u> সাঁতার শেখাও।</div><p class="why"><b>কেন:</b> ‘শেখাও’ প্রযোজক (করানো-বোধক) ক্রিয়া; সাঁতার শেখার কাজটা ছেলেটির ওপর দিয়ে যাচ্ছে — ছেলেটিকে এই ক্রিয়ার কর্ম। (কর্তৃকারকের আলোচনায় একই পদ প্রযোজ্য কর্তা — দুটো দৃষ্টিকোণ মনে রাখো।)</p></div>
+      </div>
+
+      <div class="subtype">
+        <h3>গ) সমধাতুজ কর্ম</h3>
+        <p class="simple">💡 ক্রিয়া আর কর্ম <b>একই ধাতু (ক্রিয়ামূল) থেকে তৈরি</b> হলে সেই কর্মকে সমধাতুজ কর্ম বলে। ‘ঘুম’ আর ‘ঘুমিয়েছি’ — দুটোরই মূল এক: ঘুম।</p>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ</span><div class="s">খুব এক <u>ঘুম</u> ঘুমিয়েছি।</div><p class="why"><b>কেন সমধাতুজ:</b> ‘কী ঘুমিয়েছি?’ — ঘুম। কর্ম ‘ঘুম’ আর ক্রিয়া ‘ঘুমিয়েছি’ একই ধাতুজাত — তাই সমধাতুজ কর্ম। এ ধরনের কর্মে জোরটা কাজের <b>ধরন/মাত্রার</b> ওপর পড়ে (‘খুব এক ঘুম’ = গভীর একটা ঘুম)।</p></div>
+      </div>
+
+      <div class="subtype">
+        <h3>ঘ) উদ্দেশ্য কর্ম ও বিধেয় কর্ম</h3>
+        <p class="bdef"><b>বইয়ের সংজ্ঞা:</b> দ্বিকর্মক ক্রিয়ায় দুটি <b>পরস্পর অপেক্ষিত</b> (একে অপরের ওপর নির্ভরশীল) কর্মপদ থাকলে <b>প্রধান কর্মটিকে উদ্দেশ্য কর্ম</b> এবং অপর কর্মটিকে <b>বিধেয় কর্ম</b> বলা হয়।</p>
+        <p class="simple">💡 <b>সহজ ভাষায়:</b> ‘বলা, মনে করা, ধরা’ জাতীয় ক্রিয়ায় একটা জিনিসকে <b>আরেকটা নামে/রূপে</b> বলা হয়। যেটাকে বলা হচ্ছে সেটা উদ্দেশ্য কর্ম; যেই নামে বলা হচ্ছে সেটা বিধেয় কর্ম।</p>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ</span><div class="s"><u>দুধকে</u> (উদ্দেশ্য কর্ম) লোকে <u>ছানা</u> (বিধেয় কর্ম) বলি।</div><p class="why"><b>কেন:</b> এখানে দুধ-ই মূল বিষয় — তাকেই ‘ছানা’ নামে ডাকা হচ্ছে। দুধকে = যার কথা বলা হচ্ছে (উদ্দেশ্য), ছানা = যে নামে বলা হচ্ছে (বিধেয়)।</p></div>
+        <div class="sidenote"><span class="sn-title">📌 শব্দটীকা:</span> <b>উদ্দেশ্য</b> — যাকে নিয়ে কথা বলা হচ্ছে, লক্ষ্য। <b>বিধেয়</b> — উদ্দেশ্য সম্পর্কে যা বিধান/বলা হচ্ছে। সহজে: উদ্দেশ্য = আসল জিনিসটা, বিধেয় = তার ওপর চাপানো নাম/পরিচয়।</div>
+      </div>
+
+      <div class="bibuse">
+        <h3>📎 কর্মকারকে বিভিন্ন বিভক্তির ব্যবহার</h3>
+        <div class="brow"><span class="bn">ক) প্রথমা — শূন্য</span><p><span class="xs">① <u>আমাকে</u> একখানা <u>বই</u> দাও। — শূন্য বিভক্তি ‘বই’-এ (দ্বিকর্মক ক্রিয়ার মুখ্য কর্ম)।</span><span class="xw">② <u>রবীন্দ্রনাথ</u> পড়লাম, <u>নজরুল</u> পড়লাম, এর সুরাহা খুঁজে পেলাম না। — এখানে ‘রবীন্দ্রনাথ/নজরুল’ মানে ব্যক্তি নয়, <b>তাঁদের রচনা (গ্রন্থ)</b> — গ্রন্থ অর্থে লেখকের নামই কর্ম হয়েছে, শূন্য বিভক্তিতে।</span></p></div>
+        <div class="brow"><span class="bn">খ) দ্বিতীয়া — কে</span><p><span class="xs"><u>তাকে</u> বলো।</span><span class="xw">প্রাণিবাচক ও সুনির্দিষ্ট কর্মে কে বসে — এটাই কর্মের সবচেয়ে চেনা রূপ।</span></p></div>
+        <div class="brow"><span class="bn gold">রে বিভক্তি</span><p><span class="xs">“<u>আমারে</u> বুঝি করিলে হ্রাস, এ নহে মোর প্রার্থনা।”</span><span class="xw">কবিতার ভাষায় কর্মে রে বিভক্তি — ‘আমারে’ = আমাকে। (হ্রাস = কম করা; প্রার্থনা = চাওয়া/মিনতি — কাব্যিক শব্দ।)</span></p></div>
+        <div class="brow"><span class="bn">গ) ষষ্ঠী — র</span><p><span class="xs"><u>তোমার</u> দেখা পেলাম না।</span><span class="xw">‘তোমার’ দেখতে সম্বন্ধ, কিন্তু আসলে কর্ম — ‘কাকে/কী পেলাম না?’ উত্তর: তোমার দেখা। দেখা-পাওয়ার কাজের ফল তোমার ওপরই।</span></p></div>
+        <div class="brow"><span class="bn">ঘ) সপ্তমী — এ</span><p><span class="xs">‘<u>বিন্দুবিন্দুতে</u> সিন্ধু হয়।’ (ব্যাপ্তি অর্থে)</span><span class="xw">বিন্দু বিন্দু জল জমেই সাগর (সিন্ধু) হয় — ‘বিন্দুবিন্দুতে’-তে ব্যাপ্তি (ছড়িয়ে থাকা) অর্থে কর্মে এ/তে বিভক্তি এসেছে।</span></p></div>
+      </div>
+      <div class="sidenote"><span class="sn-title">📌 শব্দটীকা — ব্যাপ্তি:</span> <b>ব্যাপ্তি</b> মানে ছড়িয়ে/ব্যাপকভাবে বিস্তৃত থাকা। ‘বিন্দুবিন্দুতে’ বলতে বোঝানো হয়েছে অসংখ্য বিন্দুতে ছড়ানো জলরাশি — সেই ব্যাপক অর্থেই এখানে সপ্তমী বিভক্তি কর্মে বসেছে।</div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section id="s8">
+    <div class="sec-head"><div class="num">৮</div><div><h2>করণকারক — পূর্ণ ব্যাখ্যা</h2><p>সংজ্ঞা → উপকরণ ও উপায় → বিভিন্ন বিভক্তির ব্যবহার</p></div></div>
+    <div class="sec-body">
+      <div class="def"><span class="src">📖 বইয়ের লাইন</span>‘করণ’ শব্দটির অর্থ: <b>যন্ত্র, সহায়ক বা উপায়</b>। ক্রিয়া সম্পাদনের <b>যন্ত্র, উপকরণ বা সহায়ককেই</b> করণ কারক বলা হয়।</div>
+      <p class="keyline">🔍 <b>চেনার উপায় (বইয়ের লাইন):</b> বাক্যস্থিত ক্রিয়াপদের সঙ্গে <b>‘কীসের দ্বারা’ বা ‘কী উপায়ে’</b> প্রশ্ন করলে যে উত্তরটি পাওয়া যায়, তা-ই করণ কারক।</p>
+      <div class="ex"><span class="lbl">বইয়ের উদাহরণ ১ — উপকরণ</span><div class="s">নীরা <u>কলম দিয়ে</u> লেখে।</div><p class="why"><b>কেন করণ:</b> ‘কীসের দ্বারা লেখে?’ — কলম দিয়ে। কলম লেখার <b>উপকরণ/যন্ত্র</b> — হাতে ধরে কাজ করার জিনিসটাই উপকরণ-করণ।</p></div>
+      <div class="ex"><span class="lbl">বইয়ের উদাহরণ ২ — উপায়</span><div class="s">“জগতে কীর্তিমান হও <u>সাধনায়</u>।”</div><p class="why"><b>কেন করণ:</b> ‘কী উপায়ে কীর্তিমান হওয়া যায়?’ — সাধনায় (চেষ্টা-সাধনার মাধ্যমে)। এখানে ধরার মতো কোনো যন্ত্র নেই — <b>উপায়টাই</b> করণ। অর্থাৎ করণ দুই রকমের হতে পারে: চোখে দেখা যায় এমন <b>উপকরণ</b> (কলম, ছুরি, লাঙ্গল) আর ধরা যায় না এমন <b>উপায়</b> (সাধনা, চেষ্টা, মন)।</p></div>
+
+      <div class="bibuse">
+        <h3>📎 করণকারকে বিভিন্ন বিভক্তির ব্যবহার</h3>
+        <div class="brow"><span class="bn">ক) প্রথমা — শূন্য</span><p><span class="xs">① <u>ছাত্ররা</u> <u>বল</u> খেলে। (অকর্মক ক্রিয়ায়)</span><span class="xw">বল দিয়ে খেলা হয় — বল করণ, কিন্তু গায়ে কোনো বিভক্তি নেই (শূন্য)। এখানে খেলা-ক্রিয়ার সরাসরি কর্ম নেই বলে এটি অকর্মক প্রয়োগ।</span><span class="xs" style="display:block;margin-top:8px">② ডাকাতেরা গৃহস্থের মাথায় <u>লাঠি</u> পেতেছে। (সকর্মক ক্রিয়ায়)</span><span class="xw">মারার কাজের উপকরণ লাঠি — শূন্য বিভক্তিতে করণ। ক্রিয়ার প্রয়োগ সকর্মক হলেও করণের বিভক্তি শূন্যই থাকতে পারে।</span></p></div>
+        <div class="brow"><span class="bn">খ) তৃতীয়া — দ্বারা</span><p><span class="xs"><u>লাঙ্গল দ্বারা</u> জমি চাষ করা হয়।</span><span class="xw">চাষের যন্ত্র লাঙ্গল — ‘দ্বারা’ যোগে করণ। এটাই করণের সবচেয়ে পরিচিত রূপ।</span></p></div>
+        <div class="brow"><span class="bn gold">দিয়া বিভক্তি</span><p><span class="xs"><u>মন দিয়া</u> কর সবে বিদ্যা উপার্জন।</span><span class="xw">‘বিদ্যা অর্জন কর মন দিয়ে’ — মন এখানে উপায়-করণ; পুরনো/কাব্যিক ভাষায় ‘দিয়ে’-র বদলে ‘দিয়া’ আসে।</span></p></div>
+        <div class="brow"><span class="bn">গ) সপ্তমী — এ</span><p><span class="xs">① <u>ফুলে ফুলে</u> ঘর ভরেছে। ② শিকারী বিড়াল <u>গোঁফে</u> চেনা যায়।</span><span class="xw">① ফুল দিয়েই ঘর ভরেছে — ফুল করণ, এ বিভক্তিতে। ② বিড়াল চেনা যায় তার গোঁফ দেখে — গোঁফ চেনার উপায়/মাধ্যম, তাই করণে এ বিভক্তি।</span></p></div>
+        <div class="brow"><span class="bn gold">য় বিভক্তি</span><p><span class="xs">① <u>চেষ্টায়</u> সব হয়। ② এ <u>সুতায়</u> কাপড় হয় না।</span><span class="xw">① চেষ্টা হলো উপায়-করণ। ② কাপড় বোনার উপকরণ সুতা — মান খারাপ বলে ‘এ সুতায়’ কাপড় হবে না; সুতায় য় বিভক্তিতে করণ।</span></p></div>
+        <p class="note">📖 এছাড়া বইয়ে করণকারকে <b>‘কে’ বিভক্তির</b> ব্যবহারও দেখানো হয়েছে (কবিতা-ছড়ার প্রয়োগে)। মূল কথা: করণের চিহ্ন শুধু ‘দ্বারা’ নয় — শূন্য, দ্বারা/দিয়া, এ, য়, কে — যেকোনো রূপেই আসতে পারে; চেনার উপায় প্রশ্নটাই: <b>কীসের দ্বারা? কী উপায়ে?</b></p>
+      </div>
+      <div class="sidenote"><span class="sn-title">📌 শব্দটীকা:</span> <b>কীর্তিমান</b> — যার কীর্তি (ভালো কাজের খ্যাতি/সুনাম) আছে, খ্যাতিমান। • <b>উপার্জন</b> — অর্জন করা, লাভ করা (বিদ্যা উপার্জন = বিদ্যা অর্জন করা)। • <b>গোঁফ</b> — বিড়ালজাতীয় প্রাণীর মুখের পাশের লম্বা শক্ত রোম (ইংরেজিতে whiskers) — শিকারী বিড়ালের গোঁফ দেখেই তাকে চেনা যায়।</div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section id="s9">
+    <div class="sec-head"><div class="num">৯</div><div><h2>সম্প্রদান কারক — পূর্ণ ব্যাখ্যা</h2><p>সংজ্ঞা → স্বত্বত্যাগের শর্ত → চতুর্থী ও সপ্তমী বিভক্তি → কর্মের সঙ্গে পার্থক্য</p></div></div>
+    <div class="sec-body">
+      <div class="def"><span class="src">📖 বইয়ের সংজ্ঞা</span>যাকে <b>স্বত্ব ত্যাগ করে</b> দান, অর্চনা, সাহায্য ইত্যাদি করা হয়, তাকে <b>সম্প্রদান কারক</b> বলে।</div>
+      <p class="keyline">💡 <b>সহজ ভাষায় — ‘স্বত্ব ত্যাগ’ শর্তটাই প্রাণ:</b> স্বত্ব মানে মালিকানা/নিজের অধিকার। কোনো জিনিস এমনভাবে দিয়ে দেওয়া, যাতে <b>নিজের মালিকানা পুরোপুরি ছেড়ে দেওয়া হয়</b> — ফেরত পাওয়ার আশা বা দাবি থাকে না। যাকে এভাবে দেওয়া হয়, সে-ই সম্প্রদান। দান, পূজা-অর্চনা, সাহায্য — এই তিন ক্ষেত্রেই স্বত্বত্যাগ ঘটে।</p>
+      <p class="note">📖 <b>বইয়ের বিশেষ টীকা:</b> “অনেক বৈয়াকরণ বাংলায় সম্প্রদান কারক স্বীকার করেন না; কারণ, কর্মকারক দ্বারাই সম্প্রদান কারকের কাজ সুচারুভাবে সম্পাদন করা যায়।” — অর্থাৎ কেউ কেউ বলেন, আলাদা সম্প্রদান না রেখে একে কর্মের মধ্যেই ধরা যায়। তবু পাঠ্যবইয়ে সম্প্রদান আলাদা কারক হিসেবেই পড়ানো হয় — পরীক্ষায় এভাবেই উত্তর দেবে।</p>
+
+      <div class="bibuse">
+        <h3>📎 সম্প্রদান কারকে বিভিন্ন বিভক্তির ব্যবহার</h3>
+        <div class="brow"><span class="bn">ক) চতুর্থী — কে</span><p><span class="xs"><u>ভিখারীকে</u> ভিক্ষা দাও।</span><span class="xw">ভিক্ষা দিলে তা আর ফেরত আসে না — স্বত্ব ত্যাগ করে দেওয়া হচ্ছে ভিখারীকে, তাই সম্প্রদান কারকে চতুর্থী (কে) বিভক্তি।</span><span class="xs" style="display:block;margin-top:8px">⚠️ কিন্তু — <u>ধোপাকে</u> কাপড় দাও।</span><span class="xw"><b>বইয়ের লাইন:</b> স্বত্বত্যাগ করে না দিলে <b>কর্মকারক</b> হবে। ধোপাকে কাপড় দেওয়া হয় ধোয়ার জন্য — কাপড় ফেরত আসবেই, মালিকানা ছাড়া হয়নি। তাই ‘ধোপাকে’ দেখতে একই রকম ‘কে’ হলেও এটি সম্প্রদান নয়, <b>কর্মকারক</b>।</span></p></div>
+        <div class="brow"><span class="bn">খ) সপ্তমী — এ / তে</span><p><span class="xs">① <u>সৎপাত্রে</u> কন্যা দান কর। ② <u>সমিতিতে</u> চাঁদা দাও। ③ ‘<u>আশ্রমে</u> সেবা আচরে।’</span><span class="xw">① কন্যা দান করা হয় সৎপাত্রের হাতে — স্বত্বত্যাগমূলক দান, সম্প্রদানে এ বিভক্তি। ② চাঁদা দিলে ফেরত পাওয়া যায় না — সমিতিতে সম্প্রদান। ③ আশ্রমে সেবা করা হয় নিঃস্বার্থভাবে — এখানেও সম্প্রদান। মনে রাখো: সম্প্রদান মানেই কে নয়, এ/তে-তেও হয়।</span></p></div>
+      </div>
+      <p class="note">📖 <b>জ্ঞাতব্য (বইয়ের লাইন):</b> “নিমিত্তার্থে ‘কে’ বিভক্তি যুক্ত হলে সেখানে চতুর্থী বিভক্তি হয়। যেমন — ‘<b>বেলা যে পড়ে এল, জলকে চল।</b>’” অর্থাৎ ‘জলকে চল’ মানে জল আনার <b>জন্য/উদ্দেশ্যে</b> চল — এই উদ্দেশ্য-অর্থের (নিমিত্তার্থ) ‘কে’-ও চতুর্থী বিভক্তি।</p>
+
+      <h3 style="color:var(--emerald);margin:22px 0 0;font-size:21px">কর্ম বনাম সম্প্রদান — এক টেবিলে পার্থক্য</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th></th><th>কর্মকারক</th><th>সম্প্রদান কারক</th></tr></thead>
+          <tbody>
+            <tr><td><b>মূল শর্ত</b></td><td>কাজের ফল যার ওপর পড়ে</td><td><b>স্বত্ব ত্যাগ করে</b> দান/সাহায্য যাকে করা হয়</td></tr>
+            <tr><td><b>ফেরতের প্রশ্ন</b></td><td>থাকতে পারে (ধোপাকে কাপড় — ফেরত আসবে)</td><td>থাকে না (ভিখারীকে ভিক্ষা — আর ফেরত নয়)</td></tr>
+            <tr><td><b>বিভক্তি</b></td><td>দ্বিতীয়া (কে)</td><td>চতুর্থী (কে) / সপ্তমী (এ, তে)</td></tr>
+            <tr><td><b>চেনার প্রশ্ন</b></td><td>কী? / কাকে?</td><td>কাকে <b>দান করে দেওয়া</b> হলো?</td></tr>
+            <tr><td><b>বইয়ের উদাহরণ</b></td><td>ধোপাকে কাপড় দাও।</td><td>ভিখারীকে ভিক্ষা দাও।</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sidenote"><span class="sn-title">📌 শব্দটীকা:</span> <b>স্বত্ব</b> — মালিকানা, নিজের অধিকার। <b>অর্চনা</b> — পূজা ও সম্মানসহ কিছু নিবেদন করা (যেমন দেবতাকে ফুল-ফল দেওয়া)। <b>সৎপাত্র</b> — বিয়ের যোগ্য ভালো ও উপযুক্ত বর (পাত্র)। <b>বৈয়াকরণ</b> — ব্যাকরণশাস্ত্রে পণ্ডিত, ব্যাকরণবিদ। <b>নিমিত্তার্থ</b> — ‘জন্য/উদ্দেশ্যে’ অর্থ (নিমিত্ত = কারণ/উদ্দেশ্য)।</div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section id="s10">
+    <div class="sec-head"><div class="num">১০</div><div><h2>অপাদান কারক — পূর্ণ ব্যাখ্যা</h2><p>সংজ্ঞা → অর্থভেদে প্রকার → পঞ্চমী বিভক্তির ব্যবহার</p></div></div>
+    <div class="sec-body">
+      <div class="def"><span class="src">📖 সংজ্ঞা</span><b>যা থেকে</b> কোনো কিছু <b>গৃহীত, বিচ্যুত, জাত (উৎপন্ন) বা রক্ষিত</b> হয়, অথবা যা থেকে কেউ <b>বিরত</b> হয় বা <b>ভয়</b> পায় — তাকে <b>অপাদান কারক</b> বলে।</div>
+      <p class="keyline">💡 <b>সহজ ভাষায়:</b> অপাদানের প্রাণ হলো <b>‘থেকে’ ভাবটা</b> — কোনো কিছু কোথাও <b>থেকে আলাদা হয়, তৈরি হয়, নেওয়া হয়</b>, কিংবা কোনো কিছু <b>থেকে দূরে সরা/বাঁচা</b> হয়। চেনার প্রশ্ন: ক্রিয়াকে <b>‘কোথা থেকে?’, ‘কী হতে?’</b> জিজ্ঞেস করো। বইয়ের প্রথম বাক্যেই এর নমুনা ছিল: বেগম সাহেবা <b>বাঁকুড়া থেকে</b> চাল দিয়েছেন — ‘বাঁকুড়া থেকে’ অপাদান সম্বন্ধ।</p>
+
+      <h3 style="color:var(--emerald);margin:20px 0 0;font-size:21px">অর্থভেদে অপাদানের রূপ — লাইন ধরে</h3>
+      <div class="subtype">
+        <h3>১. বিচ্যুতি — আলাদা হয়ে যাওয়া</h3>
+        <div class="ex"><span class="lbl">উদাহরণ</span><div class="s"><u>গাছ থেকে</u> পাতা পড়ে।</div><p class="why">পাতা গাছ থেকে <b>বিচ্যুত (আলাদা) হয়ে</b> পড়ছে — আলাদা-হওয়ার উৎস গাছ, তাই ‘গাছ থেকে’ অপাদান।</p></div>
+      </div>
+      <div class="subtype">
+        <h3>২. উৎপত্তি / জাত — তৈরি হওয়া</h3>
+        <div class="ex"><span class="lbl">উদাহরণ</span><div class="s"><u>মেঘ থেকে</u> বৃষ্টি হয়।</div><p class="why">বৃষ্টি <b>জাত (উৎপন্ন) হয়</b> মেঘ থেকে — উৎপত্তির উৎস মেঘ, তাই অপাদান। (তিল থেকে তেল হয় — একই নিয়ম।)</p></div>
+      </div>
+      <div class="subtype">
+        <h3>৩. গ্রহণ — নেওয়া</h3>
+        <div class="ex"><span class="lbl">উদাহরণ</span><div class="s">সে <u>আমার কাছ থেকে</u> বইটি নিল।</div><p class="why">বইটি <b>গৃহীত (নেওয়া) হয়েছে</b> আমার কাছ থেকে — যেখান থেকে নেওয়া হলো, সেটাই অপাদান।</p></div>
+      </div>
+      <div class="subtype">
+        <h3>৪. রক্ষা — বেঁচে যাওয়া / বাঁচানো</h3>
+        <div class="ex"><span class="lbl">উদাহরণ</span><div class="s">সে <u>বিপদ থেকে</u> রক্ষা পেল।</div><p class="why">যে জিনিস <b>থেকে রক্ষা</b> পাওয়া গেল — বিপদ; রক্ষার উৎস-বিন্দুই অপাদান।</p></div>
+      </div>
+      <div class="subtype">
+        <h3>৫. বিরতি — থেমে যাওয়া / ছেড়ে দেওয়া</h3>
+        <div class="ex"><span class="lbl">উদাহরণ</span><div class="s">সে <u>ধূমপান থেকে</u> বিরত হলো।</div><p class="why">যে কাজ <b>থেকে বিরত</b> (নিবৃত্ত) হলো — ধূমপান; বিরতির বিন্দুটাই অপাদান।</p></div>
+      </div>
+      <div class="subtype">
+        <h3>৬. ভয় — ভয়ের কারণ</h3>
+        <div class="ex"><span class="lbl">উদাহরণ</span><div class="s">শিশুটি <u>অন্ধকার থেকে</u> ভয় পায়।</div><p class="why">ভয়টা যাকে/যা <b>দেখে বা থেকে</b> আসে — অন্ধকার; ভয়ের উৎসই অপাদান।</p></div>
+      </div>
+
+      <div class="bibuse">
+        <h3>📎 অপাদানে পঞ্চমী বিভক্তির ব্যবহার</h3>
+        <div class="brow"><span class="bn">পঞ্চমী — থেকে / হতে</span><p><span class="xs">বেগম সাহেবা <u>বাঁকুড়া থেকে</u> চাল দিয়েছেন। (বইয়ের ছয়-কারকের বাক্য)</span><span class="xw">অপাদানের প্রধান চিহ্ন পঞ্চমী বিভক্তি — <b>থেকে, হতে, (বহুবচনে) দের হতে / দের থেকে</b>। ‘চেয়ে’ বিভক্তিও পঞ্চমীর রূপ — তুলনার ক্ষেত্রে আসে (যেমন: ভাইয়ের চেয়ে বোন বড় — এখানে তুলনার ভিত্তিটা অপাদান-ভাব বহন করে)।</span></p></div>
+        <div class="brow"><span class="bn gold">শূন্য বিভক্তি</span><p><span class="xs">সে <u>বাড়ি</u> ছেড়ে গেছে।</span><span class="xw">অর্থে ‘বাড়ি থেকে’ — ‘থেকে’ চিহ্নটা লুকিয়ে আছে; বিভক্তি চিহ্ন স্পষ্ট না থাকায় এখানে <b>শূন্য বিভক্তিতে অপাদান</b>। বইয়ের নিয়ম মনে করো: চিহ্ন স্পষ্ট না হলে শূন্য বিভক্তি ধরা হয়।</span></p></div>
+      </div>
+      <div class="trap">🪤 <b>ফাঁদ:</b> ‘থেকে’ দেখলেই অপাদান — তবে সবসময় নয়! সময়ের শুরু বোঝালে (সকাল থেকে পড়ছি) ‘থেকে’-ওয়ালা পদটি অনেক সময় <b>কালাধিকরণের</b> ভাব নেয়। প্রশ্ন করে যাচাই করো: ‘কোথা থেকে আলাদা/উৎপন্ন হলো?’ মিললে অপাদান, ‘কখন থেকে?’ শুধু সময় বোঝালে সতর্ক হয়ো।</div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section id="s11">
+    <div class="sec-head"><div class="num">১১</div><div><h2>অধিকরণ কারক — পূর্ণ ব্যাখ্যা</h2><p>সংজ্ঞা → আধারাধিকরণ (৩ প্রকার) → কালাধিকরণ → ভাবাধিকরণ → সপ্তমী বিভক্তি</p></div></div>
+    <div class="sec-body">
+      <div class="def"><span class="src">📖 সংজ্ঞা</span>ক্রিয়া সম্পাদনের <b>কাল (সময়) ও আধারকে (স্থান/ভিত্তি)</b> <b>অধিকরণ কারক</b> বলে।</div>
+      <p class="keyline">💡 <b>সহজ ভাষায়:</b> কাজটা <b>কোথায়</b> হলো আর <b>কখন</b> হলো — এই দুই প্রশ্নের উত্তরই অধিকরণ। বইয়ের ছয়-কারকের বাক্যে ‘<b>প্রতিদিন</b>’ ছিল অধিকরণের নমুনা (কাল)। অধিকরণ প্রধানত তিন ভাগে আসে:</p>
+
+      <div class="subtype">
+        <h3>১. আধারাধিকরণ <span class="tag">স্থান / ভিত্তি</span></h3>
+        <p class="simple">💡 ক্রিয়া যে <b>স্থানে বা আধারে</b> (যার ওপর/মধ্যে ভর করে) সম্পন্ন হয়। আধারের সঙ্গে সম্পর্কের ধরন অনুযায়ী এটি আবার <b>তিন প্রকার</b>:</p>
+        <div class="ex"><span class="lbl">ক) ঐকদেশিক — আধারের একাংশে</span><div class="s"><u>পুকুরে</u> মাছ আছে।</div><p class="why">মাছ পুকুরের <b>একটি অংশে/এখানে-ওখানে</b> আছে — সমগ্র আধার জুড়ে নয়। আধারের অংশবিশেষে অবস্থান বোঝালে ঐকদেশিক। (ঐকদেশিক = এক দেশ/অংশ-সম্বন্ধীয়।)</p></div>
+        <div class="ex"><span class="lbl">খ) ব্যাপক — সমগ্র আধার জুড়ে</span><div class="s"><u>আকাশে</u> তারা ঝলমল করছে।</div><p class="why">তারা <b>পুরো আকাশ জুড়ে ব্যাপ্ত</b> হয়ে আছে — আধারের সর্বত্র ছড়িয়ে থাকলে ব্যাপক আধারাধিকরণ।</p></div>
+        <div class="ex"><span class="lbl">গ) বৈষয়িক — বিষয়/ক্ষেত্রে</span><div class="s">সে <u>অঙ্কে</u> কাঁচা, <u>ইতিহাসে</u> পারদর্শী।</div><p class="why">এখানে স্থান নয় — কোনো <b>বিষয়ের ক্ষেত্রে</b> দক্ষতা/দুর্বলতা বোঝানো হচ্ছে। বিষয়-ভিত্তিক হলে বৈষয়িক আধারাধিকরণ।</p></div>
+      </div>
+
+      <div class="subtype">
+        <h3>২. কালাধিকরণ <span class="tag">সময়</span></h3>
+        <p class="simple">💡 ক্রিয়া যে <b>সময়ে</b> সম্পন্ন হয়। প্রশ্ন: ‘কখন?’</p>
+        <div class="ex"><span class="lbl">বইয়ের উদাহরণ (ছয়-কারকের বাক্য থেকে)</span><div class="s">বেগম সাহেবা <u>প্রতিদিন</u> চাল দিয়েছেন।</div><p class="why">‘কখন দিয়েছেন?’ — প্রতিদিন। সময় বোঝাচ্ছে বলে কালাধিকরণ। এতে কোনো বিভক্তি-চিহ্ন নেই — শূন্য বিভক্তিতেও কালাধিকরণ হয়।</p></div>
+        <div class="ex"><span class="lbl">আরেকটি উদাহরণ</span><div class="s"><u>রাতে</u> চাঁদ ওঠে।</div><p class="why">‘কখন ওঠে?’ — রাতে। সপ্তমী (এ) বিভক্তিতে কালাধিকরণ।</p></div>
+      </div>
+
+      <div class="subtype">
+        <h3>৩. ভাবাধিকরণ <span class="tag">ভাব / অবস্থা</span></h3>
+        <p class="simple">💡 একটি ঘটনা/অবস্থা ঘটামাত্রই আরেকটি ক্রিয়া ঘটে — প্রথমটির <b>ভাব বা অবস্থা</b> যেখানে ভিত্তি হয়, সেটি ভাবাধিকরণ। সাধারণত ‘-তে / -লে জাতীয়’ ভাবের পদে সপ্তমী বিভক্তি থাকে।</p>
+        <div class="ex"><span class="lbl">উদাহরণ</span><div class="s"><u>সূর্যোদয়ে</u> চারদিক আলোকিত হয়ে উঠল।</div><p class="why">সূর্য ওঠার <b>ঘটনা/অবস্থাটাই</b> আলোকিত হওয়ার ভিত্তি — স্থানও নয়, খাঁটি সময়ও নয়, ঘটনার ভাব; তাই ভাবাধিকরণ।</p></div>
+      </div>
+
+      <div class="bibuse">
+        <h3>📎 অধিকরণে সপ্তমী বিভক্তির ব্যবহার</h3>
+        <div class="brow"><span class="bn">সপ্তমী — এ / য় / তে</span><p><span class="xs">আমি <u>ঢাকায়</u> থাকি। • <u>ঘরে</u> বই আছে। • <u>মাঠেতে</u> খেলা হচ্ছে।</span><span class="xw">অধিকরণের প্রধান বিভক্তি সপ্তমী — এ, য়, তে, এতে। আ-কারান্ত শব্দে ‘য়’ (ঢাকা + য়), ব্যঞ্জনান্তে ‘এ’ (ঘর + এ) — বিভক্তি যোগের নিয়ম-গ/ঘ মিলিয়ে দেখো।</span></p></div>
+        <div class="brow"><span class="bn gold">শূন্য বিভক্তি</span><p><span class="xs"><u>প্রতিদিন</u> সে পড়তে বসে।</span><span class="xw">কালাধিকরণে অনেক সময় কোনো চিহ্ন থাকে না — তবু ‘কখন?’ প্রশ্নে উত্তর মিললেই অধিকরণ।</span></p></div>
+      </div>
+      <div class="sidenote"><span class="sn-title">📌 শব্দটীকা:</span> <b>আধার</b> — যা ধারণ করে/যার মধ্যে বা ওপর কিছু থাকে (যেমন পুকুর মাছের আধার)। <b>পারদর্শী</b> — কোনো বিষয়ে গভীর জ্ঞান রাখে এমন, দক্ষ। <b>ঐকদেশিক</b> — এক অংশ বা এক স্থান-বিষয়ক।</div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section id="s12">
+    <div class="sec-head"><div class="num">১২</div><div><h2>সম্বন্ধ পদ ও সম্বোধন পদ</h2><p>দুটোই কারক নয় — কেন নয়, লাইন ধরে প্রমাণসহ</p></div></div>
+    <div class="sec-body">
+      <div class="def"><span class="src">📖 সম্বন্ধ পদ — সংজ্ঞা</span>বাক্যের যে পদের সঙ্গে <b>ক্রিয়াপদের সরাসরি সম্পর্ক থাকে না</b>, অথচ <b>অন্য নামপদের সঙ্গে সম্পর্ক থাকে</b>, তাকে <b>সম্বন্ধ পদ</b> বলে।</div>
+      <p class="keyline">💡 <b>কেন কারক নয়:</b> কারক হওয়ার প্রথম শর্ত — ক্রিয়ার সঙ্গে সম্পর্ক থাকতে হবে (সংজ্ঞাটাই ছিল: ক্রিয়াপদের সঙ্গে নামপদের সম্পর্ক)। সম্বন্ধ পদ ক্রিয়ার সঙ্গে নয়, <b>আরেকটি নামপদের সঙ্গে</b> জোড়া লাগে। তাই ‘র / এর’ (ষষ্ঠী) বিভক্তি থাকলেও এটি কারক নয়।</p>
+      <div class="ex"><span class="lbl">উদাহরণ</span><div class="s"><u>রহিমের</u> বইটি টেবিলে আছে।</div><p class="why">‘রহিমের’ জোড়া লেগেছে ‘বইটি’ নামপদের সঙ্গে (কার বই? রহিমের) — ‘আছে’ ক্রিয়ার সঙ্গে এর সরাসরি সম্পর্ক নেই। ক্রিয়াকে প্রশ্ন করলেও ‘রহিমের’ উত্তর আসে না। তাই সম্বন্ধ পদ।</p></div>
+      <p class="note">🧠 <b>মনে রাখার চাবি:</b> ষষ্ঠী বিভক্তি (র/এর) আসলেই প্রথমে সম্বন্ধ ভাবো — তবে সাবধান! ‘আমার খাওয়া হয়নি’ (ভাববাচ্যের কর্তা) ও ‘তোমার দেখা পেলাম না’ (কর্ম)-এ র বিভক্তি কারকেও এসেছে। পার্থক্য: পদটা কি <b>ক্রিয়ার সঙ্গে</b> জড়িত (কারক), নাকি শুধু <b>অন্য নামপদের সঙ্গে</b> (সম্বন্ধ)? প্রশ্ন করলেই ধরা যাবে।</p>
+
+      <div class="def" style="margin-top:20px"><span class="src">📖 সম্বোধন পদ — সংজ্ঞা</span>বাক্যে যে পদের দ্বারা <b>কাউকে আহ্বান করা (ডাকা)</b> বোঝায়, তাকে <b>সম্বোধন পদ</b> বলে।</div>
+      <p class="keyline">💡 <b>কেন কারক নয়:</b> ডাকার পদটি বাক্যের ক্রিয়ার সঙ্গে কোনো কারক-সম্পর্কে জড়িত নয় — বাক্য থেকে বাদ দিলেও ক্রিয়ার কাজ অপরিবর্তিত থাকে। সম্বোধন পদে <b>শূন্য বিভক্তি</b> হয়।</p>
+      <div class="ex"><span class="lbl">উদাহরণ ১</span><div class="s"><u>হে বন্ধু!</u> শোনো।</div><p class="why">‘বন্ধু’কে ডাকা হচ্ছে — ‘শোনো’ ক্রিয়ার কর্তা এখানে অনুক্ত (তুমি)। বন্ধু পদটা ডাকার কাজেই এসেছে, ক্রিয়ার সঙ্গে কারক-সম্পর্কে নয়।</p></div>
+      <div class="ex"><span class="lbl">উদাহরণ ২</span><div class="s"><u>ওগো মা!</u> এদিকে এসো।</div><p class="why">‘মা’ সম্বোধন পদ — বাক্যের বাকি অংশ (এদিকে এসো) থেকে আলাদা করে ডাকা হয়েছে; বিভক্তি শূন্য।</p></div>
+      <div class="trap">🪤 <b>পরীক্ষার ফাঁদ:</b> অপশনে ‘সম্বোধন কারক’ থাকলেই সতর্ক হয়ো — সম্বোধন কোনো কারকই নয়। “কোনটি কারক নয়?” প্রশ্নের উত্তর প্রায়ই হয় <b>সম্বোধন পদ</b> বা <b>সম্বন্ধ পদ</b>।</div>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section id="s13">
+    <div class="sec-head"><div class="num">১৩</div><div><h2>পরীক্ষার হ্যাক</h2><p>প্রতিটি কারকের ৩-সেকেন্ডের প্রশ্ন-ট্রিক + সবচেয়ে বড় ফাঁদগুলো</p></div></div>
+    <div class="sec-body">
+      <div class="steps">
+        <div class="step"><div class="sn">১</div><h3>ক্রিয়া খুঁজো</h3><p>বাক্যে কাজ বোঝায় কোন শব্দটা? — খায়, পড়ে, দেয়, থাকে… ওটাই তোমার প্রশ্ন করার জায়গা।</p></div>
+        <div class="step"><div class="sn">২</div><h3>একটা একটা প্রশ্ন বসাও</h3><p>কে? / কী? / কাকে? / কীসের দ্বারা? / কাকে দান? / কোথা থেকে? / কোথায়-কখন? — ক্রমে বসাও।</p></div>
+        <div class="step"><div class="sn">৩</div><h3>যে প্রশ্নে উত্তর, সেটাই কারক</h3><p>উত্তর হিসেবে যে পদটা মিলল, সেটাই সেই কারক — বিভক্তি যা-ই থাকুক না কেন।</p></div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>প্রশ্ন-ট্রিক</th><th>কারক</th><th>৩-সেকেন্ডে মনে রাখো</th></tr></thead>
+          <tbody>
+            <tr><td><span class="q">কে? / কারা?</span></td><td><b>কর্তৃকারক</b></td><td>কাজটা যে করে/করায়</td></tr>
+            <tr><td><span class="q">কী? / কাকে?</span></td><td><b>কর্মকারক</b></td><td>ফল যার গায়ে পড়ে</td></tr>
+            <tr><td><span class="q">কীসের দ্বারা? / কী উপায়ে?</span></td><td><b>করণকারক</b></td><td>যন্ত্র বা উপায়</td></tr>
+            <tr><td><span class="q">কাকে দান করে দিল?</span></td><td><b>সম্প্রদান কারক</b></td><td>স্বত্ব ত্যাগ — ফেরত নেই</td></tr>
+            <tr><td><span class="q">কোথা থেকে? / কী হতে?</span></td><td><b>অপাদান কারক</b></td><td>‘থেকে’ ভাব — আলাদা/উৎপত্তি</td></tr>
+            <tr><td><span class="q">কোথায়? / কখন?</span></td><td><b>অধিকরণ কারক</b></td><td>স্থান বা সময়</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn">
+        <h3>⚠️ সবচেয়ে বড় ফাঁদ — ‘কে’ দেখলেই কর্ম নয়!</h3>
+        <p>দ্বিতীয়া ও চতুর্থী — <b>দুটোতেই কে বিভক্তি</b> আসে। পার্থক্য অর্থে: <b>স্বত্ব ত্যাগ করে দান বোঝালে</b> চতুর্থী (সম্প্রদান), <b>না বোঝালে</b> দ্বিতীয়া (কর্ম)। বইয়ের জোড়া উদাহরণ: ‘<b>ভিখারীকে</b> ভিক্ষা দাও’ = সম্প্রদান; ‘<b>ধোপাকে</b> কাপড় দাও’ = কর্ম (কাপড় ধুয়ে ফেরত আসবে)।</p>
+        <p>আরও দুই ফাঁদ: ① <b>হাবিলকে যেতে হবে</b> — ‘কে’ থাকলেও কর্তা (যাওয়ার কাজ হাবিলের)। ② <b>ছাত্রদের</b> (পড়াচ্ছেন-বাক্যে) — কর্ম মনে হলেও প্রযোজ্য কর্তা। অর্থাৎ বিভক্তি নয়, <b>প্রশ্নের উত্তরই</b> শেষ কথা।</p>
+      </div>
+      <div class="warn" style="background:var(--gold-soft);border-color:var(--gold)">
+        <h3 style="color:#6b4e00">📌 গোলমেলে জোড়া — এক ঝলকে</h3>
+        <p><b>আমার খাওয়া হয়নি</b> — ‘আমার’ = ভাববাচ্যের <b>কর্তা</b> (ষষ্ঠীতে কর্তা) • <b>তোমার দেখা পেলাম না</b> — ‘তোমার’ = <b>কর্ম</b> (ষষ্ঠীতে কর্ম) • <b>রহিমের বই</b> — ‘রহিমের’ = <b>সম্বন্ধ পদ</b> (কারক নয়)। তিনটেতেই র বিভক্তি — প্রশ্ন করেই আলাদা করো।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section id="s14">
+    <div class="sec-head"><div class="num">১৪</div><div><h2>Practice — নিজে পরীক্ষা করো</h2><p>সব প্রশ্ন বইয়ের উদাহরণ থেকেই — দাগ দেওয়া পদের কারক/প্রকার নির্ণয় করো, তারপর ট্যাপ করে উত্তর মেলাও</p></div></div>
+    <div class="sec-body">
+      <div class="pitem"><div class="pq"><div class="pn">১</div><div class="pt"><u>খোকা</u> বই পড়ে। — ‘খোকা’ কোন কারক?</div><button class="btn small" onclick="togglePa(this)">👀 উত্তর দেখো</button></div><div class="pa">✅ <b>কর্তৃকারক (মুখ্য কর্তা)</b> — ‘কে পড়ে?’ প্রশ্নের উত্তর খোকা; পড়ার কাজ সে নিজে নিজেই করছে।</div></div>
+      <div class="pitem"><div class="pq"><div class="pn">২</div><div class="pt"><u>রাখাল</u> <u>গরুকে</u> ঘাস খাওয়ায়। — রাখাল ও গরুকে: কোনটি কোন কর্তা?</div><button class="btn small" onclick="togglePa(this)">👀 উত্তর দেখো</button></div><div class="pa">✅ রাখাল = <b>প্রযোজক কর্তা</b> (গরুকে দিয়ে খাওয়াচ্ছে), গরুকে = <b>প্রযোজ্য কর্তা</b> (যাকে দিয়ে খাওয়ার কাজ সম্পাদিত হচ্ছে)। ‘কে’ থাকলেও গরুকে কর্ম নয়!</div></div>
+      <div class="pitem"><div class="pq"><div class="pn">৩</div><div class="pt"><u>বাঘে–মহিষে</u> এক ঘাটে জল খায়। — দাগ দেওয়া পদ কোন প্রকারের কর্তা?</div><button class="btn small" onclick="togglePa(this)">👀 উত্তর দেখো</button></div><div class="pa">✅ <b>ব্যতিহার কর্তা</b> — দুটি কর্তা একত্রে একজাতীয় ক্রিয়া (জল খাওয়া) সম্পাদন করছে।</div></div>
+      <div class="pitem"><div class="pq"><div class="pn">৪</div><div class="pt">বাবা আমাকে একটি <u>কলম</u> কিনে দিয়েছেন। — ‘কলম’ কোন কর্ম? কেন?</div><button class="btn small" onclick="togglePa(this)">👀 উত্তর দেখো</button></div><div class="pa">✅ <b>মুখ্য কর্ম</b> — বস্তুবাচক, ‘কী কিনে দিয়েছেন?’-এর উত্তর, আর খেয়াল করো: এর গায়ে কোনো বিভক্তি নেই; বিভক্তি বসেছে গৌণ কর্ম ‘আমাকে’-তে।</div></div>
+      <div class="pitem"><div class="pq"><div class="pn">৫</div><div class="pt">খুব এক <u>ঘুম</u> ঘুমিয়েছি। — ‘ঘুম’ কোন প্রকারের কর্ম?</div><button class="btn small" onclick="togglePa(this)">👀 উত্তর দেখো</button></div><div class="pa">✅ <b>সমধাতুজ কর্ম</b> — কর্ম ‘ঘুম’ আর ক্রিয়া ‘ঘুমিয়েছি’ একই ধাতু থেকে তৈরি।</div></div>
+      <div class="pitem"><div class="pq"><div class="pn">৬</div><div class="pt">নীরা <u>কলম দিয়ে</u> লেখে। — ‘কলম দিয়ে’ কোন কারক?</div><button class="btn small" onclick="togglePa(this)">👀 উত্তর দেখো</button></div><div class="pa">✅ <b>করণকারক</b> — ‘কীসের দ্বারা লেখে?’-এর উত্তর; কলম লেখার উপকরণ।</div></div>
+      <div class="pitem"><div class="pq"><div class="pn">৭</div><div class="pt"><u>ভিখারীকে</u> ভিক্ষা দাও। / <u>ধোপাকে</u> কাপড় দাও। — দুটি ‘কে’-র কারক আলাদা কেন?</div><button class="btn small" onclick="togglePa(this)">👀 উত্তর দেখো</button></div><div class="pa">✅ ভিখারীকে = <b>সম্প্রদান কারক</b> (স্বত্ব ত্যাগ করে দান — ভিক্ষা ফেরত আসে না); ধোপাকে = <b>কর্মকারক</b> (কাপড় ধুয়ে ফেরত আসবে — স্বত্বত্যাগ হয়নি)।</div></div>
+      <div class="pitem"><div class="pq"><div class="pn">৮</div><div class="pt"><u>ফেরদৌসী কর্তৃক</u> শাহনামা রচিত হয়েছে। — ‘ফেরদৌসী কর্তৃক’ কোন কারকে কোন বিভক্তি?</div><button class="btn small" onclick="togglePa(this)">👀 উত্তর দেখো</button></div><div class="pa">✅ <b>কর্তৃকারকে তৃতীয়া বিভক্তি</b> — রচনা করেছেন ফেরদৌসীই (কর্তা), কর্মবাচ্যের বাক্যে কর্তা ‘কর্তৃক’ নিয়ে এসেছে।</div></div>
+      <div class="pitem"><div class="pq"><div class="pn">৯</div><div class="pt"><u>আমার</u> খাওয়া হয়নি। — ‘আমার’ কী? সম্বন্ধ পদ নয় কেন?</div><button class="btn small" onclick="togglePa(this)">👀 উত্তর দেখো</button></div><div class="pa">✅ <b>ভাববাচ্যের কর্তা (কর্তৃকারকে ষষ্ঠী বিভক্তি)</b> — ‘আমার’ এখানে অন্য নামপদের সঙ্গে নয়, ‘খাওয়া’ ক্রিয়ার সঙ্গে জড়িত; খাওয়ার কর্তা ‘আমি’-ই। তাই সম্বন্ধ পদ নয়।</div></div>
+      <div class="pitem"><div class="pq"><div class="pn">১০</div><div class="pt"><u>পাগলে</u> কী না বলে, <u>ছাগলে</u> কী না খায়। — ‘পাগলে/ছাগলে’ কোন কারকে কোন বিভক্তি?</div><button class="btn small" onclick="togglePa(this)">👀 উত্তর দেখো</button></div><div class="pa">✅ <b>কর্তৃকারকে সপ্তমী (এ) বিভক্তি</b> — বলার কর্তা পাগল, খাওয়ার কর্তা ছাগল; প্রবাদে কর্তায় এ বিভক্তি বসেছে।</div></div>
+      <div class="pitem"><div class="pq"><div class="pn">১১</div><div class="pt"><u>তোমার</u> দেখা পেলাম না। — ‘তোমার’ কোন কারক?</div><button class="btn small" onclick="togglePa(this)">👀 উত্তর দেখো</button></div><div class="pa">✅ <b>কর্মকারক (ষষ্ঠী বিভক্তিতে)</b> — ‘কী/কাকে পেলাম না?’-এর উত্তর ‘তোমার দেখা’; দেখার ফল তোমার ওপরই।</div></div>
+      <div class="pitem"><div class="pq"><div class="pn">১২</div><div class="pt"><u>সমিতিতে</u> চাঁদা দাও। — ‘সমিতিতে’ কোন কারক?</div><button class="btn small" onclick="togglePa(this)">👀 উত্তর দেখো</button></div><div class="pa">✅ <b>সম্প্রদান কারক (সপ্তমী বিভক্তিতে)</b> — চাঁদা দিলে ফেরত পাওয়া যায় না, স্বত্ব ত্যাগ করে দেওয়া হচ্ছে; স্থান মনে হলেও অধিকরণ নয়।</div></div>
+      <div class="bottom-actions" style="justify-content:flex-start;margin-top:18px">
+        <button class="btn" onclick="toggleAllPa()">✅ সব উত্তর একসাথে দেখো / লুকাও</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="bottom-actions">
+    <button class="btn" onclick="togglePrintTip();window.scrollTo({top:0,behavior:'smooth'})">📄 সেভ করার নির্দেশনা</button>
+    <button class="btn ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ উপরে ফিরে যাও</button>
+  </div>
+
+  <footer class="foot">
+    <div class="rule"></div>
+    কারক ও বিভক্তি এবং সম্বন্ধ ও সম্বোধন পদ • বাংলা ব্যাকরণ (Secondary 2018, পৃষ্ঠা ১৪৮–১৫৪) — বইয়ের লাইন ধরে পূর্ণ ব্যাখ্যা<br>
+    মনে রাখো: বিভক্তি যা-ই হোক, ক্রিয়াকে প্রশ্ন করো — উত্তরই কারক।
+  </footer>
+
+</div>
+<script>
+function togglePrintTip(){
+  var t=document.getElementById('printTip');
+  t.classList.toggle('show');
+}
+function togglePa(btn){
+  var item=btn.closest('.pitem');
+  var a=item.querySelector('.pa');
+  var show=a.classList.toggle('show');
+  btn.textContent = show ? '🙈 উত্তর লুকাও' : '👀 উত্তর দেখো';
+}
+var allShown=false;
+function toggleAllPa(){
+  allShown=!allShown;
+  var items=document.querySelectorAll('.pitem');
+  items.forEach(function(item){
+    var a=item.querySelector('.pa');
+    var b=item.querySelector('.btn');
+    a.classList.toggle('show',allShown);
+    if(b) b.textContent = allShown ? '🙈 উত্তর লুকাও' : '👀 উত্তর দেখো';
+  });
+}
+</script>
+</body>
+</html>

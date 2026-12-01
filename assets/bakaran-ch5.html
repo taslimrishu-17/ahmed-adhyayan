@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বাংলা ভাষার ব্যাকরণ — পঞ্চম অধ্যায় (পরিচ্ছেদ ৩–৫)</title>
+<style>
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; overflow-x: hidden; background: #f7f4ec; color: #3a352c; font-family: "Noto Sans Bengali", "SolaimanLipi", "Noto Serif Bengali", sans-serif; font-size: 17px; line-height: 1.9; }
+header.top { background: #ece5d3; text-align: center; padding: 34px 16px 26px; border-bottom: 1px solid #ddd2b8; }
+header.top .kicker { margin: 0; font-size: 19px; color: #6b5d4f; letter-spacing: 1px; }
+header.top h1 { margin: 4px 0 6px; font-size: 40px; color: #4a3f30; line-height: 1.3; }
+header.top .sub { margin: 0; font-size: 15px; color: #6b6252; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 14px 60px; }
+nav.toc { background: #fffdf7; border: 1px solid #e3dcc9; border-radius: 12px; padding: 18px 22px; margin: 22px 0 10px; }
+nav.toc h2 { margin: 0 0 10px; font-size: 22px; color: #4a3f30; }
+nav.toc ol { margin: 0; padding-left: 24px; }
+nav.toc li { margin: 6px 0; }
+nav.toc a { color: #4a5d54; text-decoration: none; }
+nav.toc a:hover { text-decoration: underline; }
+.lesson { background: #fffdf7; border: 1px solid #e3dcc9; border-radius: 14px; padding: 22px 22px 26px; margin: 34px 0; }
+/* ---- per-paricched colour themes (soft, muted, one per paricched) ---- */
+.lesson { --acc: #6b7f6e; --acc-dk: #4a3f30; --acc-soft: #eef2ea; --acc-pale: #f7f5ec; --hl-bg: #fdeec8;
+  border-top: 5px solid var(--acc); }
+.lesson.t1 { --acc: #a15c48; --acc-dk: #7e4636; --acc-soft: #f7e7e0; --acc-pale: #fdf6f2; --hl-bg: #fbe0d3; }
+.lesson.t2 { --acc: #3e7a70; --acc-dk: #2f5f58; --acc-soft: #e2efeb; --acc-pale: #f2f8f6; --hl-bg: #d6ece6; }
+.lesson.t3 { --acc: #8f7a2e; --acc-dk: #6e5d21; --acc-soft: #f4edd6; --acc-pale: #fbf7ea; --hl-bg: #f3e6bd; }
+.lesson.t4 { --acc: #4e6d8c; --acc-dk: #3a546d; --acc-soft: #e4ebf2; --acc-pale: #f3f6f9; --hl-bg: #d9e6f2; }
+.lesson.t5 { --acc: #4f7a4b; --acc-dk: #3c5e39; --acc-soft: #e6f0e3; --acc-pale: #f4f8f2; --hl-bg: #ddefd8; }
+.lesson.t6 { --acc: #7a5a8a; --acc-dk: #5f446d; --acc-soft: #efe6f2; --acc-pale: #f8f3fa; --hl-bg: #e8d9ef; }
+.lesson.t7 { --acc: #8a4a5e; --acc-dk: #6b3846; --acc-soft: #f3e4e8; --acc-pale: #faf3f5; --hl-bg: #efd8de; }
+.lesson.t8 { --acc: #476b7a; --acc-dk: #35525e; --acc-soft: #e3edf0; --acc-pale: #f2f7f8; --hl-bg: #d2e4e9; }
+.lesson .lesson-title { color: var(--acc-dk); border-bottom: 3px solid var(--acc); padding-bottom: 6px; }
+.lesson .sec > h3 { color: var(--acc); border-bottom-color: var(--acc); }
+/* ---- PYQ / exam-importance marks (coordinator-applied) ---- */
+.imp { background: var(--hl-bg); border-radius: 3px; padding: 0 2px; }
+.pstar { color: #c0392b; font-size: 15px; font-weight: bold; }
+.pyq-tag { font-size: 13px; color: #6b5d4f; font-weight: normal; }
+.ex-ans { margin: 6px 0 10px; }
+.ans-btn { border: 1px solid #c9bfa4; background: #fffdf7; color: #4a3f30; border-radius: 8px; padding: 6px 14px; font-size: 15px; cursor: pointer; font-family: inherit; }
+.ans { background: #f4f1e6; border-radius: 6px; padding: 8px 12px; margin: 8px 0 0; font-size: 15.5px; }
+.ans[hidden] { display: none; }
+.lesson .diff-exp { border-left-color: var(--acc); }
+.lesson .char { border-top: 3px solid var(--acc); }
+.lesson .mode-btn.active { background: var(--acc); border-color: var(--acc); }
+.lesson .submit-btn { background: var(--acc); border-color: var(--acc); }
+.lesson .qtag { background: var(--acc-soft); }
+.lesson .score { border-color: var(--acc); }
+.lesson .def { border-left-color: var(--acc); }
+.lesson .def h4 { color: var(--acc-dk); }
+.lesson .hack { border-color: var(--acc); }
+.lesson .hack h4 { color: var(--acc-dk); }
+.lesson .flow .step { border-color: var(--acc); background: var(--acc-soft); }
+.lesson .flow .arr { color: var(--acc); }
+
+
+.lesson-title { margin: 0; font-size: 28px; color: #4a3f30; line-height: 1.4; }
+.lesson-sub { margin: 2px 0 0; font-size: 16px; color: #6b5d4f; }
+.sec { margin-top: 30px; }
+.sec > h3 { font-size: 21px; color: #4a5d54; border-bottom: 2px solid #d8d0ba; padding-bottom: 4px; margin: 0 0 12px; }
+.sec > h4 { font-size: 18px; color: #4a3f30; margin: 16px 0 6px; }
+.sec p { margin: 8px 0; }
+
+/* ---- book content blocks ---- */
+.def { background: var(--acc-pale); border: 1px solid #e3dcc9; border-left: 4px solid #6b7f6e; border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 12px 0; }
+.def h4 { margin: 0 0 4px; font-size: 16px; color: #4a3f30; }
+.def p { margin: 0; }
+p.book { background: #fbf8ef; border: 1px solid #e6ddc4; border-radius: 8px; padding: 9px 13px; margin: 10px 0; }
+p.book b, .def p b { color: #4a3f30; }
+.easy { background: #f1ece0; border-left: 3px solid #b5a67c; border-radius: 0 8px 8px 0; padding: 8px 12px; margin: 6px 0 12px; font-size: 15.5px; color: #5a5344; }
+.easy h4 { margin: 0 0 2px; font-size: 15.5px; color: #4a3f30; }
+.easy p { margin: 0; }
+.hack { background: #fdf8e7; border: 1px dashed #c9a86a; border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
+.hack h4 { margin: 0 0 4px; font-size: 16.5px; color: #6e5d21; }
+.hack p { margin: 0 0 6px; }
+.hack p:last-child { margin-bottom: 0; }
+.trap { background: #fdf0ec; border: 1px solid #e8b4a6; border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
+.trap h4 { margin: 0 0 4px; font-size: 16.5px; color: #8a3a2a; }
+.trap p { margin: 0 0 6px; }
+.trap p:last-child { margin-bottom: 0; }
+ul.ex { list-style: none; margin: 8px 0; padding: 0; }
+ul.ex li { background: #fff; border: 1px solid #e3dcc9; border-radius: 8px; padding: 7px 12px; margin: 6px 0; }
+ul.ex li::before { content: "▸ "; color: var(--acc); font-weight: bold; }
+table.words { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.tbl { overflow-x: auto; margin: 8px 0; -webkit-overflow-scrolling: touch; }
+.tbl > table.words { margin: 0; }
+table.words th, table.words td { border: 1px solid #ddd2b8; padding: 7px 10px; text-align: left; vertical-align: top; }
+table.words th { background: #ece5d3; color: #4a3f30; }
+table.words tr.hl td { background: #fdf3d0; }
+.flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.flow .step { background: #eef2ea; border: 1.5px solid #6b7f6e; border-radius: 10px; padding: 8px 14px; font-weight: bold; text-align: center; }
+.flow .arr { font-size: 22px; font-weight: bold; color: #6b7f6e; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 12px 0; }
+.card { background: #fbf8ef; border: 1px solid #e6ddc4; border-radius: 10px; padding: 12px 14px; }
+.card h4 { margin: 0 0 4px; color: #4a3f30; }
+.card p { margin: 0 0 6px; font-size: 15.5px; }
+.card p:last-child { margin-bottom: 0; }
+.card ul { margin: 0; padding-left: 18px; font-size: 15.5px; }
+.mcq-note { color: #6b5d4f; font-size: 15.5px; }
+
+.mcq-block { margin-top: 8px; }
+.mode-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.mode-btn { border: 1px solid #c9bfa4; background: #fffdf7; color: #4a3f30; border-radius: 999px; padding: 8px 18px; font-size: 16px; cursor: pointer; font-family: inherit; }
+.mode-btn.active { background: #6b7f6e; border-color: #6b7f6e; color: #fff; }
+.show-all-btn, .submit-btn, .wrong-only-btn, .reset-btn { border: 1px solid #c9bfa4; background: #fffdf7; color: #4a3f30; border-radius: 8px; padding: 9px 18px; font-size: 16px; cursor: pointer; font-family: inherit; margin: 4px 6px 4px 0; }
+.submit-btn { background: #6b7f6e; border-color: #6b7f6e; color: #fff; font-weight: bold; }
+.score { font-size: 21px; font-weight: bold; text-align: center; background: #eef3e6; border: 1px solid #cfdcc0; border-radius: 8px; padding: 10px; margin: 12px 0; color: #3d5a3a; }
+.mcq-controls-bottom { margin-top: 14px; }
+.q { background: #fff; border: 1px solid #e3dcc9; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+.qtext { margin: 0 0 8px; font-weight: bold; }
+.qtag { display: inline-block; font-size: 12px; font-weight: normal; background: #e8e2d0; color: #5a5344; border-radius: 999px; padding: 1px 10px; margin-left: 6px; vertical-align: middle; }
+.pyq-head { font-size: 18px; color: #4a3f30; margin: 20px 0 4px; }
+.opts { display: flex; flex-direction: column; gap: 6px; }
+.opt { display: block; width: 100%; text-align: left; background: #fffdf7; border: 1px solid #d8d0ba; border-radius: 8px; padding: 9px 12px; font-size: 16px; cursor: pointer; font-family: inherit; color: #3a352c; line-height: 1.7; }
+.opt.correct { background: #d9ead3; border-color: #7ba05b; }
+.opt.wrong { background: #f4cccc; border-color: #b04a3a; }
+.opt.selected { background: #dbe7f3; border-color: #5b7fa6; }
+.qexp { background: #f4f1e6; border-radius: 6px; padding: 8px 12px; margin: 10px 0 0; font-size: 15.5px; }
+#float-toc-btn { position: fixed; right: 18px; bottom: 18px; z-index: 60; background: #6b5d4f; color: #fff; border: none; border-radius: 999px; padding: 11px 18px; font-size: 16px; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.25); font-family: inherit; }
+#float-toc { position: fixed; right: 18px; bottom: 76px; z-index: 60; width: min(330px, 86vw); max-height: 62vh; overflow-y: auto; background: #fffdf7; border: 1px solid #ddd2b8; border-radius: 12px; box-shadow: 0 6px 22px rgba(0,0,0,0.22); padding: 14px 18px; }
+#float-toc h4 { margin: 0 0 8px; font-size: 17px; color: #4a3f30; }
+#float-toc .back-main { margin: 0 0 10px; }
+#float-toc .back-main a { color: #4a5d54; font-weight: bold; }
+#float-toc ul { margin: 0; padding-left: 20px; }
+#float-toc li { margin: 4px 0; }
+#float-toc a { color: #4a5d54; text-decoration: none; }
+#float-toc a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  body { font-size: 15px; line-height: 1.75; }
+  header.top h1 { font-size: 26px; }
+  .lesson { padding: 14px 12px 18px; }
+  .lesson-title { font-size: 22px; }
+}
+
+/* ---- mind-map (vertical stacked tree, phone-first) ---- */
+.mm { margin: 4px 0; }
+.mm-hub { background: var(--acc-soft); border: 2px solid var(--acc); border-radius: 12px; padding: 12px 14px; text-align: center; font-size: 19px; font-weight: bold; color: var(--acc-dk); line-height: 1.5; }
+.mm-hub .mm-sub { display: block; font-size: 14.5px; font-weight: normal; color: #5a5344; margin-top: 2px; }
+.mm-stem { width: 2px; height: 14px; background: var(--acc); margin: 0 auto; }
+.mm-branch { border: 1.5px solid var(--acc); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; background: #fff; }
+.mm-branch > h4 { margin: 0 0 6px; font-size: 17px; color: var(--acc-dk); }
+.mm-branch > h4 .mm-tag { font-size: 13.5px; font-weight: normal; color: #6b5d4f; }
+.mm-nodes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mm-nodes li { background: var(--acc-pale); border: 1px solid #e3dcc9; border-radius: 999px; padding: 3px 12px; font-size: 15px; line-height: 1.7; }
+.mm-nodes li b { color: var(--acc-dk); }
+.mm-note { margin: 6px 0 0; font-size: 14.5px; color: #5a5344; }
+.mm-sub2 { margin: 6px 0 0; font-size: 15px; }
+.mm-sub2 b { color: var(--acc-dk); }
+
+ul.ex li.imp, p.book.imp { background: var(--hl-bg); }
+
+/* ---- fix spacing (user: no cramped/হিজিবিজি blocks) ---- */
+.easy { padding: 12px 14px; margin: 10px 0 16px; line-height: 1.95; }
+.easy p { margin: 0 0 6px; }
+.easy p:last-child { margin-bottom: 0; }
+.hack { padding: 12px 16px; margin: 14px 0; line-height: 1.95; }
+.trap { padding: 12px 16px; margin: 14px 0; line-height: 1.95; }
+.extra-ex { margin: 8px 0 0 !important; padding-top: 8px; border-top: 1px dashed #c9bfa4; }
+p.book { margin: 12px 0; }
+ul.ex li { margin: 8px 0; }
+.tree-root { margin: 10px 0 4px; }
+
+</style>
+</head>
+<body>
+<header class="top">
+<p class="kicker">বাংলা ভাষার ব্যাকরণ • নবম-দশম শ্রেণি</p>
+<h1>পঞ্চম অধ্যায়</h1>
+<p class="sub">পরিচ্ছেদ ৩–৫ • বাচ্য এবং বাচ্য পরিবর্তন, উক্তি পরিবর্তন, যতি বা ছেদচিহ্নের লিখন কৌশল • মুদ্রিত পৃষ্ঠা ১৯৬–২০৯</p>
+</header>
+<div class="wrap">
+<nav class="toc" id="main-toc">
+<h2>সূচিপত্র</h2>
+<ol>
+<li><a href="#P3">তৃতীয় পরিচ্ছেদ — বাচ্য এবং বাচ্য পরিবর্তন</a></li>
+<li><a href="#P4">চতুর্থ পরিচ্ছেদ — উক্তি পরিবর্তন</a></li>
+<li><a href="#P5">পঞ্চম পরিচ্ছেদ — যতি বা ছেদচিহ্নের লিখন কৌশল</a></li>
+</ol>
+</nav>
+<section class="lesson t1" id="P3" data-title="তৃতীয় পরিচ্ছেদ — বাচ্য এবং বাচ্য পরিবর্তন">
+<h2 class="lesson-title">তৃতীয় পরিচ্ছেদ — বাচ্য এবং বাচ্য পরিবর্তন</h2>
+<p class="lesson-sub">পঞ্চম অধ্যায় • বাংলা ভাষার ব্যাকরণ (নবম-দশম শ্রেণি) • মুদ্রিত পৃষ্ঠা ১৯৬–২০০</p>
+<div class="sec" id="P3-s1" data-label="বাচ্য"><h3>বাচ্য</h3>
+<ul class="ex"><li><b>১. রবীন্দ্রনাথ ‘গীতাঞ্জলি’ লিখেছেন।</b></li><li class="imp"><b>২. রবীন্দ্রনাথ কর্তৃক ‘গীতাঞ্জলি’ লিখিত হয়েছে।</b></li><li class="imp"><b>৩. আমার খাওয়া হলো না।</b></li></ul>
+<p class="book">উপরের প্রথম বাক্যে কর্তার, দ্বিতীয় বাক্যে কর্মের, তৃতীয় বাক্যে ক্রিয়ার প্রাধান্য রয়েছে।</p>
+<div class="def"><h4>সংজ্ঞা</h4><p class="imp">বাক্যের বিভিন্ন ধরনের প্রকাশভঙ্গিকে বলা হয় ‘বাচ্য’।</p></div>
+<p class="book imp">বাচ্য প্রধানত তিন প্রকার : (১) কর্তৃবাচ্য (২) কর্মবাচ্য ও (৩) ভাববাচ্য।</p>
+<div class="easy"><h4>সহজ ব্যাখ্যা</h4><p>বাচ্য মানে বাক্যের প্রকাশভঙ্গি — বাক্যে কর্তা, কর্ম না ক্রিয়া — কার প্রাধান্য রয়েছে, সেই অনুযায়ী বাক্যের রূপ বদলায়।</p></div>
+<h4>বাচ্যের প্রকারভেদ</h4><p class="tree-root"><b>বাচ্য</b></p><div class="cards"><div class="card"><h4>কর্তৃবাচ্য — কর্তার অর্থ-প্রাধান্য; ক্রিয়াপদ কর্তার অনুসারী</h4></div><div class="card"><h4>কর্মবাচ্য — কর্মের সাথে ক্রিয়ার সম্বন্ধ প্রধান; ক্রিয়াপদ কর্মের অনুসারী</h4></div><div class="card"><h4>ভাববাচ্য — কর্ম থাকে না; ক্রিয়ার অর্থই বিশেষভাবে ব্যক্ত; ক্রিয়া নাম পুরুষের</h4></div></div>
+</div>
+<div class="sec" id="P3-s2" data-label="কর্তৃবাচ্য"><h3>কর্তৃবাচ্য</h3>
+<div class="def"><h4>সংজ্ঞা</h4><p class="imp">যে বাক্যে কর্তার অর্থ-প্রাধান্য রক্ষিত হয় এবং ক্রিয়াপদ কর্তার অনুসারী হয়, তাকে কর্তৃবাচ্যের বাক্য বলে।</p></div>
+<ul class="ex"><li><b>যেমন : ছাত্ররা অঙ্ক করছে।</b></li></ul>
+<p class="book">১. কর্তৃবাচ্যে ক্রিয়াপদ সর্বদাই কর্তার অনুসারী হয়।</p>
+<p class="book imp">২. কর্তৃবাচ্যে কর্তায় প্রথমা বা শূন্য বিভক্তি এবং কর্মে দ্বিতীয়া, ষষ্ঠী বা শূন্য বিভক্তি হয়।</p>
+<ul class="ex"><li><b>যথা : শিক্ষক ছাত্রদের পড়ান। রোগী পথ্য সেবন করে।</b></li></ul>
+<div class="trap"><h4>⚠️ গুলিয়ে ফেলো না</h4><p>কর্তৃবাচ্যে কর্মে দ্বিতীয়া, ষষ্ঠী বা শূন্য — তিনটিই হয়। ‘রোগী পথ্য সেবন করে’ — এখানে ‘পথ্য’ শূন্য বিভক্তির কর্ম; শুধু ‘কে’ দেখে দ্বিতীয়া ধরো না।</p></div>
+</div>
+<div class="sec" id="P3-s3" data-label="কর্মবাচ্য"><h3>কর্মবাচ্য</h3>
+<div class="def"><h4>সংজ্ঞা</h4><p class="imp">যে বাক্যে কর্মের সাথে ক্রিয়ার সম্বন্ধ প্রধানতভাবে প্রকাশিত হয়, তাকে কর্মবাচ্য বলে।</p></div>
+<ul class="ex"><li class="imp"><b>যেমন : শিকারি কর্তৃক ব্যাঘ্র নিহত হয়েছে।</b></li></ul>
+<p class="book imp">১. কর্মবাচ্যে কর্মে প্রথমা, কর্তায় তৃতীয়া বিভক্তি ও দ্বারা দিয়া (দিয়ে), কর্তৃক অনুসর্গের ব্যবহার এবং ক্রিয়াপদ কর্মের অনুসারী হয়।</p>
+<ul class="ex"><li><b>যথা : আলেকজান্ডার কর্তৃক পারস্য দেশ বিজিত হয়। চোরটা ধরা পড়েছে।</b></li></ul>
+<p class="book">২. কখনো কখনো কর্মে দ্বিতীয়া বিভক্তি হতে পারে।</p>
+<ul class="ex"><li class="imp"><b>যথা : আসামিকে জরিমানা করা হয়েছে।</b></li></ul>
+<div class="trap"><h4>⚠️ গুলিয়ে ফেলো না</h4><p>কর্মবাচ্যে কর্মে সাধারণত প্রথমা, তবে কখনো দ্বিতীয়াও হয় — ‘আসামিকে জরিমানা করা হয়েছে’ দেখে একে কর্তৃবাচ্য ভেবো না; কর্তা উহ্য থাকলেও ‘করা হয়েছে’ ক্রিয়া কর্মেরই অনুসারী।</p></div>
+</div>
+<div class="sec" id="P3-s4" data-label="ভাববাচ্য"><h3>ভাববাচ্য</h3>
+<div class="def"><h4>সংজ্ঞা</h4><p class="imp">যে বাচ্যে কর্ম থাকে না এবং বাক্যে ক্রিয়ার অর্থই বিশেষভাবে ব্যক্ত হয় তাকে ভাববাচ্য বলে।</p></div>
+<p class="book imp">১. ভাববাচ্যের ক্রিয়া সর্বদাই নাম পুরুষের হয়। ভাববাচ্যের কর্তায় ষষ্ঠী, দ্বিতীয়া অথবা তৃতীয়া বিভক্তি প্রযুক্ত হয়।</p>
+<ul class="ex"><li><b>(ক) কর্তায় ষষ্ঠী : আমার খাওয়া হলো না। (নাম পুরুষের ক্রিয়া)</b></li><li><b>(খ) কর্তায় দ্বিতীয়া : আমাকে এখন যেতে হবে। (নাম পুরুষের ক্রিয়া)</b></li><li><b>(গ) কর্তায় তৃতীয়া : তোমার দ্বারা এ কাজ হবে না। (নাম পুরুষের ক্রিয়া)</b></li></ul>
+<p class="book imp">২. কখনো কখনো ভাববাচ্যে কর্তা উহ্য থাকে, কর্ম দ্বারাই ভাববাচ্য গঠিত হয়। যেমন— <span class="pstar">*</span> <span class="pyq-tag">DU D 2018-19</span></p>
+<ul class="ex"><li><b>যেমন : এ পথে চলা যায় না। এবার ট্রেনে ওঠা যাক। কোথা থেকে আসা হচ্ছে?</b></li></ul>
+<p class="book">৩. মূল ক্রিয়ার সঙ্গে সহযোগী ক্রিয়ার সংযোগ ও বিভিন্ন অর্থে ভাববাচ্যের ক্রিয়া গঠিত হয়।</p>
+<ul class="ex"><li><b>যেমন : এ ব্যাপারে আমাকে দায়ী করা চলে না। এ রাস্তা আমার চেনা নেই।</b></li></ul>
+<div class="easy"><h4>সহজ ব্যাখ্যা</h4><p>ভাববাচ্য চেনার উপায়: কর্তায় র/এর (আমার, তোমার) বা কে (আমাকে, তোমাকে) থাকে, আর ক্রিয়া হয় নাম পুরুষের — যেমন ‘আমার খাওয়া হলো না’।</p></div>
+<div class="trap"><h4>⚠️ গুলিয়ে ফেলো না</h4><p>ভাববাচ্যে কর্ম থাকে না; ‘আমাকে এখন যেতে হবে’ — এখানে ‘আমাকে’ কর্তা (দ্বিতীয়া বিভক্তি), কর্ম নয়।</p></div>
+</div>
+<div class="sec" id="P3-s5" data-label="বাচ্য পরিবর্তন — কর্তৃবাচ্য থেকে কর্মবাচ্য"><h3>বাচ্য পরিবর্তন — কর্তৃবাচ্য থেকে কর্মবাচ্য</h3>
+<p class="book imp">নিয়ম : কর্তৃবাচ্যের বাক্যকে কর্মবাচ্যে পরিবর্তিত করতে হলে—</p>
+<p class="book imp">(১) কর্তায় তৃতীয়া (২) কর্মে প্রথমা বা শূন্য বিভক্তি এবং (৩) ক্রিয়া কর্মের অনুসারী হয়।</p>
+<div class="flow"><span class="step">কর্তায় তৃতীয়া বিভক্তি করো (কর্তৃক / দ্বারা / দিয়া)</span><span class="arr">→</span><span class="step">কর্মে প্রথমা বা শূন্য বিভক্তি করো</span><span class="arr">→</span><span class="step">ক্রিয়াকে কর্মের অনুসারী করো</span></div>
+<p class="book imp">জ্ঞাতব্য : কর্তৃবাচ্যের ক্রিয়া অকর্মক হলে সেই বাক্যের কর্মবাচ্য হয় না।</p>
+<h4>কর্তৃবাচ্য থেকে কর্মবাচ্য</h4><div class="tbl"><table class="words"><tr><th>কর্তৃবাচ্য</th><th>কর্মবাচ্য</th></tr><tr><td>(ক) বিদ্বানকে সকলেই আদর করে।</td><td>(ক) বিদ্বান সকলের দ্বারা আদৃত হন।</td></tr><tr><td>(খ) খোদাতায়ালা বিশ্বজগৎ সৃষ্টি করেছেন।</td><td>(খ) বিশ্বজগৎ খোদাতায়ালা কর্তৃক সৃষ্ট হয়েছে।</td></tr><tr><td>(গ) মুবারক পুস্তক পাঠ করছে।</td><td>(গ) মুবারক কর্তৃক পুস্তক পঠিত হচ্ছে।</td></tr></table></div>
+<p class="book imp">লক্ষণীয় : কর্তৃবাচ্যে ব্যবহৃত তৎসম মিশ্রক্রিয়াটি কর্মবাচ্যে যৌগিক ক্রিয়াজাত ক্রিয়াবিশেষণ রূপে ব্যবহৃত হয়।</p>
+<div class="hack"><h4>💡 হ্যাক</h4><p>কর্তৃবাচ্য থেকে কর্মবাচ্যে নেওয়ার সূত্র: কর্তা তৃতীয়ায় (কর্তৃক/দ্বারা) + কর্ম প্রথমায় + ক্রিয়া কর্মের অনুসারী। আর মনে রেখো — ক্রিয়া অকর্মক হলে কর্মবাচ্য হয় না।</p></div>
+</div>
+<div class="sec" id="P3-s6" data-label="বাচ্য পরিবর্তন — কর্তৃবাচ্য থেকে ভাববাচ্য"><h3>বাচ্য পরিবর্তন — কর্তৃবাচ্য থেকে ভাববাচ্য</h3>
+<p class="book imp">নিয়ম : কর্তৃবাচ্যের বাক্যকে ভাববাচ্যে পরিবর্তিত করতে হলে—</p>
+<p class="book imp">(১) কর্তায় ষষ্ঠী বা দ্বিতীয়া বিভক্তি হয় এবং (২) ক্রিয়া নাম পুরুষের হয়।</p>
+<h4>কর্তৃবাচ্য থেকে ভাববাচ্য</h4><div class="tbl"><table class="words"><tr><th>কর্তৃবাচ্য</th><th>ভাববাচ্য</th></tr><tr><td>(ক) আমি যাব না।</td><td>(ক) আমার যাওয়া হবে না।</td></tr><tr><td>(খ) তুমিই ঢাকা যাবে।</td><td>(খ) তোমাকেই ঢাকা যেতে হবে।</td></tr><tr><td>(গ) তোমরা কখন এলে?</td><td>(গ) তোমাদের কখন আসা হলো?</td></tr></table></div>
+</div>
+<div class="sec" id="P3-s7" data-label="বাচ্য পরিবর্তন — কর্মবাচ্য থেকে কর্তৃবাচ্য"><h3>বাচ্য পরিবর্তন — কর্মবাচ্য থেকে কর্তৃবাচ্য</h3>
+<p class="book imp">নিয়ম : কর্মবাচ্যের বাক্যকে কর্তৃবাচ্যে পরিবর্তিত করতে হলে—</p>
+<p class="book imp">(১) কর্তায় প্রথমা, কর্মে দ্বিতীয়া বা শূন্য বিভক্তি প্রযুক্ত হয় এবং (২) ক্রিয়া কর্তা অনুযায়ী হয়।</p>
+<h4>কর্মবাচ্য থেকে কর্তৃবাচ্য</h4><div class="tbl"><table class="words"><tr><th>কর্মবাচ্য</th><th>কর্তৃবাচ্য</th></tr><tr><td>(ক) দস্যুদল কর্তৃক গৃহটি লুণ্ঠিত হয়েছে।</td><td>(ক) দস্যুদল গৃহটি লুণ্ঠন করেছে।</td></tr><tr><td>(খ) হালাকু খাঁ কর্তৃক বাগদাদ বিধ্বস্ত হয়।</td><td>(খ) হালাকু খাঁ বাগদাদ ধ্বংস করেন।</td></tr></table></div>
+</div>
+<div class="sec" id="P3-s8" data-label="বাচ্য পরিবর্তন — ভাববাচ্য থেকে কর্তৃবাচ্য"><h3>বাচ্য পরিবর্তন — ভাববাচ্য থেকে কর্তৃবাচ্য</h3>
+<p class="book imp">নিয়ম : ভাববাচ্যের বাক্যকে কর্তৃবাচ্যে রূপান্তরিত করতে হলে—</p>
+<p class="book imp">(১) কর্তায় প্রথমা বিভক্তি প্রযুক্ত হয় এবং (২) ক্রিয়া কর্তার অনুসারী হয়।</p>
+<h4>ভাববাচ্য থেকে কর্তৃবাচ্য</h4><div class="tbl"><table class="words"><tr><th>ভাববাচ্য</th><th>কর্তৃবাচ্য</th></tr><tr><td>(ক) তোমাকে হাঁটতে হবে।</td><td>(ক) তুমি হাঁটবে।</td></tr><tr><td>(খ) এবার একটি গান করা হোক।</td><td>(খ) এবার (তুমি) একটি গান কর।</td></tr><tr><td>(গ) তার যেন আসা হয়।</td><td>(গ) সে যেন আসে।</td></tr></table></div>
+</div>
+<div class="sec" id="P3-s9" data-label="কর্মকর্তৃবাচ্য"><h3>কর্মকর্তৃবাচ্য</h3>
+<div class="def"><h4>সংজ্ঞা</h4><p class="imp">যে বাক্যে কর্মপদই কর্তৃস্থানীয় হয়ে বাক্য গঠন করে, তাকে কর্মকর্তৃবাচ্যের বাক্য বলা হয়।</p></div>
+<ul class="ex"><li class="imp"><b>যেমন : কাজটা ভালো দেখায় না।</b> <span class="pstar">*</span> <span class="pyq-tag">DU B 2013-14</span></li><p class="mm-note">নোট: পরীক্ষার প্রকাশিত উত্তরমালায় (ঘ) ভাববাচ্য দেওয়া হলেও বইয়ের বিচারে এটি কর্মকর্তৃবাচ্যের উদাহরণ।</p><li class="imp"><b>বাঁশি বাজে এ মধুর লগনে।</b></li><li class="imp"><b>সুতি কাপড় অনেক দিন টেঁকে।</b></li></ul>
+<div class="easy"><h4>সহজ ব্যাখ্যা</h4><p>কর্মকর্তৃবাচ্যে বাক্যে কোনো কর্তা থাকে না; কর্মপদই কর্তার জায়গায় বসে ক্রিয়া সম্পন্ন করে বলে মনে হয় — যেমন ‘বাঁশি বাজে’ (বাঁশি নিজে বাজে না, কেউ বাজায়)।</p></div>
+<div class="trap"><h4>⚠️ গুলিয়ে ফেলো না</h4><p>‘কাজটা ভালো দেখায় না’ বইয়ে কর্মকর্তৃবাচ্য, কিন্তু DU B 2013-14-এর প্রকাশিত উত্তরমালায় এর উত্তর (ঘ) ভাববাচ্য দেওয়া হয়েছিল — পরীক্ষার উত্তরমালা ও বইয়ের শ্রেণি এখানে মেলে না; পরীক্ষায় উত্তরমালাই গণ্য হয়।</p></div>
+</div>
+<div class="sec" id="P3-s10" data-label="অনুশীলনী — বইয়ের প্রশ্ন">
+<h3>অনুশীলনী — বইয়ের প্রশ্ন</h3>
+<ul class="ex"><li><b>১(১)। কর্মবাচ্যে কর্তার কোন বিভক্তি হয়? ক. প্রথমা খ. তৃতীয়া গ. দ্বিতীয়া ঘ. ষষ্ঠী</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>খ. তৃতীয়া — কর্মবাচ্যে কর্তায় তৃতীয়া বিভক্তি হয় (বই, পৃ. ১৯৬)।</p></div></div></li><li><b>১(২)। ভাববাচ্যে কর্তায় কোন বিভক্তি হয়? ক. ষষ্ঠী খ. দ্বিতীয়া গ. প্রথমা ঘ. ষষ্ঠী বা দ্বিতীয়া</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ঘ. ষষ্ঠী বা দ্বিতীয়া — বইয়ে ভাববাচ্যের কর্তায় ষষ্ঠী, দ্বিতীয়া অথবা তৃতীয়া বিভক্তির কথা আছে (পৃ. ১৯৬); অপশনগুলোর মধ্যে ষষ্ঠী বা দ্বিতীয়া মিলিয়ে দেওয়া ঘ-ই নিকটতম উত্তর।</p><p class="mm-note">নোট: বইয়ের নিয়মে তৃতীয়াও হয়, কিন্তু অপশনে তৃতীয়া-সহ কোনো বিকল্প নেই — বইয়ের (ঘ) বিকল্পটি অসম্পূর্ণ।</p></div></div></li><li><b>১(৩)। কর্তৃবাচ্যে কর্মে কোন বিভক্তি হয়? ক. দ্বিতীয়া খ. ষষ্ঠী গ. শূন্য ঘ. দ্বিতীয়া, ষষ্ঠী বা শূন্য</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ঘ. দ্বিতীয়া, ষষ্ঠী বা শূন্য — কর্তৃবাচ্যে কর্মে দ্বিতীয়া, ষষ্ঠী বা শূন্য বিভক্তি হয় (বই, পৃ. ১৯৬)।</p></div></div></li><li><b>১(৪)। কর্মবাচ্যে কর্মে কোন বিভক্তি হয়? ক. প্রথমা খ. দ্বিতীয়া গ. তৃতীয়া ঘ. কখনো প্রথমা, কখনো দ্বিতীয়া</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ঘ. কখনো প্রথমা, কখনো দ্বিতীয়া — কর্মবাচ্যে কর্মে সাধারণত প্রথমা, কখনো কখনো দ্বিতীয়া বিভক্তি হয় (বই, পৃ. ১৯৬)।</p></div></div></li><li><b>১(৫)। দোষী ছাত্রটিকে জরিমানা করা হয়েছে। — এখানে ‘ছাত্রটিকে’ কোন কারকে কোন বিভক্তি? ক. কর্তায় দ্বিতীয়া খ. কর্মে দ্বিতীয়া গ. করণে দ্বিতীয়া ঘ. অধিকরণে দ্বিতীয়া</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>খ. কর্মে দ্বিতীয়া — ‘ছাত্রটিকে’ কর্মবাচ্যের বাক্যে কর্ম, আর কর্মে এখানে দ্বিতীয়া বিভক্তি হয়েছে; বইয়ের অনুরূপ উদাহরণ ‘আসামিকে জরিমানা করা হয়েছে’ (পৃ. ১৯৬)।</p></div></div></li><li><b>১(৬)। কর্তৃবাচ্যের ক্রিয়া কী হলে কর্মবাচ্য হয় না? ক. সমাপিকা খ. অসমাপিকা গ. সকর্মক ঘ. অকর্মক</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ঘ. অকর্মক — কর্তৃবাচ্যের ক্রিয়া অকর্মক হলে সেই বাক্যের কর্মবাচ্য হয় না (বই, পৃ. ১৯৭)।</p></div></div></li><li><b>১(৭)। ভাববাচ্যের বাক্যকে কর্তৃবাচ্যে রূপান্তরিত করলে কর্তায় কোন বিভক্তি হয়? ক. দ্বিতীয়া খ. প্রথমা গ. তৃতীয়া ঘ. ষষ্ঠী</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>খ. প্রথমা — ভাববাচ্য থেকে কর্তৃবাচ্যে কর্তায় প্রথমা বিভক্তি প্রযুক্ত হয় (বই, পৃ. ১৯৮)।</p></div></div></li><li><b>১(৮)। ‘করিম পুস্তক পাঠ করছে।’ বাক্যটিকে কর্মবাচ্যে পরিণত করলে হবে— ক. পুস্তক করিম কর্তৃক পাঠ হচ্ছে। খ. করিম কর্তৃক পুস্তক পঠিত হচ্ছে। গ. পুস্তক কর্তৃক করিম পঠিত হচ্ছে। ঘ. করিম কর্তৃক পুস্তক পাঠ করছে।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>খ. করিম কর্তৃক পুস্তক পঠিত হচ্ছে। — কর্তায় তৃতীয়া (করিম কর্তৃক), কর্মে প্রথমা (পুস্তক), ক্রিয়া কর্মের অনুসারী (পঠিত হচ্ছে); বইয়ের অনুরূপ উদাহরণ ‘মুবারক কর্তৃক পুস্তক পঠিত হচ্ছে’ (পৃ. ১৯৭)।</p></div></div></li><li><b>১(৯)। তুমি কখন এলে? — বাক্যটিকে ভাববাচ্যে পরিণত করলে কোনটি হবে? ক. তোমার দ্বারা কখন আসা হলো? খ. তুমি কখন আসা হলো? গ. তুমি দ্বারা কখন আসা হলো? ঘ. তোমার কখন আসা হলো?</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ঘ. তোমার কখন আসা হলো? — বইয়ের অনুরূপ উদাহরণ ‘তোমরা কখন এলে?’ → ‘তোমাদের কখন আসা হলো?’ (পৃ. ১৯৭); কর্তায় ষষ্ঠী (তোমার), ক্রিয়া নাম পুরুষের।</p><p class="mm-note">নোট: অপশন (ক) ‘তোমার দ্বারা কখন আসা হলো?’-তে কর্তা তৃতীয়ায় আছে; বইয়ের কর্তৃবাচ্য থেকে ভাববাচ্যের নিয়মে কর্তায় ষষ্ঠী বা দ্বিতীয়া হয়।</p></div></div></li><li><b>২। ‘বাক্যের বিভিন্ন প্রকাশভঙ্গিকেই বাচ্য বলা হয়।’ — এ উক্তিটির সমর্থনে বাক্যের বিভিন্ন প্রকাশভঙ্গির উদাহরণ দাও।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>কর্তৃবাচ্য: রবীন্দ্রনাথ ‘গীতাঞ্জলি’ লিখেছেন। — এখানে কর্তার প্রাধান্য। কর্মবাচ্য: রবীন্দ্রনাথ কর্তৃক ‘গীতাঞ্জলি’ লিখিত হয়েছে। — এখানে কর্মের সাথে ক্রিয়ার সম্বন্ধ প্রধান। ভাববাচ্য: আমার খাওয়া হলো না। — এখানে কর্ম নেই, ক্রিয়ার অর্থই প্রধান। একই ভাব তিন রকমে প্রকাশিত হয়েছে — এটাই বাচ্য।</p></div></div></li><li><b>৩। কর্তৃবাচ্য ও কর্মবাচ্যের মৌলিক পার্থক্য সংক্ষেপে বুঝিয়ে লেখ।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>কর্তৃবাচ্যে কর্তার অর্থ-প্রাধান্য রক্ষিত হয় এবং ক্রিয়াপদ কর্তার অনুসারী হয়; কর্তায় প্রথমা বা শূন্য বিভক্তি এবং কর্মে দ্বিতীয়া, ষষ্ঠী বা শূন্য বিভক্তি হয় — যেমন: ছাত্ররা অঙ্ক করছে। কর্মবাচ্যে কর্মের সাথে ক্রিয়ার সম্বন্ধ প্রধানতভাবে প্রকাশিত হয় এবং ক্রিয়াপদ কর্মের অনুসারী হয়; কর্মে প্রথমা, কর্তায় তৃতীয়া বিভক্তি হয় এবং দ্বারা, দিয়া, কর্তৃক অনুসর্গ ব্যবহৃত হয় — যেমন: শিকারি কর্তৃক ব্যাঘ্র নিহত হয়েছে। সংক্ষেপে: কর্তৃবাচ্যে কর্তা প্রধান ও ক্রিয়া কর্তার অনুসারী; কর্মবাচ্যে কর্ম প্রধান ও ক্রিয়া কর্মের অনুসারী।</p></div></div></li><li><b>৪(ক)। বাক্যে উদাহরণ দাও — ভাববাচ্যের কর্তায় ষষ্ঠী, দ্বিতীয়া অথবা তৃতীয়া বিভক্তি হতে পারে।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ষষ্ঠী: আমার খাওয়া হলো না। দ্বিতীয়া: আমাকে এখন যেতে হবে। তৃতীয়া: তোমার দ্বারা এ কাজ হবে না।</p></div></div></li><li><b>৪(খ)। বাক্যে উদাহরণ দাও — কর্তৃবাচ্যের ক্রিয়া অকর্মক হলে তার কর্মবাচ্য হয় না।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>‘আমি যাই’ — এখানে ‘যাওয়া’ অকর্মক ক্রিয়া, বাক্যে কোনো কর্ম নেই; তাই এর কর্মবাচ্য হয় না। এর ভাববাচ্য হয় — ‘আমার যাওয়া হয়’।</p><p class="mm-note">নোট: উদাহরণটি বইয়ের নিয়ম ও ‘আমি যাব না’ → ‘আমার যাওয়া হবে না’ (পৃ. ১৯৭) ধরনে গঠিত।</p></div></div></li><li><b>৪(গ)। বাক্যে উদাহরণ দাও — কর্তৃবাচ্যের তৎসম মিশ্রক্রিয়াটি কর্মবাচ্যে ক্রিয়াজাত বিশেষণ (Participle) — রূপে ব্যবহৃত হয়।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>কর্তৃবাচ্য: মুবারক পুস্তক পাঠ করছে। কর্মবাচ্য: মুবারক কর্তৃক পুস্তক পঠিত হচ্ছে। — এখানে তৎসম মিশ্রক্রিয়া ‘পাঠ করছে’-র ‘পাঠ’ কর্মবাচ্যে ‘পঠিত’ (ক্রিয়াজাত বিশেষণ) রূপে ব্যবহৃত হয়েছে।</p><p class="mm-note">নোট: বইয়ের মূল পাঠে (পৃ. ১৯৭, লক্ষণীয়) বলা আছে ‘যৌগিক ক্রিয়াজাত ক্রিয়াবিশেষণ রূপে’, আর অনুশীলনীতে বলা আছে ‘ক্রিয়াজাত বিশেষণ (Participle) — রূপে’ — দুই জায়গায় দুই রকম লেখা আছে।</p></div></div></li><li><b>৫। কর্মকর্তৃবাচ্য বলতে কী বোঝ? উদাহরণযোগে বিশদ আলোচনা কর।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>যে বাক্যে কর্মপদই কর্তৃস্থানীয় হয়ে বাক্য গঠন করে, তাকে কর্মকর্তৃবাচ্যের বাক্য বলা হয়। এ ধরনের বাক্যে কোনো কর্তা থাকে না; কর্মপদই কর্তার স্থান নিয়ে ক্রিয়া সম্পন্ন করে বলে মনে হয়। গঠনে বাক্যটি কর্তৃবাচ্যের মতো মনে হলেও অর্থে কর্মবাচ্যের ভাব প্রকাশ পায় — কাজটি কেউ করে, তবু কর্মই যেন নিজে করছে। উদাহরণ: কাজটা ভালো দেখায় না। (কাজটা কর্মপদ, তবু কর্তার মতো বসেছে।) বাঁশি বাজে এ মধুর লগনে। (বাঁশি নিজে বাজে না, কেউ বাজায় — তবু বাঁশি কর্তার স্থানে।) সুতি কাপড় অনেক দিন টেঁকে। (কাপড় নিজে টেঁকে না, তবু কর্তৃস্থানীয়।)</p></div></div></li><li><b>৬(ক)। বাচ্যান্তর কর — কর্তৃবাচ্য থেকে কর্মবাচ্যে।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ক) আলেকজান্ডার পারস্য দেশ জয় করেন। → পারস্য দেশ আলেকজান্ডার কর্তৃক বিজিত হয়। (বইয়ের উদাহরণ, পৃ. ১৯৬।) খ) মহাকবি ফেরদৌসী শাহনামা মহাকাব্য রচনা করেছেন। → শাহনামা মহাকাব্য মহাকবি ফেরদৌসী কর্তৃক রচিত হয়েছে। গ) শিকারি বাঘ মেরেছে। → বাঘ শিকারি কর্তৃক নিহত হয়েছে। (বইয়ের ধরন: শিকারি কর্তৃক ব্যাঘ্র নিহত হয়েছে, পৃ. ১৯৬।) ঘ) আমি বইটি পড়েছি। → বইটি আমার কর্তৃক পঠিত হয়েছে।</p></div></div></li><li><b>৬(খ)। বাচ্যান্তর কর — কর্মবাচ্য থেকে কর্তৃবাচ্যে।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ক) কাফেলা দস্যুদল দ্বারা আক্রান্ত হলো। → দস্যুদল কাফেলা আক্রমণ করল। খ) স্থপতি ঈসা খাঁর তত্ত্বাবধানে তাজমহল নির্মিত হয়েছে। → স্থপতি ঈসা খাঁ তাজমহল নির্মাণ করেছেন। গ) বেদব্যাস কর্তৃক মহাভারত রচিত হয়েছিল। → বেদব্যাস মহাভারত রচনা করেছিলেন। ঘ) পিতা কর্তৃক পুত্র বিতাড়িত হয়েছে। → পিতা পুত্রকে বিতাড়িত করেছেন।</p></div></div></li><li><b>৭। কর্তৃবাচ্যের বাক্যকে ভাববাচ্যে এবং ভাববাচ্যের বাক্যকে কর্তৃবাচ্যে পরিবর্তন কর।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ক) আমি একাই যাব। (কর্তৃবাচ্য) → আমার একাই যাওয়া হবে। (ভাববাচ্য) খ) এবার একখানা গান হোক। (ভাববাচ্য) → এবার (তুমি) একখানা গান কর। (কর্তৃবাচ্য; বইয়ের ধরন, পৃ. ১৯৮।) গ) আজ আর তোমার খাওয়া হবে না। (ভাববাচ্য) → আজ আর তুমি খাবে না। (কর্তৃবাচ্য)</p></div></div></li><li><b>৮। বাচ্যের ব্যবহারে ভুল থাকলে শুদ্ধ করে লেখ।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ক) পিতা কর্তৃক আমি একটি কলম দান করা হইয়াছি। → পিতা কর্তৃক আমাকে একটি কলম দান করা হইয়াছে। (ভুল: কর্মবাচ্যে ক্রিয়া কর্মের (কলম, নাম পুরুষ) অনুসারী, তাই ‘হইয়াছি’ (উত্তম পুরুষ) হবে না; আর ‘আমি’-র স্থলে দ্বিতীয়া ‘আমাকে’ হবে।) খ) আজি নিঝুম রাতে কে বাঁশি বাজে। → আজি নিঝুম রাতে বাঁশি বাজে। (ভুল: কর্মকর্তৃবাচ্যে কোনো কর্তা থাকে না; ‘কে’ থাকায় কর্তা এসে যায়। কর্তৃবাচ্য করতে চাইলে ‘কে বাঁশি বাজায়’ লিখতে হতো।) গ) তোমার যাওয়া হউক আমি যাওয়া হবে না। → তোমার যাওয়া হউক, আমার যাওয়া হবে না। (ভুল: ভাববাচ্যে কর্তায় ষষ্ঠী হয়; ‘আমি’ (প্রথমা) নয়, ‘আমার’ হবে।) ঘ) ছাত্রগণ তোমাদিগ কর্তৃক ব্যাকরণের পাঠ শুনা হউক। → তোমাদের দ্বারা ছাত্রগণকে ব্যাকরণের পাঠ শুনানো হউক। (ভুল: ‘তোমাদিগ’ দ্বিতীয়া, কর্তায় তৃতীয়া চাই — ‘তোমাদের দ্বারা’; ‘শুনা’ নয়, ‘শুনানো’ হবে; ছাত্রগণ কর্ম বলে দ্বিতীয়া ‘ছাত্রগণকে’।) ঙ) শাসন করা তাকেই সাজে, সোহাগ করে যে। → শাসন করা তারেই সাজে, সোহাগ করে যে। (ভুল: ভাববাচ্যে কর্তায় ষষ্ঠী হয়; ‘তাকেই’ (দ্বিতীয়া) নয়, ‘তারেই’ হবে।)</p></div></div></li></ul>
+</div>
+<div class="sec" id="P3-mm" data-label="🧠 মাইন্ড ম্যাপ — বাচ্য এবং বাচ্য পরিবর্তন"><h3>🧠 মাইন্ড ম্যাপ — বাচ্য এবং বাচ্য পরিবর্তন</h3><div class="mm"><div class="mm-hub">বাচ্য এবং বাচ্য পরিবর্তন<span class="mm-sub">বাক্যে কর্তা, কর্ম না ক্রিয়া — কার প্রাধান্য, সেই অনুযায়ী বাক্যের রূপ</span></div><div class="mm-stem"></div><div class="mm-branch"><h4>বাচ্য কী</h4><ul class="mm-nodes"><li>বাক্যের বিভিন্ন ধরনের প্রকাশভঙ্গিই বাচ্য</li><li><b>প্রধানত তিন প্রকার</b> — কর্তৃবাচ্য, কর্মবাচ্য, ভাববাচ্য</li></ul></div><div class="mm-branch"><h4>কর্তৃবাচ্য</h4><ul class="mm-nodes"><li>কর্তার অর্থ-প্রাধান্য; ক্রিয়া কর্তার অনুসারী</li><li>কর্তায় প্রথমা/শূন্য, কর্মে দ্বিতীয়া/ষষ্ঠী/শূন্য</li><li>যেমন: ছাত্ররা অঙ্ক করছে</li></ul></div><div class="mm-branch"><h4>কর্মবাচ্য</h4><ul class="mm-nodes"><li>কর্মের সাথে ক্রিয়ার সম্বন্ধ প্রধান; ক্রিয়া কর্মের অনুসারী</li><li>কর্মে প্রথমা, কর্তায় তৃতীয়া + দ্বারা/দিয়া/কর্তৃক</li><li>যেমন: শিকারি কর্তৃক ব্যাঘ্র নিহত হয়েছে</li></ul></div><div class="mm-branch"><h4>ভাববাচ্য</h4><ul class="mm-nodes"><li>কর্ম থাকে না; ক্রিয়ার অর্থই প্রধান</li><li>ক্রিয়া সর্বদাই নাম পুরুষের</li><li><b>কর্তায় ষষ্ঠী/দ্বিতীয়া/তৃতীয়া</b> — আমার খাওয়া হলো না</li></ul></div><div class="mm-branch"><h4>কর্মকর্তৃবাচ্য</h4><ul class="mm-nodes"><li>কর্মপদই কর্তৃস্থানীয় হয়ে বাক্য গঠন করে</li><li>যেমন: বাঁশি বাজে এ মধুর লগনে, কাজটা ভালো দেখায় না</li></ul></div><div class="mm-branch"><h4>বাচ্য পরিবর্তন</h4><ul class="mm-nodes"><li>কর্তৃ → কর্ম: কর্তা তৃতীয়ায়, কর্ম প্রথমায়, ক্রিয়া কর্মের অনুসারী</li><li>কর্তৃ → ভাব: কর্তা ষষ্ঠী/দ্বিতীয়ায়, ক্রিয়া নাম পুরুষের</li><li>কর্ম → কর্তৃ: কর্তা প্রথমায়, ক্রিয়া কর্তার অনুসারী</li><li>ভাব → কর্তৃ: কর্তা প্রথমায়, ক্রিয়া কর্তার অনুসারী</li><li>অকর্মক ক্রিয়ার কর্মবাচ্য হয় না</li></ul></div></div></div>
+<div class="sec" id="P3-mcq" data-label="MCQ"><h3>MCQ — সম্ভাব্য প্রশ্ন</h3><div class="mcq-block" data-lesson="P3"><div class="qs">
+<div class="q" data-correct="d"><p class="qtext">১. বাচ্য কাকে বলে? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কর্তার অর্থ-প্রাধান্য</button><button type="button" class="opt" data-o="b">খ. ক্রিয়ার অর্থ-প্রাধান্য</button><button type="button" class="opt" data-o="c">গ. কর্মের অর্থ-প্রাধান্য</button><button type="button" class="opt" data-o="d">ঘ. বাক্যের বিভিন্ন ধরনের প্রকাশভঙ্গি</button></div><p class="qexp" hidden>ব্যাখ্যা: বাক্যের বিভিন্ন ধরনের প্রকাশভঙ্গিকে বলা হয় ‘বাচ্য’।</p></div>
+<div class="q" data-correct="a"><p class="qtext">২. বাচ্য প্রধানত কয় প্রকার? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. তিন</button><button type="button" class="opt" data-o="b">খ. দুই</button><button type="button" class="opt" data-o="c">গ. চার</button><button type="button" class="opt" data-o="d">ঘ. পাঁচ</button></div><p class="qexp" hidden>ব্যাখ্যা: বাচ্য প্রধানত তিন প্রকার — কর্তৃবাচ্য, কর্মবাচ্য ও ভাববাচ্য।</p></div>
+<div class="q" data-correct="a"><p class="qtext">৩. ‘রবীন্দ্রনাথ গীতাঞ্জলি লিখেছেন।’ — বাক্যটি কোন বাচ্যের উদাহরণ? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কর্তৃবাচ্য</button><button type="button" class="opt" data-o="b">খ. কর্মবাচ্য</button><button type="button" class="opt" data-o="c">গ. ভাববাচ্য</button><button type="button" class="opt" data-o="d">ঘ. কর্মকর্তৃবাচ্য</button></div><p class="qexp" hidden>ব্যাখ্যা: এখানে কর্তা রবীন্দ্রনাথের প্রাধান্য রয়েছে, তাই কর্তৃবাচ্য।</p></div>
+<div class="q" data-correct="c"><p class="qtext">৪. ‘রবীন্দ্রনাথ কর্তৃক গীতাঞ্জলি লিখিত হয়েছে।’ — বাক্যটি কোন বাচ্যের উদাহরণ? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কর্তৃবাচ্য</button><button type="button" class="opt" data-o="b">খ. ভাববাচ্য</button><button type="button" class="opt" data-o="c">গ. কর্মবাচ্য</button><button type="button" class="opt" data-o="d">ঘ. কর্মকর্তৃবাচ্য</button></div><p class="qexp" hidden>ব্যাখ্যা: এখানে কর্ম ‘গীতাঞ্জলি’-র সাথে ক্রিয়ার সম্বন্ধ প্রধান, কর্তায় কর্তৃক অনুসর্গ — তাই কর্মবাচ্য।</p></div>
+<div class="q" data-correct="c"><p class="qtext">৫. ‘আমার খাওয়া হলো না।’ — বাক্যটি কোন বাচ্যের উদাহরণ? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কর্মবাচ্য</button><button type="button" class="opt" data-o="b">খ. কর্তৃবাচ্য</button><button type="button" class="opt" data-o="c">গ. ভাববাচ্য</button><button type="button" class="opt" data-o="d">ঘ. কর্মকর্তৃবাচ্য</button></div><p class="qexp" hidden>ব্যাখ্যা: বাক্যে কর্ম নেই, ক্রিয়ার অর্থই প্রধান, কর্তায় ষষ্ঠী (আমার) — তাই ভাববাচ্য।</p></div>
+<div class="q" data-correct="b"><p class="qtext">৬. কর্তৃবাচ্যে ক্রিয়াপদ কার অনুসারী হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কর্মের</button><button type="button" class="opt" data-o="b">খ. কর্তার</button><button type="button" class="opt" data-o="c">গ. ভাবের</button><button type="button" class="opt" data-o="d">ঘ. কোনোটিই নয়</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্তৃবাচ্যে ক্রিয়াপদ সর্বদাই কর্তার অনুসারী হয়।</p></div>
+<div class="q" data-correct="d"><p class="qtext">৭. কর্তৃবাচ্যে কর্তায় কোন বিভক্তি হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. দ্বিতীয়া</button><button type="button" class="opt" data-o="b">খ. তৃতীয়া</button><button type="button" class="opt" data-o="c">গ. ষষ্ঠী</button><button type="button" class="opt" data-o="d">ঘ. প্রথমা বা শূন্য</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্তৃবাচ্যে কর্তায় প্রথমা বা শূন্য বিভক্তি হয়।</p></div>
+<div class="q" data-correct="a"><p class="qtext">৮. কর্তৃবাচ্যে কর্মে কোন বিভক্তি হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. দ্বিতীয়া, ষষ্ঠী বা শূন্য</button><button type="button" class="opt" data-o="b">খ. প্রথমা</button><button type="button" class="opt" data-o="c">গ. তৃতীয়া</button><button type="button" class="opt" data-o="d">ঘ. চতুর্থী</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্তৃবাচ্যে কর্মে দ্বিতীয়া, ষষ্ঠী বা শূন্য বিভক্তি হয়।</p></div>
+<div class="q" data-correct="b"><p class="qtext">৯. ‘শিক্ষক ছাত্রদের পড়ান।’ — বাক্যটি কোন বাচ্যের উদাহরণ? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কর্মবাচ্য</button><button type="button" class="opt" data-o="b">খ. কর্তৃবাচ্য</button><button type="button" class="opt" data-o="c">গ. ভাববাচ্য</button><button type="button" class="opt" data-o="d">ঘ. কর্মকর্তৃবাচ্য</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্তা শিক্ষকের প্রাধান্য, ক্রিয়া কর্তার অনুসারী — তাই কর্তৃবাচ্য।</p></div>
+<div class="q" data-correct="c"><p class="qtext">১০. কর্মবাচ্যে কর্মে সাধারণত কোন বিভক্তি হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. তৃতীয়া</button><button type="button" class="opt" data-o="b">খ. দ্বিতীয়া</button><button type="button" class="opt" data-o="c">গ. প্রথমা</button><button type="button" class="opt" data-o="d">ঘ. ষষ্ঠী</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্মবাচ্যে কর্মে সাধারণত প্রথমা বিভক্তি হয় (কখনো কখনো দ্বিতীয়াও হয়)।</p></div>
+<div class="q" data-correct="d"><p class="qtext">১১. কর্মবাচ্যে কর্তায় কোন বিভক্তি ও অনুসর্গ ব্যবহৃত হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. প্রথমা ও কর্তৃক</button><button type="button" class="opt" data-o="b">খ. দ্বিতীয়া ও দ্বারা</button><button type="button" class="opt" data-o="c">গ. ষষ্ঠী ও কর্তৃক</button><button type="button" class="opt" data-o="d">ঘ. তৃতীয়া ও দ্বারা, দিয়া, কর্তৃক</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্মবাচ্যে কর্তায় তৃতীয়া বিভক্তি হয় এবং দ্বারা, দিয়া (দিয়ে), কর্তৃক অনুসর্গ ব্যবহৃত হয়।</p></div>
+<div class="q" data-correct="a"><p class="qtext">১২. ‘শিকারি কর্তৃক ব্যাঘ্র নিহত হয়েছে।’ — বাক্যটি কোন বাচ্যের উদাহরণ? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কর্মবাচ্য</button><button type="button" class="opt" data-o="b">খ. ভাববাচ্য</button><button type="button" class="opt" data-o="c">গ. কর্তৃবাচ্য</button><button type="button" class="opt" data-o="d">ঘ. কর্মকর্তৃবাচ্য</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্ম ‘ব্যাঘ্র’-র সাথে ক্রিয়ার সম্বন্ধ প্রধান, কর্তায় কর্তৃক — তাই কর্মবাচ্য।</p></div>
+<div class="q" data-correct="d"><p class="qtext">১৩. ‘চোরটা ধরা পড়েছে।’ — বাক্যটি কোন বাচ্যের উদাহরণ? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কর্তৃবাচ্য</button><button type="button" class="opt" data-o="b">খ. ভাববাচ্য</button><button type="button" class="opt" data-o="c">গ. কর্মকর্তৃবাচ্য</button><button type="button" class="opt" data-o="d">ঘ. কর্মবাচ্য</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্ম ‘চোরটা’ প্রথমায়, ক্রিয়া কর্মের অনুসারী, কর্তা উহ্য — তাই কর্মবাচ্য।</p></div>
+<div class="q" data-correct="b"><p class="qtext">১৪. ‘আসামিকে জরিমানা করা হয়েছে।’ — এখানে কর্মে কোন বিভক্তি হয়েছে? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. প্রথমা</button><button type="button" class="opt" data-o="b">খ. দ্বিতীয়া</button><button type="button" class="opt" data-o="c">গ. তৃতীয়া</button><button type="button" class="opt" data-o="d">ঘ. ষষ্ঠী</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্মবাচ্যে কখনো কখনো কর্মে দ্বিতীয়া বিভক্তি হয় — ‘আসামিকে’ তার উদাহরণ।</p></div>
+<div class="q" data-correct="c"><p class="qtext">১৫. কর্মকর্তৃবাচ্য কাকে বলে? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. যে বাক্যে কর্তার প্রাধান্য থাকে</button><button type="button" class="opt" data-o="b">খ. যে বাক্যে কর্ম থাকে না</button><button type="button" class="opt" data-o="c">গ. যে বাক্যে কর্মপদই কর্তৃস্থানীয় হয়ে বাক্য গঠন করে</button><button type="button" class="opt" data-o="d">ঘ. যে বাক্যে ক্রিয়ার ভাব প্রধান</button></div><p class="qexp" hidden>ব্যাখ্যা: যে বাক্যে কর্মপদই কর্তৃস্থানীয় হয়ে বাক্য গঠন করে, তাকে কর্মকর্তৃবাচ্যের বাক্য বলা হয়।</p></div>
+<div class="q" data-correct="a"><p class="qtext">১৬. ভাববাচ্যের ক্রিয়া সর্বদাই কোন পুরুষের হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. নাম পুরুষের</button><button type="button" class="opt" data-o="b">খ. উত্তম পুরুষের</button><button type="button" class="opt" data-o="c">গ. মধ্যম পুরুষের</button><button type="button" class="opt" data-o="d">ঘ. সব পুরুষের</button></div><p class="qexp" hidden>ব্যাখ্যা: ভাববাচ্যের ক্রিয়া সর্বদাই নাম পুরুষের হয়।</p></div>
+<div class="q" data-correct="d"><p class="qtext">১৭. ভাববাচ্যের কর্তায় কোন বিভক্তি প্রযুক্ত হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. প্রথমা</button><button type="button" class="opt" data-o="b">খ. শূন্য</button><button type="button" class="opt" data-o="c">গ. চতুর্থী</button><button type="button" class="opt" data-o="d">ঘ. ষষ্ঠী, দ্বিতীয়া অথবা তৃতীয়া</button></div><p class="qexp" hidden>ব্যাখ্যা: ভাববাচ্যের কর্তায় ষষ্ঠী, দ্বিতীয়া অথবা তৃতীয়া বিভক্তি প্রযুক্ত হয়।</p></div>
+<div class="q" data-correct="c"><p class="qtext">১৮. ‘আমাকে এখন যেতে হবে।’ — এখানে কর্তায় কোন বিভক্তি হয়েছে? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. ষষ্ঠী</button><button type="button" class="opt" data-o="b">খ. তৃতীয়া</button><button type="button" class="opt" data-o="c">গ. দ্বিতীয়া</button><button type="button" class="opt" data-o="d">ঘ. প্রথমা</button></div><p class="qexp" hidden>ব্যাখ্যা: ‘আমাকে’ কর্তায় দ্বিতীয়া বিভক্তির উদাহরণ — বইয়ে ‘আমাকে (কর্তায় দ্বিতীয়া) এখন যেতে হবে’ বলা আছে।</p></div>
+<div class="q" data-correct="b"><p class="qtext">১৯. ‘তোমার দ্বারা এ কাজ হবে না।’ — এখানে কর্তায় কোন বিভক্তি হয়েছে? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. ষষ্ঠী</button><button type="button" class="opt" data-o="b">খ. তৃতীয়া</button><button type="button" class="opt" data-o="c">গ. দ্বিতীয়া</button><button type="button" class="opt" data-o="d">ঘ. প্রথমা</button></div><p class="qexp" hidden>ব্যাখ্যা: ‘তোমার দ্বারা’ কর্তায় তৃতীয়া বিভক্তির উদাহরণ — বইয়ে ‘তোমার দ্বারা (কর্তায় তৃতীয়া)’ বলা আছে।</p></div>
+<div class="q" data-correct="c"><p class="qtext">২০. ‘এ পথে চলা যায় না।’ — বাক্যটি কোন বাচ্যের উদাহরণ? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কর্মবাচ্য</button><button type="button" class="opt" data-o="b">খ. কর্তৃবাচ্য</button><button type="button" class="opt" data-o="c">গ. ভাববাচ্য</button><button type="button" class="opt" data-o="d">ঘ. কর্মকর্তৃবাচ্য</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্তা উহ্য, কর্ম দ্বারাই ভাববাচ্য গঠিত হয়েছে — তাই ভাববাচ্য।</p></div>
+<div class="q" data-correct="d"><p class="qtext">২১. কর্তৃবাচ্যের ক্রিয়া অকর্মক হলে কী হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কর্মবাচ্য হয়</button><button type="button" class="opt" data-o="b">খ. ভাববাচ্য হয়</button><button type="button" class="opt" data-o="c">গ. কর্তৃবাচ্য হয়</button><button type="button" class="opt" data-o="d">ঘ. কর্মবাচ্য হয় না</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্তৃবাচ্যের ক্রিয়া অকর্মক হলে সেই বাক্যের কর্মবাচ্য হয় না।</p></div>
+<div class="q" data-correct="a"><p class="qtext">২২. কর্তৃবাচ্য থেকে কর্মবাচ্যে পরিবর্তন করতে কর্তায় কোন বিভক্তি হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. তৃতীয়া</button><button type="button" class="opt" data-o="b">খ. প্রথমা</button><button type="button" class="opt" data-o="c">গ. দ্বিতীয়া</button><button type="button" class="opt" data-o="d">ঘ. ষষ্ঠী</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্তৃবাচ্য থেকে কর্মবাচ্যে কর্তায় তৃতীয়া বিভক্তি হয়।</p></div>
+<div class="q" data-correct="b"><p class="qtext">২৩. ‘বিদ্বানকে সকলেই আদর করে।’ — বাক্যটির কর্মবাচ্য রূপ কোনটি? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. বিদ্বান সকলকে আদর করেন</button><button type="button" class="opt" data-o="b">খ. বিদ্বান সকলের দ্বারা আদৃত হন</button><button type="button" class="opt" data-o="c">গ. বিদ্বানের আদর করা হয়</button><button type="button" class="opt" data-o="d">ঘ. সকলে বিদ্বানকে আদর করছে</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্তা তৃতীয়ায় (সকলের দ্বারা), কর্ম প্রথমায় (বিদ্বান), ক্রিয়া কর্মের অনুসারী — ‘বিদ্বান সকলের দ্বারা আদৃত হন’।</p></div>
+<div class="q" data-correct="c"><p class="qtext">২৪. ‘মুবারক পুস্তক পাঠ করছে।’ — বাক্যটির কর্মবাচ্য রূপ কোনটি? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. পুস্তক মুবারককে পাঠ করছে</button><button type="button" class="opt" data-o="b">খ. পুস্তক মুবারক কর্তৃক পাঠ হচ্ছে</button><button type="button" class="opt" data-o="c">গ. মুবারক কর্তৃক পুস্তক পঠিত হচ্ছে</button><button type="button" class="opt" data-o="d">ঘ. মুবারক পুস্তক পাঠ করছে</button></div><p class="qexp" hidden>ব্যাখ্যা: তৎসম মিশ্রক্রিয়া ‘পাঠ করছে’ কর্মবাচ্যে যৌগিক ক্রিয়াজাত ক্রিয়াবিশেষণ রূপে ‘পঠিত হচ্ছে’ হয় — ‘মুবারক কর্তৃক পুস্তক পঠিত হচ্ছে’।</p></div>
+<div class="q" data-correct="b"><p class="qtext">২৫. কর্তৃবাচ্য থেকে ভাববাচ্যে পরিবর্তন করতে কর্তায় কোন বিভক্তি হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. তৃতীয়া</button><button type="button" class="opt" data-o="b">খ. ষষ্ঠী বা দ্বিতীয়া</button><button type="button" class="opt" data-o="c">গ. প্রথমা</button><button type="button" class="opt" data-o="d">ঘ. চতুর্থী</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্তৃবাচ্য থেকে ভাববাচ্যে কর্তায় ষষ্ঠী বা দ্বিতীয়া বিভক্তি হয় এবং ক্রিয়া নাম পুরুষের হয়।</p></div>
+<div class="q" data-correct="a"><p class="qtext">২৬. ‘আমি যাব না।’ — বাক্যটির ভাববাচ্য রূপ কোনটি? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. আমার যাওয়া হবে না</button><button type="button" class="opt" data-o="b">খ. আমি যাওয়া হবে না</button><button type="button" class="opt" data-o="c">গ. আমার যাওয়া হয় না</button><button type="button" class="opt" data-o="d">ঘ. আমাকে যাওয়া হয় না</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্তায় ষষ্ঠী (আমার), ক্রিয়া নাম পুরুষের — ‘আমার যাওয়া হবে না’।</p></div>
+<div class="q" data-correct="d"><p class="qtext">২৭. ‘তোমরা কখন এলে?’ — বাক্যটির ভাববাচ্য রূপ কোনটি? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. তোমরা কখন আসা হলো</button><button type="button" class="opt" data-o="b">খ. তোমাদের দ্বারা কখন আসা হলো</button><button type="button" class="opt" data-o="c">গ. তোমাদের কখন এলে</button><button type="button" class="opt" data-o="d">ঘ. তোমাদের কখন আসা হলো</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্তায় ষষ্ঠী (তোমাদের), ক্রিয়া নাম পুরুষের — ‘তোমাদের কখন আসা হলো?’।</p></div>
+<div class="q" data-correct="b"><p class="qtext">২৮. কর্মবাচ্য থেকে কর্তৃবাচ্যে পরিবর্তন করতে কর্তায় কোন বিভক্তি হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. দ্বিতীয়া</button><button type="button" class="opt" data-o="b">খ. প্রথমা</button><button type="button" class="opt" data-o="c">গ. তৃতীয়া</button><button type="button" class="opt" data-o="d">ঘ. ষষ্ঠী</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্মবাচ্য থেকে কর্তৃবাচ্যে কর্তায় প্রথমা বিভক্তি প্রযুক্ত হয় এবং ক্রিয়া কর্তা অনুযায়ী হয়।</p></div>
+<div class="q" data-correct="c"><p class="qtext">২৯. ‘দস্যুদল কর্তৃক গৃহটি লুণ্ঠিত হয়েছে।’ — বাক্যটির কর্তৃবাচ্য রূপ কোনটি? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. দস্যুদল কর্তৃক গৃহটি লুণ্ঠন করেছে</button><button type="button" class="opt" data-o="b">খ. গৃহটি দস্যুদল লুণ্ঠন করেছে</button><button type="button" class="opt" data-o="c">গ. দস্যুদল গৃহটি লুণ্ঠন করেছে</button><button type="button" class="opt" data-o="d">ঘ. দস্যুদলের গৃহটি লুণ্ঠিত হয়েছে</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্তা প্রথমায় (দস্যুদল), কর্ম দ্বিতীয়ায় (গৃহটি), ক্রিয়া কর্তার অনুসারী — ‘দস্যুদল গৃহটি লুণ্ঠন করেছে’।</p></div>
+<div class="q" data-correct="a"><p class="qtext">৩০. ‘তোমাকে হাঁটতে হবে।’ — বাক্যটির কর্তৃবাচ্য রূপ কোনটি? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. তুমি হাঁটবে</button><button type="button" class="opt" data-o="b">খ. তোমার হাঁটা হবে</button><button type="button" class="opt" data-o="c">গ. তোমাকে হাঁটা হবে</button><button type="button" class="opt" data-o="d">ঘ. তুমি হাঁটতে হবে</button></div><p class="qexp" hidden>ব্যাখ্যা: কর্তায় প্রথমা (তুমি), ক্রিয়া কর্তার অনুসারী — ‘তুমি হাঁটবে’।</p></div>
+<h4 class="pyq-head">PYQ — বিগত পরীক্ষার প্রশ্ন</h4>
+<div class="q" data-correct="d"><p class="qtext">PYQ ১. ‘কাজটা ভাল দেখায় না।’ কোন বাচ্যের উদাহরণ? <span class="qtag">PYQ — DU B 2013-14</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কর্মকর্তৃবাচ্য</button><button type="button" class="opt" data-o="b">খ. কর্তৃবাচ্য</button><button type="button" class="opt" data-o="c">গ. কর্মবাচ্য</button><button type="button" class="opt" data-o="d">ঘ. ভাববাচ্য</button></div><p class="qexp" hidden>ব্যাখ্যা: DU B 2013-14-এর প্রশ্ন ১৬; প্রকাশিত উত্তরমালায় উত্তর (ঘ) ভাববাচ্য। লক্ষণীয়: বইয়ের বিচারে ‘কাজটা ভালো দেখায় না’ কর্মকর্তৃবাচ্যের উদাহরণ (পৃ. ১৯৮) — পরীক্ষার উত্তরমালার সঙ্গে বইয়ের শ্রেণিতে এখানে পার্থক্য আছে; পরীক্ষায় (ঘ)-ই গণ্য হয়।</p></div>
+<div class="q" data-correct="b"><p class="qtext">PYQ ২. ‘কোথায় থাকা হয়?’-এটি কোন বাচ্য? <span class="qtag">PYQ — DU D 2018-19</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কর্তৃবাচ্য</button><button type="button" class="opt" data-o="b">খ. ভাববাচ্য</button><button type="button" class="opt" data-o="c">গ. কর্মবাচ্য</button><button type="button" class="opt" data-o="d">ঘ. কর্মকর্তৃবাচ্য</button></div><p class="qexp" hidden>ব্যাখ্যা: DU D 2018-19-এর বাংলা প্রশ্ন ১২; উত্তরমালায় উত্তর (খ) ভাববাচ্য। একই প্রশ্ন DU B 2018-19-এর বাংলা প্রশ্ন ১৪-এও এসেছিল, উত্তর সেখানেও (খ) ভাববাচ্য। বাক্যে কর্তা উহ্য, ক্রিয়ার ভাবই প্রধান — তাই ভাববাচ্য।</p></div>
+</div></div></div>
+</section>
+<section class="lesson t2" id="P4" data-title="চতুর্থ পরিচ্ছেদ — উক্তি পরিবর্তন">
+<h2 class="lesson-title">চতুর্থ পরিচ্ছেদ — উক্তি পরিবর্তন</h2>
+<p class="lesson-sub">পঞ্চম অধ্যায় • বাংলা ভাষার ব্যাকরণ (নবম-দশম শ্রেণি) • মুদ্রিত পৃষ্ঠা ২০১–২০৪</p>
+<div class="sec" id="P4-s1" data-label="উক্তি ও তার প্রকারভেদ"><h3>উক্তি ও তার প্রকারভেদ</h3>
+<p class="book imp">কোনো কথকের বাক কর্মের নামই উক্তি। উক্তি দুই প্রকার : প্রত্যক্ষ উক্তি ও পরোক্ষ উক্তি।</p><p class="mm-note">নোট: বইয়ে 'উক্তি' ও 'উত্তি' দুই বানানই ছাপা হয়েছে — শিরোনাম ও সংজ্ঞায় 'উক্তি', উদাহরণের লেবেল ও অনুশীলনীতে 'উত্তি'; এখানে ছাপা বানানই রাখা হয়েছে। প্রমিত বানান 'উক্তি'।</p>
+<div class="def"><h4>সংজ্ঞা</h4><p class="imp">যে বাক্যে বক্তার কথা অবিকল উদ্ধৃত হয়, তাকে প্রত্যক্ষ উক্তি বলে।</p></div>
+<ul class="ex"><li><b>যথা : তিনি বললেন, “বইটা আমার দরকার।”</b></li></ul>
+<div class="def"><h4>সংজ্ঞা</h4><p class="imp">যে বাক্যে বক্তার উক্তি অন্যের জবানিতে রূপান্তরিতভাবে প্রকাশিত হয়, তাকে পরোক্ষ উক্তি বলা হয়।</p></div>
+<ul class="ex"><li><b>যথা : তিনি বললেন যে বইটা তাঁর দরকার।</b></li></ul>
+<div class="easy"><h4>সহজ ব্যাখ্যা</h4><p>বক্তার কথা হুবহু তারই ভাষায় উদ্ধৃত হলে প্রত্যক্ষ উক্তি; অন্যের ভাষায় বর্ণনা করলে পরোক্ষ উক্তি। প্রত্যক্ষ উক্তিতে উদ্ধরণ চিহ্ন থাকে, পরোক্ষ উক্তিতে থাকে না।</p></div>
+</div>
+<div class="sec" id="P4-s2" data-label="উক্তি পরিবর্তনের নিয়ম — ১. উদ্ধরণ চিহ্ন ও 'যে'"><h3>উক্তি পরিবর্তনের নিয়ম — ১. উদ্ধরণ চিহ্ন ও 'যে'</h3>
+<p class="book imp">১. প্রত্যক্ষ উক্তিতে বক্তার বক্তব্যটুকু উদ্ধরণ চিহ্নের (“ ”) অন্তর্ভুক্ত থাকে। পরোক্ষ উক্তিতে উদ্ধরণ চিহ্ন লোপ পায়। প্রথম উদ্ধরণ চিহ্ন স্থানে ‘যে’ এই সংযোজক অব্যয়টি ব্যবহার করতে হয়। বাক্যের সঙ্গতি রক্ষার জন্য উক্তিতে ব্যবহৃত বক্তার পুরুষের পরিবর্তন করতে হয়। যেমন—</p>
+<ul class="ex"><li><b>প্রত্যক্ষ উত্তি : খোকা বলল, “আমার বাবা বাড়ি নেই।”</b></li><li><b>পরোক্ষ উত্তি : খোকা বলল যে, তার বাবা বাড়ি ছিলেন না।</b></li></ul>
+<div class="hack"><h4>💡 হ্যাক</h4><p>পরোক্ষ উক্তিতে প্রথম উদ্ধরণ চিহ্নের জায়গায় 'যে' বসে — 'যে' ছাড়া বাক্য অসম্পূর্ণ থাকে। আর 'আমার' → 'তার', 'নেই' → 'ছিলেন না' — পুরুষ ও কাল দুটোই বদলায়।</p></div>
+</div>
+<div class="sec" id="P4-s3" data-label="নিয়ম — ২. সর্বনামের পরিবর্তন"><h3>নিয়ম — ২. সর্বনামের পরিবর্তন</h3>
+<p class="book imp">২. বাক্যের অর্থ-সঙ্গতি রক্ষার জন্য সর্বনামের পরিবর্তন করতে হয়। যেমন—</p>
+<ul class="ex"><li><b>প্রত্যক্ষ উত্তি : রশিদ বলল, “আমার ভাই আজই ঢাকা যাচ্ছেন।”</b></li><li><b>পরোক্ষ উত্তি : রশিদ বলল যে, তার ভাই সেদিনই ঢাকা যাচ্ছিলেন।</b></li></ul>
+<div class="easy"><h4>সহজ ব্যাখ্যা</h4><p>এখানে একসঙ্গে দুটি পরিবর্তন হয়েছে — 'আমার' → 'তার' (সর্বনাম) এবং 'আজই' → 'সেদিনই', 'যাচ্ছেন' → 'যাচ্ছিলেন' (কাল)।</p></div>
+</div>
+<div class="sec" id="P4-s4" data-label="নিয়ম — ৩. কালবাচক পদ"><h3>নিয়ম — ৩. কালবাচক পদ</h3>
+<p class="book imp">৩. প্রত্যক্ষ উক্তির কালবাচক পদকে পরোক্ষ উক্তিতে অর্থ অনুসারী করতে হয়। যেমন—</p>
+<ul class="ex"><li><b>প্রত্যক্ষ উত্তি : শিক্ষক বললেন, “কাল তোমাদের ছুটি থাকবে।”</b></li><li><b>পরোক্ষ উত্তি : শিক্ষক বললেন যে, পরদিন আমাদের ছুটি থাকবে।</b></li></ul>
+</div>
+<div class="sec" id="P4-s5" data-label="নিয়ম — ৪. সর্বনাম ও কালসূচক শব্দের পরিবর্তনের ছক"><h3>নিয়ম — ৪. সর্বনাম ও কালসূচক শব্দের পরিবর্তনের ছক</h3>
+<p class="book imp">৪. প্রত্যক্ষ উক্তির বাক্যের সর্বনাম এবং কালসূচক শব্দের পরোক্ষ উক্তিতে নিম্নলিখিত পরিবর্তন সংঘটিত হয়।</p>
+<h4>সর্বনাম ও কালসূচক শব্দের পরিবর্তন</h4><div class="tbl"><table class="words"><tr><th>প্রত্যক্ষ</th><th>পরোক্ষ</th><th>প্রত্যক্ষ</th><th>পরোক্ষ</th><th>প্রত্যক্ষ</th><th>পরোক্ষ</th></tr><tr><td>এই</td><td>সেই</td><td>আগামীকাল</td><td>পরদিন</td><td>এখানে</td><td>সেখানে</td></tr><tr><td>ইহা</td><td>তাহা</td><td>গতকাল</td><td>আগেরদিন</td><td>এখন</td><td>তখন</td></tr><tr><td>এ</td><td>সে</td><td>গতকল্য</td><td>পূর্বদিন</td><td></td><td></td></tr><tr><td>আজ</td><td>সেদিন</td><td>ওখানে</td><td>ঐখানে</td><td></td><td></td></tr></table></div>
+<div class="trap"><h4>⚠️ গুলিয়ে ফেলো না</h4><p>গতকাল → আগেরদিন, কিন্তু গতকল্য → পূর্বদিন — দুটি আলাদা শব্দ, আলাদা রূপ। আর বইয়ে ছাপা অনুযায়ী ওখানে → ঐখানে (এখানে → সেখানে)।</p></div>
+</div>
+<div class="sec" id="P4-s6" data-label="নিয়ম — ৫. ক্রিয়াপদের পরিবর্তন"><h3>নিয়ম — ৫. ক্রিয়াপদের পরিবর্তন</h3>
+<p class="book imp">৫. অর্থ সঙ্গতি রক্ষার জন্য পরোক্ষ উক্তিতে ক্রিয়াপদের পরিবর্তন হতে পারে। যেমন—</p>
+<ul class="ex"><li><b>প্রত্যক্ষ উত্তি : রহমান বলল, “আমি এখনই আসছি।”</b></li><li><b>পরোক্ষ উত্তি : রহমান বলল যে, সে তখনই যাচ্ছে।</b></li></ul>
+<div class="easy"><h4>সহজ ব্যাখ্যা</h4><p>‘আসছি’ → ‘যাচ্ছে’ — বক্তার দিক থেকে আসা, বর্ণনাকারীর দিক থেকে যাওয়া; তাই ক্রিয়াপদও বদলায়, শুধু ‘এখনই’ → ‘তখনই’ নয়।</p></div>
+</div>
+<div class="sec" id="P4-s7" data-label="নিয়ম — ৬. আশ্রিত খণ্ডবাক্যের ক্রিয়ার কাল"><h3>নিয়ম — ৬. আশ্রিত খণ্ডবাক্যের ক্রিয়ার কাল</h3>
+<p class="book imp">৬. আশ্রিত খণ্ড বাক্যের ক্রিয়ার কাল পরোক্ষ উক্তিতে সব সময় মূল বাক্যাংশের ক্রিয়ার কালের উপর নির্ভর করে না।</p>
+<ul class="ex"><li><b>ক) প্রত্যক্ষ উত্তি : ছেলেটি লিখেছিল, “শহরে খুব গরম পড়েছে।”</b></li><li><b>ক) পরোক্ষ উত্তি : ছেলেটি লিখেছিল যে, শহরে খুব গরম পড়েছিল।</b></li><li><b>অথবা : ছেলে লিখেছিল শহরে খুব গরম পড়েছে।</b></li><p class="mm-note">নোট: বইয়ে (ক)-এর 'ছেলেটি লিখেছিল'-র পাশাপাশি 'অথবা' রূপে 'ছেলে লিখেছিল' ছাপা হয়েছে; ছাপা অনুযায়ী রাখা হয়েছে।</p><li><b>খ) প্রত্যক্ষ উত্তি : করিম বলেছিল, “আমি বাজারে যাচ্ছি।”</b></li><li><b>খ) পরোক্ষ উত্তি : করিম বলেছিল যে, সে বাজারে যাচ্ছে।</b></li><li><b>গ) প্রত্যক্ষ উত্তি : মনসুর বলল, “আমি ঢাকা যাব।”</b></li><li><b>গ) পরোক্ষ উত্তি : মনসুর বলল যে, সে ঢাকা যাবে।</b></li></ul>
+<div class="easy"><h4>সহজ ব্যাখ্যা</h4><p>মূল বাক্যের ক্রিয়া অতীত (লিখেছিল, বলেছিল) হলেও আশ্রিত বাক্যের ক্রিয়া বর্তমান (যাচ্ছে) বা ভবিষ্যৎ (যাবে) থাকতে পারে — কাল সব সময় বদলায় না।</p></div>
+<p class="book imp">প্রত্যক্ষ উক্তিতে কোনো চিরন্তন সত্যের উদ্ধৃতি থাকলে পরোক্ষ উক্তিতে কালের কোনো পরিবর্তন হয় না। যেমন—</p>
+<ul class="ex"><li><b>ক) প্রত্যক্ষ উত্তি : শিক্ষক বললেন, “পৃথিবী গোলাকার।”</b></li><li><b>ক) পরোক্ষ উত্তি : শিক্ষক বললেন যে, পৃথিবী গোলাকার।</b></li><li><b>খ) প্রত্যক্ষ উত্তি : বৈজ্ঞানিক বললেন, “চুম্বক লোহাকে আকর্ষণ করে।”</b></li><li><b>খ) পরোক্ষ উত্তি : বৈজ্ঞানিক বললেন যে, চুম্বক লোহাকে আকর্ষণ করে।</b></li></ul>
+<div class="trap"><h4>⚠️ গুলিয়ে ফেলো না</h4><p>চিরন্তন সত্য (পৃথিবী গোলাকার, চুম্বক লোহাকে আকর্ষণ করে) থাকলে কাল একদম বদলায় না — 'পড়েছে' → 'পড়েছিল' হয়, কিন্তু 'গোলাকার' → 'গোলাকার'-ই থাকে।</p></div>
+</div>
+<div class="sec" id="P4-s8" data-label="নিয়ম — ৭. প্রশ্নবোধক বাক্য"><h3>নিয়ম — ৭. প্রশ্নবোধক বাক্য</h3>
+<p class="book imp">৭। প্রশ্নবোধক, অনুজ্ঞাসূচক ও আবেগসূচক প্রত্যক্ষ উক্তিকে পরোক্ষ উক্তিতে পরিবর্তন করতে হলে প্রধান খণ্ডবাক্যের ক্রিয়াকে ভাব অনুসারে পরিবর্তন করতে হয়। যেমন—</p>
+<p class="book">প্রশ্নবোধক বাক্য</p>
+<ul class="ex"><li><b>ক) প্রত্যক্ষ উত্তি : শিক্ষক বললেন, “তোমরা কি ছুটি চাও?”</b></li><li><b>ক) পরোক্ষ উত্তি : আমরা ছুটি চাই কি না, শিক্ষক তা জিজ্ঞাসা করলেন।</b></li><li><b>খ) প্রত্যক্ষ উত্তি : বাবা বললেন, “কবে নাগাদ তোমাদের ফল বের হবে?”</b></li><li><b>খ) পরোক্ষ উত্তি : আমাদের ফল কবে নাগাদ বের হবে, বাবা তা জানতে চাইলেন।</b></li></ul>
+<div class="hack"><h4>💡 হ্যাক</h4><p>প্রশ্নবোধক উক্তি পরোক্ষে গেলে 'বললেন' থাকে না — 'জিজ্ঞাসা করলেন' বা 'জানতে চাইলেন' হয়। হ্যাঁ/না-প্রশ্নে 'কি না' যোগ হয়।</p></div>
+</div>
+<div class="sec" id="P4-s9" data-label="নিয়ম — ৭. অনুজ্ঞাসূচক বাক্য"><h3>নিয়ম — ৭. অনুজ্ঞাসূচক বাক্য</h3>
+<p class="book">অনুজ্ঞাসূচক বাক্য</p>
+<ul class="ex"><li><b>ক) প্রত্যক্ষ উত্তি : হামিদ বলল, “তোমরা আগামীকাল এসো।”</b></li><li><b>ক) পরোক্ষ উত্তি : হামিদ তাদের পরদিন আসতে (বা যেতে) বলল।</b></li><li><b>খ) প্রত্যক্ষ উত্তি : তিনি বললেন, “দয়া করে ভেতরে আসুন।”</b></li><li><b>খ) পরোক্ষ উত্তি : তিনি (আমাকে) ভেতরে যেতে অনুরোধ করলেন।</b></li></ul>
+<div class="easy"><h4>সহজ ব্যাখ্যা</h4><p>অনুরোধ বোঝালে 'বললেন' → 'অনুরোধ করলেন' হয় এবং 'আসুন' → 'যেতে' হয়; 'আগামীকাল' → 'পরদিন' মনে রাখতে হয়।</p></div>
+</div>
+<div class="sec" id="P4-s10" data-label="নিয়ম — ৭. আবেগসূচক বাক্য"><h3>নিয়ম — ৭. আবেগসূচক বাক্য</h3>
+<p class="book">আবেগসূচক বাক্য</p>
+<ul class="ex"><li><b>ক) প্রত্যক্ষ উত্তি : লোকটি বলল, “বাহ! পাখিটি তো চমৎকার।”</b></li><li><b>ক) পরোক্ষ উত্তি : লোকটি আনন্দের সাথে বলল যে, পাখিটি চমৎকার।</b></li><li><b>খ) প্রত্যক্ষ উত্তি : ভিখারিনী বলল, “শীতে আমরা কতই না কষ্ট পাচ্ছি।”</b></li><li><b>খ) পরোক্ষ উত্তি : ভিখারিনী দুঃখের সাথে বলল যে, তারা শীতে বড়ই কষ্ট পাচ্ছে।</b></li></ul>
+<div class="hack"><h4>💡 হ্যাক</h4><p>আবেগসূচক উক্তিতে বিস্ময় চিহ্ন (!) উঠে যায়; আনন্দ হলে 'আনন্দের সাথে বলল', দুঃখ হলে 'দুঃখের সাথে বলল' যোগ হয় — 'বাহ!', 'কতই না' আর থাকে না।</p></div>
+</div>
+<div class="sec" id="P4-s11" data-label="অনুশীলনী — বইয়ের প্রশ্ন">
+<h3>অনুশীলনী — বইয়ের প্রশ্ন</h3>
+<ul class="ex"><li><b>১। (১) খোকা তোমাকে বলল, “আমার বাবা বাড়ি নেই।” এর পরোক্ষ উত্তি হবে— ক. খোকা তোমাকে বলল যে, তার বাবা বাড়ি নেই। খ. খোকা তোমাকে বলল যে, তার বাবা বাড়ি ছিলেন না। গ. খোকা তোমাকে বলল যে তোমার বাবা বাড়ি নেই। ঘ. খোকা তোমাকে বলল যে, আমার বাবা বাড়ি ছিলেন না।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>খ. খোকা তোমাকে বলল যে, তার বাবা বাড়ি ছিলেন না। — নিয়ম ১-এর উদাহরণ অনুযায়ী: 'আমার' → 'তার', 'নেই' → 'ছিলেন না'।</p></div></div></li><li><b>১। (২) রহমান আমাকে বলল, “আমি এক্ষুনি আসছি।” — পরোক্ষ উত্তিতে হবে— ক. রহমান আমাকে বলল যে আমি এক্ষুনি যাচ্ছি খ. রহমান আমাকে বলল যে সে এক্ষুনি আসছে। গ. রহমান আমাকে বলল যে, তুমি তক্ষুনি যাচ্ছ। ঘ. রহমান আমাকে বলল যে সে তক্ষুনি যাচ্ছে।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ঘ. রহমান আমাকে বলল যে সে তক্ষুনি যাচ্ছে। — নিয়ম ৫ অনুযায়ী 'এখনই' → 'তখনই' এবং 'আসছি' → 'যাচ্ছে'।</p><p class="mm-note">নোট: বইয়ের নিয়ম ৫-এর উদাহরণে 'এখনই' ছাপা আছে, প্রশ্নে 'এক্ষুনি'; একই নিয়মে 'তক্ষুনি' হয়েছে।</p></div></div></li><li><b>১। (৩) হামিদ বলল, “তোমরা আগামীকাল এসো।” — পরোক্ষ উত্তিতে হবে— ক. হামিদ তাদের পরদিন আসতে বলল। খ. হামিদ তাদের বলল যে তারা যেন আগামীকাল আসে। গ. হামিদ বলল যে তোমরা পরদিন এসো। ঘ. হামিদ তাদের বলল যে তারা যেন পরদিন আসে।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ক. হামিদ তাদের পরদিন আসতে বলল। — নিয়ম ৭ অনুজ্ঞাসূচক (ক)-এর উদাহরণ হুবহু।</p></div></div></li><li><b>১। (৪) করিম তোমাকে বলল, “আমি গতকাল ঢাকা গিয়েছিলাম।” — পরোক্ষ উত্তিতে কী হবে? ক. করিম তোমাকে বলল যে সে গতকাল ঢাকা গিয়েছিল। খ. করিম তোমাকে বলল যে সে আজ ঢাকা গিয়েছিল। গ. করিম তোমাকে বলল যে, তুমি গতকাল ঢাকা গিয়েছিলে। ঘ. করিম তোমাকে বলল যে সে আগেরদিন ঢাকা গিয়েছিল।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ঘ. করিম তোমাকে বলল যে সে আগেরদিন ঢাকা গিয়েছিল। — নিয়ম ৪-এর ছক অনুযায়ী গতকাল → আগেরদিন।</p></div></div></li><li><b>১। (৫) রেবা আমাকে বলল, “ভাই, তুমি কবে এখানে আসবে?” — পরোক্ষ উত্তিতে হবে— ক. রেবা আমাকে ভাই সম্বোধন করে বলল যে আমি কবে এখানে আসব। খ. রেবা আমাকে ভাই সম্বোধন করে জানতে চাইল যে আমি কবে সেখানে যাব। গ. রেবা আমাকে ভাই সম্বোধন করে বলল যে আমি কবে সেখানে যাব। ঘ. রেবা আমাকে বলল, তুমি কবে সেখানে আসবে।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>খ. রেবা আমাকে ভাই সম্বোধন করে জানতে চাইল যে আমি কবে সেখানে যাব। — নিয়ম ৭ প্রশ্নবোধক অনুযায়ী প্রশ্নে 'বলল' → 'জানতে চাইল' হয়; ছক অনুযায়ী 'এখানে' → 'সেখানে' এবং 'আসবে' → 'যাব' হয়।</p></div></div></li><li><b>২। উত্তি বলতে কী বোঝ? উত্তি কয় প্রকার ও কী কী?</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>কোনো কথকের বাক কর্মের নামই উক্তি। উক্তি দুই প্রকার : প্রত্যক্ষ উক্তি ও পরোক্ষ উক্তি। প্রত্যক্ষ উক্তি — যে বাক্যে বক্তার কথা অবিকল উদ্ধৃত হয়। পরোক্ষ উক্তি — যে বাক্যে বক্তার উক্তি অন্যের জবানিতে রূপান্তরিতভাবে প্রকাশিত হয়।</p><p class="mm-note">নোট: প্রশ্নে 'উত্তি' ছাপা আছে; ছাপা অনুযায়ী রাখা হয়েছে।</p></div></div></li><li><b>৩। প্রত্যক্ষ উত্তিকে পরোক্ষ উত্তিতে পরিবর্তিত করতে হলে নিম্নলিখিত বিশেষ স্থলে যে পরিবর্তন সংঘটিত হয়, তা পাশাপাশি লিখে শূন্যস্থান পূরণ কর।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>(ক) প্রত্যক্ষ উত্তির উদ্ধরণ চিহ্ন উঠে যায় এবং প্রথম উদ্ধরণ চিহ্ন স্থানে 'যে' সংযোজক অব্যয়টি বসাতে হয়। (খ) প্রত্যক্ষ উত্তির সর্বনাম পদ পরোক্ষ উত্তিতে বাক্যের অর্থ-সঙ্গতি রক্ষা করে পরিবর্তন করতে হয়। (গ) প্রত্যক্ষ উত্তির স্থানবাচক ও কালবাচক শব্দ পরোক্ষ উত্তিতে পরিবর্তিত হয়। (ঘ) প্রত্যক্ষ উত্তির প্রধান খণ্ডবাক্যের ক্রিয়া বর্তমান বা ভবিষ্যৎ কালের হলে পরোক্ষ উত্তিতে তা বর্তমান কালের কিংবা ভবিষ্যৎ কালেরও হতে পারে।</p><p class="mm-note">নোট: (ক)–(গ) নিয়ম ১, ২ ও ৪ থেকে সরাসরি মেলে। (ঘ) বইয়ে সরাসরি বাক্যে নেই; নিয়ম ৬-এর (খ) ও (গ) উদাহরণ থেকে নির্ণীত — মূল বাক্যের ক্রিয়া অতীত হলেও আশ্রিত বাক্যের ক্রিয়া বর্তমান (যাচ্ছে) বা ভবিষ্যৎ (যাবে) থাকতে পারে।</p></div></div></li><li><b>৪। সংক্ষেপে জবাব দাও : প্রত্যক্ষ উত্তির কোন কোন স্থলে পরোক্ষ উত্তিতে কোনো পরিবর্তন হয় না?</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>প্রত্যক্ষ উক্তিতে কোনো চিরন্তন সত্যের উদ্ধৃতি থাকলে পরোক্ষ উক্তিতে কালের কোনো পরিবর্তন হয় না। যেমন — শিক্ষক বললেন যে, পৃথিবী গোলাকার। বৈজ্ঞানিক বললেন যে, চুম্বক লোহাকে আকর্ষণ করে।</p><p class="mm-note">নোট: বইয়ে কাল অপরিবর্তিত থাকার এই একটিই স্থলের কথা আছে।</p></div></div></li><li><b>৫। নিম্নলিখিত প্রত্যক্ষ উত্তিগুলো পরোক্ষ উত্তিতে পরিবর্তন কর।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>(ক) সে জানতে চাইল যে তা কি হয়, তাকে তখন যেতে দিচ্ছে কে এবং তার সঙ্গে যেতে অনুরোধ করল। (খ) সেনাপতি মহারাজের কাছে জানতে চাইলেন যে তাঁরা থাকতে তিনি কেন যুদ্ধে যাবেন; জানালেন যে সেদিনই তাঁরা শত্রুদের বন্দি করে আনবেন এবং অনুগ্রহ করে তাঁদের যেতে অনুমতি দিতে অনুরোধ করলেন। (গ) শিক্ষক বললেন যে পৃথিবী গোলাকার এবং পৃথিবীর মাধ্যাকর্ষণ শক্তির জন্যই ফল মাটিতে পড়ে। (চিরন্তন সত্য বলে কালের পরিবর্তন হয় না।) (ঘ) মা সুমনকে দেরি না করে চলে আসতে, পড়তে বসতে ও মন দিয়ে পড়তে বললেন এবং জিজ্ঞাসা করলেন যে পরদিন তার পরীক্ষা মনে নেই কি না। (ঙ) নিন্দুক লক্ষ্মীছাড়া রটাইল যে পাখি মরিয়াছে। ভাগিনাকে ডাকিয়া রাজা জিজ্ঞাসা করিলেন যে ভাগিনা কী কথা শুনিতেছে। ভাগিনা বলিল যে মহারাজ, পাখিটার শিক্ষা পুরা হইয়াছে। রাজা শুধাইলেন যে ও কি আর লাফায়। ভাগিনা বলিল, “আরে রাম।” রাজা শুধাইলেন যে আর কি উড়ে। ভাগিনা বলিল, “না।” রাজা শুধাইলেন যে দানা না পাইলে আর কি চেঁচায়। ভাগিনা বলিল, “না।” রাজা বলিলেন যে একবার পাখিটাকে আনিয়া দেখিবেন।</p><p class="mm-note">নোট: বইয়ে ছাপা উত্তর নেই; পরিচ্ছেদের নিয়ম (১–৭) অনুযায়ী পরিবর্তন করা হয়েছে। (ঙ)-এর “আরে রাম।” ও “না।” এক-শব্দের উত্তর বলে পরোক্ষ রূপ হয় না, তাই উদ্ধৃত অবস্থায় রাখা হয়েছে।</p></div></div></li></ul>
+</div>
+<div class="sec" id="P4-mm" data-label="🧠 মাইন্ড ম্যাপ — উক্তি পরিবর্তন"><h3>🧠 মাইন্ড ম্যাপ — উক্তি পরিবর্তন</h3><div class="mm"><div class="mm-hub">উক্তি পরিবর্তন<span class="mm-sub">বক্তার কথা অবিকল উদ্ধৃত হলে প্রত্যক্ষ উক্তি, অন্যের জবানিতে রূপান্তরিত হলে পরোক্ষ উক্তি</span></div><div class="mm-stem"></div><div class="mm-branch"><h4>সংজ্ঞা ও প্রকারভেদ</h4><ul class="mm-nodes"><li><b>উক্তি</b> — কোনো কথকের বাক কর্মের নাম</li><li><b>প্রত্যক্ষ উক্তি</b> — বক্তার কথা অবিকল উদ্ধৃত, উদ্ধরণ চিহ্ন থাকে</li><li><b>পরোক্ষ উক্তি</b> — অন্যের জবানিতে রূপান্তরিত, উদ্ধরণ চিহ্ন নেই</li></ul></div><div class="mm-branch"><h4>পরিবর্তনের নিয়ম ১–৫</h4><ul class="mm-nodes"><li><b>নিয়ম ১</b> — উদ্ধরণ চিহ্ন লোপ পায়, প্রথম চিহ্নের স্থানে 'যে' বসে; বক্তার পুরুষ বদলায়</li><li><b>নিয়ম ২</b> — অর্থ-সঙ্গতির জন্য সর্বনামের পরিবর্তন হয়</li><li><b>নিয়ম ৩</b> — কালবাচক পদ অর্থ অনুসারী হয়</li><li><b>নিয়ম ৫</b> — অর্থ-সঙ্গতির জন্য ক্রিয়াপদের পরিবর্তন হতে পারে</li></ul></div><div class="mm-branch"><h4>কালের ব্যতিক্রম</h4><ul class="mm-nodes"><li><b>নিয়ম ৬</b> — আশ্রিত খণ্ডবাক্যের কাল সব সময় মূল বাক্যের কালের উপর নির্ভর করে না</li><li><b>চিরন্তন সত্য থাকলে কালের কোনো পরিবর্তন হয় না</b> — পৃথিবী গোলাকার</li><li>পড়েছে → পড়েছিল, কিন্তু যাচ্ছি → যাচ্ছে, যাব → যাবে</li></ul></div><div class="mm-branch"><h4>ভাব অনুযায়ী পরিবর্তন (নিয়ম ৭)</h4><ul class="mm-nodes"><li><b>প্রশ্নবোধক</b> — 'বললেন' → 'জিজ্ঞাসা করলেন' / 'জানতে চাইলেন'</li><li><b>অনুজ্ঞাসূচক</b> — আদেশে 'বলল', অনুরোধে 'অনুরোধ করলেন'</li><li><b>আবেগসূচক</b> — আনন্দে 'আনন্দের সাথে বলল', দুঃখে 'দুঃখের সাথে বলল'</li></ul></div><div class="mm-branch"><h4>ছকের শব্দ-পরিবর্তন</h4><ul class="mm-nodes"><li>আজ → সেদিন, গতকাল → আগেরদিন, গতকল্য → পূর্বদিন, আগামীকাল → পরদিন</li><li>এই → সেই, ইহা → তাহা, এ → সে</li><li>এখানে → সেখানে, ওখানে → ঐখানে, এখন → তখন</li></ul></div></div></div>
+<div class="sec" id="P4-mcq" data-label="MCQ"><h3>MCQ — সম্ভাব্য প্রশ্ন</h3><div class="mcq-block" data-lesson="P4"><div class="qs">
+<div class="q" data-correct="b"><p class="qtext">১. উক্তি কয় প্রকার? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. এক প্রকার</button><button type="button" class="opt" data-o="b">খ. দুই প্রকার</button><button type="button" class="opt" data-o="c">গ. তিন প্রকার</button><button type="button" class="opt" data-o="d">ঘ. চার প্রকার</button></div><p class="qexp" hidden>ব্যাখ্যা: উক্তি দুই প্রকার — প্রত্যক্ষ উক্তি ও পরোক্ষ উক্তি।</p></div>
+<div class="q" data-correct="a"><p class="qtext">২. “তিনি বললেন, ‘বইটা আমার দরকার।’” — বাক্যটি কোন উক্তির উদাহরণ? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. প্রত্যক্ষ উক্তি</button><button type="button" class="opt" data-o="b">খ. পরোক্ষ উক্তি</button><button type="button" class="opt" data-o="c">গ. কর্মবাচ্যের</button><button type="button" class="opt" data-o="d">ঘ. ভাববাচ্যের</button></div><p class="qexp" hidden>ব্যাখ্যা: বক্তার কথা অবিকল উদ্ধৃত হয়েছে এবং উদ্ধরণ চিহ্ন আছে, তাই এটি প্রত্যক্ষ উক্তি।</p></div>
+<div class="q" data-correct="c"><p class="qtext">৩. পরোক্ষ উক্তিতে প্রথম উদ্ধরণ চিহ্নের স্থানে কী বসে? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কমা</button><button type="button" class="opt" data-o="b">খ. ড্যাশ</button><button type="button" class="opt" data-o="c">গ. 'যে' সংযোজক অব্যয়</button><button type="button" class="opt" data-o="d">ঘ. কোলন</button></div><p class="qexp" hidden>ব্যাখ্যা: পরোক্ষ উক্তিতে উদ্ধরণ চিহ্ন লোপ পায় এবং প্রথম উদ্ধরণ চিহ্নের স্থানে 'যে' সংযোজক অব্যয়টি ব্যবহার করতে হয়।</p></div>
+<div class="q" data-correct="d"><p class="qtext">৪. প্রত্যক্ষ উক্তির 'আজ' পরোক্ষ উক্তিতে কী হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. পরদিন</button><button type="button" class="opt" data-o="b">খ. আগেরদিন</button><button type="button" class="opt" data-o="c">গ. পূর্বদিন</button><button type="button" class="opt" data-o="d">ঘ. সেদিন</button></div><p class="qexp" hidden>ব্যাখ্যা: বইয়ের ছক অনুযায়ী আজ → সেদিন।</p></div>
+<div class="q" data-correct="b"><p class="qtext">৫. প্রত্যক্ষ উক্তির 'আগামীকাল' পরোক্ষ উক্তিতে কী হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. আগেরদিন</button><button type="button" class="opt" data-o="b">খ. পরদিন</button><button type="button" class="opt" data-o="c">গ. পূর্বদিন</button><button type="button" class="opt" data-o="d">ঘ. সেদিন</button></div><p class="qexp" hidden>ব্যাখ্যা: বইয়ের ছক অনুযায়ী আগামীকাল → পরদিন।</p></div>
+<div class="q" data-correct="a"><p class="qtext">৬. প্রত্যক্ষ উক্তির 'গতকাল' পরোক্ষ উক্তিতে কী হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. আগেরদিন</button><button type="button" class="opt" data-o="b">খ. পরদিন</button><button type="button" class="opt" data-o="c">গ. পূর্বদিন</button><button type="button" class="opt" data-o="d">ঘ. সেদিন</button></div><p class="qexp" hidden>ব্যাখ্যা: বইয়ের ছক অনুযায়ী গতকাল → আগেরদিন।</p></div>
+<div class="q" data-correct="c"><p class="qtext">৭. প্রত্যক্ষ উক্তির 'গতকল্য' পরোক্ষ উক্তিতে কী হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. আগেরদিন</button><button type="button" class="opt" data-o="b">খ. সেদিন</button><button type="button" class="opt" data-o="c">গ. পূর্বদিন</button><button type="button" class="opt" data-o="d">ঘ. পরদিন</button></div><p class="qexp" hidden>ব্যাখ্যা: বইয়ের ছক অনুযায়ী গতকল্য → পূর্বদিন। গতকালের রূপ আগেরদিন — দুটি গুলিয়ে ফেলা যাবে না।</p></div>
+<div class="q" data-correct="d"><p class="qtext">৮. প্রত্যক্ষ উক্তির 'এখানে' পরোক্ষ উক্তিতে কী হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. ঐখানে</button><button type="button" class="opt" data-o="b">খ. ওখানে</button><button type="button" class="opt" data-o="c">গ. এইখানে</button><button type="button" class="opt" data-o="d">ঘ. সেখানে</button></div><p class="qexp" hidden>ব্যাখ্যা: বইয়ের ছক অনুযায়ী এখানে → সেখানে।</p></div>
+<div class="q" data-correct="b"><p class="qtext">৯. প্রত্যক্ষ উক্তির 'এখন' পরোক্ষ উক্তিতে কী হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. আজ</button><button type="button" class="opt" data-o="b">খ. তখন</button><button type="button" class="opt" data-o="c">গ. সেদিন</button><button type="button" class="opt" data-o="d">ঘ. পরদিন</button></div><p class="qexp" hidden>ব্যাখ্যা: বইয়ের ছক অনুযায়ী এখন → তখন।</p></div>
+<div class="q" data-correct="a"><p class="qtext">১০. প্রত্যক্ষ উক্তির 'এই' পরোক্ষ উক্তিতে কী হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. সেই</button><button type="button" class="opt" data-o="b">খ. তাহা</button><button type="button" class="opt" data-o="c">গ. সে</button><button type="button" class="opt" data-o="d">ঘ. ঐ</button></div><p class="qexp" hidden>ব্যাখ্যা: বইয়ের ছক অনুযায়ী এই → সেই।</p></div>
+<div class="q" data-correct="c"><p class="qtext">১১. প্রত্যক্ষ উক্তির 'ইহা' পরোক্ষ উক্তিতে কী হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. সে</button><button type="button" class="opt" data-o="b">খ. সেই</button><button type="button" class="opt" data-o="c">গ. তাহা</button><button type="button" class="opt" data-o="d">ঘ. ঐ</button></div><p class="qexp" hidden>ব্যাখ্যা: বইয়ের ছক অনুযায়ী ইহা → তাহা।</p></div>
+<div class="q" data-correct="d"><p class="qtext">১২. প্রত্যক্ষ উক্তিতে চিরন্তন সত্যের উদ্ধৃতি থাকলে পরোক্ষ উক্তিতে ক্রিয়ার কালের কী হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. অতীত কালে বদলায়</button><button type="button" class="opt" data-o="b">খ. বর্তমান কালে বদলায়</button><button type="button" class="opt" data-o="c">গ. ভবিষ্যৎ কালে বদলায়</button><button type="button" class="opt" data-o="d">ঘ. কোনো পরিবর্তন হয় না</button></div><p class="qexp" hidden>ব্যাখ্যা: চিরন্তন সত্যের উদ্ধৃতি থাকলে পরোক্ষ উক্তিতে কালের কোনো পরিবর্তন হয় না।</p></div>
+<div class="q" data-correct="b"><p class="qtext">১৩. “শিক্ষক বললেন, ‘পৃথিবী গোলাকার।’” — এর পরোক্ষ উক্তি কোনটি? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. শিক্ষক বললেন যে, পৃথিবী গোলাকার ছিল।</button><button type="button" class="opt" data-o="b">খ. শিক্ষক বললেন যে, পৃথিবী গোলাকার।</button><button type="button" class="opt" data-o="c">গ. শিক্ষক বললেন যে, পৃথিবী গোলাকার হবে।</button><button type="button" class="opt" data-o="d">ঘ. শিক্ষক জিজ্ঞাসা করলেন যে, পৃথিবী গোলাকার কি না।</button></div><p class="qexp" hidden>ব্যাখ্যা: পৃথিবী গোলাকার চিরন্তন সত্য, তাই কালের কোনো পরিবর্তন হয় না।</p></div>
+<div class="q" data-correct="c"><p class="qtext">১৪. প্রশ্নবোধক, অনুজ্ঞাসূচক ও আবেগসূচক প্রত্যক্ষ উক্তিকে পরোক্ষ উক্তিতে পরিবর্তন করতে হলে প্রধান খণ্ডবাক্যের ক্রিয়াকে কী অনুসারে পরিবর্তন করতে হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কাল অনুসারে</button><button type="button" class="opt" data-o="b">খ. পুরুষ অনুসারে</button><button type="button" class="opt" data-o="c">গ. ভাব অনুসারে</button><button type="button" class="opt" data-o="d">ঘ. বচন অনুসারে</button></div><p class="qexp" hidden>ব্যাখ্যা: নিয়ম ৭ অনুযায়ী প্রধান খণ্ডবাক্যের ক্রিয়াকে ভাব অনুসারে পরিবর্তন করতে হয়।</p></div>
+<div class="q" data-correct="a"><p class="qtext">১৫. “শিক্ষক বললেন, ‘তোমরা কি ছুটি চাও?’” — এর পরোক্ষ উক্তি কোনটি? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. আমরা ছুটি চাই কি না, শিক্ষক তা জিজ্ঞাসা করলেন।</button><button type="button" class="opt" data-o="b">খ. শিক্ষক বললেন যে, আমরা ছুটি চাই।</button><button type="button" class="opt" data-o="c">গ. শিক্ষক বললেন যে, তোমরা ছুটি চাও কি না।</button><button type="button" class="opt" data-o="d">ঘ. আমরা ছুটি চাই, শিক্ষক তা বললেন।</button></div><p class="qexp" hidden>ব্যাখ্যা: প্রশ্নবোধক উক্তিতে 'বললেন' → 'জিজ্ঞাসা করলেন' হয় এবং হ্যাঁ/না-প্রশ্নে 'কি না' যোগ হয়।</p></div>
+<div class="q" data-correct="d"><p class="qtext">১৬. “হামিদ বলল, ‘তোমরা আগামীকাল এসো।’” — এর পরোক্ষ উক্তি কোনটি? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. হামিদ তাদের আগামীকাল আসতে বলল।</button><button type="button" class="opt" data-o="b">খ. হামিদ বলল যে তোমরা পরদিন এসো।</button><button type="button" class="opt" data-o="c">গ. হামিদ তাদের বলল যে তারা যেন আগামীকাল আসে।</button><button type="button" class="opt" data-o="d">ঘ. হামিদ তাদের পরদিন আসতে বলল।</button></div><p class="qexp" hidden>ব্যাখ্যা: অনুজ্ঞাসূচক উক্তিতে 'আগামীকাল' → 'পরদিন' হয় এবং 'এসো' → 'আসতে বলল' হয়।</p></div>
+<div class="q" data-correct="b"><p class="qtext">১৭. “তিনি বললেন, ‘দয়া করে ভেতরে আসুন।’” — এর পরোক্ষ উক্তি কোনটি? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. তিনি ভেতরে আসতে বললেন।</button><button type="button" class="opt" data-o="b">খ. তিনি (আমাকে) ভেতরে যেতে অনুরোধ করলেন।</button><button type="button" class="opt" data-o="c">গ. তিনি বললেন যে, দয়া করে ভেতরে আসুন।</button><button type="button" class="opt" data-o="d">ঘ. তিনি (আমাকে) ভেতরে আসতে বললেন।</button></div><p class="qexp" hidden>ব্যাখ্যা: অনুরোধ বোঝালে 'বললেন' → 'অনুরোধ করলেন' হয় এবং 'আসুন' → 'যেতে' হয়।</p></div>
+<div class="q" data-correct="c"><p class="qtext">১৮. “লোকটি বলল, ‘বাহ! পাখিটি তো চমৎকার।’” — এর পরোক্ষ উক্তি কোনটি? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. লোকটি বলল যে, পাখিটি চমৎকার ছিল।</button><button type="button" class="opt" data-o="b">খ. লোকটি জিজ্ঞাসা করল যে, পাখিটি চমৎকার কি না।</button><button type="button" class="opt" data-o="c">গ. লোকটি আনন্দের সাথে বলল যে, পাখিটি চমৎকার।</button><button type="button" class="opt" data-o="d">ঘ. লোকটি বলল, বাহ! পাখিটি চমৎকার।</button></div><p class="qexp" hidden>ব্যাখ্যা: আবেগসূচক উক্তিতে 'বাহ!' উঠে যায় এবং আনন্দ বোঝাতে 'আনন্দের সাথে বলল' যোগ হয়।</p></div>
+<div class="q" data-correct="a"><p class="qtext">১৯. “রহমান বলল, ‘আমি এখনই আসছি।’” — এর পরোক্ষ উক্তি কোনটি? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. রহমান বলল যে, সে তখনই যাচ্ছে।</button><button type="button" class="opt" data-o="b">খ. রহমান বলল যে, সে এখনই আসছে।</button><button type="button" class="opt" data-o="c">গ. রহমান বলল যে, সে তখনই আসছে।</button><button type="button" class="opt" data-o="d">ঘ. রহমান বলল যে, আমি তখনই যাচ্ছি।</button></div><p class="qexp" hidden>ব্যাখ্যা: নিয়ম ৫ অনুযায়ী 'এখনই' → 'তখনই' এবং অর্থ-সঙ্গতির জন্য 'আসছি' → 'যাচ্ছে' হয়।</p></div>
+<div class="q" data-correct="d"><p class="qtext">২০. “মনসুর বলল, ‘আমি ঢাকা যাব।’” — এর পরোক্ষ উক্তি কোনটি? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. মনসুর বলল যে, সে ঢাকা যাচ্ছে।</button><button type="button" class="opt" data-o="b">খ. মনসুর বলল যে, সে ঢাকা গিয়েছিল।</button><button type="button" class="opt" data-o="c">গ. মনসুর বলল যে, আমি ঢাকা যাব।</button><button type="button" class="opt" data-o="d">ঘ. মনসুর বলল যে, সে ঢাকা যাবে।</button></div><p class="qexp" hidden>ব্যাখ্যা: নিয়ম ৬-এর উদাহরণ অনুযায়ী ভবিষ্যৎ কাল অপরিবর্তিত থাকে — 'যাব' → 'যাবে'।</p></div>
+<div class="q" data-correct="b"><p class="qtext">২১. “করিম বলেছিল, ‘আমি বাজারে যাচ্ছি।’” — এর পরোক্ষ উক্তি কোনটি? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. করিম বলেছিল যে, সে বাজারে গিয়েছিল।</button><button type="button" class="opt" data-o="b">খ. করিম বলেছিল যে, সে বাজারে যাচ্ছে।</button><button type="button" class="opt" data-o="c">গ. করিম বলেছিল যে, সে বাজারে যাবে।</button><button type="button" class="opt" data-o="d">ঘ. করিম বলেছিল যে, আমি বাজারে যাচ্ছি।</button></div><p class="qexp" hidden>ব্যাখ্যা: নিয়ম ৬ অনুযায়ী আশ্রিত খণ্ডবাক্যের বর্তমান কাল (যাচ্ছি → যাচ্ছে) মূল বাক্যের অতীত কালের উপর নির্ভর করে না।</p></div>
+<div class="q" data-correct="c"><p class="qtext">২২. পরোক্ষ উক্তিতে উদ্ধরণ চিহ্নের কী হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. থেকে যায়</button><button type="button" class="opt" data-o="b">খ. দ্বিগুণ হয়</button><button type="button" class="opt" data-o="c">গ. লোপ পায়</button><button type="button" class="opt" data-o="d">ঘ. কমা হয়ে যায়</button></div><p class="qexp" hidden>ব্যাখ্যা: নিয়ম ১ অনুযায়ী পরোক্ষ উক্তিতে উদ্ধরণ চিহ্ন লোপ পায়।</p></div>
+</div></div></div>
+</section>
+<section class="lesson t3" id="P5" data-title="পঞ্চম পরিচ্ছেদ — যতি বা ছেদচিহ্নের লিখন কৌশল">
+<h2 class="lesson-title">পঞ্চম পরিচ্ছেদ — যতি বা ছেদচিহ্নের লিখন কৌশল</h2>
+<p class="lesson-sub">পঞ্চম অধ্যায় • বাংলা ভাষার ব্যাকরণ (নবম-দশম শ্রেণি) • মুদ্রিত পৃষ্ঠা ২০৫–২০৯</p>
+<div class="sec" id="P5-s1" data-label="যতি বা ছেদচিহ্নের সংজ্ঞা"><h3>যতি বা ছেদচিহ্নের সংজ্ঞা</h3>
+<div class="def"><h4>সংজ্ঞা</h4><p class="imp">বাক্যের অর্থ সুস্পষ্টভাবে বোঝার জন্য বাক্যের মধ্যে বা বাক্যের সমাপ্তিতে কিংবা বাক্যে আবেগ (হর্ষ, বিষাদ), জিজ্ঞাসা ইত্যাদি প্রকাশ করার উদ্দেশ্যে বাক্য-গঠনে যেভাবে বিরতি দিতে হয় এবং লেখার সময় বাক্যের মধ্যে তা দেখানোর জন্য যেসব সাংকেতিক চিহ্ন ব্যবহার করা হয়, তা-ই যতি বা ছেদচিহ্ন।</p></div>
+<p class="book">নিচে বিভিন্ন প্রকার যতিচিহ্নের নাম, আকৃতি এবং তাদের বিরতি কালের পরিমাণ নির্দেশিত হলো:</p>
+<h4>যতিচিহ্নের নাম, আকৃতি ও বিরতি-কালের পরিমাণ</h4><div class="tbl"><table class="words"><tr><th>যতিচিহ্নের নাম</th><th>আকৃতি</th><th>বিরতি-কাল-পরিমাণ</th></tr><tr><td>কমা</td><td>,</td><td>১ (এক) বলতে যে সময় প্রয়োজন।</td></tr><tr><td>সেমিকোলন</td><td>;</td><td>১ বলার দ্বিগুণ সময়।</td></tr><tr><td>দাঁড়ি (পূর্ণচ্ছেদ)</td><td>।</td><td>এক সেকেন্ড।</td></tr><tr><td>প্রশ্নবোধক চিহ্ন</td><td>?</td><td>ঐ</td></tr><tr><td>বিস্ময় ও সম্বোধন চিহ্ন</td><td>!</td><td>ঐ</td></tr><tr><td>কোলন</td><td>:</td><td>ঐ</td></tr><tr><td>ড্যাস</td><td>—</td><td>ঐ</td></tr><tr><td>কোলন ড্যাস</td><td>:—</td><td>ঐ</td></tr><tr><td>হাইফেন</td><td>-</td><td>থামার প্রয়োজন নেই।</td></tr><tr><td>ইলেক বা লোপ চিহ্ন</td><td>’</td><td>থামার প্রয়োজন নেই।</td></tr><tr><td>উদ্ধরণ চিহ্ন</td><td>“ ”</td><td>‘এক’ উচ্চারণে যে সময় লাগে।</td></tr><tr><td>ব্র্যাকেট (বন্ধনী-চিহ্ন)</td><td>( )</td><td>থামার প্রয়োজন নেই।</td></tr><tr><td>ঐ</td><td>{ }</td><td>থামার প্রয়োজন নেই।</td></tr><tr><td>ঐ</td><td>[ ]</td><td>থামার প্রয়োজন নেই।</td></tr></table></div>
+<div class="easy"><h4>সহজ ব্যাখ্যা</h4><p>যতিচিহ্ন লেখায় বিরতির চিহ্ন — কোথায় কতক্ষণ থামতে হবে, তা-ই দেখিয়ে দেয়; মুখে পড়ার বিরতি আর লেখায় চিহ্ন একই কথা বলে।</p></div>
+<div class="hack"><h4>💡 হ্যাক</h4><p>বিরতি-কাল মনে রাখার ছক: কমা ১ বলতে যে সময়, সেমিকোলন তার দ্বিগুণ, দাঁড়ি-প্রশ্নবোধক-বিস্ময়-কোলন-ড্যাস-কোলন ড্যাস এক সেকেন্ড, আর হাইফেন-লোপ চিহ্ন-ব্র্যাকেটে থামার প্রয়োজন নেই।</p></div>
+<div class="trap"><h4>⚠️ গুলিয়ে ফেলো না</h4><p>কমা (,) আর সেমিকোলন (;) গুলিয়ে ফেলো না — সেমিকোলনে কমার দ্বিগুণ সময় থামতে হয়। আর উদ্ধরণ চিহ্নের বিরতি কমার সমান, ‘এক’ উচ্চারণে যে সময় লাগে।</p></div>
+</div>
+<div class="sec" id="P5-s2" data-label="১. কমা [পাদচ্ছেদ (,)]"><h3>১. কমা [পাদচ্ছেদ (,)]</h3>
+<p class="book imp">ক) বাক্য পাঠকালে সুস্পষ্টতা বা অর্থ-বিভাগ দেখানোর জন্য যেখানে স্বল্প বিরতির প্রয়োজন, সেখানে কমা ব্যবহৃত হয়।</p>
+<ul class="ex"><li><b>যেমন : সুখ চাও, সুখ পাবে পরিশ্রমে।</b></li></ul>
+<p class="book imp">খ) পরস্পর সম্বন্ধযুক্ত একাধিক বিশেষ্য বা বিশেষণ পদ একসঙ্গে বসলে শেষ পদটি ছাড়া বাকি সবগুলোর পরই কমা বসবে।</p>
+<ul class="ex"><li><b>যেমন : সুখ, দুঃখ, আশা, নৈরাশ্য একই মালিকার পুষ্প।</b></li></ul>
+<p class="book imp">গ) সম্বোধনের পরে কমা বসাতে হয়।</p>
+<ul class="ex"><li><b>যেমন : রশিদ, এদিকে এসো।</b></li></ul>
+<p class="book imp">ঘ) জটিল বাক্যের অন্তর্গত প্রত্যেক খণ্ডবাক্যের পরে কমা বসবে।</p>
+<ul class="ex"><li><b>যেমন : কাল যে লোকটি এসেছিল, সে আমার পূর্বপরিচিত।</b></li></ul>
+<p class="book imp">ঙ) উদ্ধরণ চিহ্নের পূর্বে (খণ্ডবাক্যের শেষে) কমা বসাতে হবে।</p>
+<ul class="ex"><li><b>যেমন : সাহেব বললেন, “ছুটি পাবেন না।”</b></li></ul>
+<p class="book">চ) মাসের তারিখ লিখতে বার ও মাসের পর ‘কমা’ বসবে।</p>
+<ul class="ex"><li><b>যেমন : ১৬ই পৌষ, বুধবার, ১৩৯৯ সন।</b></li></ul>
+<p class="book">ছ) বাড়ি বা রাস্তার নম্বরের পরে কমা বসবে।</p>
+<ul class="ex"><li><b>যেমন : ৬৮, নবাবপুর রোড, ঢাকা-১০০০।</b></li></ul>
+<p class="book">জ) নামের পরে ডিগ্রিসূচক পরিচয় সংযোজিত হলে সেগুলোর প্রত্যেকটির পরে কমা বসবে।</p>
+<ul class="ex"><li><b>যেমন : ডক্টর মুহম্মদ এনামুল হক, এম.এ. পি-এইচ.ডি।</b></li></ul>
+</div>
+<div class="sec" id="P5-s3" data-label="২. সেমিকোলন (;)"><h3>২. সেমিকোলন (;)</h3>
+<p class="book imp">কমা অপেক্ষা বেশি বিরতির প্রয়োজন হলে, সেমিকোলন বসে। <span class="pstar">*</span> <span class="pyq-tag">DU D 2005-06</span></p><p class="mm-note">নোট: সেমিকোলনের বাংলা নাম ‘অর্ধচ্ছেদ’ বইয়ে নেই; DU D 2005-06-এর প্রশ্নে সেমিকোলনের বাংলা জানতে চাওয়া হয়েছিল, উত্তর (ক) অর্ধচ্ছেদ।</p>
+<ul class="ex"><li><b>যথা : সংসারের মায়াজালে আবদ্ধ আমরা; এ মায়ার বাঁধন কি সত্যিই দুশ্ছেদ্য?</b></li></ul>
+</div>
+<div class="sec" id="P5-s4" data-label="৩. দাঁড়ি বা পূর্ণচ্ছেদ (।)"><h3>৩. দাঁড়ি বা পূর্ণচ্ছেদ (।)</h3>
+<p class="book imp">বাক্যের পরিসমাপ্তি বোঝাতে দাঁড়ি বা পূর্ণচ্ছেদ ব্যবহার করতে হয়।</p>
+<ul class="ex"><li><b>যথা : শীতকালে এ দেশে আবহাওয়া শুষ্ক থাকে।</b></li></ul>
+</div>
+<div class="sec" id="P5-s5" data-label="৪. প্রশ্নবোধক চিহ্ন (?)"><h3>৪. প্রশ্নবোধক চিহ্ন (?)</h3>
+<p class="book imp">বাক্যে কোনোকিছু জিজ্ঞাসা করা হলে বাক্যের শেষে প্রশ্নবোধক চিহ্ন বসে।</p>
+<ul class="ex"><li><b>যেমন : তুমি এখন এলে? সে কি যাবে?</b></li></ul>
+</div>
+<div class="sec" id="P5-s6" data-label="৫. বিস্ময় ও সম্বোধন চিহ্ন (!)"><h3>৫. বিস্ময় ও সম্বোধন চিহ্ন (!)</h3>
+<p class="book imp">হৃদয়াবেগ প্রকাশ করতে হলে এ সম্বোধন পদের পরে (!) চিহ্নটি বসে।</p>
+<ul class="ex"><li><b>যেমন : আহা! কী চমৎকার দৃশ্য।, জননী! আজ্ঞা দেহ মোরে যাই রণস্থলে।</b></li></ul>
+<p class="book imp">কিন্তু আধুনিক নিয়মে সম্বোধন স্থলে কমা চিহ্নের ব্যবহার করা হয়।</p>
+<div class="trap"><h4>⚠️ গুলিয়ে ফেলো না</h4><p>সম্বোধনে (!) বসত পুরোনো নিয়মে; আধুনিক নিয়মে সম্বোধন স্থলে কমা বসে — ‘রশিদ, এদিকে এসো।’ তাই সম্বোধনের পরে কমা না বিস্ময়চিহ্ন, তা নিয়মের কাল দেখে ঠিক হয়।</p></div>
+</div>
+<div class="sec" id="P5-s7" data-label="৬. কোলন (:)"><h3>৬. কোলন (:)</h3>
+<p class="book imp">একটি অপূর্ণ বাক্যের পরে অন্য একটি বাক্যের অবতারণা করতে হলে কোলন ব্যবহৃত হয়।</p>
+<ul class="ex"><li><b>যেমন : সভায় সাব্যস্ত হলো : একমাস পরে নতুন সভাপতির নির্বাচন অনুষ্ঠিত হবে।</b></li></ul>
+</div>
+<div class="sec" id="P5-s8" data-label="৭. ড্যাস চিহ্ন (—)"><h3>৭. ড্যাস চিহ্ন (—)</h3>
+<p class="book imp">যৌগিক ও মিশ্র বাক্যে পৃথক ভাবাপন্ন দুই বা তার বেশি বাক্যের সমন্বয় বা সংযোগ বোঝাতে ড্যাস চিহ্ন ব্যবহৃত হয়। <span class="pstar">*</span> <span class="pyq-tag">DU B 2010-11, DU C 2011-12</span></p><p class="mm-note">নোট: DU B 2010-11-এ ‘বাক্য অসম্পূর্ণ থাকলে বাক্যের শেষে ব্যবহৃত হয়’—উত্তর ড্যাশ; DU C 2011-12-এ ‘শূন্যস্থান পূরণের প্রশ্নে লুপ্ত জায়গায় বসে’—উত্তর ড্যাশ।</p>
+<ul class="ex"><li><b>যেমন : তোমরা দরিদ্রের উপকার কর— এতে তোমাদের সম্মান যাবে না—বাড়বে।</b></li></ul>
+</div>
+<div class="sec" id="P5-s9" data-label="৮. কোলন ড্যাস (:—)"><h3>৮. কোলন ড্যাস (:—)</h3>
+<p class="book imp">উদাহরণ বা দৃষ্টান্ত প্রয়োগ করতে হলে কোলন এবং ড্যাস চিহ্ন একসঙ্গে ব্যবহৃত হয়।</p>
+<ul class="ex"><li><b>যেমন : পদ পাঁচ প্রকার:— বিশেষ্য, বিশেষণ, সর্বনাম, অব্যয় ও ক্রিয়া।</b></li></ul>
+<div class="trap"><h4>⚠️ গুলিয়ে ফেলো না</h4><p>কোলন (:) বসে অপূর্ণ বাক্যের পরে অন্য বাক্যের অবতারণায়; কোলন ড্যাস (:—) বসে উদাহরণ বা দৃষ্টান্তের আগে — দুটোর কাজ আলাদা।</p></div>
+</div>
+<div class="sec" id="P5-s10" data-label="৯. হাইফেন বা সংযোগ চিহ্ন (-)"><h3>৯. হাইফেন বা সংযোগ চিহ্ন (-)</h3>
+<p class="book imp">সমাসবদ্ধ পদের অংশগুলো বিচ্ছিন্ন করে দেখানোর জন্য হাইফেনের ব্যবহার হয়।</p>
+<ul class="ex"><li><b>যেমন : এ আমাদের শ্রদ্ধা-অভিনন্দন, আমাদের প্রীতি-উপহার।</b></li></ul>
+<div class="trap"><h4>⚠️ গুলিয়ে ফেলো না</h4><p>ড্যাস (—) লম্বা, বাক্যের সংযোগ বোঝায়; হাইফেন (-) ছোট, সমাসবদ্ধ পদের অংশ বিচ্ছিন্ন করে দেখায় — আকৃতি আর কাজ দুটোই আলাদা।</p></div>
+</div>
+<div class="sec" id="P5-s11" data-label="১০. ইলেক (’) বা লোপ চিহ্ন"><h3>১০. ইলেক (’) বা লোপ চিহ্ন</h3>
+<p class="book imp">কোনো বর্ণ বিশেষের লোপ বোঝাতে বিলুপ্ত বর্ণের জন্য (’) লোপচিহ্ন দেওয়া হয়।</p>
+<ul class="ex"><li><b>যেমন : মাথার ’পরে ঝলছে রবি (’পরে=ওপরে), পাগড়ি বাঁধা যাচ্ছে কা’রা? (কা’রা=কাহারা)</b></li></ul>
+</div>
+<div class="sec" id="P5-s12" data-label="১১. উদ্ধরণ চিহ্ন (“ ”)"><h3>১১. উদ্ধরণ চিহ্ন (“ ”)</h3>
+<p class="book imp">বক্তার প্রত্যক্ষ উক্তিকে এই চিহ্নের অন্তর্ভুক্ত করতে হয়।</p>
+<ul class="ex"><li><b>যথা : শিক্ষক বললেন, “গতকাল ভূরম্পে ভয়ানক ভূমিকম্প হয়েছে।”</b></li><p class="mm-note">নোট: বইয়ে ‘ভূরম্পে’ এভাবেই ছাপা আছে; অর্থের দিক থেকে এটি ছাপার ভুল বলে মনে হয় (ভূকম্পে/ভূমিকম্পে), তবে বইয়ের ছাপা হুবহু রাখা হয়েছে।</p></ul>
+</div>
+<div class="sec" id="P5-s13" data-label="১২. ব্র্যাকেট বা বন্ধনী চিহ্ন ( ), { }, [ ]"><h3>১২. ব্র্যাকেট বা বন্ধনী চিহ্ন ( ), { }, [ ]</h3>
+<p class="book imp">এই তিনটি চিহ্নই গণিতশাস্ত্রে ব্যবহৃত হয়। তবে প্রথম বন্ধনীটি বিশেষ ব্যাখ্যামূলক অর্থে সাহিত্যে ব্যবহৃত হয়ে থাকে।</p>
+<ul class="ex"><li><b>যেমন : ত্রিপুরায় (বর্তমানে কুমিল্লা) তিনি জন্মগ্রহণ করেন।</b></li></ul>
+</div>
+<div class="sec" id="P5-s14" data-label="ব্যাকরণিক চিহ্ন"><h3>ব্যাকরণিক চিহ্ন</h3>
+<p class="book">বিশেষভাবে ব্যাকরণে নিম্নলিখিত চিহ্নগুলো ব্যবহৃত হয়।</p>
+<p class="book imp">(ক) ধাতু বোঝাতে (√) চিহ্ন : √স্থা =স্থা ধাতু।</p>
+<p class="book imp">(খ) পরবর্তী শব্দ থেকে উৎপন্ন বোঝাতে (&lt;) চিহ্ন: জীদরেল &lt; জেনারেল।</p>
+<p class="book imp">(গ) পূর্ববর্তী শব্দ থেকে উৎপন্ন বোঝাতে (&gt;) চিহ্ন: গচ্ছা &gt; গণ্ড।</p>
+<p class="book imp">(ঘ) সমানবাচক বা সমস্তবাচক বোঝাতে সমান (=) চিহ্ন : নর ও নারী = নরনারী।</p>
+<div class="trap"><h4>⚠️ গুলিয়ে ফেলো না</h4><p>&lt; আর &gt;-এর দিক গুলিয়ে ফেলো না — চিহ্নের খোলা দিক থাকে উৎস শব্দের দিকে: জীদরেল &lt; জেনারেল মানে জীদরেল এসেছে জেনারেল থেকে; গচ্ছা &gt; গণ্ড মানে গণ্ড হয়েছে গচ্ছা থেকে।</p></div>
+</div>
+<div class="sec" id="P5-s15" data-label="অনুশীলনী — বইয়ের প্রশ্ন">
+<h3>অনুশীলনী — বইয়ের প্রশ্ন</h3>
+<ul class="ex"><li><b>১। (i) বাক্যে কমা (,) থাকলে কতক্ষণ থামতে হয়? ক. ১/২ সেকেন্ড খ. ৩/৪ সেকেন্ড গ. এক সেকেন্ড ঘ. এক বলতে যে সময় লাগে</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ঘ. এক বলতে যে সময় লাগে — বইয়ের ছক অনুযায়ী কমার বিরতি-কাল ১ (এক) বলতে যে সময় প্রয়োজন।</p></div></div></li><li><b>১। (ii) বাক্যে সেমিকোলন (;) থাকলে কতক্ষণ থামতে হয়? ক. ১ বলতে যে সময় লাগে খ. ১ বলার দ্বিগুণ সময় গ. ১ সেকেন্ড ঘ. ২ সেকেন্ড</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>খ. ১ বলার দ্বিগুণ সময় — বইয়ের ছক অনুযায়ী সেমিকোলনের বিরতি-কাল ১ বলার দ্বিগুণ সময়।</p></div></div></li><li><b>১। (iii) বাক্যের শেষে দাঁড়ির পর কতক্ষণ থেমে পরের বাক্য পড়তে হয়? ক. ১ সেকেন্ড খ. ১ ১/২ সেকেন্ড গ. ২ সেকেন্ড ঘ. [অস্পষ্ট] সেকেন্ড</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ক. ১ সেকেন্ড — বইয়ের ছক অনুযায়ী দাঁড়ির বিরতি-কাল এক সেকেন্ড।</p><p class="mm-note">নোট: ঘ অপশনের সংখ্যাটি ছাপায় পড়া যায় না (শুধু ‘সেকেন্ড’ দেখা যায়), তাই [অস্পষ্ট] দেওয়া হয়েছে; উত্তর বইয়ের ছক থেকে মেলে বলে ঘ-র অস্পষ্টতা উত্তরে বাধা হয় না।</p></div></div></li><li><b>১। (iv) হাইফেন (-) এরপর কতক্ষণ থামতে হয়? ক. ১ সেকেন্ড খ. ১ ১/২ সেকেন্ড গ. ২ সেকেন্ড ঘ. থামার প্রয়োজন নেই।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ঘ. থামার প্রয়োজন নেই। — বইয়ের ছক অনুযায়ী হাইফেনে থামার প্রয়োজন নেই।</p></div></div></li><li><b>১। (v) সম্বোধনের পর কোন চিহ্ন বসে? ক. সেমিকোলন খ. কমা গ. দাঁড়ি ঘ. কোনো চিহ্নই নয়</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>খ. কমা — বইয়ের কমার নিয়ম (গ) অনুযায়ী সম্বোধনের পরে কমা বসাতে হয়; আধুনিক নিয়মেও সম্বোধন স্থলে কমা চিহ্নের ব্যবহার করা হয়।</p></div></div></li><li><b>১। (vi) ধাতু বোঝাতে কোন চিহ্ন বসে? ক. &lt; খ. – গ. √ ঘ. &gt;</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>গ. √ — বইয়ের ব্যাকরণিক চিহ্ন (ক) অনুযায়ী ধাতু বোঝাতে (√) চিহ্ন ব্যবহৃত হয়।</p></div></div></li><li><b>১। (vii) পূর্ববর্তী শব্দ থেকে উৎপন্ন বোঝাতে কোন চিহ্ন বসে? ক. &gt; খ. √ গ. &lt; ঘ. :</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ক. &gt; — বইয়ের ব্যাকরণিক চিহ্ন (গ) অনুযায়ী পূর্ববর্তী শব্দ থেকে উৎপন্ন বোঝাতে (&gt;) চিহ্ন ব্যবহৃত হয়।</p></div></div></li><li><b>১। (viii) পরবর্তী শব্দ থেকে উৎপন্ন বোঝাতে কোন চিহ্ন বসে? ক. √ খ. : গ. &gt; ঘ. &lt;</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>ঘ. &lt; — বইয়ের ব্যাকরণিক চিহ্ন (খ) অনুযায়ী পরবর্তী শব্দ থেকে উৎপন্ন বোঝাতে (&lt;) চিহ্ন ব্যবহৃত হয়।</p></div></div></li><li><b>২। যতিচিহ্ন বা ছেদচিহ্ন বলতে কী বোঝ? বাংলা ভাষায় যতিচিহ্নের আবশ্যকতা কী? সংক্ষেপে আলোচনা কর।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>বাক্যের অর্থ সুস্পষ্টভাবে বোঝার জন্য বাক্যের মধ্যে বা বাক্যের সমাপ্তিতে কিংবা বাক্যে আবেগ (হর্ষ, বিষাদ), জিজ্ঞাসা ইত্যাদি প্রকাশ করার উদ্দেশ্যে বাক্য-গঠনে যেভাবে বিরতি দিতে হয় এবং লেখার সময় বাক্যের মধ্যে তা দেখানোর জন্য যেসব সাংকেতিক চিহ্ন ব্যবহার করা হয়, তা-ই যতি বা ছেদচিহ্ন। বাংলা ভাষায় যতিচিহ্ন আবশ্যক, কারণ তা ছাড়া বাক্যের অর্থ সুস্পষ্টভাবে বোঝা যায় না — কোথায় কতক্ষণ থামতে হবে, বাক্য কোথায় শেষ হলো, কোথায় জিজ্ঞাসা বা আবেগ আছে, তা চিহ্ন দিয়েই দেখাতে হয়।</p></div></div></li><li><b>৩। আমরা বাক্য গঠনের ক্ষেত্রে কী কী ছেদচিহ্নের ব্যবহার করে থাকি? প্রত্যেকটি চিহ্নের নাম, রূপ এবং তজ্জনিত বিরামের কাল-পরিমাণ নির্দেশ কর।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>কমা (,) — ১ (এক) বলতে যে সময় প্রয়োজন; সেমিকোলন (;) — ১ বলার দ্বিগুণ সময়; দাঁড়ি (পূর্ণচ্ছেদ) (।) — এক সেকেন্ড; প্রশ্নবোধক চিহ্ন (?) — এক সেকেন্ড; বিস্ময় ও সম্বোধন চিহ্ন (!) — এক সেকেন্ড; কোলন (:) — এক সেকেন্ড; ড্যাস (—) — এক সেকেন্ড; কোলন ড্যাস (:—) — এক সেকেন্ড; হাইফেন (-) — থামার প্রয়োজন নেই; ইলেক বা লোপ চিহ্ন (’) — থামার প্রয়োজন নেই; উদ্ধরণ চিহ্ন (“ ”) — ‘এক’ উচ্চারণে যে সময় লাগে; ব্র্যাকেট (বন্ধনী-চিহ্ন) ( ), { }, [ ] — থামার প্রয়োজন নেই।</p></div></div></li><li><b>৪। স্বরচিত বাক্যে ব্যবহার দেখাও: (ক) বিস্ময় চিহ্ন ও সম্বোধন চিহ্ন (খ) উদ্ধরণ চিহ্ন ও লোপ চিহ্ন (গ) ড্যাস চিহ্ন ও হাইফেন চিহ্ন (ঘ) ধাতুর চিহ্ন ও সমানবাচক চিহ্ন।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>(ক) বিস্ময় চিহ্ন: আহা! কী চমৎকার দৃশ্য। সম্বোধন চিহ্ন: জননী! আজ্ঞা দেহ মোরে যাই রণস্থলে। (খ) উদ্ধরণ চিহ্ন: সাহেব বললেন, “ছুটি পাবেন না।” লোপ চিহ্ন: মাথার ’পরে ঝলছে রবি। (গ) ড্যাস চিহ্ন: তোমরা দরিদ্রের উপকার কর— এতে তোমাদের সম্মান যাবে না—বাড়বে। হাইফেন চিহ্ন: এ আমাদের শ্রদ্ধা-অভিনন্দন, আমাদের প্রীতি-উপহার। (ঘ) ধাতুর চিহ্ন: √স্থা = স্থা ধাতু। সমানবাচক চিহ্ন: নর ও নারী = নরনারী।</p><p class="mm-note">নোট: স্বরচিত বাক্যের নমুনা উত্তর — বইয়ের উদাহরণ দিয়েই সাজানো হয়েছে; নিজের মতো করে লিখলেও চলবে, তবে প্রতিটি চিহ্নের ব্যবহার বইয়ের নিয়ম মেনে হতে হবে।</p></div></div></li><li><b>৫। সংক্ষেপে জবাব দাও: (ক) কোলন ও কোলন-ড্যাস চিহ্ন ব্যবহারের পার্থক্য কী? (খ) সন্দেহ বা ব্যঙ্গ বোঝাতে তুমি কোন প্রকারের যতিচিহ্নের ব্যবহার করবে? (গ) কোন কোন ক্ষেত্রে কমা চিহ্ন ব্যবহার করতে হয়?</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>(ক) কোলন (:) ব্যবহৃত হয় একটি অপূর্ণ বাক্যের পরে অন্য একটি বাক্যের অবতারণা করতে হলে; আর কোলন ড্যাস (:—) ব্যবহৃত হয় উদাহরণ বা দৃষ্টান্ত প্রয়োগ করতে হলে — তখন কোলন এবং ড্যাস চিহ্ন একসঙ্গে বসে। (গ) কমা চিহ্ন ব্যবহার করতে হয়: বাক্য পাঠকালে সুস্পষ্টতা বা অর্থ-বিভাগ দেখানোর জন্য যেখানে স্বল্প বিরতির প্রয়োজন; পরস্পর সম্বন্ধযুক্ত একাধিক বিশেষ্য বা বিশেষণ পদ একসঙ্গে বসলে শেষ পদটি ছাড়া বাকি সবগুলোর পরে; সম্বোধনের পরে; জটিল বাক্যের অন্তর্গত প্রত্যেক খণ্ডবাক্যের পরে; উদ্ধরণ চিহ্নের পূর্বে (খণ্ডবাক্যের শেষে); মাসের তারিখ লিখতে বার ও মাসের পরে; বাড়ি বা রাস্তার নম্বরের পরে; নামের পরে ডিগ্রিসূচক পরিচয় সংযোজিত হলে সেগুলোর প্রত্যেকটির পরে।</p><p class="mm-note">নোট: (খ) প্রশ্নের উত্তর বইয়ে নেই: এই পরিচ্ছেদে সন্দেহ বা ব্যঙ্গ বোঝাতে কোনো যতিচিহ্নের ব্যবহারের উল্লেখ নেই — প্রশ্নবোধক চিহ্নের অনুচ্ছেদে শুধু জিজ্ঞাসার কথা বলা হয়েছে। তাই বই থেকে উত্তর মেলে না বলে (খ)-এর উত্তর দেওয়া হয়নি; আন্দাজে উত্তর দেওয়া হয়নি।</p></div></div></li><li><b>৬। নিম্নলিখিত অনুচ্ছেদটিতে যতিচিহ্ন বসিয়ে আবার লেখ। প্রভাত হলো সোহরাব ময়দানে এসে হাঁকলেন ইরানশাহ কায়কাউস আমি প্রতিশোধ নিতে এসেছি ইরান শাহ চুপ কেন উত্তম তবে কি ইরানী ফৌজে এমন পাহলোয়ান নেই যে আমার সঙ্গে অস্ত্র পরীক্ষা করতে পারে।</b><div class="ex-ans"><button type="button" class="ans-btn">উত্তর দেখো</button><div class="ans" hidden><p>প্রভাত হলো। সোহরাব ময়দানে এসে হাঁকলেন, “ইরানশাহ কায়কাউস! আমি প্রতিশোধ নিতে এসেছি।” ইরান শাহ চুপ কেন? উত্তম! তবে কি ইরানী ফৌজে এমন পাহলোয়ান নেই, যে আমার সঙ্গে অস্ত্র পরীক্ষা করতে পারে?</p><p class="mm-note">নোট: যতিচিহ্ন বসানোয় কিছুটা ভিন্নতা থাকতে পারে — মূল কথা হলো বাক্যের সমাপ্তিতে দাঁড়ি, সম্বোধনে বিস্ময় চিহ্ন, প্রত্যক্ষ উক্তিতে উদ্ধরণ চিহ্ন, জিজ্ঞাসায় প্রশ্নবোধক চিহ্ন এবং খণ্ডবাক্যের পরে কমা ঠিক রাখা।</p></div></div></li></ul>
+</div>
+<div class="sec" id="P5-mm" data-label="🧠 মাইন্ড ম্যাপ — যতি বা ছেদচিহ্নের লিখন কৌশল"><h3>🧠 মাইন্ড ম্যাপ — যতি বা ছেদচিহ্নের লিখন কৌশল</h3><div class="mm"><div class="mm-hub">যতি বা ছেদচিহ্ন<span class="mm-sub">বাক্যের বিরতি দেখানোর সাংকেতিক চিহ্ন — অর্থ সুস্পষ্ট করে</span></div><div class="mm-stem"></div><div class="mm-branch"><h4>সংজ্ঞা ও ছক</h4><ul class="mm-nodes"><li>বাক্যের অর্থ সুস্পষ্ট করতে ও বিরতি দেখাতে ব্যবহৃত সাংকেতিক চিহ্ন</li><li>ছকে ১২টি চিহ্নের নাম, আকৃতি ও বিরতি-কাল</li><li>বিরতি-কাল: কমা ১ বলতে, সেমিকোলন তার দ্বিগুণ, দাঁড়ি এক সেকেন্ড</li><li>থামার প্রয়োজন নেই: হাইফেন, লোপ চিহ্ন, ব্র্যাকেট</li></ul></div><div class="mm-branch"><h4>কমা (,) — পাদচ্ছেদ</h4><ul class="mm-nodes"><li>স্বল্প বিরতি যেখানে, সেখানে কমা</li><li>সম্বোধনের পরে, খণ্ডবাক্যের পরে, উদ্ধরণের পূর্বে</li><li>তারিখে বার ও মাসের পর, ঠিকানায়, ডিগ্রির পরে</li></ul></div><div class="mm-branch"><h4>সেমিকোলন (;) ও দাঁড়ি (।)</h4><ul class="mm-nodes"><li><b>সেমিকোলন: কমা অপেক্ষা বেশি বিরতি</b> — বাংলা অর্ধচ্ছেদ</li><li>দাঁড়ি (পূর্ণচ্ছেদ): বাক্যের পরিসমাপ্তি, এক সেকেন্ড</li></ul></div><div class="mm-branch"><h4>প্রশ্ন (?) ও বিস্ময় (!)</h4><ul class="mm-nodes"><li>জিজ্ঞাসা করা হলে বাক্যের শেষে প্রশ্নবোধক চিহ্ন</li><li>হৃদয়াবেগে সম্বোধন পদের পরে বিস্ময় চিহ্ন</li><li>আধুনিক নিয়মে সম্বোধন স্থলে কমা</li></ul></div><div class="mm-branch"><h4>কোলন, ড্যাস, হাইফেন <span class="mm-tag">ট্র্যাপ</span></h4><ul class="mm-nodes"><li>কোলন (:): অপূর্ণ বাক্যের পরে অন্য বাক্যের অবতারণা</li><li>কোলন ড্যাস (:—): উদাহরণ বা দৃষ্টান্তের আগে</li><li>ড্যাস (—): পৃথক ভাবাপন্ন বাক্যের সংযোগ</li><li>হাইফেন (-): সমাসবদ্ধ পদের অংশ বিচ্ছিন্ন করে দেখানো</li></ul></div><div class="mm-branch"><h4>অন্যান্য চিহ্ন</h4><ul class="mm-nodes"><li>ইলেক (’): বর্ণের লোপ বোঝাতে</li><li>উদ্ধরণ (“ ”): বক্তার প্রত্যক্ষ উক্তি</li><li>ব্র্যাকেট ( ), { }, [ ]: গণিতশাস্ত্রে; প্রথমটি সাহিত্যে ব্যাখ্যায়</li><li>ব্যাকরণিক চিহ্ন: ধাতু √, উৎপন্ন &lt; &gt;, সমান =</li></ul></div></div></div>
+<div class="sec" id="P5-mcq" data-label="MCQ"><h3>MCQ — সম্ভাব্য প্রশ্ন</h3><div class="mcq-block" data-lesson="P5"><div class="qs">
+<div class="q" data-correct="a"><p class="qtext">১. যতি বা ছেদচিহ্নের কাজ কী? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. বাক্যের অর্থ সুস্পষ্টভাবে বোঝানো ও বিরতি দেখানো</button><button type="button" class="opt" data-o="b">খ. শব্দের বানান ঠিক করা</button><button type="button" class="opt" data-o="c">গ. বাক্যের সুর সুন্দর করা</button><button type="button" class="opt" data-o="d">ঘ. ধ্বনির উচ্চারণ বদলানো</button></div><p class="qexp" hidden>ব্যাখ্যা: যতিচিহ্ন বাক্যের অর্থ সুস্পষ্ট করতে ও বিরতি দেখাতে ব্যবহৃত হয়।</p></div>
+<div class="q" data-correct="b"><p class="qtext">২. বাক্যে কমা (,) থাকলে কতক্ষণ থামতে হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. এক সেকেন্ড</button><button type="button" class="opt" data-o="b">খ. ১ (এক) বলতে যে সময় প্রয়োজন</button><button type="button" class="opt" data-o="c">গ. ১ বলার দ্বিগুণ সময়</button><button type="button" class="opt" data-o="d">ঘ. থামার প্রয়োজন নেই</button></div><p class="qexp" hidden>ব্যাখ্যা: কমার বিরতি-কাল ১ বলতে যে সময় প্রয়োজন।</p></div>
+<div class="q" data-correct="c"><p class="qtext">৩. বাক্যে সেমিকোলন (;) থাকলে কতক্ষণ থামতে হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. ১ বলতে যে সময় লাগে</button><button type="button" class="opt" data-o="b">খ. এক সেকেন্ড</button><button type="button" class="opt" data-o="c">গ. ১ বলার দ্বিগুণ সময়</button><button type="button" class="opt" data-o="d">ঘ. থামার প্রয়োজন নেই</button></div><p class="qexp" hidden>ব্যাখ্যা: সেমিকোলনের বিরতি-কাল ১ বলার দ্বিগুণ সময়।</p></div>
+<div class="q" data-correct="d"><p class="qtext">৪. দাঁড়ি (।) থাকলে কতক্ষণ থামতে হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. ১ বলতে যে সময় লাগে</button><button type="button" class="opt" data-o="b">খ. ১ বলার দ্বিগুণ সময়</button><button type="button" class="opt" data-o="c">গ. থামার প্রয়োজন নেই</button><button type="button" class="opt" data-o="d">ঘ. এক সেকেন্ড</button></div><p class="qexp" hidden>ব্যাখ্যা: দাঁড়ির বিরতি-কাল এক সেকেন্ড।</p></div>
+<div class="q" data-correct="a"><p class="qtext">৫. নিচের কোন চিহ্নগুলোর বিরতি-কাল এক সেকেন্ড? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. দাঁড়ি ও প্রশ্নবোধক চিহ্ন</button><button type="button" class="opt" data-o="b">খ. কমা ও হাইফেন</button><button type="button" class="opt" data-o="c">গ. সেমিকোলন ও লোপ চিহ্ন</button><button type="button" class="opt" data-o="d">ঘ. হাইফেন ও ব্র্যাকেট</button></div><p class="qexp" hidden>ব্যাখ্যা: দাঁড়ি, প্রশ্নবোধক, বিস্ময়, কোলন, ড্যাস ও কোলন ড্যাস — সবগুলোর বিরতি-কাল এক সেকেন্ড।</p></div>
+<div class="q" data-correct="b"><p class="qtext">৬. নিচের কোন চিহ্নের পরে থামার প্রয়োজন নেই? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কমা</button><button type="button" class="opt" data-o="b">খ. হাইফেন</button><button type="button" class="opt" data-o="c">গ. দাঁড়ি</button><button type="button" class="opt" data-o="d">ঘ. সেমিকোলন</button></div><p class="qexp" hidden>ব্যাখ্যা: হাইফেনের পরে থামার প্রয়োজন নেই; লোপ চিহ্ন ও ব্র্যাকেটের ক্ষেত্রেও তাই।</p></div>
+<div class="q" data-correct="c"><p class="qtext">৭. কমার অপর নাম কী? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. পূর্ণচ্ছেদ</button><button type="button" class="opt" data-o="b">খ. অর্ধচ্ছেদ</button><button type="button" class="opt" data-o="c">গ. পাদচ্ছেদ</button><button type="button" class="opt" data-o="d">ঘ. বাক্যচ্ছেদ</button></div><p class="qexp" hidden>ব্যাখ্যা: কমাকে পাদচ্ছেদ বলে; দাঁড়িকে বলে পূর্ণচ্ছেদ।</p></div>
+<div class="q" data-correct="d"><p class="qtext">৮. দাঁড়ির অপর নাম কী? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. পাদচ্ছেদ</button><button type="button" class="opt" data-o="b">খ. অর্ধচ্ছেদ</button><button type="button" class="opt" data-o="c">গ. আংশিকচ্ছেদ</button><button type="button" class="opt" data-o="d">ঘ. পূর্ণচ্ছেদ</button></div><p class="qexp" hidden>ব্যাখ্যা: দাঁড়িকে পূর্ণচ্ছেদ বলে।</p></div>
+<div class="q" data-correct="a"><p class="qtext">৯. সম্বোধনের পরে কোন চিহ্ন বসাতে হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কমা</button><button type="button" class="opt" data-o="b">খ. সেমিকোলন</button><button type="button" class="opt" data-o="c">গ. দাঁড়ি</button><button type="button" class="opt" data-o="d">ঘ. কোলন</button></div><p class="qexp" hidden>ব্যাখ্যা: সম্বোধনের পরে কমা বসে — ‘রশিদ, এদিকে এসো।’</p></div>
+<div class="q" data-correct="b"><p class="qtext">১০. জটিল বাক্যের অন্তর্গত প্রত্যেক খণ্ডবাক্যের পরে কোন চিহ্ন বসে? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. সেমিকোলন</button><button type="button" class="opt" data-o="b">খ. কমা</button><button type="button" class="opt" data-o="c">গ. দাঁড়ি</button><button type="button" class="opt" data-o="d">ঘ. ড্যাস</button></div><p class="qexp" hidden>ব্যাখ্যা: খণ্ডবাক্যের পরে কমা বসে — ‘কাল যে লোকটি এসেছিল, সে আমার পূর্বপরিচিত।’</p></div>
+<div class="q" data-correct="c"><p class="qtext">১১. উদ্ধরণ চিহ্নের পূর্বে কোন চিহ্ন বসাতে হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. সেমিকোলন</button><button type="button" class="opt" data-o="b">খ. দাঁড়ি</button><button type="button" class="opt" data-o="c">গ. কমা</button><button type="button" class="opt" data-o="d">ঘ. কোলন</button></div><p class="qexp" hidden>ব্যাখ্যা: উদ্ধরণ চিহ্নের পূর্বে (খণ্ডবাক্যের শেষে) কমা বসে — ‘সাহেব বললেন, “ছুটি পাবেন না।”’</p></div>
+<div class="q" data-correct="d"><p class="qtext">১২. মাসের তারিখ লিখতে বার ও মাসের পর কোন চিহ্ন বসে? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. সেমিকোলন</button><button type="button" class="opt" data-o="b">খ. দাঁড়ি</button><button type="button" class="opt" data-o="c">গ. কোলন</button><button type="button" class="opt" data-o="d">ঘ. কমা</button></div><p class="qexp" hidden>ব্যাখ্যা: বার ও মাসের পর কমা বসে — ‘১৬ই পৌষ, বুধবার, ১৩৯৯ সন।’</p></div>
+<div class="q" data-correct="a"><p class="qtext">১৩. কমা অপেক্ষা বেশি বিরতির প্রয়োজন হলে কোন চিহ্ন বসে? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. সেমিকোলন</button><button type="button" class="opt" data-o="b">খ. কমা</button><button type="button" class="opt" data-o="c">গ. হাইফেন</button><button type="button" class="opt" data-o="d">ঘ. দাঁড়ি</button></div><p class="qexp" hidden>ব্যাখ্যা: কমা অপেক্ষা বেশি বিরতির প্রয়োজন হলে সেমিকোলন বসে।</p></div>
+<div class="q" data-correct="b"><p class="qtext">১৪. বাক্যের পরিসমাপ্তি বোঝাতে কোন চিহ্ন ব্যবহার করতে হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কমা</button><button type="button" class="opt" data-o="b">খ. দাঁড়ি বা পূর্ণচ্ছেদ</button><button type="button" class="opt" data-o="c">গ. সেমিকোলন</button><button type="button" class="opt" data-o="d">ঘ. কোলন</button></div><p class="qexp" hidden>ব্যাখ্যা: বাক্যের পরিসমাপ্তি বোঝাতে দাঁড়ি বা পূর্ণচ্ছেদ ব্যবহৃত হয়।</p></div>
+<div class="q" data-correct="c"><p class="qtext">১৫. বাক্যে কোনোকিছু জিজ্ঞাসা করা হলে বাক্যের শেষে কোন চিহ্ন বসে? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. বিস্ময় চিহ্ন</button><button type="button" class="opt" data-o="b">খ. দাঁড়ি</button><button type="button" class="opt" data-o="c">গ. প্রশ্নবোধক চিহ্ন</button><button type="button" class="opt" data-o="d">ঘ. কোলন</button></div><p class="qexp" hidden>ব্যাখ্যা: জিজ্ঞাসা করা হলে বাক্যের শেষে প্রশ্নবোধক চিহ্ন (?) বসে।</p></div>
+<div class="q" data-correct="d"><p class="qtext">১৬. হৃদয়াবেগ প্রকাশ করতে হলে সম্বোধন পদের পরে কোন চিহ্ন বসে? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কমা</button><button type="button" class="opt" data-o="b">খ. সেমিকোলন</button><button type="button" class="opt" data-o="c">গ. দাঁড়ি</button><button type="button" class="opt" data-o="d">ঘ. বিস্ময় চিহ্ন</button></div><p class="qexp" hidden>ব্যাখ্যা: হৃদয়াবেগ প্রকাশে সম্বোধন পদের পরে (!) চিহ্ন বসে — ‘আহা! কী চমৎকার দৃশ্য।’</p></div>
+<div class="q" data-correct="a"><p class="qtext">১৭. আধুনিক নিয়মে সম্বোধন স্থলে কোন চিহ্নের ব্যবহার করা হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কমা</button><button type="button" class="opt" data-o="b">খ. বিস্ময় চিহ্ন</button><button type="button" class="opt" data-o="c">গ. সেমিকোলন</button><button type="button" class="opt" data-o="d">ঘ. কোলন</button></div><p class="qexp" hidden>ব্যাখ্যা: আধুনিক নিয়মে সম্বোধন স্থলে কমা চিহ্নের ব্যবহার করা হয়।</p></div>
+<div class="q" data-correct="b"><p class="qtext">১৮. একটি অপূর্ণ বাক্যের পরে অন্য একটি বাক্যের অবতারণা করতে হলে কোন চিহ্ন ব্যবহৃত হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. ড্যাস</button><button type="button" class="opt" data-o="b">খ. কোলন</button><button type="button" class="opt" data-o="c">গ. সেমিকোলন</button><button type="button" class="opt" data-o="d">ঘ. কমা</button></div><p class="qexp" hidden>ব্যাখ্যা: অপূর্ণ বাক্যের পরে অন্য বাক্যের অবতারণায় কোলন ব্যবহৃত হয়।</p></div>
+<div class="q" data-correct="c"><p class="qtext">১৯. উদাহরণ বা দৃষ্টান্ত প্রয়োগ করতে হলে কোন চিহ্ন ব্যবহৃত হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কোলন</button><button type="button" class="opt" data-o="b">খ. ড্যাস</button><button type="button" class="opt" data-o="c">গ. কোলন ড্যাস</button><button type="button" class="opt" data-o="d">ঘ. হাইফেন</button></div><p class="qexp" hidden>ব্যাখ্যা: উদাহরণ বা দৃষ্টান্ত প্রয়োগে কোলন এবং ড্যাস একসঙ্গে (কোলন ড্যাস) ব্যবহৃত হয়।</p></div>
+<div class="q" data-correct="d"><p class="qtext">২০. যৌগিক ও মিশ্র বাক্যে পৃথক ভাবাপন্ন দুই বা তার বেশি বাক্যের সমন্বয় বা সংযোগ বোঝাতে কোন চিহ্ন ব্যবহৃত হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. হাইফেন</button><button type="button" class="opt" data-o="b">খ. কোলন</button><button type="button" class="opt" data-o="c">গ. সেমিকোলন</button><button type="button" class="opt" data-o="d">ঘ. ড্যাস</button></div><p class="qexp" hidden>ব্যাখ্যা: পৃথক ভাবাপন্ন বাক্যের সমন্বয় বা সংযোগ বোঝাতে ড্যাস চিহ্ন ব্যবহৃত হয়।</p></div>
+<div class="q" data-correct="a"><p class="qtext">২১. সমাসবদ্ধ পদের অংশগুলো বিচ্ছিন্ন করে দেখানোর জন্য কোন চিহ্নের ব্যবহার হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. হাইফেন</button><button type="button" class="opt" data-o="b">খ. ড্যাস</button><button type="button" class="opt" data-o="c">গ. কোলন</button><button type="button" class="opt" data-o="d">ঘ. সেমিকোলন</button></div><p class="qexp" hidden>ব্যাখ্যা: সমাসবদ্ধ পদের অংশ বিচ্ছিন্ন করে দেখাতে হাইফেন ব্যবহৃত হয় — ‘শ্রদ্ধা-অভিনন্দন’।</p></div>
+<div class="q" data-correct="b"><p class="qtext">২২. কোনো বর্ণ বিশেষের লোপ বোঝাতে বিলুপ্ত বর্ণের জন্য কোন চিহ্ন দেওয়া হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. উদ্ধরণ চিহ্ন</button><button type="button" class="opt" data-o="b">খ. ইলেক বা লোপ চিহ্ন (’)</button><button type="button" class="opt" data-o="c">গ. হাইফেন</button><button type="button" class="opt" data-o="d">ঘ. ব্র্যাকেট</button></div><p class="qexp" hidden>ব্যাখ্যা: বর্ণের লোপ বোঝাতে (’) লোপচিহ্ন দেওয়া হয় — ‘কা’রা = কাহারা’।</p></div>
+<div class="q" data-correct="c"><p class="qtext">২৩. বক্তার প্রত্যক্ষ উক্তিকে কোন চিহ্নের অন্তর্ভুক্ত করতে হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. ব্র্যাকেট</button><button type="button" class="opt" data-o="b">খ. লোপ চিহ্ন</button><button type="button" class="opt" data-o="c">গ. উদ্ধরণ চিহ্ন</button><button type="button" class="opt" data-o="d">ঘ. কোলন</button></div><p class="qexp" hidden>ব্যাখ্যা: বক্তার প্রত্যক্ষ উক্তি উদ্ধরণ চিহ্নের অন্তর্ভুক্ত করতে হয়।</p></div>
+<div class="q" data-correct="d"><p class="qtext">২৪. প্রথম বন্ধনীটি সাহিত্যে কোন অর্থে ব্যবহৃত হয়ে থাকে? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. গাণিতিক অর্থে</button><button type="button" class="opt" data-o="b">খ. প্রশ্ন অর্থে</button><button type="button" class="opt" data-o="c">গ. সম্বোধন অর্থে</button><button type="button" class="opt" data-o="d">ঘ. বিশেষ ব্যাখ্যামূলক অর্থে</button></div><p class="qexp" hidden>ব্যাখ্যা: প্রথম বন্ধনীটি বিশেষ ব্যাখ্যামূলক অর্থে সাহিত্যে ব্যবহৃত হয়ে থাকে।</p></div>
+<div class="q" data-correct="a"><p class="qtext">২৫. ধাতু বোঝাতে কোন চিহ্ন ব্যবহৃত হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. √ (ধাতুর চিহ্ন)</button><button type="button" class="opt" data-o="b">খ. &lt; চিহ্ন</button><button type="button" class="opt" data-o="c">গ. &gt; চিহ্ন</button><button type="button" class="opt" data-o="d">ঘ. = চিহ্ন</button></div><p class="qexp" hidden>ব্যাখ্যা: ধাতু বোঝাতে (√) চিহ্ন ব্যবহৃত হয় — ‘√স্থা = স্থা ধাতু’।</p></div>
+<div class="q" data-correct="b"><p class="qtext">২৬. পরবর্তী শব্দ থেকে উৎপন্ন বোঝাতে কোন চিহ্ন বসে? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. &gt; চিহ্ন</button><button type="button" class="opt" data-o="b">খ. &lt; চিহ্ন</button><button type="button" class="opt" data-o="c">গ. √ চিহ্ন</button><button type="button" class="opt" data-o="d">ঘ. = চিহ্ন</button></div><p class="qexp" hidden>ব্যাখ্যা: পরবর্তী শব্দ থেকে উৎপন্ন বোঝাতে (&lt;) চিহ্ন বসে — ‘জীদরেল &lt; জেনারেল’।</p></div>
+<div class="q" data-correct="c"><p class="qtext">২৭. পূর্ববর্তী শব্দ থেকে উৎপন্ন বোঝাতে কোন চিহ্ন বসে? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. &lt; চিহ্ন</button><button type="button" class="opt" data-o="b">খ. = চিহ্ন</button><button type="button" class="opt" data-o="c">গ. &gt; চিহ্ন</button><button type="button" class="opt" data-o="d">ঘ. √ চিহ্ন</button></div><p class="qexp" hidden>ব্যাখ্যা: পূর্ববর্তী শব্দ থেকে উৎপন্ন বোঝাতে (&gt;) চিহ্ন বসে — ‘গচ্ছা &gt; গণ্ড’।</p></div>
+<div class="q" data-correct="d"><p class="qtext">২৮. সমানবাচক বা সমস্তবাচক বোঝাতে কোন চিহ্ন ব্যবহৃত হয়? <span class="qtag">সম্ভাব্য (ভার্সিটি স্ট্যান্ডার্ড)</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. &lt; চিহ্ন</button><button type="button" class="opt" data-o="b">খ. &gt; চিহ্ন</button><button type="button" class="opt" data-o="c">গ. √ চিহ্ন</button><button type="button" class="opt" data-o="d">ঘ. = (সমান) চিহ্ন</button></div><p class="qexp" hidden>ব্যাখ্যা: সমানবাচক বোঝাতে সমান (=) চিহ্ন ব্যবহৃত হয় — ‘নর ও নারী = নরনারী’।</p></div>
+<h4 class="pyq-head">PYQ — বিগত পরীক্ষার প্রশ্ন</h4>
+<div class="q" data-correct="d"><p class="qtext">PYQ ১. শূন্যস্থান পূরণের প্রশ্নে লুপ্ত জায়গায় বসে- <span class="qtag">PYQ — DU C 2011-12</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. কমা</button><button type="button" class="opt" data-o="b">খ. কোলন</button><button type="button" class="opt" data-o="c">গ. দাঁড়ি</button><button type="button" class="opt" data-o="d">ঘ. ড্যাশ</button><button type="button" class="opt" data-o="e">ঙ. সেমিকোলন</button></div><p class="qexp" hidden>ব্যাখ্যা: লুপ্ত জায়গায় ড্যাশ (—) বসে। DU C 2011-12-এর ১ নম্বর প্রশ্ন; অপশন পাঁচটি হুবহু পরীক্ষার মতো রাখা হয়েছে।</p></div>
+<div class="q" data-correct="a"><p class="qtext">PYQ ২. সেমিকোলনের বাংলা- <span class="qtag">PYQ — DU D 2005-06</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. অর্ধচ্ছেদ</button><button type="button" class="opt" data-o="b">খ. পূর্ণচ্ছেদ</button><button type="button" class="opt" data-o="c">গ. আংশিকচ্ছেদ</button><button type="button" class="opt" data-o="d">ঘ. বাক্যচ্ছেদ</button></div><p class="qexp" hidden>ব্যাখ্যা: সেমিকোলনের বাংলা অর্ধচ্ছেদ; দাঁড়ির বাংলা পূর্ণচ্ছেদ। DU D 2005-06-এর ৩ নম্বর প্রশ্ন, উত্তরমালায় ৩ক। বইয়ে ‘অর্ধচ্ছেদ’ নামটি নেই।</p></div>
+<div class="q" data-correct="a"><p class="qtext">PYQ ৩. বাক্য অসম্পূর্ণ থাকলে বাক্যের শেষে ব্যবহৃত হয়- <span class="qtag">PYQ — DU B 2010-11</span></p><div class="opts"><button type="button" class="opt" data-o="a">ক. ড্যাশ</button><button type="button" class="opt" data-o="b">খ. সেমিকোলন</button><button type="button" class="opt" data-o="c">গ. কমা</button><button type="button" class="opt" data-o="d">ঘ. কোলন</button></div><p class="qexp" hidden>ব্যাখ্যা: অসম্পূর্ণ বাক্যের শেষে ড্যাশ বসে। DU B 2010-11-এর ১৬ নম্বর প্রশ্ন; একই প্রশ্ন DU D 2010-11-এও এসেছে, উত্তর একই (ক) ড্যাশ।</p></div>
+</div></div></div>
+</section>
+</div>
+<button id="float-toc-btn" type="button" aria-label="সূচিপত্র">☰ সূচিপত্র</button>
+<div id="float-toc" hidden></div>
+<script>
+
+/* Standalone floating TOC: owns the ☰ button independently of the main
+   script below, so the menu works even if anything later in the file fails.
+   Same behaviour as the Sahitya file: always-visible button, panel lists the
+   sections of the পরিচ্ছেদ currently on screen, plus "মূল সূচিপত্রে ফিরে যান". */
+(function () {
+  var b = document.getElementById("float-toc-btn");
+  var p = document.getElementById("float-toc");
+  if (!b || !p || b.dataset.tocBound) return;
+  b.dataset.tocBound = "1";
+  var curId = null;
+  function lessons() { return Array.prototype.slice.call(document.querySelectorAll(".lesson")); }
+  function current() {
+    var ls = lessons();
+    if (!ls.length) return null;
+    var y = (window.scrollY || window.pageYOffset || 0) + 160, found = ls[0];
+    ls.forEach(function (l) { if (l.offsetTop <= y) found = l; });
+    return found;
+  }
+  function render() {
+    var l = current();
+    p.innerHTML = "";
+    var h = document.createElement("h4");
+    h.textContent = l ? ("সূচিপত্র — " + (l.getAttribute("data-title") || l.id)) : "সূচিপত্র";
+    p.appendChild(h);
+    var back = document.createElement("p");
+    back.className = "back-main";
+    var ba = document.createElement("a");
+    ba.href = "#main-toc";
+    ba.textContent = "← মূল সূচিপত্রে ফিরে যান";
+    ba.addEventListener("click", function () { p.hidden = true; });
+    back.appendChild(ba);
+    p.appendChild(back);
+    var ul = document.createElement("ul");
+    var secs = l ? l.querySelectorAll(".sec") : document.querySelectorAll(".sec");
+    Array.prototype.forEach.call(secs, function (s) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + s.id;
+      a.textContent = s.getAttribute("data-label") || s.id;
+      a.addEventListener("click", function () { p.hidden = true; });
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    p.appendChild(ul);
+    if (l) curId = l.id;
+  }
+  b.addEventListener("click", function () {
+    if (p.hidden) { render(); p.hidden = false; }
+    else { p.hidden = true; }
+  });
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      if (!p.hidden) { var l = current(); if (l && l.id !== curId) render(); }
+    });
+  }, { passive: true });
+  document.addEventListener("click", function (e) {
+    if (!p.hidden && !p.contains(e.target) && e.target !== b && !b.contains(e.target)) { p.hidden = true; }
+  });
+})();
+
+</script>
+<script>
+
+(function () {
+  "use strict";
+  var BN = { "0": "০", "1": "১", "2": "২", "3": "৩", "4": "৪", "5": "৫", "6": "৬", "7": "৭", "8": "৮", "9": "৯" };
+  function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return BN[d]; }); }
+
+  var lessons = Array.prototype.slice.call(document.querySelectorAll(".lesson"));
+
+  /* ---------- tappable difficult lines ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest(".diff") : null;
+    if (!t) return;
+    var exp = t.nextElementSibling;
+    if (exp && exp.classList.contains("diff-exp")) {
+      exp.hidden = !exp.hidden;
+      t.classList.toggle("open", !exp.hidden);
+    }
+  });
+
+  /* ---------- MCQ blocks ---------- */
+  function clearQuestionState(q) {
+    q.querySelectorAll(".opt").forEach(function (o) { o.classList.remove("correct", "wrong", "selected"); });
+    var ex = q.querySelector(".qexp"); if (ex) ex.hidden = true;
+    delete q.dataset.answered;
+  }
+  function resetBlock(block, keepMode) {
+    block.querySelectorAll(".q").forEach(function (q) { clearQuestionState(q); q.style.display = ""; });
+    block.dataset.submitted = "";
+    block.dataset.showAll = "";
+    var sa = block.querySelector(".show-all-btn"); if (sa) sa.textContent = "সবগুলো MCQ দেখুন";
+    var sc = block.querySelector(".score"); if (sc) sc.hidden = true;
+    var ar = block.querySelector(".after-row"); if (ar) ar.hidden = true;
+    var wo = block.querySelector(".wrong-only-btn"); if (wo) wo.textContent = "শুধু ভুলগুলো দেখুন";
+    if (!keepMode) setMode(block, "reading");
+  }
+  function setMode(block, mode) {
+    block.dataset.mode = mode;
+    resetBlockStateOnly(block);
+    block.querySelectorAll(".mode-btn").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.mode === mode);
+    });
+    var rr = block.querySelector(".read-row"); if (rr) rr.hidden = (mode !== "reading");
+    var qr = block.querySelector(".quiz-row"); if (qr) qr.hidden = (mode !== "quiz");
+    var sc = block.querySelector(".score"); if (sc) sc.hidden = true;
+    var ar = block.querySelector(".after-row"); if (ar) ar.hidden = true;
+  }
+  function resetBlockStateOnly(block) {
+    block.querySelectorAll(".q").forEach(function (q) { clearQuestionState(q); q.style.display = ""; });
+    block.dataset.submitted = "";
+    block.dataset.showAll = "";
+    var sa = block.querySelector(".show-all-btn"); if (sa) sa.textContent = "সবগুলো MCQ দেখুন";
+  }
+
+  document.querySelectorAll(".mcq-block").forEach(function (block) {
+    block.dataset.mode = "reading";
+    var qs = block.querySelector(".qs");
+    var total = block.querySelectorAll(".q").length;
+    var ctrls = document.createElement("div");
+    ctrls.className = "mcq-controls";
+    ctrls.innerHTML =
+      '<div class="mode-row">' +
+      '<button type="button" class="mode-btn active" data-mode="reading">📖 Reading Mode</button>' +
+      '<button type="button" class="mode-btn" data-mode="quiz">📝 Quiz Mode</button>' +
+      "</div>" +
+      '<div class="read-row"><button type="button" class="show-all-btn">সবগুলো MCQ দেখুন</button></div>';
+    block.insertBefore(ctrls, qs);
+
+    var bottom = document.createElement("div");
+    bottom.className = "mcq-controls-bottom";
+    bottom.innerHTML =
+      '<div class="quiz-row" hidden><button type="button" class="submit-btn">Submit</button></div>' +
+      '<div class="score" hidden></div>' +
+      '<div class="after-row" hidden>' +
+      '<button type="button" class="wrong-only-btn">শুধু ভুলগুলো দেখুন</button>' +
+      '<button type="button" class="reset-btn">আবার চেষ্টা করুন</button>' +
+      "</div>";
+    block.appendChild(bottom);
+
+    block.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      if (btn.classList.contains("mode-btn")) {
+        setMode(block, btn.dataset.mode);
+      } else if (btn.classList.contains("show-all-btn")) {
+        var on = block.dataset.showAll !== "1";
+        block.dataset.showAll = on ? "1" : "";
+        btn.textContent = on ? "সবগুলো MCQ লুকান" : "সবগুলো MCQ দেখুন";
+        block.querySelectorAll(".q").forEach(function (q) {
+          if (q.dataset.answered) return;
+          var correct = q.querySelector('.opt[data-o="' + q.dataset.correct + '"]');
+          var ex = q.querySelector(".qexp");
+          if (on) { if (correct) correct.classList.add("correct"); if (ex) ex.hidden = false; }
+          else { if (correct) correct.classList.remove("correct"); if (ex) ex.hidden = true; }
+        });
+      } else if (btn.classList.contains("submit-btn")) {
+        var correctCount = 0, wrongCount = 0;
+        block.querySelectorAll(".q").forEach(function (q) {
+          var sel = q.querySelector(".opt.selected");
+          var correct = q.querySelector('.opt[data-o="' + q.dataset.correct + '"]');
+          if (correct) correct.classList.add("correct");
+          if (sel && sel.dataset.o === q.dataset.correct) { correctCount++; }
+          else {
+            wrongCount++;
+            if (sel) sel.classList.add("wrong");
+          }
+          var ex = q.querySelector(".qexp"); if (ex) ex.hidden = false;
+        });
+        block.dataset.submitted = "1";
+        var sc = block.querySelector(".score");
+        sc.textContent = "স্কোর: " + bn(correctCount) + " / " + bn(total);
+        sc.hidden = false;
+        var ar = block.querySelector(".after-row"); ar.hidden = false;
+        var wo = block.querySelector(".wrong-only-btn");
+        if (wrongCount === 0) { wo.hidden = true; }
+        else { wo.hidden = false; wo.textContent = "শুধু ভুলগুলো দেখুন (" + bn(wrongCount) + "টি)"; wo.dataset.wrong = String(wrongCount); }
+        var sb = block.querySelector(".submit-btn"); if (sb) sb.disabled = true;
+      } else if (btn.classList.contains("wrong-only-btn")) {
+        var showing = block.dataset.wrongOnly === "1";
+        if (!showing) {
+          block.dataset.wrongOnly = "1";
+          block.querySelectorAll(".q").forEach(function (q) {
+            var sel = q.querySelector(".opt.selected");
+            var ok = sel && sel.dataset.o === q.dataset.correct;
+            q.style.display = ok ? "none" : "";
+          });
+          btn.textContent = "সব প্রশ্ন দেখুন";
+        } else {
+          block.dataset.wrongOnly = "";
+          block.querySelectorAll(".q").forEach(function (q) { q.style.display = ""; });
+          btn.textContent = "শুধু ভুলগুলো দেখুন (" + bn(btn.dataset.wrong || 0) + "টি)";
+        }
+      } else if (btn.classList.contains("reset-btn")) {
+        var sb = block.querySelector(".submit-btn"); if (sb) sb.disabled = false;
+        block.dataset.wrongOnly = "";
+        resetBlock(block, true);
+      }
+    });
+
+    qs.addEventListener("click", function (e) {
+      var opt = e.target.closest ? e.target.closest(".opt") : null;
+      if (!opt) return;
+      var q = opt.closest(".q");
+      if (!q) return;
+      if (block.dataset.mode === "reading") {
+        if (q.dataset.answered) return;
+        q.dataset.answered = "1";
+        var correct = q.querySelector('.opt[data-o="' + q.dataset.correct + '"]');
+        if (opt.dataset.o === q.dataset.correct) { opt.classList.add("correct"); }
+        else { opt.classList.add("wrong"); if (correct) correct.classList.add("correct"); }
+        var ex = q.querySelector(".qexp"); if (ex) ex.hidden = false;
+      } else {
+        if (block.dataset.submitted) return;
+        q.querySelectorAll(".opt").forEach(function (o) { o.classList.remove("selected"); });
+        opt.classList.add("selected");
+      }
+    });
+  });
+
+  /* ---------- floating TOC button ---------- */
+  var fbtn = document.getElementById("float-toc-btn");
+  var ftoc = document.getElementById("float-toc");
+  var currentLessonId = null;
+  function currentLesson() {
+    var y = window.scrollY + 160, found = lessons[0];
+    lessons.forEach(function (l) { if (l.offsetTop <= y) found = l; });
+    return found;
+  }
+  function renderFloatToc() {
+    var lesson = currentLesson();
+    if (!lesson) return;
+    currentLessonId = lesson.id;
+    ftoc.innerHTML = "";
+    var h = document.createElement("h4");
+    h.textContent = "সূচিপত্র — " + (lesson.getAttribute("data-title") || lesson.id);
+    ftoc.appendChild(h);
+    var back = document.createElement("p");
+    back.className = "back-main";
+    var ba = document.createElement("a");
+    ba.href = "#main-toc"; ba.textContent = "← মূল সূচিপত্রে ফিরে যান";
+    ba.addEventListener("click", function () { ftoc.hidden = true; });
+    back.appendChild(ba); ftoc.appendChild(back);
+    var ul = document.createElement("ul");
+    lesson.querySelectorAll(".sec").forEach(function (s) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + s.id;
+      a.textContent = s.getAttribute("data-label") || s.id;
+      a.addEventListener("click", function () { ftoc.hidden = true; });
+      li.appendChild(a); ul.appendChild(li);
+    });
+    ftoc.appendChild(ul);
+  }
+  fbtn.addEventListener("click", function () {
+    if (fbtn.dataset.tocBound) return; /* standalone TOC script above owns the button */
+    if (ftoc.hidden) { renderFloatToc(); ftoc.hidden = false; }
+    else { ftoc.hidden = true; }
+  });
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      if (!ftoc.hidden) {
+        var l = currentLesson();
+        if (l && l.id !== currentLessonId) renderFloatToc();
+      }
+    });
+  }, { passive: true });
+  document.addEventListener("click", function (e) {
+    if (!ftoc.hidden && !ftoc.contains(e.target) && e.target !== fbtn && !fbtn.contains(e.target)) {
+      ftoc.hidden = true;
+    }
+  });
+
+})();
+
+</script>
+<script>
+
+/* ---------- অনুশীলনী answers: tap to reveal ---------- */
+(function () {
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".ans-btn") : null;
+    if (!b) return;
+    var a = b.nextElementSibling;
+    if (a && a.classList.contains("ans")) {
+      a.hidden = !a.hidden;
+      b.textContent = a.hidden ? "উত্তর দেখো" : "উত্তর লুকান";
+    }
+  });
+})();
+
+</script>
+</body>
+</html>

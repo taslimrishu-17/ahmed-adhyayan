@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>এক কথায় প্রকাশ — মনে রাখার কৌশল</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#f6efdb;
+    --paper:#fbf7ea;
+    --paper2:#fffdf4;
+    --ink:#1d2a24;
+    --ink-soft:#43534a;
+    --emerald:#0b3d2c;
+    --emerald2:#12573f;
+    --emerald-soft:#e3ecdd;
+    --gold:#b8860b;
+    --gold-bright:#c9a227;
+    --gold-soft:#f3e5bd;
+    --red:#9c2b1d;
+    --line:#d9cfae;
+    --shadow:0 10px 30px rgba(11,61,44,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Hind Siliguri",system-ui,sans-serif;
+    color:var(--ink);
+    background-color:var(--cream);
+    background-image:
+      linear-gradient(rgba(11,61,44,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11,61,44,.055) 1px, transparent 1px);
+    background-size:26px 26px;
+    padding:18px 12px 40px;
+  }
+  .poster{
+    max-width:900px;margin:0 auto;
+    background:var(--paper);
+    border:2px solid var(--emerald);
+    outline:1px solid var(--gold-bright);
+    outline-offset:5px;
+    border-radius:6px;
+    box-shadow:var(--shadow);
+    padding:34px 30px 30px;
+    position:relative;
+  }
+  /* ---------- header ---------- */
+  .toolbar{display:flex;justify-content:flex-end;margin-bottom:6px}
+  .print-btn{
+    font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer;
+    background:var(--emerald);color:#fdf6dd;border:1px solid var(--gold-bright);
+    padding:9px 18px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;
+  }
+  .print-btn:hover{background:var(--emerald2)}
+  .print-btn:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+  header{text-align:center;border-bottom:3px double var(--gold-bright);padding-bottom:20px}
+  .src-line{font-size:.92rem;color:var(--ink-soft);font-weight:600;letter-spacing:.02em}
+  .src-line b{color:var(--emerald)}
+  h1{
+    font-family:"Noto Serif Bengali",serif;font-weight:900;
+    font-size:clamp(2rem,6.4vw,3.4rem);line-height:1.25;margin:10px 0 4px;color:var(--emerald);
+  }
+  h1 .gold{color:var(--gold)}
+  .subtitle-en{
+    font-family:"Noto Serif Bengali",serif;font-weight:700;
+    font-size:clamp(1rem,3vw,1.35rem);color:var(--gold);letter-spacing:.04em;margin:2px 0 10px;
+  }
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+  .badge{
+    background:var(--emerald);color:#f7ecc4;font-weight:700;font-size:.9rem;
+    padding:5px 14px;border-radius:999px;border:1px solid var(--gold-bright);
+  }
+  .badge.light{background:var(--gold-soft);color:var(--emerald);border-color:var(--gold)}
+  .lead{max-width:640px;margin:14px auto 0;color:var(--ink-soft);font-size:1.02rem;line-height:1.7}
+  .lead b{color:var(--emerald)}
+  /* ---------- section shell ---------- */
+  section{margin-top:38px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .sec-num{
+    flex:0 0 auto;width:46px;height:46px;border-radius:50%;
+    background:var(--emerald);color:#f7ecc4;border:2px solid var(--gold-bright);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Serif Bengali",serif;font-weight:900;font-size:1.3rem;
+  }
+  .sec-head h2{
+    font-family:"Noto Serif Bengali",serif;font-weight:800;
+    font-size:clamp(1.35rem,4vw,1.8rem);color:var(--emerald);margin:0;line-height:1.3;
+  }
+  .sec-head h2 .en{color:var(--gold);font-size:.72em;letter-spacing:.03em}
+  .sec-sub{color:var(--ink-soft);margin:0 0 16px 60px;font-size:1rem;line-height:1.65}
+  /* ---------- golden rules ---------- */
+  .rule{
+    background:var(--paper2);border:1px solid var(--line);border-radius:10px;
+    padding:16px 18px 14px;margin-bottom:14px;
+    display:grid;grid-template-columns:172px 1fr;gap:18px;align-items:start;
+  }
+  .formula{
+    background:var(--emerald);color:#fdf6dd;border-radius:8px;
+    padding:12px 10px;text-align:center;border:1px solid var(--gold-bright);
+  }
+  .formula .f-label{font-size:.88rem;font-weight:600;color:#e9d48a;display:block}
+  .formula .f-main{font-family:"Noto Serif Bengali",serif;font-weight:800;font-size:1.28rem;line-height:1.45;display:block;margin-top:2px}
+  .formula .f-count{display:block;margin-top:6px;font-size:.82rem;background:rgba(201,162,39,.25);border-radius:999px;padding:2px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    background:var(--emerald-soft);border:1px solid #bcccab;border-radius:8px;
+    padding:5px 10px;font-size:.98rem;line-height:1.5;
+  }
+  .chip b{color:var(--emerald);font-weight:700}
+  .chip span{color:var(--ink-soft);font-size:.9em}
+  .chip.goldchip{background:var(--gold-soft);border-color:#dfc26a}
+  /* ---------- confusion matrix ---------- */
+  .vs-row{
+    display:grid;grid-template-columns:1fr 44px 1fr;gap:10px;align-items:stretch;margin-bottom:10px;
+  }
+  .vs-row.triple{grid-template-columns:1fr 34px 1fr 34px 1fr}
+  .side{
+    background:var(--paper2);border:1px solid var(--line);border-radius:10px;
+    padding:10px 14px;display:flex;flex-direction:column;justify-content:center;
+  }
+  .side .w{font-family:"Noto Serif Bengali",serif;font-weight:800;font-size:1.22rem;color:var(--emerald);line-height:1.4}
+  .side .m{color:var(--ink-soft);font-size:.95rem;line-height:1.55}
+  .side.hl{border-color:var(--gold);background:#fdf6dd}
+  mark{background:none;color:var(--red);font-weight:900;border-bottom:3px solid var(--gold-bright);padding:0 1px}
+  .vs{
+    align-self:center;justify-self:center;width:40px;height:40px;border-radius:50%;
+    background:var(--red);color:#fff;font-weight:800;font-size:.82rem;letter-spacing:.03em;
+    display:flex;align-items:center;justify-content:center;border:2px solid #fff;
+    box-shadow:0 2px 8px rgba(156,43,29,.35);font-family:"Hind Siliguri",sans-serif;
+  }
+  .vs-row.triple .vs{width:32px;height:32px;font-size:.68rem}
+  .diff-note{
+    grid-column:1/-1;text-align:center;font-size:.92rem;color:var(--ink-soft);margin-top:-2px;
+  }
+  .diff-note b{color:var(--red)}
+  /* ---------- theme groups ---------- */
+  .theme{
+    background:var(--paper2);border:1px solid var(--line);border-radius:10px;
+    padding:16px 18px;margin-bottom:14px;
+  }
+  .theme h3{
+    font-family:"Noto Serif Bengali",serif;font-weight:800;font-size:1.22rem;
+    color:var(--emerald);margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .theme h3 .tag{
+    font-family:"Hind Siliguri",sans-serif;font-size:.8rem;font-weight:700;
+    background:var(--gold-soft);color:#7a5a06;border:1px solid var(--gold);border-radius:999px;padding:2px 10px;
+  }
+  .theme .t-sub{color:var(--ink-soft);font-size:.95rem;margin:0 0 12px;line-height:1.6}
+  .arrow-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
+  .arrow-item{display:flex;align-items:baseline;gap:8px;font-size:1rem;line-height:1.55;border-bottom:1px dashed var(--line);padding-bottom:5px}
+  .arrow-item .from{color:var(--ink-soft)}
+  .arrow-item .arr{color:var(--gold);font-weight:900}
+  .arrow-item .to{font-weight:700;color:var(--emerald);font-family:"Noto Serif Bengali",serif;font-size:1.08rem}
+  .pair-list{display:flex;flex-direction:column;gap:8px}
+  .pair-item{font-size:1rem;line-height:1.6;border-bottom:1px dashed var(--line);padding-bottom:6px}
+  .pair-item b{color:var(--emerald);font-family:"Noto Serif Bengali",serif;font-size:1.08rem}
+  .pair-item span{color:var(--ink-soft)}
+  /* timeline */
+  .timeline{position:relative;margin:6px 0 2px 8px;padding-left:26px}
+  .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;background:linear-gradient(var(--gold-bright),var(--emerald));border-radius:2px}
+  .tl-item{position:relative;padding:5px 0}
+  .tl-item::before{
+    content:"";position:absolute;left:-25px;top:12px;width:11px;height:11px;border-radius:50%;
+    background:var(--gold-bright);border:2px solid var(--emerald);
+  }
+  .tl-item.night::before{background:var(--emerald);border-color:var(--gold-bright)}
+  .tl-item .tw{font-family:"Noto Serif Bengali",serif;font-weight:800;color:var(--emerald);font-size:1.1rem}
+  .tl-item .tm{color:var(--ink-soft);font-size:.95rem}
+  .tl-phase{font-weight:800;color:var(--gold);font-size:.85rem;letter-spacing:.05em;margin:10px 0 2px}
+  /* ---------- techniques ---------- */
+  .tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tech{
+    background:var(--emerald);color:#f3edd8;border-radius:10px;padding:16px 18px;
+    border:1px solid var(--gold-bright);
+  }
+  .tech .n{
+    display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--gold-bright);
+    color:var(--emerald);font-weight:900;align-items:center;justify-content:center;font-size:1rem;margin-bottom:8px;
+  }
+  .tech h3{font-family:"Noto Serif Bengali",serif;margin:0 0 5px;font-size:1.15rem;color:#f7ecc4;line-height:1.4}
+  .tech h3 .en{color:#d9b64a;font-size:.78em}
+  .tech p{margin:0;font-size:.98rem;line-height:1.7;color:#e7e0c8}
+  .tech p b{color:#fff}
+  .formula-inline{
+    display:inline-block;background:rgba(201,162,39,.22);border:1px solid rgba(201,162,39,.6);
+    border-radius:6px;padding:1px 8px;font-weight:700;color:#f7ecc4;white-space:nowrap;
+  }
+  /* ---------- spelling traps ---------- */
+  .traps{
+    background:#fdf3f0;border:2px solid var(--red);border-radius:10px;padding:18px;
+  }
+  .traps h3{font-family:"Noto Serif Bengali",serif;color:var(--red);margin:0 0 4px;font-size:1.2rem}
+  .traps .t-sub{color:#7c463c;margin:0 0 12px;font-size:.95rem;line-height:1.6}
+  .trap-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .trap{background:#fff;border:1px solid #e3b7ae;border-radius:8px;padding:9px 13px;font-size:1rem;line-height:1.55}
+  .trap b{color:var(--red);font-family:"Noto Serif Bengali",serif;font-size:1.08rem}
+  .trap span{color:var(--ink-soft);font-size:.92em}
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:34px;border-top:3px double var(--gold-bright);padding-top:16px;
+    text-align:center;color:var(--ink-soft);font-size:.93rem;line-height:1.7;
+  }
+  footer b{color:var(--emerald)}
+  .foot-big{font-family:"Noto Serif Bengali",serif;font-weight:800;color:var(--emerald);font-size:1.1rem}
+  /* ---------- responsive ---------- */
+  @media (max-width:640px){
+    body{padding:10px 6px 28px}
+    .poster{padding:22px 14px 22px}
+    .rule{grid-template-columns:1fr;gap:12px}
+    .sec-sub{margin-left:0}
+    .arrow-grid,.tech-grid,.trap-grid{grid-template-columns:1fr}
+    .vs-row{grid-template-columns:1fr 36px 1fr;gap:6px}
+    .vs{width:34px;height:34px;font-size:.72rem}
+    .vs-row.triple{grid-template-columns:1fr;gap:6px}
+    .vs-row.triple .vs{justify-self:center}
+    .side .w{font-size:1.08rem}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .poster{box-shadow:none;max-width:none;outline-offset:3px}
+    .toolbar{display:none}
+    section,.rule,.theme,.tech,.traps{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="toolbar">
+    <button class="print-btn" type="button" onclick="window.print()" aria-label="পোস্টারটি প্রিন্ট বা PDF হিসেবে সেভ করো">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      প্রিন্ট / PDF
+    </button>
+  </div>
+
+  <header>
+    <div class="src-line">উৎস: <b>Shawon's Bangla — টেক্কা: বিরচনে থেকে সহজ বিরচন</b> · পৃষ্ঠা ১৯৭–২০৭ · আইটেম ১–৬৯৩</div>
+    <h1>এক কথায় প্রকাশ<br /><span class="gold">মনে রাখার কৌশল</span></h1>
+    <p class="subtitle-en">Memory Hacks &amp; Confusion Busters</p>
+    <div class="badge-row">
+      <span class="badge">University Admission 2026</span>
+      <span class="badge light">৬৯৩টি আইটেম থেকে নির্বাচিত — প্যাটার্নে গোছানো</span>
+      <span class="badge light">তালিকা নয়, কৌশল</span>
+    </div>
+    <p class="lead">সব শব্দ একে একে মুখস্থ নয় — <b>শেষের প্রত্যয়, শুরুর উপসর্গ আর জোড়া-শব্দের ফাঁদ</b> ধরতে পারলেই শত শত শব্দ নিজে নিজে মনে থাকবে। নিচের ৬টি গোল্ডেন রুল দিয়ে শুরু করো।</p>
+  </header>
+
+  <!-- ============ 1. GOLDEN RULES ============ -->
+  <section aria-labelledby="s1">
+    <div class="sec-head">
+      <div class="sec-num">১</div>
+      <h2 id="s1">গোল্ডেন রুলস <span class="en">— GOLDEN RULES</span></h2>
+    </div>
+    <p class="sec-sub">একটা প্যাটার্ন শিখলেই একসাথে অনেকগুলো শব্দ আনলক হয়ে যায়। প্রতিটা কার্ডে বাঁয়ে সূত্র, ডানে সেই সূত্রের নির্বাচিত শব্দগুলো।</p>
+
+    <div class="rule">
+      <div class="formula">
+        <span class="f-label">ইচ্ছা বোঝালে</span>
+        <span class="f-main">শেষে -ষা / -সা</span>
+        <span class="f-count">১৪টি শব্দ</span>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>জিগীষা</b> <span>(জয় করার)</span></span>
+        <span class="chip"><b>জিজীবিষা</b> <span>(বেঁচে থাকা)</span></span>
+        <span class="chip"><b>জিজ্ঞাসা</b> <span>(জানা)</span></span>
+        <span class="chip"><b>লিপ্সা</b> <span>(লাভ / পাওয়া)</span></span>
+        <span class="chip"><b>বিবিক্ষা</b> <span>(প্রবেশ)</span></span>
+        <span class="chip"><b>বিবক্ষা</b> <span>(বলা)</span></span>
+        <span class="chip"><b>অনুচিকীর্ষা</b> <span>(অনুকরণ)</span></span>
+        <span class="chip"><b>উপচিকীর্ষা</b> <span>(উপকার)</span></span>
+        <span class="chip"><b>পিপাসা</b> <span>(পান)</span></span>
+        <span class="chip"><b>তিতিক্ষা</b> <span>(ক্ষমা)</span></span>
+        <span class="chip"><b>চিকীর্ষা</b> <span>(করা)</span></span>
+        <span class="chip"><b>মুমূর্ষা</b> <span>(মরণ)</span></span>
+        <span class="chip"><b>দিদৃক্ষা</b> <span>(দেখা)</span></span>
+        <span class="chip"><b>জিগমিষা</b> <span>(গমন)</span></span>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="formula">
+        <span class="f-label">“অন্য” বোঝালে</span>
+        <span class="f-main">শেষে -অন্তর</span>
+        <span class="f-count">৭টি শব্দ</span>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>দেশান্তর</b> <span>(অন্য দেশ)</span></span>
+        <span class="chip"><b>গৃহান্তর</b> <span>(অন্য গৃহ)</span></span>
+        <span class="chip"><b>কালান্তর</b> <span>(অন্য কাল)</span></span>
+        <span class="chip"><b>রূপান্তর</b> <span>(অন্য রূপ)</span></span>
+        <span class="chip"><b>গত্যান্তর</b> <span>(অন্য গতি)</span></span>
+        <span class="chip"><b>গ্রহান্তর</b> <span>(অন্য গ্রহ)</span></span>
+        <span class="chip"><b>গ্রামান্তর</b> <span>(অন্য গ্রাম)</span></span>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="formula">
+        <span class="f-label">“ঈষৎ” (সামান্য) বোঝালে</span>
+        <span class="f-main">শুরুতে আ-</span>
+        <span class="f-count">৭টি শব্দ</span>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>কবোষ্ণ</b> <span>(ঈষৎ উষ্ণ)</span></span>
+        <span class="chip"><b>আরক্ত</b> <span>(ঈষৎ রক্তবর্ণ)</span></span>
+        <span class="chip"><b>আপীত</b> <span>(ঈষৎ পীতবর্ণ)</span></span>
+        <span class="chip"><b>নীলাত</b> <span>(ঈষৎ নীলবর্ণ)</span></span>
+        <span class="chip"><b>আধূত</b> <span>(ঈষৎ কম্পিত)</span></span>
+        <span class="chip"><b>স্মিত</b> <span>(ঈষৎ হাস্য)</span></span>
+        <span class="chip"><b>আমধুর</b> <span>(ঈষৎ মধুর)</span></span>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="formula">
+        <span class="f-label">“যোগ্য” বোঝালে</span>
+        <span class="f-main">-যোগ্য / -ইয় / -অর্হ</span>
+        <span class="f-count">৬টি শব্দ</span>
+      </div>
+      <div class="chips">
+        <span class="chip goldchip"><b>পেয়</b> <span>(পান করার যোগ্য)</span></span>
+        <span class="chip goldchip"><b>ক্ষমার্হ</b> <span>(ক্ষমার যোগ্য)</span></span>
+        <span class="chip goldchip"><b>দর্শনীয়</b> <span>(দর্শনের যোগ্য)</span></span>
+        <span class="chip goldchip"><b>শ্রবণীয়</b> <span>(শোনার যোগ্য)</span></span>
+        <span class="chip goldchip"><b>বরণীয়</b> <span>(বরণ করার যোগ্য)</span></span>
+        <span class="chip goldchip"><b>মাননীয়</b> <span>(মান প্রাপ্তির যোগ্য)</span></span>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="formula">
+        <span class="f-label">“ক্ষুদ্র” বোঝালে</span>
+        <span class="f-main">পাতি- / ছোট রূপ</span>
+        <span class="f-count">৬টি শব্দ</span>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>পাতকুয়া</b> <span>(ক্ষুদ্র কূপ)</span></span>
+        <span class="chip"><b>পল্লীগ্রাম</b> <span>(ক্ষুদ্র গ্রাম)</span></span>
+        <span class="chip"><b>গাছড়া</b> <span>(ক্ষুদ্র গাছ)</span></span>
+        <span class="chip"><b>সারনি</b> <span>(ক্ষুদ্র নদী)</span></span>
+        <span class="chip"><b>পাতিলেবু</b> <span>(ক্ষুদ্র লেবু)</span></span>
+        <span class="chip"><b>পাতিহাঁস</b> <span>(ক্ষুদ্র হাঁস)</span></span>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="formula">
+        <span class="f-label">“সহজে … যায় না” বোঝালে</span>
+        <span class="f-main">শুরুতে দুর্- / দুষ্-</span>
+        <span class="f-count">১১টি শব্দ · পৃষ্ঠা ২০৭</span>
+      </div>
+      <div>
+        <div class="chips">
+          <span class="chip"><b>দুষ্প্রাপ্য</b> <span>(সহজে পাওয়া যায় না)</span></span>
+          <span class="chip"><b>দুর্ভেদ্য</b> <span>(সহজে ভেদ করা যায় না)</span></span>
+          <span class="chip"><b>দুর্মর</b> <span>(সহজে মরে না)</span></span>
+          <span class="chip"><b>দুর্গম</b> <span>(সহজে গমন করা যায় না যেখানে)</span></span>
+          <span class="chip"><b>দুর্লভ</b> <span>(সহজে লাভ করা যায় না)</span></span>
+          <span class="chip"><b>দুর্জয়</b> <span>(সহজে জয় করা যায় না)</span></span>
+          <span class="chip"><b>দুর্নিবার</b> <span>(সহজে নিবারণ করা যায় না)</span></span>
+          <span class="chip"><b>দুর্দমনীয়</b> <span>(সহজে দমন করা যায় না)</span></span>
+          <span class="chip"><b>দুরতিক্রম্য</b> <span>(সহজে অতিক্রম করা যায় না)</span></span>
+          <span class="chip"><b>দূরুচ্চার্য</b> <span>(সহজে উচ্চারণ করা যায় না)</span></span>
+          <span class="chip"><b>দুস্তর</b> <span>(সহজে উত্তীর্ণ হওয়া যায় না যাতে)</span></span>
+        </div>
+        <p style="margin:10px 0 0;color:var(--ink-soft);font-size:.97rem;line-height:1.65"><b style="color:var(--red)">হ্যাক:</b> প্রশ্নে <b>“সহজে না”</b> কিংবা <b>“কষ্টে … যায়”</b> দেখলেই উত্তর <b>দু- / দুর্-</b> দিয়ে শুরু হবে — বাকিটা মূল কাজের শব্দটাই।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. CONFUSION MATRIX ============ -->
+  <section aria-labelledby="s2">
+    <div class="sec-head">
+      <div class="sec-num">২</div>
+      <h2 id="s2">কনফিউশন ম্যাট্রিক্স <span class="en">— CONFUSION MATRIX</span></h2>
+    </div>
+    <p class="sec-sub">যেখানে সবাই ভুল করে। প্রতিটা জোড়ায় <b style="color:var(--red)">লাল দাগ দেওয়া অংশটাই</b> আসল পার্থক্য — পরীক্ষায় শুধু ওইটুকুই দেখো।</p>
+
+    <div class="vs-row">
+      <div class="side hl"><span class="w"><mark>অগ্র</mark>জ</span><span class="m">আগে জন্মেছে যে</span></div>
+      <div class="vs">VS</div>
+      <div class="side"><span class="w"><mark>অনু</mark>জ</span><span class="m">পরে / পশ্চাতে জন্মেছে যে</span></div>
+      <p class="diff-note">পার্থক্য: <b>অগ্র = আগে</b> · <b>অনু = পরে</b></p>
+    </div>
+
+    <div class="vs-row">
+      <div class="side hl"><span class="w"><mark>উত্তম</mark>র্ণ</span><span class="m">ঋণদাতা — যে ঋণ দেয়</span></div>
+      <div class="vs">VS</div>
+      <div class="side"><span class="w"><mark>অধম</mark>র্ণ</span><span class="m">ঋণগ্রহীতা — যার ঋণ আছে</span></div>
+      <p class="diff-note">পার্থক্য: <b>উত্তম = দাতা (উপরে)</b> · <b>অধম = গ্রহীতা (নিচে)</b></p>
+    </div>
+
+    <div class="vs-row">
+      <div class="side hl"><span class="w">প্রোষিত<mark>ভর্তৃকা</mark></span><span class="m">স্ত্রী — যার স্বামী বিদেশে থাকে</span></div>
+      <div class="vs">VS</div>
+      <div class="side"><span class="w">প্রোষিত<mark>পত্নীক</mark></span><span class="m">স্বামী — যার স্ত্রী বিদেশে থাকে</span></div>
+      <p class="diff-note">পার্থক্য: <b>ভর্তৃকা = স্ত্রী নিজে</b> · <b>পত্নীক = স্বামী নিজে</b> — শব্দটা যাকে বোঝায়, বিদেশে থাকে তার সঙ্গী</p>
+    </div>
+
+    <div class="vs-row">
+      <div class="side hl"><span class="w">অনু<mark>বাদ</mark></span><span class="m">অন্য ভাষায় রূপান্তর <b>করা</b> (কাজটা)</span></div>
+      <div class="vs">VS</div>
+      <div class="side"><span class="w">অনু<mark>দিত</mark></span><span class="m">অন্য ভাষায় রূপান্তর<b>িত</b> (হয়ে গেছে যা)</span></div>
+      <p class="diff-note">পার্থক্য: <b>করা = অনুবাদ</b> · <b>রূপান্তরিত / হয়ে গেছে = অনুদিত</b></p>
+    </div>
+
+    <div class="vs-row">
+      <div class="side hl"><span class="w">কৃত<mark>ঘ্ন</mark></span><span class="m">উপকারীর <b>অপকার</b> করে যে</span></div>
+      <div class="vs">VS</div>
+      <div class="side"><span class="w">কৃত<mark>জ্ঞ</mark></span><span class="m">উপকারীর উপকার <b>স্বীকার</b> করে যে</span></div>
+      <p class="diff-note">পার্থক্য: <b>ঘ্ন = মন্দ / অপকার</b> · <b>জ্ঞ = জানে / স্বীকার করে</b></p>
+    </div>
+
+    <div class="vs-row">
+      <div class="side hl"><span class="w">নশ্বর</span><span class="m">যা <b>চির</b>স্থায়ী নয়</span></div>
+      <div class="vs">VS</div>
+      <div class="side"><span class="w">অস্থায়ী</span><span class="m">যা স্থায়ী নয়</span></div>
+      <p class="diff-note">পার্থক্য: প্রশ্নে <b>“চির” থাকলেই নশ্বর</b> · শুধু “স্থায়ী নয়” হলে অস্থায়ী</p>
+    </div>
+
+    <div class="vs-row">
+      <div class="side hl"><span class="w"><mark>ভূয়ো</mark>দর্শী</span><span class="m">বহু <b>দেখেছে</b> যে (অতীতের অভিজ্ঞতা)</span></div>
+      <div class="vs">VS</div>
+      <div class="side"><span class="w"><mark>দূর</mark>দর্শী</span><span class="m">ভবিষ্যতের ফলাফল <b>অনুমান</b> করতে পারে যে</span></div>
+      <p class="diff-note">পার্থক্য: <b>ভূয়ো = বহু দেখা</b> · <b>দূর = ভবিষ্যৎ দেখা</b></p>
+    </div>
+
+    <div class="vs-row">
+      <div class="side hl"><span class="w">বিব<mark>ি</mark>ক্ষা</span><span class="m">প্রবেশের ইচ্ছা</span></div>
+      <div class="vs">VS</div>
+      <div class="side"><span class="w">বিবক্ষা</span><span class="m">বলার ইচ্ছা</span></div>
+      <p class="diff-note">পার্থক্য: মাঝে <b>“ই” থাকলে ইন (ভিতরে) = প্রবেশ</b> · “ই” না থাকলে বলা</p>
+    </div>
+
+    <div class="vs-row">
+      <div class="side hl"><span class="w">কু<mark>জ</mark>ন</span><span class="m">খারাপ মানুষ (হ্রস্ব উ)</span></div>
+      <div class="vs">VS</div>
+      <div class="side"><span class="w">কূ<mark>জ</mark>ন</span><span class="m">পাখির ডাক (দীর্ঘ ঊ)</span></div>
+      <p class="diff-note">পার্থক্য: <b>কু = খারাপ মানুষ</b> · <b>কূ = পাখির কূজন / ডাক</b></p>
+    </div>
+
+    <div class="vs-row">
+      <div class="side hl"><span class="w"><mark>অগ্র</mark>গ</span><span class="m">অগ্রে গমন করে যে</span></div>
+      <div class="vs">VS</div>
+      <div class="side"><span class="w"><mark>অনু</mark>গামী</span><span class="m">পশ্চাতে গমন করে যে</span></div>
+      <p class="diff-note">পার্থক্য: অগ্রজ–অনুজের মতোই — <b>অগ্র = সামনে</b> · <b>অনু = পেছনে</b></p>
+    </div>
+
+    <div class="vs-row triple">
+      <div class="side hl"><span class="w">সর্বজনীন</span><span class="m">সকলের জন্য <b>কল্যাণকর</b></span></div>
+      <div class="vs">VS</div>
+      <div class="side"><span class="w">বিশ্বজনীন</span><span class="m"><b>বিশ্ব</b>জনের হিতকর</span></div>
+      <div class="vs">VS</div>
+      <div class="side"><span class="w">সার্বজনীন</span><span class="m">সকলের মধ্যে <b>প্রবীণ</b></span></div>
+      <p class="diff-note">তিনটাই আলাদা: <b>সর্ব = সবার কল্যাণ</b> · <b>বিশ্ব = বিশ্বজনের হিত</b> · <b>সার্ব = সবার মধ্যে প্রবীণ</b></p>
+    </div>
+
+    <div class="vs-row">
+      <div class="side hl"><span class="w">অকাল<mark>বোধন</mark></span><span class="m">অকালে যাকে <b>জাগরণ</b> করা হয়</span></div>
+      <div class="vs">VS</div>
+      <div class="side"><span class="w">অকাল<mark>পক্ব</mark></span><span class="m">অকালে <b>পক্ব</b> হয়েছে যা</span></div>
+      <p class="diff-note">পার্থক্য: <b>বোধন = জাগানো</b> · <b>পক্ব = পেকে যাওয়া</b></p>
+    </div>
+  </section>
+
+  <!-- ============ 3. THEME GROUPS ============ -->
+  <section aria-labelledby="s3">
+    <div class="sec-head">
+      <div class="sec-num">৩</div>
+      <h2 id="s3">থিম গ্রুপ <span class="en">— THEME GROUPS</span></h2>
+    </div>
+    <p class="sec-sub">একসাথে মনে রাখো — একই থিমের শব্দগুলো একটা ছবি বা একটা লাইনে বেঁধে পড়লে আলাদা করে মুখস্থ করতে হয় না।</p>
+
+    <div class="theme">
+      <h3>ডাক ও ধ্বনি <span class="tag">শব্দের জগৎ</span></h3>
+      <p class="t-sub">একটা বনের ছবি ভাবো — সব প্রাণী একসাথে ডাকছে, আর পাশে ধনুক, নূপুর আর বীণা বাজছে।</p>
+      <div class="arrow-grid">
+        <div class="arrow-item"><span class="from">হাতির ডাক</span><span class="arr">→</span><span class="to">বৃংহতি</span></div>
+        <div class="arrow-item"><span class="from">ব্যাঙের ডাক</span><span class="arr">→</span><span class="to">মকমক</span></div>
+        <div class="arrow-item"><span class="from">ঘোড়ার ডাক</span><span class="arr">→</span><span class="to">হেষা</span></div>
+        <div class="arrow-item"><span class="from">ময়ূরের ডাক</span><span class="arr">→</span><span class="to">কেকা</span></div>
+        <div class="arrow-item"><span class="from">কোকিলের ডাক</span><span class="arr">→</span><span class="to">কুহু</span></div>
+        <div class="arrow-item"><span class="from">কুকুরের ডাক</span><span class="arr">→</span><span class="to">বুক্কন</span></div>
+        <div class="arrow-item"><span class="from">সিংহের ডাক</span><span class="arr">→</span><span class="to">হুংকার</span></div>
+        <div class="arrow-item"><span class="from">ধনুকের ধ্বনি</span><span class="arr">→</span><span class="to">টংকার</span></div>
+        <div class="arrow-item"><span class="from">নূপুরের ধ্বনি</span><span class="arr">→</span><span class="to">নিক্কণ</span></div>
+        <div class="arrow-item"><span class="from">বীণার ধ্বনি</span><span class="arr">→</span><span class="to">ঝংকার</span></div>
+      </div>
+    </div>
+
+    <div class="theme">
+      <h3>দিন ও রাত্রি <span class="tag">টাইমলাইন ধরে পড়ো</span></h3>
+      <p class="t-sub">ঘড়ির কাঁটার মতো সাজানো — সকাল থেকে রাত পর্যন্ত এক লাইনে হেঁটে যাও, ক্রমটাই মনে থাকবে।</p>
+      <div class="timeline">
+        <div class="tl-phase">দিন</div>
+        <div class="tl-item"><span class="tw">পূর্বাহ্ণ</span> <span class="tm">— দিনের পূর্বভাগ</span></div>
+        <div class="tl-item"><span class="tw">মধ্যাহ্ন</span> <span class="tm">— দিনের মধ্যভাগ</span></div>
+        <div class="tl-item"><span class="tw">অপরাহ্ণ</span> <span class="tm">— দিনের অপরভাগ</span></div>
+        <div class="tl-item"><span class="tw">সায়াহ্ন</span> <span class="tm">— দিনের শেষ</span></div>
+        <div class="tl-item"><span class="tw">গোধূলি</span> <span class="tm">— দিন ও রাতের সন্ধিক্ষণ</span></div>
+        <div class="tl-phase">রাত্রি</div>
+        <div class="tl-item night"><span class="tw">পূর্বরাত্র</span> <span class="tm">— রাত্রির প্রথম ভাগ</span></div>
+        <div class="tl-item night"><span class="tw">মধ্যরাত্র / মহানিশা</span> <span class="tm">— রাত্রির মধ্য ভাগ</span></div>
+        <div class="tl-item night"><span class="tw">পররাত্র</span> <span class="tm">— রাত্রির শেষ ভাগ</span></div>
+      </div>
+    </div>
+
+    <div class="theme">
+      <h3>গমন <span class="tag">যাওয়া নিয়ে সব</span></h3>
+      <p class="t-sub">সবগুলোর শেষে বা মূলে “গম” — দিক বদলালেই শব্দ বদলায়: অগ্র, অনু, ঊর্ধ্ব, দূর, সর্ব।</p>
+      <div class="chips">
+        <span class="chip"><b>অগ্রগ</b> <span>(অগ্রে গমন করে যে)</span></span>
+        <span class="chip"><b>অনুগামী</b> <span>(পশ্চাতে গমন করে যে)</span></span>
+        <span class="chip"><b>ঊর্ধ্বগামী</b> <span>(ঊর্ধ্বদিকে গমন করে যে)</span></span>
+        <span class="chip"><b>দূরগামী</b> <span>(দূরে গমন করে যে)</span></span>
+        <span class="chip"><b>সর্বগ</b> <span>(সর্বত্র গমন করে যে)</span></span>
+        <span class="chip"><b>হৃদয়গম</b> <span>(হৃদয়ে গমন করে যে)</span></span>
+        <span class="chip goldchip"><b>জিগমিষা</b> <span>(গমন করার ইচ্ছা — গোল্ডেন রুল ১)</span></span>
+      </div>
+    </div>
+
+    <div class="theme">
+      <h3>নারী <span class="tag">একসাথে ৭টি</span></h3>
+      <div class="pair-list">
+        <div class="pair-item"><b>প্রোষিতভর্তৃকা</b> <span>— যে নারীর স্বামী বিদেশে থাকে</span></div>
+        <div class="pair-item"><b>অবীরা</b> <span>— যে নারীর স্বামীও নেই, পুত্রও নেই</span></div>
+        <div class="pair-item"><b>বন্ধ্যা</b> <span>— যে নারীর সন্তান হয় না</span></div>
+        <div class="pair-item"><b>কুমারী</b> <span>— যে নারীর বিয়ে হয়নি</span></div>
+        <div class="pair-item"><b>স্বয়ংবরা</b> <span>— নিজে বর বরণ করে নেয় যে নারী</span></div>
+        <div class="pair-item"><b>প্রিয়ংবদা</b> <span>— প্রিয় কথা বলে যে নারী</span></div>
+        <div class="pair-item"><b>বীরাঙ্গনা</b> <span>— বীর নারী</span></div>
+      </div>
+    </div>
+
+    <div class="theme">
+      <h3>অক্ষি / চক্ষু <span class="tag">চোখ নিয়ে সব</span></h3>
+      <div class="arrow-grid">
+        <div class="arrow-item"><span class="from">অক্ষির সমক্ষে বর্তমান</span><span class="arr">→</span><span class="to">প্রত্যক্ষ</span></div>
+        <div class="arrow-item"><span class="from">অক্ষির অগোচরে</span><span class="arr">→</span><span class="to">পরোক্ষ</span></div>
+        <div class="arrow-item"><span class="from">অক্ষির সমীপে</span><span class="arr">→</span><span class="to">সমক্ষ</span></div>
+        <div class="arrow-item"><span class="from">চক্ষুলজ্জা নাই যার</span><span class="arr">→</span><span class="to">চশমখোর / নির্লজ্জ</span></div>
+        <div class="arrow-item"><span class="from">চোখে দেখা যায় এমন</span><span class="arr">→</span><span class="to">চক্ষুগোচর</span></div>
+        <div class="arrow-item"><span class="from">চোখের নিমেষ না ফেলিয়া</span><span class="arr">→</span><span class="to">অনিমেষ</span></div>
+        <div class="arrow-item"><span class="from">পদ্মের ন্যায় অক্ষি যার</span><span class="arr">→</span><span class="to">পুণ্ডরীকাক্ষ</span></div>
+        <div class="arrow-item"><span class="from">মৎস্যের ন্যায় অক্ষি যার</span><span class="arr">→</span><span class="to">মীনাক্ষী</span></div>
+      </div>
+    </div>
+
+    <div class="theme">
+      <h3>স্থায়ী <span class="tag">পৃষ্ঠা ২০৭ · নতুন</span></h3>
+      <p class="t-sub">কনফিউশন ম্যাট্রিক্সের নশ্বর–অস্থায়ী জোড়াটা এখানে পুরো পরিবারসহ — সময়ের দৈর্ঘ্য ধরে সাজাও।</p>
+      <div class="pair-list">
+        <div class="pair-item"><b>অস্থায়ী</b> <span>— যা স্থায়ী নয়</span></div>
+        <div class="pair-item"><b>নশ্বর</b> <span>— যা চিরস্থায়ী নয়</span></div>
+        <div class="pair-item"><b>ক্ষণস্থায়ী</b> <span>— ক্ষণকাল ব্যাপিয়া স্থায়ী</span></div>
+        <div class="pair-item"><b>চিরস্থায়ী</b> <span>— চিরকাল ব্যাপিয়া স্থায়ী</span></div>
+        <div class="pair-item"><b>উদ্বাস্তু</b> <span>— স্থায়ী ঠিকানা নেই যার</span></div>
+      </div>
+    </div>
+
+    <div class="theme">
+      <h3>হাত <span class="tag">পৃষ্ঠা ২০৭ · নতুন</span></h3>
+      <p class="t-sub">নিজের হাতের দিকে তাকিয়ে পড়ো — বুড়ো আঙুল থেকে কনিষ্ঠা পর্যন্ত আঙুল গুনলেই ক্রমটা মনে থাকবে।</p>
+      <div class="arrow-grid">
+        <div class="arrow-item"><span class="from">হাতের প্রথম আঙুল</span><span class="arr">→</span><span class="to">অঙ্গুষ্ঠ</span></div>
+        <div class="arrow-item"><span class="from">হাতের দ্বিতীয় আঙুল</span><span class="arr">→</span><span class="to">তর্জনী</span></div>
+        <div class="arrow-item"><span class="from">হাতের তৃতীয় আঙুল</span><span class="arr">→</span><span class="to">মধ্যমা</span></div>
+        <div class="arrow-item"><span class="from">হাতের চতুর্থ আঙুল</span><span class="arr">→</span><span class="to">অনামিকা</span></div>
+        <div class="arrow-item"><span class="from">হাতের পঞ্চম আঙুল</span><span class="arr">→</span><span class="to">কনিষ্ঠা</span></div>
+        <div class="arrow-item"><span class="from">হাতের তেলো বা তালু</span><span class="arr">→</span><span class="to">করতল</span></div>
+      </div>
+    </div>
+
+    <div class="theme">
+      <h3>হাতি <span class="tag">পৃষ্ঠা ২০৭ · নতুন</span></h3>
+      <p class="t-sub">ডাকের গ্রুপের বৃংহতির সঙ্গী — হাতি নিয়ে বাকি তিনটে শব্দ একসাথে।</p>
+      <div class="arrow-grid">
+        <div class="arrow-item"><span class="from">হাতি রাখার স্থান</span><span class="arr">→</span><span class="to">পিলখানা / গজগৃহ</span></div>
+        <div class="arrow-item"><span class="from">হাতির শাবক</span><span class="arr">→</span><span class="to">করভ</span></div>
+        <div class="arrow-item"><span class="from">হাতির পিঠে আরোহী বসার স্থান</span><span class="arr">→</span><span class="to">হাওদা</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. MEMORY TECHNIQUES ============ -->
+  <section aria-labelledby="s4">
+    <div class="sec-head">
+      <div class="sec-num">৪</div>
+      <h2 id="s4">মনে রাখার কৌশল <span class="en">— MEMORY TECHNIQUES</span></h2>
+    </div>
+    <p class="sec-sub">কী পড়বে তা উপরে গোছানো হলো — এবার <b>কীভাবে</b> পড়লে মাথায় থেকে যাবে।</p>
+
+    <div class="tech-grid">
+      <div class="tech">
+        <span class="n">১</span>
+        <h3>চাংকিং <span class="en">Chunking</span></h3>
+        <p>প্রতিদিন <b>১০টি করে, ৭ দিনে ৭০টি</b> — একদিনে ৬৯৩টি নয়। ছোট ছোট ভাগে পড়লেই মাথায় থাকে।</p>
+      </div>
+      <div class="tech">
+        <span class="n">২</span>
+        <h3>রুট + প্রত্যয় <span class="en">Root + Suffix</span></h3>
+        <p>মূল ধাতু + প্রত্যয় ধরে মনে রাখো: <span class="formula-inline">-ষা = ইচ্ছা</span> <span class="formula-inline">-অন্তর = অন্য</span> <span class="formula-inline">আ- = ঈষৎ</span> <span class="formula-inline">দুর্- = সহজে না</span></p>
+      </div>
+      <div class="tech">
+        <span class="n">৩</span>
+        <h3>বিপরীত জোড়া <span class="en">Opposite Pair</span></h3>
+        <p>জোড়ায় জোড়ায় পড়ো — <b>অগ্রজ–অনুজ</b>, <b>উত্তমর্ণ–অধমর্ণ</b>। একটা মনে থাকলে আরেকটা আপনিই আসবে।</p>
+      </div>
+      <div class="tech">
+        <span class="n">৪</span>
+        <h3>গল্পের শিকল <span class="en">Story Chain</span></h3>
+        <p>একটা গল্পে <b>৫–৭টি শব্দ</b> বেঁধে ফেলো। গল্প মনে থাকলে শব্দগুলো শিকলের মতো একে একে আসবে।</p>
+      </div>
+      <div class="tech">
+        <span class="n">৫</span>
+        <h3>উল্টো ড্রিল <span class="en">Reverse Drill</span></h3>
+        <p>শব্দ দেখে অর্থ, অর্থ দেখে শব্দ — <b>উল্টো করে ৫ বার বলো</b>। পরীক্ষায় অপশন দেখে চেনার অভ্যাস এভাবেই হয়।</p>
+      </div>
+      <div class="tech">
+        <span class="n">৬</span>
+        <h3>ব্যবধানে রিভিশন <span class="en">Spaced Revision</span></h3>
+        <p><span class="formula-inline">আজ → কাল → ৩ দিন পর → ৭ দিন পর</span><br />একই পড়া এই ব্যবধানে ফিরে দেখলেই স্থায়ী হয়ে যায়।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. SPELLING TRAPS ============ -->
+  <section aria-labelledby="s5">
+    <div class="sec-head">
+      <div class="sec-num">৫</div>
+      <h2 id="s5">স্পেলিং ট্র্যাপ <span class="en">— SPELLING TRAPS</span></h2>
+    </div>
+    <p class="sec-sub">অর্থ জানলেও বানান ভুলে মার্কস কেটে যায় — এই শব্দগুলো লিখে লিখে অভ্যাস করো।</p>
+
+    <div class="traps">
+      <h3>বানান যেখানে মার্কস কেড়ে নেয়</h3>
+      <p class="t-sub">প্রতিটা শব্দে ঠিক কোন জায়গায় ভুল হয়, সেটাই পাশে দেওয়া আছে।</p>
+      <div class="trap-grid">
+        <div class="trap"><b>কুজন / কূজন</b> <span>— হ্রস্ব উ = খারাপ মানুষ, দীর্ঘ ঊ = পাখির ডাক</span></div>
+        <div class="trap"><b>নিক্কণ</b> <span>— শেষে মূর্ধন্য ণ, দন্ত্য ন নয়</span></div>
+        <div class="trap"><b>লেলিহান</b> <span>— যার জিহ্বা লকলক করে; “জিভা” নয়, জিহ্বা</span></div>
+        <div class="trap"><b>মৃণ্ময়</b> <span>— মৃত্তিকা দিয়ে তৈরি; মৃ + ণ্ময়</span></div>
+        <div class="trap"><b>প্রোষিতভর্তৃকা</b> <span>— প্রো- দিয়ে শুরু, লম্বা শব্দটা ভেঙে পড়ো: প্রোষিত + ভর্তৃকা</span></div>
+        <div class="trap"><b>অনুচিকীর্ষা</b> <span>— অনু + চিকীর্ষা; মাঝে ঈ-কার খেয়াল করো</span></div>
+        <div class="trap"><b>শ্বাপদসংকুল</b> <span>— হিংস্র জন্তুতে পরিপূর্ণ; শ্বা + পদ + সংকুল</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-big">প্যাটার্ন ধরো, তালিকা নয় — তাহলেই ৬৯৩টি শব্দও সহজ।</div>
+    <p>উৎস: <b>Shawon's Bangla — টেক্কা: বিরচনে থেকে সহজ বিরচন</b>, পৃষ্ঠা ১৯৭–২০৭ (আইটেম ১–৬৯৩) থেকে শুধু প্যাটার্ন, কনফিউশন জোড়া আর থিম অনুযায়ী গোছানো।<br />University Admission 2026 · DU · JU · RU · CU · BUP · GST · JnU</p>
+  </footer>
+
+</div>
+</body>
+</html>

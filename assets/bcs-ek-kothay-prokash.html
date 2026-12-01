@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>BCS এক কথায় প্রকাশ — ট্যাপ করে উত্তর</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fdfbff;
+        --ink: #1c1830;
+        --ink-soft: #57516e;
+        --card-bg: #ffffff;
+        --line: #e7e2f2;
+        --shadow: 0 6px 22px rgba(60, 30, 120, .10);
+        --header-ink: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14111f;
+          --ink: #f2eefc;
+          --ink-soft: #b6aed2;
+          --card-bg: #211c33;
+          --line: #38304f;
+          --shadow: 0 6px 22px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+        line-height: 1.55;
+      }
+      .display { font-family: "Baloo Da 2", "Hind Siliguri", sans-serif; }
+
+      /* ---------- Header ---------- */
+      header.hero {
+        background: linear-gradient(120deg, #059669 0%, #0ea5e9 30%, #7c3aed 58%, #e11d48 82%, #f59e0b 100%);
+        color: var(--header-ink);
+        padding: 30px 18px 26px;
+        text-align: center;
+      }
+      header.hero h1 {
+        margin: 0 0 6px;
+        font-size: clamp(30px, 7.5vw, 52px);
+        font-weight: 800;
+        line-height: 1.2;
+        text-shadow: 0 2px 14px rgba(0,0,0,.25);
+      }
+      header.hero p.sub {
+        margin: 0 auto;
+        max-width: 640px;
+        font-size: clamp(16px, 4vw, 20px);
+        font-weight: 500;
+        opacity: .96;
+      }
+      header.hero .pillrow {
+        margin-top: 16px;
+        display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      }
+      header.hero .pill {
+        background: rgba(255,255,255,.18);
+        border: 1.5px solid rgba(255,255,255,.45);
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-size: 15px; font-weight: 600;
+        backdrop-filter: blur(2px);
+      }
+
+      /* ---------- Toolbar ---------- */
+      .toolbar {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg);
+        border-bottom: 2px solid var(--line);
+        padding: 12px 14px 10px;
+      }
+      .toolbar .row {
+        display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+        max-width: 1080px; margin: 0 auto;
+      }
+      .search {
+        flex: 1 1 220px;
+        display: flex; align-items: center; gap: 8px;
+        background: var(--card-bg);
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 14px;
+      }
+      .search input {
+        border: 0; outline: 0; background: transparent;
+        font: inherit; font-size: 18px; color: var(--ink);
+        width: 100%; min-width: 0;
+      }
+      .search input::placeholder { color: var(--ink-soft); }
+      .tbtn {
+        font: inherit; font-size: 16px; font-weight: 700;
+        border: 2px solid var(--line);
+        background: var(--card-bg); color: var(--ink);
+        border-radius: 14px; padding: 9px 16px; cursor: pointer;
+      }
+      .tbtn:active { transform: scale(.97); }
+      .progress-wrap { max-width: 1080px; margin: 10px auto 2px; }
+      .progress-label { font-size: 16px; font-weight: 600; color: var(--ink-soft); margin-bottom: 5px; }
+      .progress-label b { color: var(--ink); }
+      .progress-bar {
+        height: 12px; border-radius: 999px; overflow: hidden;
+        background: var(--line);
+      }
+      .progress-fill {
+        height: 100%; width: 0%;
+        background: linear-gradient(90deg, #059669, #0ea5e9, #7c3aed, #e11d48, #f59e0b);
+        border-radius: 999px;
+        transition: width .45s ease;
+      }
+      .chips {
+        display: flex; gap: 8px; flex-wrap: wrap;
+        max-width: 1080px; margin: 10px auto 0;
+      }
+      .chip {
+        font: inherit; font-size: 16px; font-weight: 700;
+        border-radius: 999px; padding: 6px 15px; cursor: pointer;
+        border: 2px solid var(--chip, #888);
+        color: var(--chip, var(--ink));
+        background: transparent;
+      }
+      .chip.active {
+        background: var(--chip, var(--ink));
+        color: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        .chip.active { color: #14111f; }
+      }
+
+      /* ---------- Sections ---------- */
+      main { max-width: 1080px; margin: 0 auto; padding: 8px 14px 40px; }
+      section.group { margin-top: 30px; }
+      .group-head {
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        margin-bottom: 6px;
+      }
+      .group-dot {
+        width: 20px; height: 20px; border-radius: 6px;
+        background: var(--gc);
+        box-shadow: 0 3px 10px var(--gc);
+        flex: none;
+      }
+      .group-head h2 {
+        margin: 0;
+        font-size: clamp(24px, 5.5vw, 34px);
+        font-weight: 800;
+        color: var(--gc);
+        line-height: 1.25;
+      }
+      .group-count {
+        font-size: 15px; font-weight: 700;
+        color: #fff; background: var(--gc);
+        border-radius: 999px; padding: 2px 12px;
+      }
+      @media (prefers-color-scheme: dark) { .group-count { color: #14111f; } }
+      .group-note { margin: 0 0 14px; color: var(--ink-soft); font-size: 16.5px; }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 14px;
+      }
+      @media (max-width: 560px) {
+        .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+      }
+      @media (max-width: 380px) {
+        .cards { grid-template-columns: 1fr; }
+      }
+
+      .card {
+        appearance: none; text-align: left; width: 100%;
+        font: inherit; color: var(--ink);
+        background: var(--card-bg);
+        border: 2.5px solid var(--gc);
+        border-top: 12px solid var(--gc);
+        border-radius: 18px;
+        padding: 14px 16px 16px;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+        display: flex; flex-direction: column; gap: 8px;
+        min-height: 118px;
+      }
+      .card:focus-visible { outline: 3px solid var(--gc); outline-offset: 2px; }
+      .card .q {
+        font-size: clamp(19px, 4.6vw, 22px);
+        font-weight: 600;
+        line-height: 1.5;
+      }
+      .card .tap {
+        margin-top: auto;
+        font-size: 14.5px; font-weight: 700;
+        color: var(--gc);
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .card .tap .arr { font-size: 17px; }
+      .card .ans {
+        display: none;
+        border-top: 2px dashed var(--gc);
+        padding-top: 10px;
+      }
+      .card.open .ans { display: block; animation: pop .28s ease; }
+      .card.open .tap { display: none; }
+      .card .ans .word {
+        font-size: clamp(27px, 6.5vw, 34px);
+        font-weight: 800;
+        color: var(--gc);
+        line-height: 1.3;
+        display: block;
+      }
+      .card .exam {
+        display: inline-block; margin-top: 6px;
+        font-size: 13.5px; font-weight: 700;
+        background: var(--gc); color: #fff;
+        border-radius: 999px; padding: 1px 10px;
+      }
+      @media (prefers-color-scheme: dark) { .card .exam { color: #14111f; } }
+      .card .hint {
+        display: block; margin-top: 5px;
+        font-size: 15px; color: var(--ink-soft); font-weight: 500;
+      }
+      @keyframes pop {
+        from { opacity: 0; transform: translateY(6px) scale(.97); }
+        to { opacity: 1; transform: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card.open .ans { animation: none; }
+        .progress-fill { transition: none; }
+        .tbtn:active { transform: none; }
+      }
+
+      .empty {
+        display: none;
+        text-align: center; color: var(--ink-soft);
+        font-size: 19px; font-weight: 600;
+        padding: 44px 16px;
+      }
+
+      /* ---------- Confusion pairs ---------- */
+      .pairs { margin-top: 40px; }
+      .pairs h2 {
+        font-size: clamp(24px, 5.5vw, 32px); font-weight: 800; margin: 0 0 6px;
+        background: linear-gradient(90deg, #e11d48, #7c3aed);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: #e11d48;
+      }
+      .pairs p.lead { margin: 0 0 16px; color: var(--ink-soft); font-size: 16.5px; }
+      .pair-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+      @media (max-width: 560px) { .pair-grid { grid-template-columns: 1fr; } }
+      .pair {
+        background: var(--card-bg);
+        border: 2px solid var(--line);
+        border-radius: 18px;
+        padding: 16px 18px;
+        box-shadow: var(--shadow);
+      }
+      .pair .vs {
+        display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+        font-size: 23px; font-weight: 800; margin-bottom: 6px;
+      }
+      .pair .vs .a { color: #e11d48; }
+      .pair .vs .b { color: #2563eb; }
+      .pair .vs .mid { font-size: 15px; color: var(--ink-soft); font-weight: 700; }
+      .pair p { margin: 4px 0; font-size: 17px; }
+      .pair p b.a { color: #e11d48; }
+      .pair p b.b { color: #2563eb; }
+
+      footer {
+        max-width: 1080px; margin: 0 auto; padding: 0 14px 44px;
+        color: var(--ink-soft); font-size: 15.5px;
+      }
+      footer .box {
+        border: 2px dashed var(--line); border-radius: 16px; padding: 14px 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <h1 class="display">BCS এক কথায় প্রকাশ</h1>
+      <p class="sub">কার্ডে <b>ট্যাপ</b> করলেই উত্তর বেরিয়ে আসবে — নিজে নিজে যাচাই করে পড়ো।</p>
+      <div class="pillrow">
+        <span class="pill" id="pill-total">মোট — টি</span>
+        <span class="pill" id="pill-groups">— টি গ্রুপ</span>
+        <span class="pill">রঙ অনুযায়ী গ্রুপ ভাগ করা</span>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="row">
+        <label class="search">
+          <span aria-hidden="true">🔍</span>
+          <input id="search" type="search" placeholder="খুঁজো — যেমন: জিগীষা, নারী, ডাক…" autocomplete="off" />
+        </label>
+        <button class="tbtn" id="btn-show" type="button">সব উত্তর দেখাও</button>
+        <button class="tbtn" id="btn-hide" type="button">সব লুকাও</button>
+        <button class="tbtn" id="btn-shuffle" type="button">🔀 মিশিয়ে দাও</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label">এখন পর্যন্ত দেখেছো: <b id="prog-text">০ / ০</b></div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <main id="main"></main>
+    <div class="empty" id="empty">কিছু পাওয়া গেল না — অন্য শব্দ দিয়ে খুঁজে দেখো।</div>
+
+    <section class="pairs" style="max-width:1080px;margin-left:auto;margin-right:auto;padding:0 14px;">
+      <h2 class="display">⚠ গোলমেলে জুটি — পরীক্ষায় এখানেই ভুল হয়</h2>
+      <p class="lead">এই জুটিগুলো পাশাপাশি মুখস্থ করো; অপশনে দুটোই থাকে, একটাই সঠিক।</p>
+      <div class="pair-grid" id="pairs"></div>
+    </section>
+
+    <footer>
+      <div class="box">
+        <b>সূত্র সম্পর্কে:</b> BCS-এর কোনো একক অফিসিয়াল পূর্ণাঙ্গ তালিকা প্রকাশিত হয় না — এই পেজের সংগ্রহটি
+        বিগত BCS প্রিলিমিনারিতে আসা ও বারবার পুনরাবৃত্ত হওয়া এক কথায় প্রকাশ থেকে তৈরি, গ্রুপ অনুযায়ী সাজানো
+        (ইচ্ছা-গ্রুপ, নারী-পাতা, দুর্‌/দুষ্‌ প্যাটার্নসহ)। যেসব প্রশ্নে BCS পর্ব নিশ্চিতভাবে জানা গেছে,
+        শুধু সেগুলোতেই <b>পরীক্ষার ট্যাগ</b> দেওয়া হয়েছে; বাকিগুলোতে অনুমান করে ট্যাগ দেওয়া হয়নি।
+      </div>
+    </footer>
+
+    <script>
+      "use strict";
+      var BN = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+      function toBn(n) { return String(n).replace(/[0-9]/g, function (d) { return BN[+d]; }); }
+
+      var GROUPS = [
+        {
+          id: "iccha", name: "ইচ্ছা গ্রুপ", color: "#059669", soft: "emerald",
+          note: "শেষে «-ষা / -সা» — কোন কাজটি করার ইচ্ছা, সেটাই মূল শব্দ। এই গ্রুপটা BCS-এ সবচেয়ে বেশি ঘুরে আসে।",
+          items: [
+            ["জয় করিবার ইচ্ছা", "জিগীষা"],
+            ["বাঁচিবার ইচ্ছা", "জিজীবিষা"],
+            ["জানিবার ইচ্ছা", "জিজ্ঞাসা"],
+            ["লাভ করিবার (পাইবার) ইচ্ছা", "লিপ্সা"],
+            ["বলিবার ইচ্ছা", "বিবক্ষা"],
+            ["প্রবেশ করিবার ইচ্ছা", "বিবিক্ষা"],
+            ["দেখিবার ইচ্ছা", "দিদৃক্ষা"],
+            ["শুনিবার ইচ্ছা", "শুশ্রূষা"],
+            ["অনুকরণ করিবার ইচ্ছা", "অনুচিকীর্ষা"],
+            ["অনুসন্ধান করিবার ইচ্ছা", "অনুসন্ধিৎসা"],
+            ["হত্যা করিবার ইচ্ছা", "জিঘাংসা"],
+            ["প্রতিশোধ লইবার ইচ্ছা", "প্রতিজিঘাংসা"],
+            ["যুদ্ধ করিবার ইচ্ছা", "যুযুৎসা"],
+            ["খাইবার ইচ্ছা", "বুভুক্ষা"],
+            ["পান করিবার ইচ্ছা", "পিপাসা"],
+            ["মুক্তি পাইবার ইচ্ছা", "মুমুক্ষা"],
+            ["মরিবার ইচ্ছা", "মুমূর্ষা"],
+            ["দান করিবার ইচ্ছা", "দিৎসা"],
+            ["গমন করিবার ইচ্ছা", "জিগমিষা"]
+          ]
+        },
+        {
+          id: "nari", name: "নারী ও দাম্পত্য", color: "#e11d48", soft: "rose",
+          note: "বিয়ে, স্বামী, সন্তান ঘিরে নারী-সংক্রান্ত শব্দ — পাতা ৪২০–৪৪৬-এর গ্রুপ থেকে। «ভর্তৃকা» = স্ত্রী, «পত্নীক» = স্বামী — দিকটা উল্টে দিলেই ভুল।",
+          items: [
+            ["যে নারীর স্বামী বিদেশে থাকে", "প্রোষিতভর্তৃকা"],
+            ["যে পুরুষের স্ত্রী বিদেশে থাকে", "প্রোষিতপত্নীক"],
+            ["মৃত সন্তান প্রসব করে যে নারী", "মৃতবৎসা"],
+            ["পঞ্চ স্বামী যার", "পঞ্চভর্তৃকা"],
+            ["দুই পুত্র যার", "দ্বিপুত্রিকা"],
+            ["যে নারীর সন্তান হয় না", "বন্ধ্যা"],
+            ["অবিবাহিতা নারী", "অনূঢ়া"],
+            ["সদ্য বিবাহিতা নারী", "নবোঢ়া"],
+            ["প্রেমিকের সহিত মিলনের জন্য গমন করে যে নারী", "অভিসারিকা"],
+            ["অবিবাহিতা মাতার সন্তান", "কানীন"],
+            ["জ্যেষ্ঠা বোনের বিবাহের আগেই যার বিবাহ হইয়াছে", "অগ্রেদিধিষু"]
+          ]
+        },
+        {
+          id: "dur", name: "দুর্‌ / দুষ্‌ গ্রুপ", color: "#ea580c", soft: "orange",
+          note: "প্যাটার্ন একটাই: «সহজে … করা যায় না» — ক্রিয়াটা বদলালেই উত্তরের শেষাংশ বদলায়।",
+          items: [
+            ["যাহা সহজে অতিক্রম করা যায় না", "দুরতিক্রম্য", "২০তম BCS"],
+            ["যাহা সহজে জানা যায় না", "দুর্জ্ঞেয়"],
+            ["যাহা সহজে পাওয়া যায় না", "দুর্লভ"],
+            ["যাহা সহজে বোঝা যায় না", "দুর্বোধ্য"],
+            ["যেখানে সহজে যাওয়া যায় না", "দুর্গম"],
+            ["যাহা সহজে দমন করা যায় না", "দুর্দমনীয়"],
+            ["যাহা সহজে সহ্য করা যায় না", "দুঃসহ"],
+            ["যাহা সহজে নিবারণ করা যায় না", "দুর্নিবার"],
+            ["যাহা সহজে লঙ্ঘন করা যায় না", "দুর্লঙ্ঘ্য"],
+            ["যাহা সহজে পৌঁছানো যায় না", "দুরধিগম্য"]
+          ]
+        },
+        {
+          id: "dak", name: "ডাক ও ধ্বনি", color: "#0284c7", soft: "blue",
+          note: "প্রাণীর ডাক — কূজন (দীর্ঘ ঊ) শুধু পাখির; «কুজন» মানে খারাপ লোক, ডাক নয়।",
+          items: [
+            ["পাখির ডাক", "কূজন"],
+            ["বহু পাখির সম্মিলিত ধ্বনি", "কলকাকলি"],
+            ["হাতির ডাক", "বৃংহতি"],
+            ["ঘোড়ার ডাক", "হেষা"],
+            ["সিংহের ডাক", "হুংকার"],
+            ["বাঘের ডাক", "গর্জন"],
+            ["ব্যাঙের ডাক", "মকমক"],
+            ["কুকুরের ডাক", "ঘেউঘেউ"]
+          ]
+        },
+        {
+          id: "kal", name: "কাল ও স্থায়িত্ব", color: "#7c3aed", soft: "purple",
+          note: "«চির» শব্দটা থাকলেই নশ্বর — অস্থায়ী মানে শুধু অল্পদিনের। এই পার্থক্যটাই অপশনে ফাঁদ হয়।",
+          items: [
+            ["যাহা চিরস্থায়ী নয়", "নশ্বর"],
+            ["যাহা অল্পকাল স্থায়ী", "ক্ষণস্থায়ী"],
+            ["যাহা পূর্বে ছিল, এখন নাই", "ভূতপূর্ব"],
+            ["যাহা অবশ্যই ঘটিবে", "অবশ্যম্ভাবী"],
+            ["যাহা পূর্বে কখনো ঘটে নাই", "অভূতপূর্ব"],
+            ["যাহা পূর্বে শোনা যায় নাই", "অশ্রুতপূর্ব"],
+            ["যাহা পূর্বে দেখা যায় নাই", "অদৃষ্টপূর্ব"],
+            ["যাহা চিরকাল ধরিয়া চলিয়া আসিতেছে", "চিরাচরিত"],
+            ["অকালে পক্ব হইয়াছে যাহা", "অকালপক্ব"],
+            ["অসময়ে বোধন (দুর্গাপূজা প্রসঙ্গে)", "অকালবোধন"]
+          ]
+        },
+        {
+          id: "prokriti", name: "প্রকৃতি ও প্রাণী", color: "#0d9488", soft: "teal",
+          note: "জন্মস্থান, বিচরণ আর আহার দিয়ে প্রাণী/বস্তুর নাম — শেষে «-জ», «-চর», «-আশী» প্যাটার্ন খেয়াল করো।",
+          items: [
+            ["মাটি দিয়া তৈরি", "মৃণ্ময়", "৪০তম BCS"],
+            ["জলে জন্মে যাহা", "জলজ"],
+            ["স্থলে জন্মে যাহা", "স্থলজ"],
+            ["জলে ও স্থলে উভয়ত্র বাস করে যে", "উভচর"],
+            ["আকাশে বিচরণ করে যে", "খেচর"],
+            ["নিশাকালে বিচরণ করে যে", "নিশাচর"],
+            ["মাংস আহার করে যে", "মাংসাশী"],
+            ["তৃণ আহার করে যে", "তৃণভোজী"],
+            ["শুষ্ক ও অনুর্বর ভূমি", "ঊষর"],
+            ["ফ্যাকাশে বর্ণ", "পাণ্ডুর"],
+            ["বাঘের চামড়া", "কৃত্তি"]
+          ]
+        },
+        {
+          id: "bhasha", name: "ভাষা ও অনুবাদ", color: "#d97706", soft: "gold",
+          note: "রূপান্তর করা = অনুবাদ (কাজ), রূপান্তরিত = অনুদিত (ফল)। «-ইত» থাকলেই কাজটা হয়ে গেছে বোঝায়।",
+          items: [
+            ["অন্য ভাষায় রূপান্তর করা", "অনুবাদ"],
+            ["অন্য ভাষায় রূপান্তরিত", "অনুদিত"],
+            ["অন্য ভাষায় রূপান্তর করেন যিনি", "অনুবাদক"],
+            ["যাহা পূর্বে বলা হয় নাই", "অনুক্ত"],
+            ["যাহা অনুকরণ করা হইয়াছে", "অনুকৃত"],
+            ["যাহা বলা যায় না (বর্ণনাতীত)", "অনির্বচনীয়"],
+            ["যাহা বলা উচিত নয়", "অবক্তব্য"]
+          ]
+        },
+        {
+          id: "jayanti", name: "জয়ন্তী, জন্ম ও সম্পর্ক", color: "#db2777", soft: "pink",
+          note: "বছর পূর্তির হিসাবটা মুখস্থ রাখো: ২৫ রজত, ৫০ সুবর্ণ, ৬০ হীরক, ৭৫ প্লাটিনাম।",
+          items: [
+            ["২৫ বছর পূর্তি", "রজত জয়ন্তী"],
+            ["৫০ বছর পূর্তি", "সুবর্ণ জয়ন্তী"],
+            ["৬০ বছর পূর্তি", "হীরক জয়ন্তী"],
+            ["৭৫ বছর পূর্তি", "প্লাটিনাম জয়ন্তী"],
+            ["১০০ বছর পূর্তি", "শতবার্ষিকী"],
+            ["আগে জন্মিয়াছে যে", "অগ্রজ"],
+            ["পরে জন্মিয়াছে যে", "অনুজ"],
+            ["একই মায়ের গর্ভজাত সন্তান", "সহোদর"],
+            ["একই গোত্রে জন্ম যাহার", "সগোত্রীয়"]
+          ]
+        },
+        {
+          id: "hot", name: "BCS হট লিস্ট — বারবার আসা", color: "#4f46e5", soft: "indigo",
+          note: "গ্রুপে না পড়লেও প্রিলিতে বারবার ঘুরে আসা শব্দ — শেষ মুহূর্তের রিভিশনের জন্য।",
+          items: [
+            ["বহু দেখিয়াছেন যিনি (বহুদর্শী, অভিজ্ঞ)", "ভূয়োদর্শী"],
+            ["দূর ভবিষ্যৎ দেখিতে পান যিনি", "দূরদর্শী"],
+            ["যাহার তুলনা হয় না", "অতুলনীয়"],
+            ["যিনি সব জানেন", "সর্বজ্ঞ"],
+            ["যাহার মৃত্যু নাই", "অমর"],
+            ["যাহার জন্ম নাই", "অজ"],
+            ["যাহার ভয় নাই", "নির্ভীক"],
+            ["যাহার শেষ নাই", "অনন্ত"],
+            ["যাহা সহজে ভাঙিয়া যায়", "ভঙ্গুর"],
+            ["অধিক কথা বলে যে", "বাচাল"],
+            ["স্বল্প কথা বলে যে", "মিতভাষী"],
+            ["ঈষৎ উষ্ণ", "কবোষ্ণ"]
+          ]
+        }
+      ];
+
+      var PAIRS = [
+        ["প্রোষিতভর্তৃকা", "প্রোষিতপত্নীক",
+          "<b class='a'>ভর্তৃকা</b> = যার স্বামী (ভর্তা) বিদেশে — সে স্ত্রী। <b class='b'>পত্নীক</b> = যার স্ত্রী (পত্নী) বিদেশে — সে স্বামী।"],
+        ["নশ্বর", "অস্থায়ী",
+          "ব্যাখ্যায় <b class='a'>«চির»</b> থাকলে নশ্বর। <b class='b'>অস্থায়ী</b> মানে শুধু অল্পকালের — «চির» ছাড়া।"],
+        ["অনুদিত", "অনুবাদ",
+          "<b class='a'>অনুদিত</b> = রূপান্তরিত (হয়ে গেছে)। <b class='b'>অনুবাদ</b> = রূপান্তর করা (কাজটি)।"],
+        ["কূজন", "কুজন",
+          "<b class='a'>কূজন</b> (দীর্ঘ ঊ) = পাখির ডাক। <b class='b'>কুজন</b> (হ্রস্ব উ) = খারাপ লোক।"],
+        ["ভূয়োদর্শী", "দূরদর্শী",
+          "<b class='a'>ভূয়োদর্শী</b> = বহু দেখেছেন, অভিজ্ঞ। <b class='b'>দূরদর্শী</b> = দূর ভবিষ্যৎ আগে থেকে দেখতে পান।"],
+        ["জিগীষা", "জিজীবিষা",
+          "<b class='a'>জিগীষা</b> = জয়ের ইচ্ছা। <b class='b'>জিজীবিষা</b> = বাঁচার ইচ্ছা। «জি» দুটোতেই — মাঝের অংশে তফাত।"]
+      ];
+
+      /* ---------- Render ---------- */
+      var main = document.getElementById("main");
+      var total = 0;
+      GROUPS.forEach(function (g) { total += g.items.length; });
+
+      var state = { filter: "all", query: "" };
+      var revealed = {}; // key -> true
+
+      function cardKey(gid, i) { return gid + ":" + i; }
+
+      function buildCards() {
+        main.innerHTML = "";
+        GROUPS.forEach(function (g) {
+          var sec = document.createElement("section");
+          sec.className = "group";
+          sec.id = "sec-" + g.id;
+          sec.style.setProperty("--gc", g.color);
+          sec.setAttribute("data-group", g.id);
+
+          var head = document.createElement("div");
+          head.className = "group-head";
+          head.innerHTML = "<span class='group-dot'></span><h2 class='display'></h2><span class='group-count'></span>";
+          head.querySelector("h2").textContent = g.name;
+          head.querySelector(".group-count").textContent = toBn(g.items.length) + " টি";
+          sec.appendChild(head);
+
+          var note = document.createElement("p");
+          note.className = "group-note";
+          note.textContent = g.note;
+          sec.appendChild(note);
+
+          var wrap = document.createElement("div");
+          wrap.className = "cards";
+          g.items.forEach(function (it, i) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "card";
+            btn.setAttribute("data-key", cardKey(g.id, i));
+            btn.setAttribute("data-search", (it[0] + " " + it[1]).toLowerCase());
+            btn.setAttribute("aria-expanded", "false");
+
+            var q = document.createElement("span");
+            q.className = "q";
+            q.textContent = it[0];
+            btn.appendChild(q);
+
+            var tap = document.createElement("span");
+            tap.className = "tap";
+            tap.innerHTML = "<span class='arr'>👆</span> ট্যাপ করে উত্তর দেখো";
+            btn.appendChild(tap);
+
+            var ans = document.createElement("span");
+            ans.className = "ans";
+            var word = document.createElement("span");
+            word.className = "word display";
+            word.textContent = it[1];
+            ans.appendChild(word);
+            if (it[2]) {
+              var ex = document.createElement("span");
+              ex.className = "exam";
+              ex.textContent = "🎯 " + it[2];
+              ans.appendChild(ex);
+            }
+            btn.appendChild(ans);
+
+            btn.addEventListener("click", function () {
+              var key = btn.getAttribute("data-key");
+              var open = btn.classList.toggle("open");
+              btn.setAttribute("aria-expanded", open ? "true" : "false");
+              if (open) { revealed[key] = true; } else { delete revealed[key]; }
+              updateProgress();
+            });
+            wrap.appendChild(btn);
+          });
+          sec.appendChild(wrap);
+          main.appendChild(sec);
+        });
+      }
+
+      function buildChips() {
+        var chips = document.getElementById("chips");
+        chips.innerHTML = "";
+        var all = document.createElement("button");
+        all.type = "button";
+        all.className = "chip active";
+        all.style.setProperty("--chip", "#57516e");
+        all.textContent = "সব গ্রুপ";
+        all.setAttribute("data-filter", "all");
+        chips.appendChild(all);
+        GROUPS.forEach(function (g) {
+          var c = document.createElement("button");
+          c.type = "button";
+          c.className = "chip";
+          c.style.setProperty("--chip", g.color);
+          c.textContent = g.name;
+          c.setAttribute("data-filter", g.id);
+          chips.appendChild(c);
+        });
+        chips.addEventListener("click", function (e) {
+          var t = e.target.closest(".chip");
+          if (!t) return;
+          state.filter = t.getAttribute("data-filter");
+          chips.querySelectorAll(".chip").forEach(function (c) {
+            c.classList.toggle("active", c === t);
+          });
+          applyFilter();
+        });
+      }
+
+      function applyFilter() {
+        var q = state.query.trim().toLowerCase();
+        var anyVisible = false;
+        document.querySelectorAll("section.group").forEach(function (sec) {
+          var gid = sec.getAttribute("data-group");
+          var groupOk = state.filter === "all" || state.filter === gid;
+          var secVisible = false;
+          sec.querySelectorAll(".card").forEach(function (card) {
+            var ok = groupOk && (!q || card.getAttribute("data-search").indexOf(q) !== -1);
+            card.style.display = ok ? "" : "none";
+            if (ok) secVisible = true;
+          });
+          sec.style.display = secVisible ? "" : "none";
+          if (secVisible) anyVisible = true;
+        });
+        document.getElementById("empty").style.display = anyVisible ? "none" : "block";
+      }
+
+      function updateProgress() {
+        var n = Object.keys(revealed).length;
+        document.getElementById("prog-text").textContent = toBn(n) + " / " + toBn(total);
+        document.getElementById("prog-fill").style.width = (total ? (n / total) * 100 : 0) + "%";
+      }
+
+      function setAll(open) {
+        document.querySelectorAll(".card").forEach(function (card) {
+          if (card.style.display === "none") return;
+          var key = card.getAttribute("data-key");
+          card.classList.toggle("open", open);
+          card.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) revealed[key] = true; else delete revealed[key];
+        });
+        updateProgress();
+      }
+
+      function shuffleVisible() {
+        document.querySelectorAll("section.group").forEach(function (sec) {
+          var wrap = sec.querySelector(".cards");
+          var cards = Array.prototype.slice.call(wrap.children);
+          for (var i = cards.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = cards[i]; cards[i] = cards[j]; cards[j] = tmp;
+          }
+          cards.forEach(function (c) { wrap.appendChild(c); });
+        });
+      }
+
+      function buildPairs() {
+        var host = document.getElementById("pairs");
+        PAIRS.forEach(function (p) {
+          var d = document.createElement("div");
+          d.className = "pair";
+          var vs = document.createElement("div");
+          vs.className = "vs display";
+          var a = document.createElement("span"); a.className = "a"; a.textContent = p[0];
+          var mid = document.createElement("span"); mid.className = "mid"; mid.textContent = "বনাম";
+          var b = document.createElement("span"); b.className = "b"; b.textContent = p[1];
+          vs.appendChild(a); vs.appendChild(mid); vs.appendChild(b);
+          d.appendChild(vs);
+          var body = document.createElement("p");
+          body.innerHTML = p[2];
+          d.appendChild(body);
+          host.appendChild(d);
+        });
+      }
+
+      buildCards();
+      buildChips();
+      buildPairs();
+      document.getElementById("pill-total").textContent = "মোট " + toBn(total) + " টি";
+      document.getElementById("pill-groups").textContent = toBn(GROUPS.length) + " টি গ্রুপ";
+      updateProgress();
+
+      document.getElementById("search").addEventListener("input", function (e) {
+        state.query = e.target.value;
+        applyFilter();
+      });
+      document.getElementById("btn-show").addEventListener("click", function () { setAll(true); });
+      document.getElementById("btn-hide").addEventListener("click", function () { setAll(false); });
+      document.getElementById("btn-shuffle").addEventListener("click", shuffleVisible);
+    </script>
+  </body>
+</html>
