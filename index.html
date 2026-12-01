@@ -269,8 +269,6 @@
   #splash .splash-name{font-size:1.5rem;font-weight:800;letter-spacing:.06em;color:var(--ink);animation:splash-in .55s ease .08s both}
   @keyframes splash-in{from{opacity:0;transform:scale(.88) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
   @keyframes splash-out{to{opacity:0;visibility:hidden}}
-  /* AI assistant: floating symbol only (panel removed) */
-  #ai-fab{position:fixed;right:14px;bottom:78px;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(185,138,47,.55);background:rgba(185,138,47,.82);color:#fff;display:flex;align-items:center;justify-content:center;z-index:26;cursor:pointer;opacity:.82;box-shadow:0 6px 18px rgba(0,0,0,.22);padding:0}
 </style>
 <style id="custom-style"></style>
 </head>
@@ -460,7 +458,7 @@
     <div class="set-block" id="about-block">
       <h3>About RishúX</h3>
       <p id="about-version" style="margin:0 0 6px"><b>RishúX Version 1</b> — 1 December 2026</p>
-      <p class="hint" style="margin:0 0 6px">What is new in Version 1: Auto-update fixed — the app now picks up new versions automatically when online, and works offline when data is off. Library — recently-added row, quick jump to any section, bulk select (favourite / archive / move), Recently added and Most read sorting. Add New — tags at add time, duplicate-title check, save an imported file into the library, add from a web link. Settings — About card, library defaults, assistant switches, storage info, clear highlights for one file, backup reminder. Header — RishúX on the left, live date &amp; time on the right. Full-app rotation: the whole app follows the phone into landscape, with a wider layout, 3-up grid cards and centred sheets.</p>
+      <p class="hint" style="margin:0 0 6px">What is new in Version 1: Auto-update fixed — the app now picks up new versions automatically when online, and works offline when data is off. Library — recently-added row, quick jump to any section, bulk select (favourite / archive / move), Recently added and Most read sorting. Add New — tags at add time, duplicate-title check, save an imported file into the library, add from a web link. Settings — About card, library defaults, storage info, clear highlights for one file, backup reminder. Header — RishúX on the left, live date &amp; time on the right. Full-app rotation: the whole app follows the phone into landscape, with a wider layout, 3-up grid cards and centred sheets.</p>
       <p class="hint" id="storage-info" style="margin:6px 0 0"></p>
     </div>
     <div class="set-block">
@@ -482,8 +480,7 @@
       </div>
     </div>
     <div class="set-block">
-      <h3>Assistant</h3>
-      <label class="check-row"><input type="checkbox" id="pref-ai-fab" checked> Show the assistant button</label>
+      <h3>Reminders</h3>
       <label class="check-row"><input type="checkbox" id="pref-backup-reminder" checked> Remind me to back up</label>
     </div>
     <div class="set-block">
@@ -733,8 +730,6 @@
 
 <div id="toast"></div>
 
-<!-- ===== AI assistant — floating symbol only ===== -->
-<button id="ai-fab" type="button" aria-label="AI সহকারী"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></button>
 
 <script>
 (function(){
@@ -944,7 +939,7 @@ function defaultState(){
     sort: 'recent',
     viewMode: 'list',
     tagFilter: '',
-    prefs: { showAiFab: true, backupReminder: true },
+    prefs: { backupReminder: true },
     lastBackupAt: null
   };
 }
@@ -995,8 +990,7 @@ function load(){
   if(!state.sort) state.sort = 'recent';
   if(!state.viewMode) state.viewMode = 'list';
   if(typeof state.tagFilter !== 'string') state.tagFilter = '';
-  if(!state.prefs) state.prefs = { showAiFab: true, backupReminder: true };
-  if(typeof state.prefs.showAiFab !== 'boolean') state.prefs.showAiFab = true;
+  if(!state.prefs) state.prefs = { backupReminder: true };
   if(typeof state.prefs.backupReminder !== 'boolean') state.prefs.backupReminder = true;
   if(typeof state.lastBackupAt === 'undefined') state.lastBackupAt = null;
   state.sections.forEach(function(s){ s.files.forEach(migrateFile); });
@@ -2735,12 +2729,7 @@ function renderSettingsInfo(){
   var ds = $('set-default-sort'); if(ds) ds.value = state.sort;
   var dv = $('set-default-view');
   if(dv) dv.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-view') === state.viewMode); });
-  var fab = $('pref-ai-fab'); if(fab) fab.checked = !(state.prefs && state.prefs.showAiFab === false);
   var br = $('pref-backup-reminder'); if(br) br.checked = !(state.prefs && state.prefs.backupReminder === false);
-}
-function applyPrefs(){
-  var f = $('ai-fab');
-  if(f) f.style.display = (state.prefs && state.prefs.showAiFab === false) ? 'none' : '';
 }
 function clearFileHighlights(fileId){
   var found = findFile(fileId); if(!found) return false;
@@ -3135,7 +3124,6 @@ function bindEvents(){
   $('set-default-view').querySelectorAll('button').forEach(function(b){
     b.onclick = function(){ state.viewMode = b.getAttribute('data-view'); save(); renderSections(); renderSettingsInfo(); };
   });
-  $('pref-ai-fab').onchange = function(){ state.prefs.showAiFab = $('pref-ai-fab').checked; save(); applyPrefs(); };
   $('pref-backup-reminder').onchange = function(){ state.prefs.backupReminder = $('pref-backup-reminder').checked; save(); renderSettingsInfo(); };
   $('clear-hl-file-btn').onclick = function(){ var sel = $('clear-hl-file'); if(sel) clearFileHighlights(sel.value); };
   $('save-profile-btn').onclick = function(){
@@ -3306,7 +3294,6 @@ window.__aa = {
   addFromUrl: addFromUrl,
   storageInfoText: storageInfoText,
   renderSettingsInfo: renderSettingsInfo,
-  applyPrefs: applyPrefs,
   clearFileHighlights: clearFileHighlights
 };
 load();
@@ -3327,7 +3314,7 @@ renderTagChips();
 renderNoteSectionOptions();
 $('custom-css').value = state.customCss || '';
 $('sort-sel').value = state.sort;
-applyPrefs(); renderSettingsInfo();
+renderSettingsInfo();
 bindEvents();
 syncHlStyleUI();
 syncReaderSettingsUI();
