@@ -1470,7 +1470,7 @@ function fileCard(f, secId){
     (prog.pct > 0 ? '<div class="prog"><i style="width:' + Math.min(100, prog.pct) + '%"></i></div><p style="margin-top:4px">' + toBn(prog.pct) + '% read</p>' : '') +
     '<div class="card-row">' +
     '<span class="pill">' + (f.type === 'note' ? 'Note' : (f.type === 'pdf' ? 'PDF' : 'File')) + '</span>' +
-    '<button type="button" class="open-btn">' + ic('bookOpen', 16) + ' Open</button>' +
+    '<button type="button" class="open-btn" style="flex:0 0 auto" title="Open" aria-label="Open">' + ic('bookOpen', 16) + '</button>' +
     '<button type="button" class="mini-btn fav-btn" title="Favourites" style="color:' + (isFav ? 'var(--gold)' : 'var(--ink2)') + '">' + ic('star', 18, isFav) + '</button>' +
     '<button type="button" class="mini-btn more-btn" title="More">' + ic('more', 18) + '</button></div><div class="card-row">' +
     '<select class="move-sel" aria-label="Change section">';
