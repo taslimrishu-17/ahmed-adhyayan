@@ -380,7 +380,7 @@ footer{margin-top:34px;color:var(--ink3);font-size:12.5px;line-height:1.6;text-a
   <div class="view" id="view-fees" role="tabpanel">
     <section class="block" style="margin-top:8px" aria-labelledby="feeH">
       <div class="sec-head"><span class="n">TOOL</span><h2 id="feeH">Fee planner</h2></div>
-      <p class="sec-sub">The same fee table as the tracker, now interactive. Nothing is saved — tick, check the total, and it resets when you leave.</p>
+      <p class="sec-sub">The same fee table as the tracker, now interactive. Your selections are saved on this device — tick the units you will apply to and they will still be here when you come back.</p>
       <div class="tool">
         <h3>Application fees</h3>
         <p class="tp">Tick only the universities you will actually apply to — the total below adds up just those, and nothing else. Your confirmed plan, RU A, starts ticked.</p>
@@ -822,27 +822,45 @@ document.getElementById("checkBtn").addEventListener("click", function(){
 
 /* ================= FEE PLANNER ================= */
 var FEES = [
- {name:"DU B", short:"DU B", amt:1200, def:false},
- {name:"RU A — your plan", short:"RU A", amt:1320, def:true},
- {name:"RU C", short:"RU C", amt:1320, def:false},
- {name:"CU B", short:"CU B", amt:1000, def:false},
- {name:"CU D", short:"CU D", amt:1000, def:false},
- {name:"JU B (incl. 1.2% charge)", short:"JU B", amt:809.60, def:false},
- {name:"JU C (incl. 1.2% charge)", short:"JU C", amt:809.60, def:false},
- {name:"JnU B", short:"JnU B", amt:1200, def:false},
- {name:"JnU C", short:"JnU C", amt:1200, def:false},
- {name:"JnU D", short:"JnU D", amt:1200, def:false},
- {name:"CoU C", short:"CoU C", amt:1000, def:false},
- {name:"HSTU D", short:"HSTU D", amt:1000, def:false},
- {name:"KU C (2025–26 figure)", short:"KU C", amt:1000, def:false},
- {name:"BUP FASS", short:"BUP FASS", amt:1200, def:false},
- {name:"BUP FSSS", short:"BUP FSSS", amt:1200, def:false},
- {name:"BUP FBS", short:"BUP FBS", amt:1200, def:false}
+ {id:"du-b", name:"DU B", short:"DU B", amt:1200, def:false},
+ {id:"ru-a", name:"RU A — your plan", short:"RU A", amt:1320, def:true},
+ {id:"ru-c", name:"RU C", short:"RU C", amt:1320, def:false},
+ {id:"cu-b", name:"CU B", short:"CU B", amt:1000, def:false},
+ {id:"cu-d", name:"CU D", short:"CU D", amt:1000, def:false},
+ {id:"ju-b", name:"JU B (incl. 1.2% charge)", short:"JU B", amt:809.60, def:false},
+ {id:"ju-c", name:"JU C (incl. 1.2% charge)", short:"JU C", amt:809.60, def:false},
+ {id:"jnu-b", name:"JnU B", short:"JnU B", amt:1200, def:false},
+ {id:"jnu-c", name:"JnU C", short:"JnU C", amt:1200, def:false},
+ {id:"jnu-d", name:"JnU D", short:"JnU D", amt:1200, def:false},
+ {id:"cou-c", name:"CoU C", short:"CoU C", amt:1000, def:false},
+ {id:"hstu-d", name:"HSTU D", short:"HSTU D", amt:1000, def:false},
+ {id:"ku-c", name:"KU C (2025–26 figure)", short:"KU C", amt:1000, def:false},
+ {id:"bup-fass", name:"BUP FASS", short:"BUP FASS", amt:1200, def:false},
+ {id:"bup-fsss", name:"BUP FSSS", short:"BUP FSSS", amt:1200, def:false},
+ {id:"bup-fbs", name:"BUP FBS", short:"BUP FBS", amt:1200, def:false}
 ];
+var FEE_STORAGE_KEY = "tracker-fee-selections";
+function loadFeeSelections(){
+  try{
+    var raw = localStorage.getItem(FEE_STORAGE_KEY);
+    if(raw === null) return null;
+    var parsed = JSON.parse(raw);
+    if(!Array.isArray(parsed)) return null;
+    return parsed.filter(function(id){ return typeof id === "string"; });
+  }catch(e){ return null; }
+}
+function saveFeeSelections(ids){
+  try{ localStorage.setItem(FEE_STORAGE_KEY, JSON.stringify(ids)); }catch(e){}
+}
+var savedFeeIds = loadFeeSelections();
+function isFeeSelected(f){
+  if(savedFeeIds !== null) return savedFeeIds.indexOf(f.id) !== -1;
+  return !!f.def;
+}
 function fmt(n){ return "৳" + n.toLocaleString("en-IN",{minimumFractionDigits: (n%1?2:0), maximumFractionDigits:2}); }
 var feeList=document.getElementById("feeList");
 feeList.innerHTML = FEES.map(function(f,i){
-  return "<label class='fee-row'><input type='checkbox' data-i='"+i+"'"+(f.def?" checked":"")+" /><span>"+f.name+"</span><span class='amt'>"+fmt(f.amt)+"</span></label>";
+  return "<label class='fee-row'><input type='checkbox' data-i='"+i+"' data-id='"+f.id+"'"+(isFeeSelected(f)?" checked":"")+" /><span>"+f.name+"</span><span class='amt'>"+fmt(f.amt)+"</span></label>";
 }).join("");
 function feeUpdate(){
   var total=0, sel=[];
@@ -858,7 +876,17 @@ function feeUpdate(){
   document.getElementById("planTotal").textContent = t;
   document.getElementById("planUnits").textContent = "Your confirmed plan — " + (sel.length ? sel.join(", ") : "nothing selected yet");
 }
-feeList.addEventListener("change", feeUpdate);
+function feeSave(){
+  var ids=[];
+  Array.prototype.forEach.call(feeList.querySelectorAll("input"), function(cb){
+    if(cb.checked){
+      var f = FEES[+cb.getAttribute("data-i")];
+      ids.push(f.id);
+    }
+  });
+  saveFeeSelections(ids);
+}
+feeList.addEventListener("change", function(){ feeSave(); feeUpdate(); });
 feeUpdate();
 
 /* ================= TIMELINE ================= */
