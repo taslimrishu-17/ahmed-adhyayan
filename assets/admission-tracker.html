@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Admission Deadline Tracker — Upgraded Preview</title>
+<title>Admission Deadline Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
@@ -274,12 +274,9 @@ footer{margin-top:34px;color:var(--ink3);font-size:12.5px;line-height:1.6;text-a
 <body>
 <div class="wrap">
 
-  <span class="kicker">Ahmed Adhyayan · App Module Preview</span>
   <h1 class="title">Admission Deadline Tracker</h1>
-  <p class="sub">The same tracker, reorganised — no new universities, no new data. Instead of one long crammed page, everything now sits in its own section: pick a tab, open one university at a time, and each facility lives on its own screen. UI in English; Bangla subject names stay in Bangla, exactly as in your books and circulars.</p>
   <div class="meta-row">
     <span class="meta-chip"><span class="dot open"></span><b id="mOpen">3</b>&nbsp;applications open now</span>
-    <span class="meta-chip"><span class="dot exam"></span>Next exam:&nbsp;<b>DU B-unit · 19 Dec 2026</b></span>
     <span class="meta-chip">Snapshot checked&nbsp;<b>1 December 2026</b></span>
   </div>
 
@@ -292,14 +289,13 @@ footer{margin-top:34px;color:var(--ink3);font-size:12.5px;line-height:1.6;text-a
     <button class="tabbtn" role="tab" data-view="fees" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Fees</button>
     <button class="tabbtn" role="tab" data-view="cross" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Cross-stream</button>
     <button class="tabbtn" role="tab" data-view="timeline" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M8 3v4m8-4v4M3 9h18M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/></svg>Timeline</button>
+    <button class="tabbtn" role="tab" data-view="news" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H4z"/><path d="M17 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>News</button>
   </nav>
 
   <!-- ============ VIEW: HOME ============ -->
   <div class="view active" id="view-home" role="tabpanel">
     <div class="hero" role="region" aria-label="Countdown to DU B-unit exam">
-      <span class="h-kick">Next exam · Exam countdowns only</span>
       <h2>DU B-unit — <span id="heroDay">Saturday</span> 19 December 2026</h2>
-      <p>11:00 AM – 12:30 PM · B Unit: Arts, Law &amp; Social Sciences. Admit card from 7 December 2026. After this, the next test is JnU A-unit on 1 January 2027 in Dhaka.</p>
       <div class="cd">
         <div class="cd-cell"><span class="cd-num" id="cdD">–</span><span class="cd-lab">Days</span></div>
         <div class="cd-cell"><span class="cd-num" id="cdH">–</span><span class="cd-lab">Hours</span></div>
@@ -311,7 +307,6 @@ footer{margin-top:34px;color:var(--ink3);font-size:12.5px;line-height:1.6;text-a
           <circle class="track" cx="32" cy="32" r="27"></circle>
           <circle class="prog" id="ringProg" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6"></circle>
         </svg>
-        <p class="ring-txt" id="ringTxt">Counting from today, <b>1 December 2026</b> — the ring fills as the exam gets closer.</p>
       </div>
     </div>
 
@@ -319,46 +314,9 @@ footer{margin-top:34px;color:var(--ink3);font-size:12.5px;line-height:1.6;text-a
       <button class="stat" type="button" data-goto="unis"><span class="big">11</span><span class="lab">Universities — one card each, tap to open</span></button>
       <button class="stat" type="button" data-goto="unis"><span class="big" id="statOpen">3</span><span class="lab">Applications open right now</span></button>
       <button class="stat" type="button" data-goto="countdown"><span class="big">30</span><span class="lab">Confirmed exam dates on the countdown list</span></button>
-      <button class="stat" type="button" data-goto="fees"><span class="big">৳1,320</span><span class="lab">Your confirmed plan — RU A only</span></button>
-      <button class="stat" type="button" data-goto="cross"><span class="big">1,106</span><span class="lab">JU seats a humanities student can contest</span></button>
+      <button class="stat" type="button" data-goto="fees"><span class="big" id="planTotal">৳1,320</span><span class="lab" id="planUnits">Your confirmed plan — RU A</span></button>
     </div>
 
-    <section class="block" aria-labelledby="newH">
-      <div class="sec-head"><span class="n">UPGRADE</span><h2 id="newH">What changed in this version</h2></div>
-      <p class="sec-sub">Same content, new organisation. The old tracker was one long lump; this version gives every part room to breathe. Nothing here is set into the live app yet; it goes in only when you say so.</p>
-      <div class="new-grid">
-        <div class="new-card">
-          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
-          <h3>Separate sections<span class="tag-new">New</span></h3>
-          <p>Home, Universities, Countdown, Eligibility, Fees, Cross-stream, Timeline — each facility is its own screen, reached from the tab row. No more scrolling through one endless page.</p>
-        </div>
-        <div class="new-card">
-          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div>
-          <h3>One card per university<span class="tag-new">New</span></h3>
-          <p>The list shows a clean summary card for each of the 11 — status, window, exam, fee. Tap a card and only that university’s full details open, with a Back button and previous / next navigation.</p>
-        </div>
-        <div class="new-card">
-          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <h3>Live status engine<span class="tag-new">New</span></h3>
-          <p>Every card works out its own status from the dates — Open now, Closed, Exam announced, Conflicting. JnU, JU and BUP show a pulsing “Open now · আবেদন চলছে” badge automatically.</p>
-        </div>
-        <div class="new-card">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
-          <h3>Animated countdowns</h3>
-          <p>A ticking countdown with a progress ring on Home, and the full exam-only countdown list on its own tab. Application dates stay on the cards and timeline — the countdown holds exams only, as you set it.</p>
-        </div>
-        <div class="new-card">
-          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
-          <h3>Search + filters</h3>
-          <p>On the Universities tab: find a university by name, or filter by status — open now, closed, exam announced, conflicting.</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="ready">
-      <h2>Ready when you are</h2>
-      <p>This reorganised tracker is prepared as a standalone preview. It has <b>not</b> been added to the Ahmed Adhyayan app — when you say the word, it goes in as the app’s Admission Tracker section with this same layout, data and facilities, and the daily check keeps its dates current from then on.</p>
-    </div>
   </div>
 
   <!-- ============ VIEW: UNIVERSITIES ============ -->
@@ -455,6 +413,17 @@ footer{margin-top:34px;color:var(--ink3);font-size:12.5px;line-height:1.6;text-a
       <div class="sec-head"><span class="n">TIMELINE</span><h2 id="tlH">Key dates</h2></div>
       <p class="sec-sub">Every key date — windows, admit cards, exams — in date order. Past dates dim automatically.</p>
       <div class="tl" id="tlList"></div>
+    </section>
+  </div>
+
+  <!-- ============ VIEW: NEWS ============ -->
+  <div class="view" id="view-news" role="tabpanel">
+    <section class="block" style="margin-top:8px" aria-labelledby="newsH">
+      <div class="sec-head"><span class="n">NEWS</span><h2 id="newsH">News</h2></div>
+      <p class="sec-sub">Headline figures and updates from the verified tracker data.</p>
+      <div class="cross-grid">
+        <div class="cross"><span class="big">1,106</span><h3>JU — no stream cap · 2026–27 নিশ্চিত</h3><p>Seats a humanities student can contest across JU’s units — the widest cross-stream opening of all 11 universities. Exams run 10–21 January 2027 on the JU campus, Savar only.</p></div>
+      </div>
     </section>
   </div>
 
@@ -805,7 +774,6 @@ function tick(){
   var dEl=document.getElementById("cdD"),hEl=document.getElementById("cdH"),mEl=document.getElementById("cdM"),sEl=document.getElementById("cdS");
   if(diff<=0){
     dEl.textContent="0"; hEl.textContent="00"; mEl.textContent="00"; sEl.textContent="00";
-    document.getElementById("ringTxt").innerHTML="<b>Exam day.</b> DU B-unit — 19 December 2026, 11:00 AM – 12:30 PM.";
     return;
   }
   var days=Math.floor(diff/86400000), hrs=Math.floor(diff%86400000/3600000), min=Math.floor(diff%3600000/60000), sec=Math.floor(diff%60000/1000);
@@ -819,7 +787,6 @@ function tick(){
     var total = target - startRef, done = now - startRef;
     var p = Math.max(0, Math.min(1, done/total));
     document.getElementById("ringProg").style.strokeDashoffset = String(CIRC*(1-p));
-    document.getElementById("ringTxt").innerHTML = "<b>"+days+" days</b> to go from today — the ring shows the stretch from 1 December to exam morning, filling as the day comes closer.";
   }
 }
 document.getElementById("heroDay").textContent = target.toLocaleDateString("en-GB",{weekday:"long"});
@@ -855,22 +822,22 @@ document.getElementById("checkBtn").addEventListener("click", function(){
 
 /* ================= FEE PLANNER ================= */
 var FEES = [
- {name:"DU B", amt:1200, def:false},
- {name:"RU A — your plan", amt:1320, def:true},
- {name:"RU C", amt:1320, def:false},
- {name:"CU B", amt:1000, def:false},
- {name:"CU D", amt:1000, def:false},
- {name:"JU B (incl. 1.2% charge)", amt:809.60, def:false},
- {name:"JU C (incl. 1.2% charge)", amt:809.60, def:false},
- {name:"JnU B", amt:1200, def:false},
- {name:"JnU C", amt:1200, def:false},
- {name:"JnU D", amt:1200, def:false},
- {name:"CoU C", amt:1000, def:false},
- {name:"HSTU D", amt:1000, def:false},
- {name:"KU C (2025–26 figure)", amt:1000, def:false},
- {name:"BUP FASS", amt:1200, def:false},
- {name:"BUP FSSS", amt:1200, def:false},
- {name:"BUP FBS", amt:1200, def:false}
+ {name:"DU B", short:"DU B", amt:1200, def:false},
+ {name:"RU A — your plan", short:"RU A", amt:1320, def:true},
+ {name:"RU C", short:"RU C", amt:1320, def:false},
+ {name:"CU B", short:"CU B", amt:1000, def:false},
+ {name:"CU D", short:"CU D", amt:1000, def:false},
+ {name:"JU B (incl. 1.2% charge)", short:"JU B", amt:809.60, def:false},
+ {name:"JU C (incl. 1.2% charge)", short:"JU C", amt:809.60, def:false},
+ {name:"JnU B", short:"JnU B", amt:1200, def:false},
+ {name:"JnU C", short:"JnU C", amt:1200, def:false},
+ {name:"JnU D", short:"JnU D", amt:1200, def:false},
+ {name:"CoU C", short:"CoU C", amt:1000, def:false},
+ {name:"HSTU D", short:"HSTU D", amt:1000, def:false},
+ {name:"KU C (2025–26 figure)", short:"KU C", amt:1000, def:false},
+ {name:"BUP FASS", short:"BUP FASS", amt:1200, def:false},
+ {name:"BUP FSSS", short:"BUP FSSS", amt:1200, def:false},
+ {name:"BUP FBS", short:"BUP FBS", amt:1200, def:false}
 ];
 function fmt(n){ return "৳" + n.toLocaleString("en-IN",{minimumFractionDigits: (n%1?2:0), maximumFractionDigits:2}); }
 var feeList=document.getElementById("feeList");
@@ -878,11 +845,18 @@ feeList.innerHTML = FEES.map(function(f,i){
   return "<label class='fee-row'><input type='checkbox' data-i='"+i+"'"+(f.def?" checked":"")+" /><span>"+f.name+"</span><span class='amt'>"+fmt(f.amt)+"</span></label>";
 }).join("");
 function feeUpdate(){
-  var total=0;
+  var total=0, sel=[];
   Array.prototype.forEach.call(feeList.querySelectorAll("input"), function(cb){
-    if(cb.checked) total += FEES[+cb.getAttribute("data-i")].amt;
+    if(cb.checked){
+      var f = FEES[+cb.getAttribute("data-i")];
+      total += f.amt;
+      sel.push(f.short);
+    }
   });
-  document.getElementById("feeTotal").textContent = fmt(Math.round(total*100)/100);
+  var t = fmt(Math.round(total*100)/100);
+  document.getElementById("feeTotal").textContent = t;
+  document.getElementById("planTotal").textContent = t;
+  document.getElementById("planUnits").textContent = "Your confirmed plan — " + (sel.length ? sel.join(", ") : "nothing selected yet");
 }
 feeList.addEventListener("change", feeUpdate);
 feeUpdate();
