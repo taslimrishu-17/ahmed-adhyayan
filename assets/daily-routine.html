@@ -178,6 +178,9 @@ a{color:inherit}
     <select class="select" id="typeFilter"><option value="all">All Types</option><option>Main Study</option><option>Submission</option><option>Exam</option></select>
   </div>
 
+  <!-- TODAY VIEW -->
+  <div id="viewToday" class="tabview">
+    <div id="calSlotToday"><div id="calBlock">
   <!-- CALENDAR HEADER -->
   <div class="cal-head">
     <button class="nav-btn" id="prevMonth" aria-label="Previous month">‹</button>
@@ -185,27 +188,24 @@ a{color:inherit}
     <button class="nav-btn" id="nextMonth" aria-label="Next month">›</button>
     <button class="today-btn" id="goToday">Today</button>
     <div class="view-switch" role="group" aria-label="Calendar view">
-      <button class="active" data-view="month">Month</button>
-      <button data-view="week">Week</button>
       <button data-view="day">Day</button>
+      <button class="active" data-view="week">Week</button>
+      <button data-view="month">Month</button>
     </div>
     <p>Tap any date to see that day's full list below. <span style="color:var(--terra);font-weight:600">Red = Exam</span> · <span style="color:var(--gold);font-weight:600">Amber = Due date</span> · Green dot = study planned · Blue dot = revision.</p>
   </div>
 
   <!-- CALENDAR CARD -->
-  <section class="cal-card" id="monthCard">
+  <section class="cal-card hidden" id="monthCard">
     <div class="dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
     <div class="grid" id="calGrid"></div>
     <div class="legend"><span><i style="background:#22c55e"></i>Study</span><span><i style="background:#3b82f6"></i>Revision</span><span><i style="background:#f59e0b"></i>Due</span><span><i style="background:#ef4444"></i>Exam</span></div>
   </section>
 
-  <section class="week-strip" id="weekStrip"></section>
-
-  <!-- COLS -->
-  <div class="cols">
-    <div>
-      <!-- DAY DETAIL / TODAY -->
-      <section class="panel" id="todayPanel">
+  <section class="week-strip show" id="weekStrip"></section>
+    </div></div>
+    <!-- DAY DETAIL / TODAY -->
+    <section class="panel" id="todayPanel" style="margin-top:14px">
         <div class="panel-head">
           <div><div class="detail-date" id="detailTitle">Tuesday, 1 December</div><p id="detailSub">Today's Study — the 5 real assignments listed for 1 December in your Daily Routine.</p></div>
           <span class="badge green" id="detailBadge">Today</span>
@@ -214,13 +214,18 @@ a{color:inherit}
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
           <button class="add-study-btn" data-open-add-study>+ Add Study</button>
           <button class="today-btn" id="addAdvance">+ Advance Study</button>
-          <button class="today-btn" id="showBacklogBtn">Backlog (<span id="backlogCount">4</span>) ▾</button>
-        </div>
-        <div id="backlogBox" class="hidden" style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px">
-          <div id="backlogList"></div>
         </div>
       </section>
 
+      <!-- OVERDUE -->
+      <section class="panel hidden" id="overduePanel">
+        <div class="panel-head"><div><h3>Overdue — Previous Days</h3><p>Unfinished studies from earlier days. Tick one to finish it — it leaves this list.</p></div><span class="badge" id="overdueBadge">0 unfinished</span></div>
+        <div id="overdueList"></div>
+      </section>
+  </div>
+
+  <!-- ALL STUDY VIEW -->
+  <div id="viewAll" class="tabview hidden">
       <!-- ALL STUDY / ASSIGNMENTS -->
       <section class="panel" id="allPanel">
         <div class="panel-head"><div><h3>Which Study on Which Day</h3><p id="assignDesc">The full assignment list behind the calendar — all 35 assignments, exactly as listed in your Daily Routine, 28 November to 9 December.</p></div><span class="badge" id="assignBadge">35 assignments</span><button class="add-study-btn" data-open-add-study>+ Add Study</button></div>
@@ -231,10 +236,23 @@ a{color:inherit}
         <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><input id="newAssign" placeholder="Add an assignment — e.g. Fri 4 Dec — Topic name" style="flex:1;min-width:200px;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;font:inherit;font-size:14px;background:var(--bg2);color:var(--ink)"><button class="today-btn" id="addAssignBtn" style="background:var(--green);color:#fff;border-color:var(--green)">Add to List</button></div>
         <div id="addedAssigns"></div>
       </section>
+  </div>
 
-    </div>
+  <!-- WEEKLY ROUTINE VIEW -->
+  <div id="viewWeek" class="tabview hidden">
+    <div id="calSlotWeek"></div>
+  </div>
 
-    <div>
+  <!-- BACKLOG VIEW -->
+  <div id="viewBacklog" class="tabview hidden">
+    <section class="panel">
+      <div class="panel-head"><div><h3>Backlog</h3><p>Earlier studies still to catch up on — tick them here as you finish them.</p></div><span class="badge" id="backlogCount">4</span></div>
+      <div id="backlogList"></div>
+    </section>
+  </div>
+
+  <!-- PROGRESS VIEW -->
+  <div id="viewProgress" class="tabview hidden">
       <!-- PROGRESS -->
       <section class="panel">
         <div class="panel-head"><div><h3>Progress</h3><p id="progHeadNote">Counted from the 35 real assignments</p></div></div>
@@ -247,17 +265,10 @@ a{color:inherit}
         <div class="bar-row"><label>সাধারণ জ্ঞান items <span id="barGkTxt">0 / 8</span></label><div class="bar"><i id="barGk" style="width:0%;background:#1e40af"></i></div></div>
         <div class="bar-row"><label>English Written · Units ৯–১০ <span id="barEngTxt">0 / 10</span></label><div class="bar"><i id="barEng" style="width:0%;background:#9f1239"></i></div></div>
       </section>
+  </div>
 
-      <!-- TIMER -->
-      <section class="panel">
-        <div class="panel-head"><div><h3>Focus Timer</h3><p>Start it from any task, or on its own.</p></div></div>
-        <div class="timer-display" id="timerDisplay">25:00</div>
-        <div class="timer-btns">
-          <button data-mins="25" class="active">25 min</button><button data-mins="45">45 min</button><button data-mins="60">60 min</button>
-          <button id="timerToggle" style="background:var(--green);color:#fff;border-color:var(--green)">Start</button><button id="timerReset">Reset</button>
-        </div>
-      </section>
-
+  <!-- COUNTDOWN VIEW -->
+  <div id="viewCountdown" class="tabview hidden">
       <!-- COUNTDOWNS -->
       <section class="panel">
         <div class="panel-head"><div><h3>Countdown</h3></div></div>
@@ -273,6 +284,19 @@ a{color:inherit}
         <div class="cd-row"><div><strong>Mon 7 Dec</strong><br><span>English Grammar Chapter ১–১৩ · Vocabulary Section · বাংলা সমোচ্চারিত শব্দ</span></div></div>
         <div class="cd-row"><div><strong>Wed 9 Dec</strong><br><span>ক্যাপসুল ৩ — the list closes</span></div></div>
       </section>
+  </div>
+
+  <!-- FOCUS TIMER MODAL (opens from a task's Focus button) -->
+  <div class="modal-overlay hidden" id="timerModal" role="dialog" aria-modal="true" aria-labelledby="timerModalTitle">
+    <div class="modal-card">
+      <h3 id="timerModalTitle">Focus Timer</h3>
+      <p class="sub" id="timerTaskName">Focus session</p>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="timer-btns">
+        <button data-mins="25" class="active">25 min</button><button data-mins="45">45 min</button><button data-mins="60">60 min</button>
+        <button id="timerToggle" style="background:var(--green);color:#fff;border-color:var(--green)">Start</button><button id="timerReset">Reset</button>
+      </div>
+      <div class="modal-actions"><button class="btn-ghost" id="timerClose">Close</button></div>
     </div>
   </div>
 
@@ -477,6 +501,7 @@ function renderWeek(){
 }
 function selectDay(iso){
   selectedISO=iso;
+  if(currentTab==='week'){ activateTab('today'); }
   var d=parseISO(iso);
   if(d.getFullYear()!==viewYear||d.getMonth()!==viewMonth){ viewYear=d.getFullYear(); viewMonth=d.getMonth(); }
   renderCalendar();
@@ -525,9 +550,9 @@ function renderTasks(tasks, info){
     if(t.due){ var dc=document.createElement('span'); dc.className='chip duec'; dc.textContent='Due: '+fmtDateShort(t.due); meta.appendChild(dc); }
     row.querySelector('.check').addEventListener('click',function(){
       if(doneIds[t.id]) delete doneIds[t.id]; else doneIds[t.id]=true;
-      row.classList.toggle('done'); persistAdded(); updateProgress();
+      row.classList.toggle('done'); persistAdded(); updateProgress(); renderOverdue();
     });
-    row.querySelector('.timer-btn').addEventListener('click',function(){ document.getElementById('timerDisplay').scrollIntoView({behavior:'smooth',block:'center'}); startTimer(); });
+    row.querySelector('.timer-btn').addEventListener('click',function(){ openTimer(t.title); startTimer(); });
     list.appendChild(row);
   });
   applyFilter(); updateProgress();
@@ -581,31 +606,64 @@ function renderBacklog(){
   });
 }
 
-// ---------- VIEW SWITCH ----------
+// ---------- OVERDUE (unfinished studies from previous days, shown in Today's Study) ----------
+function renderOverdue(){
+  var panel=document.getElementById('overduePanel');
+  var list=document.getElementById('overdueList');
+  var items=ASSIGNMENTS.filter(function(a){ return a.date<TODAY_ISO && !doneIds[a.id]; });
+  panel.classList.toggle('hidden', !items.length);
+  document.getElementById('overdueBadge').textContent=items.length+(items.length===1?' unfinished':' unfinished');
+  list.innerHTML='';
+  items.forEach(function(t){
+    var row=document.createElement('div'); row.className='task';
+    row.innerHTML='<button class="check" aria-label="Mark done">✓</button><div><div class="t-title"></div><div class="t-meta"></div><div class="t-note"></div></div><div class="task-actions"><button class="timer-btn">◷ Focus</button></div>';
+    row.querySelector('.t-title').textContent=t.title;
+    row.querySelector('.t-note').textContent=t.detail||'';
+    var meta=row.querySelector('.t-meta');
+    var subj=document.createElement('span'); subj.className='chip'; subj.textContent=subjectOf(t); meta.appendChild(subj);
+    var typ=document.createElement('span'); typ.className='chip'+(t.kind==='exam'?' pri':''); typ.textContent=typeOf(t); meta.appendChild(typ);
+    var dt=document.createElement('span'); dt.className='chip duec'; dt.textContent='Date: '+fmtDateShort(t.date); meta.appendChild(dt);
+    row.querySelector('.check').addEventListener('click',function(){
+      doneIds[t.id]=true; persistAdded(); updateProgress(); renderOverdue();
+      renderTasks(tasksFor(selectedISO), dayInfo(selectedISO));
+    });
+    row.querySelector('.timer-btn').addEventListener('click',function(){ openTimer(t.title); startTimer(); });
+    list.appendChild(row);
+  });
+}
+
+// ---------- VIEW SWITCH (Day / Week / Month — Week is the default in Today's Study) ----------
+function setCalView(v){
+  document.querySelectorAll('[data-view]').forEach(function(x){ x.classList.toggle('active', x.dataset.view===v); });
+  document.getElementById('monthCard').classList.toggle('hidden', v!=='month');
+  document.getElementById('weekStrip').classList.toggle('show', v==='week');
+}
 document.querySelectorAll('[data-view]').forEach(function(b){
   b.addEventListener('click',function(){
-    document.querySelectorAll('[data-view]').forEach(function(x){x.classList.remove('active')}); b.classList.add('active');
-    var v=b.dataset.view;
-    document.getElementById('monthCard').classList.toggle('hidden', v!=='month');
-    document.getElementById('weekStrip').classList.toggle('show', v==='week');
-    if(v==='day'){ document.getElementById('monthCard').classList.add('hidden'); document.getElementById('weekStrip').classList.remove('show'); document.getElementById('todayPanel').scrollIntoView({behavior:'smooth'}); }
+    if(b.dataset.view==='day' && currentTab!=='today'){ activateTab('today'); }
+    setCalView(b.dataset.view);
+    if(b.dataset.view==='day'){ document.getElementById('todayPanel').scrollIntoView({behavior:'smooth',block:'nearest'}); }
   });
 });
 document.getElementById('goToday').addEventListener('click',function(){ selectDay(TODAY_ISO); });
 document.getElementById('prevMonth').addEventListener('click',function(){ viewMonth--; if(viewMonth<0){viewMonth=11;viewYear--;} renderCalendar(); });
 document.getElementById('nextMonth').addEventListener('click',function(){ viewMonth++; if(viewMonth>11){viewMonth=0;viewYear++;} renderCalendar(); });
 
-// ---------- TABS (scroll targets) ----------
-var TAB_TARGETS={today:'todayPanel',all:'allPanel',week:'weekStrip',backlog:'todayPanel',progress:null,countdown:null};
+// ---------- TABS (each tab shows only its own section) ----------
+var TAB_VIEW_IDS={today:'viewToday',all:'viewAll',week:'viewWeek',backlog:'viewBacklog',progress:'viewProgress',countdown:'viewCountdown'};
+var currentTab='today';
+function activateTab(name){
+  currentTab=name;
+  document.querySelectorAll('[data-tab]').forEach(function(x){ x.classList.toggle('active', x.dataset.tab===name); });
+  Object.keys(TAB_VIEW_IDS).forEach(function(k){ document.getElementById(TAB_VIEW_IDS[k]).classList.toggle('hidden', k!==name); });
+  var cal=document.getElementById('calBlock');
+  if(name==='today'){ document.getElementById('calSlotToday').appendChild(cal); setCalView('week'); }
+  if(name==='week'){ document.getElementById('calSlotWeek').appendChild(cal); setCalView('month'); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 document.querySelectorAll('[data-tab]').forEach(function(b){
-  b.addEventListener('click',function(){
-    document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.remove('active')}); b.classList.add('active');
-    if(b.dataset.tab==='backlog'){ document.getElementById('backlogBox').classList.remove('hidden'); }
-    if(b.dataset.tab==='week'){ document.querySelector('[data-view="week"]').click(); }
-    var t=TAB_TARGETS[b.dataset.tab]; if(t) document.getElementById(t).scrollIntoView({behavior:'smooth'});
-  });
+  b.addEventListener('click',function(){ activateTab(b.dataset.tab); });
 });
-document.getElementById('showBacklogBtn').addEventListener('click',function(){ document.getElementById('backlogBox').classList.toggle('hidden'); });
 document.getElementById('addAdvance').addEventListener('click',function(){
   var list=document.getElementById('taskList');
   var row=document.createElement('div'); row.className='task';
@@ -632,6 +690,11 @@ document.getElementById('subjectFilter').addEventListener('change',applyFilter);
 document.getElementById('typeFilter').addEventListener('change',applyFilter);
 
 // ---------- TIMER ----------
+var timerModal=document.getElementById('timerModal');
+function openTimer(title){ if(title) document.getElementById('timerTaskName').textContent=title; timerModal.classList.remove('hidden'); }
+function closeTimer(){ timerModal.classList.add('hidden'); }
+document.getElementById('timerClose').addEventListener('click', closeTimer);
+timerModal.addEventListener('click', function(ev){ if(ev.target===timerModal) closeTimer(); });
 var timerSecs=25*60, timerInt=null, running=false;
 function fmt(s){ var m=Math.floor(s/60), ss=s%60; return (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss; }
 function renderTimer(){ document.getElementById('timerDisplay').textContent=fmt(timerSecs); }
@@ -810,7 +873,7 @@ document.getElementById('asSaveBtn').addEventListener('click', function(){
 // INIT
 var dueMinD=parseISO(TODAY_ISO); dueMinD.setDate(dueMinD.getDate()+1);
 document.getElementById('asDue').min=toISO(dueMinD);
-renderCalendar(); renderAssignList(); renderBacklog(); renderTasks(tasksFor(TODAY_ISO), dayInfo(TODAY_ISO)); renderTimer(); refreshMeta();
+renderCalendar(); renderAssignList(); renderBacklog(); renderTasks(tasksFor(TODAY_ISO), dayInfo(TODAY_ISO)); renderTimer(); refreshMeta(); renderOverdue(); setCalView('week');
 </script>
 </body>
 </html>
