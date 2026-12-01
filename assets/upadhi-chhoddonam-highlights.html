@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>কবি-সাহিত্যিকদের উপাধি ও ছদ্মনাম Highlights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#faf5ec; --ink:#2e2118; --muted:#756453; --card:#fffdf7; --line:#e7d9c3;
+  --chip:#f7ecd7; --accent:#a51f16; --accent-soft:#fbeae7; --gold:#9a6b0f; --gold-soft:#faf0d7;
+  --teal:#0e6e64; --teal-soft:#e2f2ef; --green:#1c7a37; --green-soft:#e4f4e7;
+  --red:#b3261e; --red-soft:#fbe9e7; --amber-soft:#fdf3d8; --amber-line:#e3c878;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#17120e; --ink:#f3e9da; --muted:#c3ae94; --card:#251c15; --line:#403325;
+    --chip:#332619; --accent:#f0927f; --accent-soft:#3a211c; --gold:#e5b95c; --gold-soft:#33270f;
+    --teal:#5ec9ba; --teal-soft:#173330; --green:#6fce85; --green-soft:#17301d;
+    --red:#ff9d94; --red-soft:#3a1e1b; --amber-soft:#33290f; --amber-line:#6b5518;
+  }
+}
+body.dark{
+  --bg:#17120e; --ink:#f3e9da; --muted:#c3ae94; --card:#251c15; --line:#403325;
+  --chip:#332619; --accent:#f0927f; --accent-soft:#3a211c; --gold:#e5b95c; --gold-soft:#33270f;
+  --teal:#5ec9ba; --teal-soft:#173330; --green:#6fce85; --green-soft:#17301d;
+  --red:#ff9d94; --red-soft:#3a1e1b; --amber-soft:#33290f; --amber-line:#6b5518;
+}
+body.light{
+  --bg:#faf5ec; --ink:#2e2118; --muted:#756453; --card:#fffdf7; --line:#e7d9c3;
+  --chip:#f7ecd7; --accent:#a51f16; --accent-soft:#fbeae7; --gold:#9a6b0f; --gold-soft:#faf0d7;
+  --teal:#0e6e64; --teal-soft:#e2f2ef; --green:#1c7a37; --green-soft:#e4f4e7;
+  --red:#b3261e; --red-soft:#fbe9e7; --amber-soft:#fdf3d8; --amber-line:#e3c878;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16.5px}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 96px}
+button{font-family:inherit;cursor:pointer}
+button,[role="button"],input{min-height:2.75rem}
+
+/* ---------- Hero ---------- */
+.hero{margin:0 -16px;padding:40px 20px 30px;text-align:center;color:#fdf3e3;background:linear-gradient(165deg,#7e1710 0%,#a51f16 52%,#7e1710 100%);border-bottom:4px solid #d9a441;border-radius:0 0 26px 26px}
+.hero .crown{font-size:40px;line-height:1}
+.hero h1{font-size:clamp(27px,6vw,42px);line-height:1.35;font-weight:700;margin-top:8px}
+.hero p{margin-top:8px;font-size:16.5px;opacity:.94}
+.hero .counts{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero .counts span{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 16px;font-weight:600;font-size:15.5px}
+.theme-btn{margin-top:18px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.6);padding:8px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px}
+
+/* ---------- Sections ---------- */
+h2.sec{font-size:clamp(22px,4.6vw,29px);margin:40px 0 4px;font-weight:700;line-height:1.4}
+p.sec-sub{color:var(--muted);margin-bottom:16px;font-size:15.5px}
+
+/* ---------- Search ---------- */
+.search-box{margin-top:26px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.search-box label{font-weight:700;font-size:16px;display:block;margin-bottom:8px}
+.search-box input{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px 14px;font-size:16.5px;font-family:inherit;min-height:48px}
+.search-box input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.search-note{color:var(--muted);font-size:14.5px;margin-top:8px;min-height:24px}
+
+/* ---------- Highlight cards ---------- */
+.duo{display:grid;gap:14px}
+@media(min-width:680px){.duo{grid-template-columns:1fr 1fr}}
+.big-card{background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--accent);border-radius:16px;padding:18px}
+.big-card.teal{border-top-color:var(--teal)}
+.big-card h3{font-size:20px;font-weight:700;line-height:1.45}
+.big-card .role{color:var(--muted);font-size:14.5px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:15px;font-weight:600}
+.chip.gold{background:var(--gold-soft);border-color:var(--amber-line)}
+.chip.teal{background:var(--teal-soft)}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.panel h3{font-size:19px;font-weight:700;margin-bottom:4px;line-height:1.45}
+.panel .sub{color:var(--muted);font-size:14.5px;margin-bottom:10px}
+.grow{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);align-items:baseline;flex-wrap:wrap}
+.grow:last-child{border-bottom:none}
+.grow .giver{font-weight:700;flex:0 0 auto}
+.grow .arrow{color:var(--gold);font-weight:700}
+.grow .recv{flex:1;min-width:180px}
+.grow .recv b{color:var(--accent)}
+.pair{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);align-items:baseline;flex-wrap:wrap}
+.pair:last-child{border-bottom:none}
+.pair .pen{font-weight:700;font-size:17px}
+.pair .arrow{color:var(--gold);font-weight:700}
+.pair .real{color:var(--muted)}
+
+/* ---------- Lists ---------- */
+.mode-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.mode-btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 18px;font-size:15.5px;font-weight:600;min-height:44px}
+.mode-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+body.dark .mode-btn.on,body.light .mode-btn.on{color:#fff}
+@media (prefers-color-scheme: dark){.mode-btn.on{color:#241108}}
+body.dark .mode-btn.on{color:#241108}
+.list-card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:8px}
+.lrow{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:flex-start}
+.lrow:last-child{border-bottom:none}
+.lrow .num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--chip);color:var(--muted);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.lrow .who{font-weight:700;font-size:16.5px;min-width:0;line-height:1.55}
+.lrow .what{color:var(--muted);font-size:15.5px;line-height:1.65}
+.lrow .what b{color:var(--ink);font-weight:600}
+@media(min-width:640px){.lrow .who{flex:0 0 235px}.lrow .what{flex:1}}
+@media(max-width:639px){.lrow{flex-wrap:wrap}.lrow .who{flex:1}.lrow .what{flex-basis:100%;padding-left:42px}}
+.list-card.hideans .lrow .what .val{filter:blur(7px);user-select:none}
+.list-card.hideans .lrow.revealed .what .val{filter:none}
+.list-card.hideans .lrow{cursor:pointer}
+.list-card.hideans .lrow .what::after{content:"দেখতে ট্যাপ করো";display:block;font-size:13px;color:var(--gold);font-weight:600}
+.list-card.hideans .lrow.revealed .what::after{content:""}
+.no-result{display:none;padding:16px;text-align:center;color:var(--muted)}
+
+/* ---------- Traps ---------- */
+.trap{background:var(--amber-soft);border:1.5px solid var(--amber-line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.trap h3{font-size:17.5px;font-weight:700;margin-bottom:4px;line-height:1.5}
+.trap p{font-size:15.5px;line-height:1.7}
+.trap b{font-weight:700}
+
+/* ---------- MCQ ---------- */
+.score-bar{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.score-bar .sc{font-weight:700;font-size:16.5px}
+.score-bar .sc .ok{color:var(--green)}
+.score-bar .sc .bad{color:var(--red)}
+.score-bar .sp{flex:1}
+.q-card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.q-card .q-head{display:flex;gap:10px;align-items:baseline;margin-bottom:12px}
+.q-num{flex:0 0 auto;background:var(--accent);color:#fff;font-weight:700;border-radius:8px;padding:1px 10px;font-size:15px}
+body.dark .q-num{color:#241108}
+@media (prefers-color-scheme: dark){.q-num{color:#241108}}
+.q-text{font-weight:700;font-size:17.5px;line-height:1.6}
+.q-tag{margin-left:auto;flex:0 0 auto;font-size:13px;font-weight:700;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.opts{display:grid;gap:9px}
+@media(min-width:680px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-size:16px;color:var(--ink);line-height:1.55;min-height:48px}
+.opt .ol{flex:0 0 26px;height:26px;border-radius:50%;background:var(--chip);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt:not(:disabled):active{transform:scale(.99)}
+.opt.correct{background:var(--green-soft);border-color:var(--green);font-weight:600}
+.opt.correct .ol{background:var(--green);color:#fff}
+.opt.wrong{background:var(--red-soft);border-color:var(--red)}
+.opt.wrong .ol{background:var(--red);color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.opt.dim{opacity:.55}
+.expl{display:none;margin-top:12px;background:var(--gold-soft);border:1px solid var(--amber-line);border-radius:12px;padding:11px 14px;font-size:15.5px;line-height:1.7}
+.expl.show{display:block}
+.expl .ans{font-weight:700}
+.q-card.hidden-q{display:none}
+
+footer{text-align:center;color:var(--muted);font-size:14.5px;margin-top:36px;line-height:1.8}
+.toplink{display:inline-block;margin-top:10px;color:var(--accent);font-weight:700;text-decoration:none;padding:10px 8px;min-height:44px}
+
+/* ---------- সূচিপত্র FAB + drawer ---------- */
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:24px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+body.dark .fab{color:#241108}
+@media (prefers-color-scheme: dark){.fab{color:#241108}}
+.drawer{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer-panel{position:absolute;top:0;right:0;height:100%;width:min(320px,86vw);background:var(--card);color:var(--ink);padding:22px 18px;overflow-y:auto;transform:translateX(100%);transition:transform .25s}
+.drawer.open .drawer-panel{transform:translateX(0)}
+.drawer-panel h3{font-size:20px;margin-bottom:12px}
+.drawer-panel a{display:block;padding:12px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:16.5px;font-weight:600;min-height:44px}
+.drawer-panel a:hover{background:var(--chip)}
+.drawer-close{float:right;border:none;background:var(--chip);color:var(--ink);width:42px;height:42px;border-radius:50%;font-size:19px}
+@media (prefers-reduced-motion: reduce){.drawer,.drawer-panel{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero" id="top">
+    <div class="crown">👑</div>
+    <h1>কবি-সাহিত্যিকদের উপাধি ও ছদ্মনাম</h1>
+    <p>একজন মানুষ, তিনটি পরিচয় — উপাধি, প্রকৃত নাম আর ছদ্মনাম</p>
+    <div class="counts"><span>উপাধি — ৪৫ জন</span><span>ছদ্মনাম — ৪৩ জন</span><span>Self Test — ৩৮টি MCQ</span></div>
+    <br />
+    <button class="theme-btn" id="themeBtn" type="button">🌙 রাতের থিম</button>
+  </header>
+
+  <div class="search-box">
+    <label for="searchInput">🔍 তালিকায় খুঁজুন</label>
+    <input id="searchInput" type="search" placeholder="নাম, উপাধি বা ছদ্মনাম লিখুন — যেমন: বনফুল, পল্লীকবি, রবীন্দ্রনাথ…" autocomplete="off" />
+    <div class="search-note" id="searchNote"></div>
+  </div>
+
+  <h2 class="sec" id="highlights">⭐ একনজরে হাইলাইটস</h2>
+  <p class="sec-sub">সবচেয়ে বেশি জিজ্ঞেস করা অংশগুলো আগে — তারপর পুরো তালিকা।</p>
+
+  <div class="duo">
+    <div class="big-card">
+      <h3>কাজী নজরুল ইসলাম</h3>
+      <div class="role">উপাধি</div>
+      <div class="chips"><span class="chip">বিদ্রোহী কবি</span><span class="chip">বাংলাদেশের জাতীয় কবি</span></div>
+      <div class="role" style="margin-top:12px">ছদ্মনাম</div>
+      <div class="chips"><span class="chip teal">বুলবুল</span><span class="chip teal">ধূমকেতু</span><span class="chip teal">ব্যাঙাচি</span></div>
+    </div>
+    <div class="big-card">
+      <h3>রবীন্দ্রনাথ ঠাকুর</h3>
+      <div class="role">উপাধি</div>
+      <div class="chips"><span class="chip">বিশ্বকবি</span><span class="chip">বাংলা ছোটগল্পের জনক</span><span class="chip">কবিগুরু</span></div>
+      <div class="role" style="margin-top:12px">ছদ্মনাম</div>
+      <div class="chips"><span class="chip teal">ভানুসিংহ ঠাকুর</span><span class="chip teal">অকপটচন্দ্র ভাস্কর</span><span class="chip teal">আন্নাকালী পাকড়াশী</span><span class="chip teal">দিকশূন্য ভট্টাচার্য</span></div>
+      <div class="role" style="margin-top:8px">মোট ৯টি ছদ্মনাম — বাকিগুলো ছদ্মনামের পূর্ণ তালিকায়</div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:14px">
+    <h3>জীবনানন্দ দাশ — একজন কবি, সাতটি উপাধি</h3>
+    <div class="sub">একজন সাহিত্যিকের সবচেয়ে বেশি উপাধি এই তালিকায় তাঁরই।</div>
+    <div class="chips">
+      <span class="chip gold">১. রূপসী বাংলার কবি</span>
+      <span class="chip gold">২. তিমির হননের কবি</span>
+      <span class="chip gold">৩. নির্জনতার কবি</span>
+      <span class="chip gold">৪. শুদ্ধতম কবি</span>
+      <span class="chip gold">৫. চিত্ররূপময় কবি</span>
+      <span class="chip gold">৬. প্রকৃতির কবি</span>
+      <span class="chip gold">৭. পরাবাস্তববাদী কবি</span>
+    </div>
+    <div class="sub" style="margin-top:12px">ছদ্মনাম: <b style="color:var(--ink)">শ্রী কালপুরুষ</b></div>
+  </div>
+
+  <div class="panel">
+    <h3>ঈশ্বরচন্দ্র বিদ্যাসাগর — এক মানুষ, সব পরিচয় এক জায়গায়</h3>
+    <div class="sub">প্রকৃত নাম <b style="color:var(--ink)">ঈশ্বরচন্দ্র শর্মা</b> — তালিকায় নাম দুবার এলেও মানুষ একজনই, তাই সব পরিচয় একসঙ্গে।</div>
+    <div class="chips">
+      <span class="chip gold">বিদ্যাসাগর (সংস্কৃত কলেজ থেকে পাওয়া উপাধি)</span>
+      <span class="chip gold">গদ্যের জনক</span>
+      <span class="chip gold">বিরাম চিহ্নের প্রবর্তক</span>
+    </div>
+    <div class="sub" style="margin-top:12px">ছদ্মনাম: <b style="color:var(--ink)">কস্যচিৎ উপযুক্ত ভাইপোস্য</b></div>
+  </div>
+
+  <div class="panel">
+    <h3>👑 কে দিলেন এই উপাধি?</h3>
+    <div class="sub">দাতা → গ্রহীতা — পরীক্ষায় সরাসরি আসে।</div>
+    <div id="giverList"></div>
+  </div>
+
+  <div class="panel">
+    <h3>🎭 বহুরূপী — একজনের অনেক ছদ্মনাম</h3>
+    <div class="sub">প্রকৃত নাম → সব ছদ্মনাম</div>
+    <div id="multiPenList"></div>
+  </div>
+
+  <div class="panel">
+    <h3>🎭 ছদ্মনামই মূল পরিচয়</h3>
+    <div class="sub">যে ছদ্মনামে সবাই চেনে, প্রকৃত নাম অনেকেরই অজানা।</div>
+    <div id="penFirstList"></div>
+  </div>
+
+  <h2 class="sec" id="upadhi-list">📋 উপাধি — পূর্ণ তালিকা</h2>
+  <p class="sec-sub">৪৫ জন — প্রকৃত নামের পাশে সব উপাধি। “উত্তর লুকাও” চালু করে নিজে নিজে যাচাই করতে পারো।</p>
+  <div class="mode-row">
+    <button class="mode-btn hide-toggle" type="button" data-target="upadhiList">🙈 উত্তর লুকাও — যাচাই মোড</button>
+  </div>
+  <div class="list-card" id="upadhiList"><div class="no-result">কোনো ফলাফল পাওয়া যায়নি।</div></div>
+
+  <h2 class="sec" id="pen-list">📋 ছদ্মনাম — পূর্ণ তালিকা</h2>
+  <p class="sec-sub">৪৩ জন — প্রকৃত নামের পাশে ছদ্মনাম।</p>
+  <div class="mode-row">
+    <button class="mode-btn hide-toggle" type="button" data-target="penList">🙈 উত্তর লুকাও — যাচাই মোড</button>
+  </div>
+  <div class="list-card" id="penList"><div class="no-result">কোনো ফলাফল পাওয়া যায়নি।</div></div>
+
+  <h2 class="sec" id="traps">⚠️ পরীক্ষার ট্র্যাপ</h2>
+  <p class="sec-sub">যেখানে সবচেয়ে বেশি ভুল হয় — এই দশটা জায়গা।</p>
+
+  <div class="trap"><h3>১. কালপুরুষ বনাম শ্রী কালপুরুষ</h3><p><b>শ্রী কালপুরুষ</b> = জীবনানন্দ দাশ। শুধু <b>কালপুরুষ</b> = সুবোধ ঘোষ। ‘শ্রী’ শব্দটাই দুজনকে আলাদা করে।</p></div>
+  <div class="trap"><h3>২. বিদ্যাসাগর — দুই এন্ট্রি, একজন মানুষ</h3><p><b>ঈশ্বরচন্দ্র শর্মা</b> পেলেন ‘বিদ্যাসাগর’ উপাধি (সংস্কৃত কলেজ থেকে); সেই ঈশ্বরচন্দ্র বিদ্যাসাগরই আবার <b>গদ্যের জনক</b> ও <b>বিরাম চিহ্নের প্রবর্তক</b>। তালিকায় নাম দুবার এলেও মানুষ একজনই।</p></div>
+  <div class="trap"><h3>৩. শমসের উল আজাদ = আবুল ফজল</h3><p>‘শমসের উল আজাদ’ ছদ্মনামটি <b>আবুল ফজলের</b> — ড. মুহম্মদ শহীদুল্লাহর নয়। নামের মিল দেখে শহীদুল্লাহ বসিয়ে দিলেই ভুল।</p></div>
+  <div class="trap"><h3>৪. শহীদুল্লা কায়সার — পুরো নামটাই একজনের</h3><p>প্রকৃত নাম <b>আবু নসীম মোহাম্মদ শহীদুল্লাহ</b> (একটাই নাম), ছদ্মনাম <b>শহীদুল্লা কায়সার</b>। ‘শহীদুল্লাহ’ অংশটা দেখে ড. মুহম্মদ শহীদুল্লাহর সঙ্গে গুলিয়ে ফেলো না।</p></div>
+  <div class="trap"><h3>৫. হাসন রাজা — ছদ্মনাম, আসল নাম নয়</h3><p>সবাই যাঁকে হাসন রাজা নামে চেনে, তাঁর প্রকৃত নাম <b>অহিদুল রেজা</b>। প্রশ্ন উল্টো দিক থেকে আসে: “হাসন রাজার প্রকৃত নাম কী?”</p></div>
+  <div class="trap"><h3>৬. প্যারীচাঁদ মিত্রের উপাধি — বইয়ে যেমন ছাপা</h3><p>বইয়ে তাঁর উপাধি ছাপা আছে <b>‘ডিফেন্স অব বেঙ্গল’</b> — বইয়ের ছাপাটাই ধরতে হবে। আর তাঁর ছদ্মনাম <b>টেকচাঁদ ঠাকুর</b>।</p></div>
+  <div class="trap"><h3>৭. নাগরিক কবি — দুজন, দুই রকম</h3><p><b>শামসুর রাহমান</b> = নাগরিক কবি; <b>সমর সেন</b> = আধুনিক যুগের নাগরিক কবি; আর <b>ভারতচন্দ্র</b> = প্রথম নাগরিক কবি। তিনজনকেই আলাদা করে মনে রাখো।</p></div>
+  <div class="trap"><h3>৮. মধুসূদনের ইংরেজি ছদ্মনাম</h3><p>মাইকেল মধুসূদন দত্ত ইংরেজিতে লিখতেন <b>‘A native Timothy pen poem’</b> ছদ্মনামে — তালিকার একমাত্র ইংরেজি ছদ্মনাম, তাই প্রশ্নে আসার সম্ভাবনা বেশি।</p></div>
+  <div class="trap"><h3>৯. ‘দৃষ্টিহীন’ — দুজনেরই ছদ্মনাম</h3><p>‘দৃষ্টিহীন’ ছদ্মনামে লিখেছেন <b>দুজনই</b> — দক্ষিণারঞ্জন মিত্র মজুমদার ও মধুসূদন মজুমদার। পরীক্ষার প্রচলিত উত্তর <b>মধুসূদন মজুমদার</b>। দক্ষিণারঞ্জনের আরও ছদ্মনাম <b>‘শ্রী কাব্যানন্দ’</b>।</p></div>
+  <div class="trap"><h3>১০. জননী সাহসিকা বনাম শহীদ জননী</h3><p><b>সুফিয়া কামাল</b> = জননী সাহসিকা; <b>জাহানারা ইমাম</b> = শহীদ জননী। দুটোতেই ‘জননী’ আছে — সাহসিকা শুনলেই সুফিয়া কামাল ধরো।</p></div>
+
+  <h2 class="sec" id="selftest">📝 Self Test — ৩৮টি MCQ</h2>
+  <p class="sec-sub">অপশনে ট্যাপ দিলেই সাথে সাথে ফল: সঠিক হলে সবুজ, ভুল হলে তোমারটা লাল আর সঠিকটা সবুজ — ব্যাখ্যাও খুলে যাবে। Submit চাপতে হবে না।</p>
+
+  <div class="score-bar">
+    <div class="sc">স্কোর: <span class="ok" id="scoreOk">সঠিক ০</span> · <span class="bad" id="scoreBad">ভুল ০</span> · <span id="scoreLeft">বাকি ৩৮</span></div>
+    <div class="sp"></div>
+    <button class="mode-btn" id="wrongOnlyBtn" type="button">শুধু ভুলগুলো দেখাও</button>
+    <button class="mode-btn" id="resetBtn" type="button">🔁 আবার শুরু</button>
+  </div>
+
+  <div id="quizWrap"></div>
+
+  <footer>
+    <div>মুকুটে সম্মান, মুখোশে রহস্য — উপাধি আর ছদ্মনাম মনে থাকলেই এই অংশের নম্বর পাকা। 👑🎭</div>
+    <a class="toplink" href="#top">↑ উপরে ফিরে যান</a>
+  </footer>
+</div>
+
+<button class="fab" id="fab" type="button" aria-label="সূচিপত্র খুলুন">☰</button>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-panel">
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="বন্ধ করুন">✕</button>
+    <h3>📑 সূচিপত্র</h3>
+    <a href="#highlights">⭐ একনজরে হাইলাইটস</a>
+    <a href="#upadhi-list">📋 উপাধি — পূর্ণ তালিকা (৪৫)</a>
+    <a href="#pen-list">📋 ছদ্মনাম — পূর্ণ তালিকা (৪৩)</a>
+    <a href="#traps">⚠️ পরীক্ষার ট্র্যাপ (১০)</a>
+    <a href="#selftest">📝 Self Test — MCQ (৩৮)</a>
+    <a href="#top">↑ একদম উপরে</a>
+  </div>
+</div>
+
+<script>
+var bnD=["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+function toBn(n){return String(n).split("").map(function(c){return bnD[+c]||c}).join("")}
+
+var UPADHI=[
+["কাজী নজরুল ইসলাম","বিদ্রোহী কবি, বাংলাদেশের জাতীয় কবি"],
+["রবীন্দ্রনাথ ঠাকুর","বিশ্বকবি (ব্রহ্মবান্ধব উপাধ্যায় দেন), বাংলা ছোটগল্পের জনক, কবিগুরু"],
+["জীবনানন্দ দাশ","রূপসী বাংলার কবি, তিমির হননের কবি, নির্জনতার কবি (বুদ্ধদেব বসু দেন), শুদ্ধতম কবি (অন্নদাশঙ্কর রায় দেন), চিত্ররূপময় কবি (রবীন্দ্রনাথ দেন), প্রকৃতির কবি, পরাবাস্তববাদী কবি"],
+["ঈশ্বরচন্দ্র বিদ্যাসাগর","বিদ্যাসাগর (সংস্কৃত কলেজ থেকে পাওয়া উপাধি), গদ্যের জনক, বিরাম চিহ্নের প্রবর্তক"],
+["বঙ্কিমচন্দ্র চট্টোপাধ্যায়","সাহিত্য সম্রাট, বাংলার ওয়াল্টার স্কট, বাংলা সাহিত্যের প্রথম সার্থক ঔপন্যাসিক"],
+["মাইকেল মধুসূদন দত্ত","বাংলা সাহিত্যে সনেটের প্রবর্তক, দত্তকুলোদ্ভব কবি, বাংলা সাহিত্যের প্রথম বিদ্রোহী কবি, অমিত্রাক্ষর ছন্দের প্রবর্তক, আধুনিক বাংলা কবিতার জনক, প্রথম মহাকাব্য রচয়িতা, প্রথম সার্থক নাট্যকার ও সনেট রচয়িতা"],
+["আবদুল করিম","সাহিত্যবিশারদ"],
+["আবদুল কাদির","ছান্দসিক কবি"],
+["আলাওল","মহাকবি"],
+["ঈশ্বরচন্দ্র গুপ্ত","যুগসন্ধিক্ষণের কবি"],
+["বিদ্যাপতি","মিথিলার কোকিল বা মৈথিলী কোকিল, কবিকণ্ঠহার (রাজা শিবসিংহ দেন), অভিনব জয়দেব, পদাবলির কবি"],
+["গোবিন্দচন্দ্র দাস","স্বভাব কবি"],
+["গোলাম মোস্তফা","কাব্য সুধাকর (যশোর সাহিত্য পরিষদ দেন)"],
+["জসীমউদ্দীন","পল্লীকবি"],
+["জাহানারা ইমাম","শহীদ জননী"],
+["সুফিয়া কামাল","জননী সাহসিকা, বাংলাদেশের শ্রেষ্ঠ মহিলা কবি"],
+["ড. মুহম্মদ শহীদুল্লাহ","ভাষাবিজ্ঞানী"],
+["নজিবর রহমান","সাহিত্যরত্ন"],
+["ফররুখ আহমদ","মুসলিম রেনেসাঁসের কবি"],
+["বিহারীলাল চক্রবর্তী","ভোরের পাখি (রবীন্দ্রনাথ দেন), গীতি কবিতার জনক"],
+["বেগম রোকেয়া","মুসলিম নারীজাগরণের অগ্রদূত"],
+["ভারতচন্দ্র","রায়গুণাকর, প্রথম নাগরিক কবি"],
+["মালাধর বসু","গুণরাজ খান"],
+["মুকুন্দরাম চক্রবর্তী","কবিকঙ্কণ"],
+["মুকুন্দ দাস","চারণ কবি"],
+["মোজাম্মেল হক","শান্তিপুরের কবি, কাব্য কণ্ঠ"],
+["যতীন্দ্রনাথ সেনগুপ্ত","দুঃখবাদের কবি"],
+["রামনারায়ণ","তর্করত্ন"],
+["শামসুর রাহমান","নাগরিক কবি"],
+["শরৎচন্দ্র চট্টোপাধ্যায়","অপরাজেয় কথাশিল্পী"],
+["সত্যেন্দ্রনাথ দত্ত","ছন্দের যাদুকর"],
+["সমর সেন","আধুনিক যুগের নাগরিক কবি"],
+["প্রমথ চৌধুরী","বাংলা সাহিত্যের চলিত রীতির প্রবর্তক"],
+["সুকান্ত ভট্টাচার্য","কিশোর কবি"],
+["হেমচন্দ্র বন্দ্যোপাধ্যায়","বাংলার মিল্টন"],
+["প্যারীচাঁদ মিত্র","বাংলা উপন্যাস ধারার প্রতিষ্ঠাতা পুরুষ, ডিফেন্স অব বেঙ্গল"],
+["সৈয়দ ইসমাইল হোসেন সিরাজী","স্বপ্নাতুর কবি"],
+["রাজা রামমোহন রায়","রাজা (মোঘল সম্রাট দ্বিতীয় আকবর দেন), ভারত পথিক (রবীন্দ্রনাথ দেন)"],
+["ঈশ্বরচন্দ্র শর্মা","বিদ্যাসাগর — সংস্কৃত কলেজ থেকে পাওয়া উপাধি (ইনিই ঈশ্বরচন্দ্র বিদ্যাসাগর — গদ্যের জনক ও বিরাম চিহ্নের প্রবর্তক)"],
+["হরপ্রসাদ শাস্ত্রী","মহামহোপাধ্যায়, শাস্ত্রী (সংস্কৃত কলেজ থেকে), চর্যাপদের আবিষ্কারক"],
+["রজনীকান্ত সেন","কান্তকবি"],
+["গোবিন্দদাস","দ্বিতীয় বিদ্যাপতি"],
+["কালিদাস রায়","কবিশেখর"],
+["মোহিতলাল মজুমদার","দেহবাদী কবি"],
+["সৈয়দ শামসুল হক","সব্যসাচী লেখক"]
+];
+var PEN=[
+["রবীন্দ্রনাথ ঠাকুর","ভানুসিংহ ঠাকুর, অকপটচন্দ্র ভাস্কর, আন্নাকালী পাকড়াশী, দিকশূন্য ভট্টাচার্য, নবীনকিশোর শর্মণ, ষষ্ঠীচরণ দেবশর্মা, বাণীবিনোদ বিদ্যাবিনোদ, শ্রীমতী কনিষ্ঠা, শ্রীমতী মধ্যমা (মোট ৯টি)"],
+["কাজী নজরুল ইসলাম","বুলবুল, ধূমকেতু, ব্যাঙাচি"],
+["জীবনানন্দ দাশ","শ্রী কালপুরুষ"],
+["সুবোধ ঘোষ","কালপুরুষ"],
+["মাইকেল মধুসূদন দত্ত","A native Timothy pen poem"],
+["ঈশ্বরচন্দ্র বিদ্যাসাগর","কস্যচিৎ উপযুক্ত ভাইপোস্য"],
+["ঈশ্বরচন্দ্র গুপ্ত","ভ্রমণকারী বন্ধু"],
+["প্রমথ চৌধুরী","বীরবল"],
+["অনন্ত বড়ু","বড়ু চণ্ডীদাস"],
+["অহিদুল রেজা","হাসন রাজা"],
+["অচিন্ত্যকুমার সেনগুপ্ত","নীহারিকা দেবী"],
+["আবু নসীম মোহাম্মদ শহীদুল্লাহ","শহীদুল্লা কায়সার"],
+["আবুল ফজল","শমসের উল আজাদ"],
+["আব্দুল মান্নান সৈয়দ","অশোক সৈয়দ"],
+["কাজেম আল কোরায়েশী","কায়কোবাদ"],
+["কামিনী রায়","জনৈক বঙ্গ মহিলা"],
+["কালীপ্রসন্ন সিংহ","হুতোম পেঁচা"],
+["চারুচন্দ্র চক্রবর্তী","জরাসন্ধ"],
+["জসীমউদ্দীন","জমীরউদ্দীন মোল্লা, তুজাম্মর আলি"],
+["দক্ষিণারঞ্জন মিত্র মজুমদার","শ্রী কাব্যানন্দ, দৃষ্টিহীন"],
+["নীহাররঞ্জন গুপ্ত","দাদাভাই, বাণভট্ট"],
+["প্যারীচাঁদ মিত্র","টেকচাঁদ ঠাকুর"],
+["বঙ্কিমচন্দ্র চট্টোপাধ্যায়","কমলাকান্ত"],
+["বলাইচাঁদ মুখোপাধ্যায়","বনফুল"],
+["বিমল ঘোষ","মৌমাছি"],
+["বিনয়কৃষ্ণ মুখোপাধ্যায়","যাযাবর"],
+["মোহিতলাল মজুমদার","কৃত্তিবাস ওঝা, শ্রী সত্যসুন্দর দাস, সব্যসাচী"],
+["মোহাম্মদ জহিরুল্লাহ","জহির রায়হান"],
+["মীর মশাররফ হোসেন","গাজী মিয়া, উদাসীন পথিক"],
+["রাজশেখর বসু","পরশুরাম"],
+["শরৎচন্দ্র চট্টোপাধ্যায়","অনিলা দেবী, শ্রীকান্ত শর্মা"],
+["শেখ আজিজুর রহমান","শওকত ওসমান"],
+["সৈয়দ মুজতবা আলী","প্রিয়দর্শী, ওমর খৈয়াম, মুসাফির, সত্যপীর"],
+["সমরেশ বসু","কালকূট, ভ্রমর"],
+["সুনীল গঙ্গোপাধ্যায়","নীললোহিত, নীল উপাধ্যায়, সনাতন পাঠক"],
+["তারাপদ মুখোপাধ্যায়","ফাল্গুনী মুখোপাধ্যায়"],
+["অন্নদাশঙ্কর রায়","লীলাময় রায়"],
+["নারায়ণ গঙ্গোপাধ্যায়","সুনন্দ"],
+["প্রবোধকুমার বন্দ্যোপাধ্যায়","মানিক বন্দ্যোপাধ্যায়"],
+["শরৎচন্দ্র পণ্ডিত","দাদাঠাকুর"],
+["তারাশঙ্কর বন্দ্যোপাধ্যায়","হাবু শর্মা"],
+["শরদিন্দু বন্দ্যোপাধ্যায়","গৌড়মল্লার, চন্দ্রহাস"],
+["মধুসূদন মজুমদার","দৃষ্টিহীন"]
+];
+var GIVERS=[
+["ব্রহ্মবান্ধব উপাধ্যায়","রবীন্দ্রনাথ ঠাকুর","বিশ্বকবি"],
+["বুদ্ধদেব বসু","জীবনানন্দ দাশ","নির্জনতার কবি"],
+["অন্নদাশঙ্কর রায়","জীবনানন্দ দাশ","শুদ্ধতম কবি"],
+["রবীন্দ্রনাথ ঠাকুর","জীবনানন্দ দাশ","চিত্ররূপময় কবি"],
+["সংস্কৃত কলেজ","ঈশ্বরচন্দ্র শর্মা","বিদ্যাসাগর"],
+["রাজা শিবসিংহ","বিদ্যাপতি","কবিকণ্ঠহার"],
+["যশোর সাহিত্য পরিষদ","গোলাম মোস্তফা","কাব্য সুধাকর"],
+["রবীন্দ্রনাথ ঠাকুর","বিহারীলাল চক্রবর্তী","ভোরের পাখি"],
+["মোঘল সম্রাট দ্বিতীয় আকবর","রাজা রামমোহন রায়","রাজা"],
+["রবীন্দ্রনাথ ঠাকুর","রাজা রামমোহন রায়","ভারত পথিক"]
+];
+var MULTI=[
+["রবীন্দ্রনাথ ঠাকুর",["ভানুসিংহ ঠাকুর","অকপটচন্দ্র ভাস্কর","আন্নাকালী পাকড়াশী","দিকশূন্য ভট্টাচার্য","নবীনকিশোর শর্মণ","ষষ্ঠীচরণ দেবশর্মা","বাণীবিনোদ বিদ্যাবিনোদ","শ্রীমতী কনিষ্ঠা","শ্রীমতী মধ্যমা"]],
+["কাজী নজরুল ইসলাম",["বুলবুল","ধূমকেতু","ব্যাঙাচি"]],
+["সৈয়দ মুজতবা আলী",["প্রিয়দর্শী","ওমর খৈয়াম","মুসাফির","সত্যপীর"]],
+["মোহিতলাল মজুমদার",["কৃত্তিবাস ওঝা","শ্রী সত্যসুন্দর দাস","সব্যসাচী"]],
+["জসীমউদ্দীন",["জমীরউদ্দীন মোল্লা","তুজাম্মর আলি"]],
+["মীর মশাররফ হোসেন",["গাজী মিয়া","উদাসীন পথিক"]],
+["শরৎচন্দ্র চট্টোপাধ্যায়",["অনিলা দেবী","শ্রীকান্ত শর্মা"]],
+["সমরেশ বসু",["কালকূট","ভ্রমর"]],
+["সুনীল গঙ্গোপাধ্যায়",["নীললোহিত","সনাতন পাঠক"]]
+];
+var PENFIRST=[
+["হাসন রাজা","অহিদুল রেজা"],
+["কায়কোবাদ","কাজেম আল কোরায়েশী"],
+["বনফুল","বলাইচাঁদ মুখোপাধ্যায়"],
+["জহির রায়হান","মোহাম্মদ জহিরুল্লাহ"],
+["পরশুরাম","রাজশেখর বসু"],
+["হুতোম পেঁচা","কালীপ্রসন্ন সিংহ"],
+["মানিক বন্দ্যোপাধ্যায়","প্রবোধকুমার বন্দ্যোপাধ্যায়"],
+["দাদাঠাকুর","শরৎচন্দ্র পণ্ডিত"]
+];
+
+function fillList(id,data){
+  var el=document.getElementById(id),html="";
+  data.forEach(function(r,i){
+    html+='<div class="lrow" data-text="'+(r[0]+" "+r[1]).replace(/"/g,"")+'"><div class="num">'+toBn(i+1)+'</div><div class="who">'+r[0]+'</div><div class="what"><span class="val"><b>'+r[1]+"</b></span></div></div>";
+  });
+  el.insertAdjacentHTML("afterbegin",html);
+  el.querySelectorAll(".lrow").forEach(function(row){
+    row.addEventListener("click",function(){
+      if(el.classList.contains("hideans")) row.classList.toggle("revealed");
+    });
+  });
+}
+fillList("upadhiList",UPADHI);
+fillList("penList",PEN);
+
+(function(){
+  var g=document.getElementById("giverList"),html="";
+  GIVERS.forEach(function(r){
+    html+='<div class="grow"><span class="giver">'+r[0]+'</span><span class="arrow">→</span><span class="recv">'+r[1]+" — <b>"+r[2]+"</b></span></div>";
+  });
+  g.innerHTML=html;
+  var m=document.getElementById("multiPenList");html="";
+  MULTI.forEach(function(r){
+    html+='<div class="grow"><span class="giver">'+r[0]+'</span><span class="arrow">→</span><span class="recv">'+r[1].join(", ")+"</span></div>";
+  });
+  m.innerHTML=html;
+  var p=document.getElementById("penFirstList");html="";
+  PENFIRST.forEach(function(r){
+    html+='<div class="pair"><span class="pen">'+r[0]+'</span><span class="arrow">←</span><span class="real">আসল নাম: '+r[1]+"</span></div>";
+  });
+  p.innerHTML=html;
+})();
+
+/* উত্তর লুকাও toggles */
+document.querySelectorAll(".hide-toggle").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var list=document.getElementById(btn.getAttribute("data-target"));
+    var on=list.classList.toggle("hideans");
+    btn.classList.toggle("on",on);
+    btn.textContent=on?"👁 উত্তর দেখাও — পড়া মোড":"🙈 উত্তর লুকাও — যাচাই মোড";
+    if(!on) list.querySelectorAll(".lrow").forEach(function(r){r.classList.remove("revealed")});
+  });
+});
+
+/* Search — filters both lists */
+var searchInput=document.getElementById("searchInput"),searchNote=document.getElementById("searchNote");
+searchInput.addEventListener("input",function(){
+  var q=searchInput.value.trim(),total=0;
+  [["upadhiList","উপাধি"],["penList","ছদ্মনাম"]].forEach(function(pair){
+    var list=document.getElementById(pair[0]),count=0;
+    list.querySelectorAll(".lrow").forEach(function(row){
+      var hit=!q||row.getAttribute("data-text").indexOf(q)>-1;
+      row.style.display=hit?"":"none";
+      if(hit)count++;
+    });
+    list.querySelector(".no-result").style.display=(q&&count===0)?"block":"none";
+    total+=count;
+  });
+  searchNote.textContent=q?("মিলেছে "+toBn(total)+"টি — উপাধি ও ছদ্মনাম দুই তালিকা মিলিয়ে।"):"";
+});
+
+/* সূচিপত্র drawer */
+var drawer=document.getElementById("drawer");
+document.getElementById("fab").addEventListener("click",function(){drawer.classList.add("open");drawer.setAttribute("aria-hidden","false")});
+function closeDrawer(){drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true")}
+document.getElementById("drawerClose").addEventListener("click",closeDrawer);
+drawer.addEventListener("click",function(e){if(e.target===drawer)closeDrawer()});
+drawer.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeDrawer)});
+
+/* Theme toggle */
+var themeBtn=document.getElementById("themeBtn");
+function isDarkNow(){return document.body.classList.contains("dark")||(!document.body.classList.contains("light")&&window.matchMedia("(prefers-color-scheme: dark)").matches)}
+function syncThemeLabel(){themeBtn.textContent=isDarkNow()?"☀️ দিনের থিম":"🌙 রাতের থিম"}
+themeBtn.addEventListener("click",function(){var d=isDarkNow();document.body.classList.toggle("dark",!d);document.body.classList.toggle("light",d);syncThemeLabel()});
+syncThemeLabel();
+</script>
+
+<script>
+var QUIZ=[
+{q:"‘বিদ্রোহী কবি’ কার উপাধি?",tag:"উপাধি",opts:["রবীন্দ্রনাথ ঠাকুর","কাজী নজরুল ইসলাম","জীবনানন্দ দাশ","সুকান্ত ভট্টাচার্য"],c:1,ex:"কাজী নজরুল ইসলাম ‘বিদ্রোহী কবি’ এবং বাংলাদেশের জাতীয় কবি। সুকান্ত হলেন ‘কিশোর কবি’।"},
+{q:"রবীন্দ্রনাথ ঠাকুরকে ‘বিশ্বকবি’ উপাধি কে দেন?",tag:"উপাধি",opts:["বুদ্ধদেব বসু","অন্নদাশঙ্কর রায়","ব্রহ্মবান্ধব উপাধ্যায়","রাজা শিবসিংহ"],c:2,ex:"ব্রহ্মবান্ধব উপাধ্যায় রবীন্দ্রনাথকে ‘বিশ্বকবি’ উপাধি দেন। রাজা শিবসিংহ দিয়েছিলেন বিদ্যাপতিকে ‘কবিকণ্ঠহার’।"},
+{q:"‘রূপসী বাংলার কবি’ কে?",tag:"উপাধি",opts:["জসীমউদ্দীন","শামসুর রাহমান","জীবনানন্দ দাশ","ফররুখ আহমদ"],c:2,ex:"জীবনানন্দ দাশ ‘রূপসী বাংলার কবি’ — তাঁর মোট সাতটি উপাধি আছে। জসীমউদ্দীন ‘পল্লীকবি’।"},
+{q:"জীবনানন্দ দাশকে ‘নির্জনতার কবি’ উপাধি দেন কে?",tag:"উপাধি",opts:["রবীন্দ্রনাথ ঠাকুর","বুদ্ধদেব বসু","অন্নদাশঙ্কর রায়","ব্রহ্মবান্ধব উপাধ্যায়"],c:1,ex:"বুদ্ধদেব বসু দেন ‘নির্জনতার কবি’; অন্নদাশঙ্কর রায় দেন ‘শুদ্ধতম কবি’; রবীন্দ্রনাথ দেন ‘চিত্ররূপময় কবি’।"},
+{q:"‘গদ্যের জনক’ কে?",tag:"উপাধি",opts:["বঙ্কিমচন্দ্র চট্টোপাধ্যায়","প্রমথ চৌধুরী","প্যারীচাঁদ মিত্র","ঈশ্বরচন্দ্র বিদ্যাসাগর"],c:3,ex:"ঈশ্বরচন্দ্র বিদ্যাসাগর ‘গদ্যের জনক’ ও ‘বিরাম চিহ্নের প্রবর্তক’। প্রমথ চৌধুরী ‘চলিত রীতির প্রবর্তক’।"},
+{q:"‘সাহিত্য সম্রাট’ কার উপাধি?",tag:"উপাধি",opts:["বঙ্কিমচন্দ্র চট্টোপাধ্যায়","শরৎচন্দ্র চট্টোপাধ্যায়","রবীন্দ্রনাথ ঠাকুর","মাইকেল মধুসূদন দত্ত"],c:0,ex:"বঙ্কিমচন্দ্র চট্টোপাধ্যায় ‘সাহিত্য সম্রাট’, ‘বাংলার ওয়াল্টার স্কট’ ও প্রথম সার্থক ঔপন্যাসিক। শরৎচন্দ্র ‘অপরাজেয় কথাশিল্পী’।"},
+{q:"‘ছন্দের যাদুকর’ কে?",tag:"উপাধি",opts:["আবদুল কাদির","সুকান্ত ভট্টাচার্য","সত্যেন্দ্রনাথ দত্ত","ফররুখ আহমদ"],c:2,ex:"সত্যেন্দ্রনাথ দত্ত ‘ছন্দের যাদুকর’। আবদুল কাদির ‘ছান্দসিক কবি’ — দুটো কাছাকাছি, গুলিয়ে ফেলো না।"},
+{q:"‘পল্লীকবি’ কে?",tag:"উপাধি",opts:["গোবিন্দচন্দ্র দাস","জসীমউদ্দীন","গোলাম মোস্তফা","মুকুন্দ দাস"],c:1,ex:"জসীমউদ্দীন ‘পল্লীকবি’। গোবিন্দচন্দ্র দাস ‘স্বভাব কবি’, মুকুন্দ দাস ‘চারণ কবি’।"},
+{q:"‘কিশোর কবি’ কে?",tag:"উপাধি",opts:["সুকান্ত ভট্টাচার্য","শামসুর রাহমান","সমর সেন","যতীন্দ্রনাথ সেনগুপ্ত"],c:0,ex:"সুকান্ত ভট্টাচার্য ‘কিশোর কবি’। যতীন্দ্রনাথ সেনগুপ্ত ‘দুঃখবাদের কবি’।"},
+{q:"‘ভোরের পাখি’ উপাধি কে পেয়েছেন?",tag:"উপাধি",opts:["বিদ্যাপতি","সত্যেন্দ্রনাথ দত্ত","বিহারীলাল চক্রবর্তী","হেমচন্দ্র বন্দ্যোপাধ্যায়"],c:2,ex:"বিহারীলাল চক্রবর্তী ‘ভোরের পাখি’ (রবীন্দ্রনাথ দেন) এবং ‘গীতি কবিতার জনক’।"},
+{q:"‘কবিকঙ্কণ’ কার উপাধি?",tag:"উপাধি",opts:["মালাধর বসু","মুকুন্দরাম চক্রবর্তী","আলাওল","ভারতচন্দ্র"],c:1,ex:"মুকুন্দরাম চক্রবর্তী ‘কবিকঙ্কণ’। মালাধর বসু ‘গুণরাজ খান’, আলাওল ‘মহাকবি’।"},
+{q:"‘শহীদ জননী’ কে?",tag:"উপাধি",opts:["সুফিয়া কামাল","বেগম রোকেয়া","কামিনী রায়","জাহানারা ইমাম"],c:3,ex:"জাহানারা ইমাম ‘শহীদ জননী’। সুফিয়া কামাল ‘জননী সাহসিকা’ — দুটোতেই ‘জননী’ আছে, সাবধান।"},
+{q:"‘বাংলার মিল্টন’ কে?",tag:"উপাধি",opts:["হেমচন্দ্র বন্দ্যোপাধ্যায়","মাইকেল মধুসূদন দত্ত","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","ঈশ্বরচন্দ্র গুপ্ত"],c:0,ex:"হেমচন্দ্র বন্দ্যোপাধ্যায় ‘বাংলার মিল্টন’। বঙ্কিম ‘বাংলার ওয়াল্টার স্কট’ — দুটো আলাদা।"},
+{q:"ঈশ্বরচন্দ্র শর্মাকে ‘বিদ্যাসাগর’ উপাধি দেয় কোন প্রতিষ্ঠান?",tag:"উপাধি",opts:["যশোর সাহিত্য পরিষদ","কলকাতা বিশ্ববিদ্যালয়","সংস্কৃত কলেজ","মোঘল দরবার"],c:2,ex:"সংস্কৃত কলেজ থেকে ঈশ্বরচন্দ্র শর্মা ‘বিদ্যাসাগর’ উপাধি পান। যশোর সাহিত্য পরিষদ দিয়েছিল গোলাম মোস্তফাকে ‘কাব্য সুধাকর’।"},
+{q:"‘নাগরিক কবি’ কে?",tag:"উপাধি",opts:["সমর সেন","শামসুর রাহমান","ভারতচন্দ্র","সুকান্ত ভট্টাচার্য"],c:1,ex:"শামসুর রাহমান ‘নাগরিক কবি’। সমর সেন ‘আধুনিক যুগের নাগরিক কবি’, ভারতচন্দ্র ‘প্রথম নাগরিক কবি’।"},
+{q:"‘ভানুসিংহ ঠাকুর’ কার ছদ্মনাম?",tag:"ছদ্মনাম",opts:["কাজী নজরুল ইসলাম","জীবনানন্দ দাশ","রবীন্দ্রনাথ ঠাকুর","মাইকেল মধুসূদন দত্ত"],c:2,ex:"রবীন্দ্রনাথ ঠাকুরের ছদ্মনাম ‘ভানুসিংহ ঠাকুর’।"},
+{q:"‘বনফুল’ কার ছদ্মনাম?",tag:"ছদ্মনাম",opts:["বলাইচাঁদ মুখোপাধ্যায়","বিনয়কৃষ্ণ মুখোপাধ্যায়","বিমল ঘোষ","বঙ্কিমচন্দ্র চট্টোপাধ্যায়"],c:0,ex:"বলাইচাঁদ মুখোপাধ্যায়ের ছদ্মনাম ‘বনফুল’। বিনয়কৃষ্ণের ‘যাযাবর’, বিমল ঘোষের ‘মৌমাছি’।"},
+{q:"‘পরশুরাম’ ছদ্মনামে লিখতেন কে?",tag:"ছদ্মনাম",opts:["প্রমথ চৌধুরী","রাজশেখর বসু","সমরেশ বসু","সুবোধ ঘোষ"],c:1,ex:"রাজশেখর বসুর ছদ্মনাম ‘পরশুরাম’। প্রমথ চৌধুরীর ‘বীরবল’, সুবোধ ঘোষের ‘কালপুরুষ’।"},
+{q:"‘হুতোম পেঁচা’ কার ছদ্মনাম?",tag:"ছদ্মনাম",opts:["কালীপ্রসন্ন সিংহ","প্যারীচাঁদ মিত্র","ঈশ্বরচন্দ্র গুপ্ত","চারুচন্দ্র চক্রবর্তী"],c:0,ex:"কালীপ্রসন্ন সিংহের ছদ্মনাম ‘হুতোম পেঁচা’। প্যারীচাঁদের ‘টেকচাঁদ ঠাকুর’, ঈশ্বরচন্দ্র গুপ্তের ‘ভ্রমণকারী বন্ধু’।"},
+{q:"‘কায়কোবাদ’-এর প্রকৃত নাম কী?",tag:"ছদ্মনাম",opts:["অহিদুল রেজা","মোহাম্মদ জহিরুল্লাহ","কাজেম আল কোরায়েশী","শেখ আজিজুর রহমান"],c:2,ex:"কায়কোবাদের প্রকৃত নাম কাজেম আল কোরায়েশী। অহিদুল রেজা = হাসন রাজা, শেখ আজিজুর রহমান = শওকত ওসমান।"},
+{q:"‘জহির রায়হান’-এর প্রকৃত নাম কী?",tag:"ছদ্মনাম",opts:["মোহাম্মদ জহিরুল্লাহ","আবু নসীম মোহাম্মদ শহীদুল্লাহ","আব্দুল মান্নান সৈয়দ","মোহিতলাল মজুমদার"],c:0,ex:"জহির রায়হানের প্রকৃত নাম মোহাম্মদ জহিরুল্লাহ।"},
+{q:"‘শ্রী কালপুরুষ’ কার ছদ্মনাম?",tag:"ছদ্মনাম",opts:["সুবোধ ঘোষ","জীবনানন্দ দাশ","সমরেশ বসু","সুনীল গঙ্গোপাধ্যায়"],c:1,ex:"‘শ্রী কালপুরুষ’ জীবনানন্দ দাশের। শুধু ‘কালপুরুষ’ সুবোধ ঘোষের — এটাই সবচেয়ে বড় ট্র্যাপ।"},
+{q:"শুধু ‘কালপুরুষ’ ছদ্মনামটি কার?",tag:"ছদ্মনাম",opts:["জীবনানন্দ দাশ","রাজশেখর বসু","সুবোধ ঘোষ","অচিন্ত্যকুমার সেনগুপ্ত"],c:2,ex:"সুবোধ ঘোষের ছদ্মনাম ‘কালপুরুষ’। জীবনানন্দেরটা ‘শ্রী কালপুরুষ’ — ‘শ্রী’ আছে।"},
+{q:"‘হাসন রাজা’-র প্রকৃত নাম কী?",tag:"ছদ্মনাম",opts:["কাজেম আল কোরায়েশী","অহিদুল রেজা","অনন্ত বড়ু","আবুল ফজল"],c:1,ex:"হাসন রাজার প্রকৃত নাম অহিদুল রেজা — হাসন রাজা নিজেই ছদ্মনাম।"},
+{q:"কাজী নজরুল ইসলামের ছদ্মনাম কোনটি?",tag:"ছদ্মনাম",opts:["কমলাকান্ত","বীরবল","বনফুল","বুলবুল"],c:3,ex:"নজরুলের ছদ্মনাম বুলবুল, ধূমকেতু ও ব্যাঙাচি। কমলাকান্ত বঙ্কিমের, বীরবল প্রমথ চৌধুরীর, বনফুল বলাইচাঁদের।"},
+{q:"‘বীরবল’ কার ছদ্মনাম?",tag:"ছদ্মনাম",opts:["প্রমথ চৌধুরী","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","শরৎচন্দ্র চট্টোপাধ্যায়","ঈশ্বরচন্দ্র বিদ্যাসাগর"],c:0,ex:"প্রমথ চৌধুরীর ছদ্মনাম ‘বীরবল’। বিদ্যাসাগরের ‘কস্যচিৎ উপযুক্ত ভাইপোস্য’।"},
+{q:"‘কমলাকান্ত’ কার ছদ্মনাম?",tag:"ছদ্মনাম",opts:["রবীন্দ্রনাথ ঠাকুর","শরৎচন্দ্র চট্টোপাধ্যায়","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","রাজশেখর বসু"],c:2,ex:"বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের ছদ্মনাম ‘কমলাকান্ত’। শরৎচন্দ্রের ‘অনিলা দেবী’ ও ‘শ্রীকান্ত শর্মা’।"},
+{q:"‘শমসের উল আজাদ’ কার ছদ্মনাম?",tag:"ছদ্মনাম",opts:["ড. মুহম্মদ শহীদুল্লাহ","আবু নসীম মোহাম্মদ শহীদুল্লাহ","অচিন্ত্যকুমার সেনগুপ্ত","আবুল ফজল"],c:3,ex:"‘শমসের উল আজাদ’ আবুল ফজলের ছদ্মনাম — নামের মিলে শহীদুল্লাহ ভেবে নিলেই ভুল হবে।"},
+{q:"‘শহীদুল্লা কায়সার’ কার ছদ্মনাম?",tag:"ছদ্মনাম",opts:["আবুল ফজল","আবু নসীম মোহাম্মদ শহীদুল্লাহ","ড. মুহম্মদ শহীদুল্লাহ","শেখ আজিজুর রহমান"],c:1,ex:"প্রকৃত নাম আবু নসীম মোহাম্মদ শহীদুল্লাহ (একটাই পুরো নাম), ছদ্মনাম ‘শহীদুল্লা কায়সার’।"},
+{q:"‘টেকচাঁদ ঠাকুর’ কার ছদ্মনাম?",tag:"ছদ্মনাম",opts:["কালীপ্রসন্ন সিংহ","প্যারীচাঁদ মিত্র","রবীন্দ্রনাথ ঠাকুর","দক্ষিণারঞ্জন মিত্র মজুমদার"],c:1,ex:"প্যারীচাঁদ মিত্রের ছদ্মনাম ‘টেকচাঁদ ঠাকুর’। রবীন্দ্রনাথের ‘ভানুসিংহ ঠাকুর’ — দুটোতেই ‘ঠাকুর’ আছে, খেয়াল রাখো।"},
+{q:"‘জননী সাহসিকা’ কার উপাধি?",tag:"উপাধি",opts:["জাহানারা ইমাম","বেগম রোকেয়া","সুফিয়া কামাল","কামিনী রায়"],c:2,ex:"সুফিয়া কামাল ‘জননী সাহসিকা’। জাহানারা ইমাম ‘শহীদ জননী’ — দুটো আলাদা, গুলিয়ে ফেলো না।"},
+{q:"‘কান্তকবি’ কে?",tag:"উপাধি",opts:["দ্বিজেন্দ্রলাল রায়","রজনীকান্ত সেন","ঈশ্বরচন্দ্র গুপ্ত","অতুলপ্রসাদ সেন"],c:1,ex:"রজনীকান্ত সেন ‘কান্তকবি’ — ভক্তিমূলক ‘কান্তগীতি’র জন্য তিনি বিখ্যাত।"},
+{q:"‘মহামহোপাধ্যায়’ উপাধি কার?",tag:"উপাধি",opts:["ড. মুহম্মদ শহীদুল্লাহ","আবদুল করিম","হরপ্রসাদ শাস্ত্রী","দীনেশচন্দ্র সেন"],c:2,ex:"হরপ্রসাদ শাস্ত্রী ‘মহামহোপাধ্যায়’ (১৮৯৮) — তিনিই চর্যাপদের আবিষ্কারক। আবদুল করিম ‘সাহিত্যবিশারদ’।"},
+{q:"‘সব্যসাচী লেখক’ কাকে বলা হয়?",tag:"উপাধি",opts:["সৈয়দ মুজতবা আলী","সৈয়দ শামসুল হক","শওকত ওসমান","আবুল ফজল"],c:1,ex:"সাহিত্যের সব শাখায় সাবলীল বিচরণের জন্য সৈয়দ শামসুল হক ‘সব্যসাচী লেখক’। খেয়াল করো — মোহিতলাল মজুমদারের একটি ছদ্মনামও ‘সব্যসাচী’; উপাধি আর ছদ্মনাম আলাদা প্রশ্ন।"},
+{q:"‘দ্বিতীয় বিদ্যাপতি’ কে?",tag:"উপাধি",opts:["বিদ্যাপতি","গোবিন্দচন্দ্র দাস","গোবিন্দদাস","আলাওল"],c:2,ex:"গোবিন্দদাস ‘দ্বিতীয় বিদ্যাপতি’। গোবিন্দচন্দ্র দাস ‘স্বভাব কবি’ — নামের মিলে গুলিয়ে ফেলো না। বিদ্যাপতির আরও উপাধি ‘অভিনব জয়দেব’।"},
+{q:"‘লীলাময় রায়’ কার ছদ্মনাম?",tag:"ছদ্মনাম",opts:["অন্নদাশঙ্কর রায়","নারায়ণ গঙ্গোপাধ্যায়","অচিন্ত্যকুমার সেনগুপ্ত","তারাশঙ্কর বন্দ্যোপাধ্যায়"],c:0,ex:"অন্নদাশঙ্কর রায়ের ছদ্মনাম ‘লীলাময় রায়’। নারায়ণ গঙ্গোপাধ্যায়ের ‘সুনন্দ’, তারাশঙ্করের ‘হাবু শর্মা’।"},
+{q:"‘মানিক বন্দ্যোপাধ্যায়’-এর প্রকৃত নাম কী?",tag:"ছদ্মনাম",opts:["তারাশঙ্কর বন্দ্যোপাধ্যায়","প্রবোধকুমার বন্দ্যোপাধ্যায়","বিভূতিভূষণ বন্দ্যোপাধ্যায়","শরৎচন্দ্র পণ্ডিত"],c:1,ex:"মানিক বন্দ্যোপাধ্যায়ের প্রকৃত নাম প্রবোধকুমার বন্দ্যোপাধ্যায়; ‘মানিক’ ছিল তাঁর ডাকনাম। শরৎচন্দ্র পণ্ডিতের ছদ্মনাম ‘দাদাঠাকুর’।"},
+{q:"রবীন্দ্রনাথ ঠাকুরের ছদ্মনাম মোট কয়টি?",tag:"ছদ্মনাম",opts:["৫টি","৭টি","৯টি","১২টি"],c:2,ex:"রবীন্দ্রনাথের মোট ৯টি ছদ্মনাম। সবচেয়ে পরিচিত ‘ভানুসিংহ ঠাকুর’; বাকিগুলো — অকপটচন্দ্র ভাস্কর, আন্নাকালী পাকড়াশী, দিকশূন্য ভট্টাচার্য, নবীনকিশোর শর্মণ, ষষ্ঠীচরণ দেবশর্মা, বাণীবিনোদ বিদ্যাবিনোদ, শ্রীমতী কনিষ্ঠা, শ্রীমতী মধ্যমা।"}
+];
+var LETTERS=["ক","খ","গ","ঘ"];
+var quizWrap=document.getElementById("quizWrap");
+var state={ok:0,bad:0,wrongOnly:false};
+
+function renderQuiz(){
+  var html="";
+  QUIZ.forEach(function(item,qi){
+    html+='<div class="q-card" data-q="'+qi+'"><div class="q-head"><span class="q-num">'+toBn(qi+1)+'</span><span class="q-text">'+item.q+'</span><span class="q-tag">'+item.tag+"</span></div>";
+    html+='<div class="opts">';
+    item.opts.forEach(function(op,oi){
+      html+='<button class="opt" type="button" data-q="'+qi+'" data-o="'+oi+'"><span class="ol">'+LETTERS[oi]+"</span><span>"+op+"</span></button>";
+    });
+    html+="</div>";
+    html+='<div class="expl" id="expl-'+qi+'"><span class="ans">সঠিক উত্তর: '+item.opts[item.c]+"।</span> "+item.ex+"</div>";
+    html+="</div>";
+  });
+  quizWrap.innerHTML=html;
+  quizWrap.querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click",function(){answer(btn)});
+  });
+}
+function updateScore(){
+  document.getElementById("scoreOk").textContent="সঠিক "+toBn(state.ok);
+  document.getElementById("scoreBad").textContent="ভুল "+toBn(state.bad);
+  document.getElementById("scoreLeft").textContent="বাকি "+toBn(QUIZ.length-state.ok-state.bad);
+}
+function answer(btn){
+  var qi=+btn.getAttribute("data-q"),oi=+btn.getAttribute("data-o"),item=QUIZ[qi];
+  var card=quizWrap.querySelector('.q-card[data-q="'+qi+'"]');
+  if(card.getAttribute("data-done"))return;
+  card.setAttribute("data-done","1");
+  var isOk=oi===item.c;
+  card.setAttribute("data-result",isOk?"ok":"bad");
+  card.querySelectorAll(".opt").forEach(function(b){
+    var bo=+b.getAttribute("data-o");
+    b.disabled=true;
+    if(bo===item.c)b.classList.add("correct");
+    else if(bo===oi)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  if(isOk)state.ok++;else state.bad++;
+  document.getElementById("expl-"+qi).classList.add("show");
+  updateScore();
+  if(state.wrongOnly&&isOk)card.classList.add("hidden-q");
+}
+document.getElementById("resetBtn").addEventListener("click",function(){
+  state.ok=0;state.bad=0;
+  renderQuiz();updateScore();
+  if(state.wrongOnly)applyWrongOnly();
+});
+var wrongBtn=document.getElementById("wrongOnlyBtn");
+function applyWrongOnly(){
+  quizWrap.querySelectorAll(".q-card").forEach(function(card){
+    var hide=state.wrongOnly&&card.getAttribute("data-result")!=="bad";
+    card.classList.toggle("hidden-q",hide);
+  });
+}
+wrongBtn.addEventListener("click",function(){
+  state.wrongOnly=!state.wrongOnly;
+  wrongBtn.classList.toggle("on",state.wrongOnly);
+  wrongBtn.textContent=state.wrongOnly?"সব প্রশ্ন দেখাও":"শুধু ভুলগুলো দেখাও";
+  applyWrongOnly();
+});
+renderQuiz();
+updateScore();
+</script>
+</body>
+</html>

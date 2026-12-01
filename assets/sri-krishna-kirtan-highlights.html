@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>শ্রীকৃষ্ণকীর্তন — Highlights | ভার্সিটি ভর্তি পরীক্ষা</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root{
+        --bg:#faf6ef;
+        --bg-soft:#f3ecdf;
+        --surface:#ffffff;
+        --surface-2:#fdf9f2;
+        --ink:#241c15;
+        --ink-soft:#5c5142;
+        --line:#e3d7c3;
+        --accent:#8e2f32;
+        --accent-soft:#f7e8e4;
+        --accent-ink:#7a272b;
+        --gold:#a97b12;
+        --gold-soft:#faf0d7;
+        --teal:#17635a;
+        --teal-soft:#e2f0ec;
+        --good:#1e7a3c;
+        --good-soft:#e4f3e8;
+        --bad:#b3261e;
+        --bad-soft:#fbe7e5;
+        --star:#c2410c;
+        --shadow:0 1px 2px rgba(60,40,10,.06), 0 8px 24px -12px rgba(60,40,10,.18);
+      }
+      html[data-theme="dark"]{
+        --bg:#171310;
+        --bg-soft:#1e1915;
+        --surface:#221c17;
+        --surface-2:#282119;
+        --ink:#f2e9db;
+        --ink-soft:#c4b49c;
+        --line:#3d332a;
+        --accent:#e08a8d;
+        --accent-soft:#3a2326;
+        --accent-ink:#f0b3b5;
+        --gold:#e3b34e;
+        --gold-soft:#38300f;
+        --teal:#6fc3b6;
+        --teal-soft:#173330;
+        --good:#7ed492;
+        --good-soft:#17301d;
+        --bad:#f0958e;
+        --bad-soft:#3a1d1a;
+        --star:#fb923c;
+        --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+      }
+      @media (prefers-color-scheme: dark){
+        html:not([data-theme]){
+          --bg:#171310; --bg-soft:#1e1915; --surface:#221c17; --surface-2:#282119;
+          --ink:#f2e9db; --ink-soft:#c4b49c; --line:#3d332a;
+          --accent:#e08a8d; --accent-soft:#3a2326; --accent-ink:#f0b3b5;
+          --gold:#e3b34e; --gold-soft:#38300f; --teal:#6fc3b6; --teal-soft:#173330;
+          --good:#7ed492; --good-soft:#17301d; --bad:#f0958e; --bad-soft:#3a1d1a;
+          --star:#fb923c;
+          --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+        }
+      }
+
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Hind Siliguri", system-ui, sans-serif;
+        font-size:calc(1rem * var(--fs,1));
+        line-height:1.75;
+      }
+      .wrap{ max-width:880px; margin:0 auto; padding:0 18px 72px; }
+
+      /* ---------- Hero ---------- */
+      .hero{ padding:38px 0 8px; }
+      .hero .kicker{
+        display:inline-block; font-size:.82rem; font-weight:600; letter-spacing:.02em;
+        color:var(--accent-ink); background:var(--accent-soft);
+        border:1px solid var(--line); border-radius:999px; padding:4px 14px;
+      }
+      .hero h1{
+        font-family:"Noto Serif Bengali", serif; font-weight:800;
+        font-size:clamp(2.3rem, 8vw, 3.6rem); line-height:1.2; margin:16px 0 6px;
+      }
+      .hero .sub{ color:var(--ink-soft); font-size:1.06rem; margin:0 0 20px; max-width:60ch; }
+      .hero .sub b{ color:var(--ink); }
+
+      .statgrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:6px 0 4px; }
+      @media (min-width:640px){ .statgrid{ grid-template-columns:repeat(5,1fr); } }
+      .stat{
+        background:var(--surface); border:1px solid var(--line); border-radius:14px;
+        padding:12px 14px; box-shadow:var(--shadow);
+      }
+      .stat .n{ font-family:"Noto Serif Bengali", serif; font-weight:800; font-size:1.45rem; color:var(--accent-ink); line-height:1.25; }
+      .stat .l{ font-size:.84rem; color:var(--ink-soft); line-height:1.45; }
+
+      /* ---------- Controls (normal flow, never sticky) ---------- */
+      .controls{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:22px 0 4px; }
+      .controls .spacer{ flex:1; }
+      .btn{
+        font-family:inherit; font-size:.95rem; font-weight:600; cursor:pointer;
+        background:var(--surface); color:var(--ink); border:1px solid var(--line);
+        border-radius:999px; padding:8px 18px; min-height:40px;
+      }
+      .btn:active{ transform:scale(.97); }
+      .btn.on{ background:var(--accent); border-color:var(--accent); color:#fff; }
+      html[data-theme="dark"] .btn.on{ color:#1d1214; }
+
+      .toc{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 8px; }
+      .toc a{
+        text-decoration:none; color:var(--ink); background:var(--surface-2);
+        border:1px solid var(--line); border-radius:999px; padding:7px 15px;
+        font-size:.92rem; font-weight:500; display:inline-flex; align-items:center; min-height:36px;
+      }
+      .toc a:hover{ border-color:var(--accent); color:var(--accent-ink); }
+
+      /* ---------- Sections ---------- */
+      section{ margin-top:40px; }
+      .sec-head{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+      .sec-head h2{
+        font-family:"Noto Serif Bengali", serif; font-weight:700;
+        font-size:clamp(1.45rem, 5vw, 1.9rem); margin:0; line-height:1.35;
+      }
+      .pri{
+        font-size:.78rem; font-weight:700; border-radius:6px; padding:2px 10px; line-height:1.6;
+      }
+      .pri.a{ background:var(--accent-soft); color:var(--accent-ink); }
+      .pri.b{ background:var(--gold-soft); color:var(--gold); }
+      .pri.c{ background:var(--teal-soft); color:var(--teal); }
+      .sec-note{ color:var(--ink-soft); margin:0 0 16px; max-width:65ch; }
+
+      .card{
+        background:var(--surface); border:1px solid var(--line); border-radius:16px;
+        padding:20px 20px 8px; box-shadow:var(--shadow); margin-bottom:14px;
+      }
+      .card h3{
+        font-family:"Noto Serif Bengali", serif; font-size:1.12rem; margin:0 0 10px; line-height:1.5;
+      }
+
+      ul.facts{ list-style:none; margin:0 0 12px; padding:0; }
+      ul.facts li{ padding:7px 0 7px 26px; position:relative; border-bottom:1px dashed var(--line); }
+      ul.facts li:last-child{ border-bottom:none; }
+      ul.facts li::before{
+        content:""; position:absolute; left:4px; top:1.05em;
+        width:7px; height:7px; border-radius:50%; background:var(--accent); opacity:.75;
+      }
+      .star{ color:var(--star); font-weight:700; }
+      b.hl, strong{ color:var(--accent-ink); }
+      .gold{ color:var(--gold); font-weight:700; }
+
+      table{ width:100%; border-collapse:collapse; margin:4px 0 16px; font-size:.99rem; }
+      th, td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+      th{ font-weight:700; background:var(--bg-soft); }
+      tr:last-child td{ border-bottom:none; }
+      td.k{ font-weight:600; white-space:nowrap; width:38%; }
+
+      .quote{
+        background:var(--surface-2); border:1px solid var(--line); border-radius:14px;
+        padding:16px 20px 6px; margin-bottom:14px;
+      }
+      .quote .q{ font-family:"Noto Serif Bengali", serif; font-size:1.18rem; font-weight:700; line-height:1.7; }
+      .quote .a{ color:var(--ink-soft); font-size:.94rem; }
+
+      .warn{
+        background:var(--gold-soft); border:1px solid var(--line); border-radius:14px;
+        padding:16px 20px 6px; margin-bottom:14px;
+      }
+      .warn h3{ color:var(--gold); }
+
+      /* ---------- Khanda list ---------- */
+      ol.khanda{ list-style:none; counter-reset:k; margin:0 0 14px; padding:0; }
+      ol.khanda li{
+        counter-increment:k; display:flex; gap:14px; align-items:flex-start;
+        padding:11px 4px; border-bottom:1px dashed var(--line);
+      }
+      ol.khanda li:last-child{ border-bottom:none; }
+      ol.khanda li::before{
+        content:counter(k, bengali);
+        font-family:"Noto Serif Bengali", serif; font-weight:800; color:#fff;
+        background:var(--accent); border-radius:10px; min-width:38px; height:38px;
+        display:flex; align-items:center; justify-content:center; font-size:1.05rem; flex:none;
+      }
+      html[data-theme="dark"] ol.khanda li::before{ color:#1d1214; }
+      ol.khanda .kn{ font-weight:700; font-family:"Noto Serif Bengali", serif; font-size:1.05rem; }
+      ol.khanda .kd{ color:var(--ink-soft); font-size:.95rem; line-height:1.6; }
+      .tag{
+        display:inline-block; font-size:.75rem; font-weight:700; border-radius:5px;
+        padding:1px 8px; margin-left:6px; vertical-align:2px;
+        background:var(--accent-soft); color:var(--accent-ink);
+      }
+      .tag.t2{ background:var(--teal-soft); color:var(--teal); }
+
+      .chars{ display:grid; gap:10px; }
+      @media (min-width:640px){ .chars{ grid-template-columns:repeat(3,1fr); } }
+      .char{
+        background:var(--surface); border:1px solid var(--line); border-radius:14px;
+        padding:16px 18px 6px; box-shadow:var(--shadow);
+      }
+      .char .cn{ font-family:"Noto Serif Bengali", serif; font-weight:800; font-size:1.25rem; color:var(--accent-ink); }
+      .char p{ margin:4px 0 10px; font-size:.96rem; color:var(--ink-soft); }
+      .char p b{ color:var(--ink); }
+
+      /* ---------- MCQ ---------- */
+      .scorebar{
+        display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+        background:var(--surface); border:1px solid var(--line); border-radius:14px;
+        padding:12px 18px; box-shadow:var(--shadow); margin-bottom:16px;
+      }
+      .scorebar .sc{ font-weight:700; }
+      .mcq{
+        background:var(--surface); border:1px solid var(--line); border-radius:16px;
+        padding:18px 20px 14px; box-shadow:var(--shadow); margin-bottom:12px;
+      }
+      .mcq .qq{ font-weight:600; font-size:1.03rem; margin:0 0 12px; line-height:1.65; }
+      .mcq .qq .qn{ color:var(--accent-ink); font-family:"Noto Serif Bengali", serif; font-weight:800; }
+      .opts{ display:grid; gap:8px; }
+      @media (min-width:640px){ .opts{ grid-template-columns:1fr 1fr; } }
+      .opt{
+        font-family:inherit; font-size:.98rem; text-align:left; cursor:pointer;
+        background:var(--surface-2); color:var(--ink); border:1px solid var(--line);
+        border-radius:10px; padding:10px 14px; min-height:44px; line-height:1.55;
+      }
+      .opt:hover{ border-color:var(--accent); }
+      .opt.right{ background:var(--good-soft); border-color:var(--good); font-weight:700; }
+      .opt.wrong{ background:var(--bad-soft); border-color:var(--bad); }
+      .opt:disabled{ cursor:default; opacity:.92; }
+      .exp{ display:none; margin:12px 0 4px; padding:10px 14px; border-radius:10px; background:var(--bg-soft); font-size:.94rem; color:var(--ink-soft); }
+      .exp.show{ display:block; }
+      .exp b{ color:var(--ink); }
+
+      .rev li{ padding-top:6px; padding-bottom:6px; }
+      footer{ margin-top:48px; padding-top:18px; border-top:1px solid var(--line); color:var(--ink-soft); font-size:.9rem; }
+      footer a{ color:var(--accent-ink); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <span class="kicker">বাংলা সাহিত্য • মধ্যযুগ • ভার্সিটি ভর্তি পরীক্ষা</span>
+        <h1>শ্রীকৃষ্ণকীর্তন</h1>
+        <p class="sub">বড়ু চণ্ডীদাসের <b>শ্রীকৃষ্ণকীর্তন</b> — চর্যাপদের পর বাংলা সাহিত্যের দ্বিতীয় প্রাচীনতম নিদর্শন ও খাঁটি বাংলায় রচিত মধ্যযুগের প্রথম কাব্য। ভর্তি পরীক্ষায় বারবার আসা যাচাই করা তথ্য, ১৩টি খণ্ড, ট্র্যাপ পয়েন্ট আর ৩০টি সম্ভাব্য MCQ — সব এক পেজে।</p>
+
+        <div class="statgrid">
+          <div class="stat"><div class="n">বড়ু চণ্ডীদাস</div><div class="l">রচয়িতা — মধ্যযুগের আদি কবি</div></div>
+          <div class="stat"><div class="n">১৯০৯</div><div class="l">পুঁথি আবিষ্কার — বসন্তরঞ্জন রায়</div></div>
+          <div class="stat"><div class="n">১৯১৬</div><div class="l">গ্রন্থাকারে প্রকাশ — বঙ্গীয় সাহিত্য পরিষদ</div></div>
+          <div class="stat"><div class="n">১৩টি</div><div class="l">খণ্ড — জন্মখণ্ড থেকে রাধাবিরহ</div></div>
+          <div class="stat"><div class="n">৪১৮টি</div><div class="l">বাংলা পদ + ১৬১টি সংস্কৃত শ্লোক</div></div>
+        </div>
+
+        <div class="controls">
+          <button class="btn" id="themeBtn" type="button">🌙 রাতের মোড</button>
+          <button class="btn" id="fontMinus" type="button" aria-label="হরফ ছোট করো">অ−</button>
+          <button class="btn" id="fontPlus" type="button" aria-label="হরফ বড় করো">অ+</button>
+          <span class="spacer"></span>
+          <span style="color:var(--ink-soft); font-size:.9rem;">⭐ = পরীক্ষায় সবচেয়ে গুরুত্বপূর্ণ</span>
+        </div>
+
+        <nav class="toc" aria-label="সূচি">
+          <a href="#eknojore">এক নজরে</a>
+          <a href="#abishkar">আবিষ্কার ও প্রকাশ</a>
+          <a href="#kobi">কবি পরিচিতি</a>
+          <a href="#khando">১৩টি খণ্ড</a>
+          <a href="#choritro">চরিত্র</a>
+          <a href="#boishistho">গঠন ও বৈশিষ্ট্য</a>
+          <a href="#trap">Admission Trap</a>
+          <a href="#mcq">সম্ভাব্য MCQ ৩০</a>
+          <a href="#revision">Final Revision</a>
+        </nav>
+      </header>
+
+      <!-- ================= এক নজরে ================= -->
+      <section id="eknojore">
+        <div class="sec-head"><h2>এক নজরে — পুরো কাব্য</h2><span class="pri a">Priority A</span></div>
+        <p class="sec-note">এই টেবিলের প্রতিটি সারি থেকে সরাসরি MCQ হয়। প্রথমে এটাই মুখস্থ করো।</p>
+        <div class="card">
+          <table>
+            <tr><td class="k">কাব্যের নাম</td><td><b class="hl">শ্রীকৃষ্ণকীর্তন</b> — নামটি দেন বসন্তরঞ্জন রায় <span class="star">⭐</span></td></tr>
+            <tr><td class="k">অপর নাম</td><td><b class="hl">শ্রীকৃষ্ণসন্দর্ভ</b> — পুঁথির ভেতরের চিরকুটে পাওয়া নাম <span class="star">⭐</span></td></tr>
+            <tr><td class="k">রচয়িতা</td><td><b class="hl">বড়ু চণ্ডীদাস</b> — প্রকৃত নাম অনন্ত, ‘বড়ু’ কৌলিক উপাধি <span class="star">⭐</span></td></tr>
+            <tr><td class="k">যুগ ও স্থান</td><td>মধ্যযুগ, <b class="hl">প্রাক্‌-চৈতন্য যুগ</b>; চর্যাপদের পর বাংলা সাহিত্যের <b class="hl">দ্বিতীয় প্রাচীনতম নিদর্শন</b> <span class="star">⭐</span></td></tr>
+            <tr><td class="k">বিশেষ মর্যাদা</td><td>খাঁটি বাংলা ভাষায় রচিত <b class="hl">মধ্যযুগের প্রথম কাব্য</b>; একক কবির রচিত প্রথম বাংলা কাব্য</td></tr>
+            <tr><td class="k">বিষয়বস্তু</td><td><b class="hl">রাধা-কৃষ্ণের প্রণয়লীলা</b></td></tr>
+            <tr><td class="k">মূল উৎস</td><td>ভাগবত পুরাণ, বিষ্ণুপুরাণ, জয়দেবের <b class="hl">গীতগোবিন্দ</b> ও লোকপ্রচলিত রাধা-কৃষ্ণ কাহিনি (ধামালি)</td></tr>
+            <tr><td class="k">ধরন</td><td><b class="hl">নাট্যগীতি কাব্য</b> — গীতি, নাট্য ও আখ্যানধর্ম একসঙ্গে; সংলাপবহুল</td></tr>
+            <tr><td class="k">খণ্ড সংখ্যা</td><td><b class="hl">১৩টি</b> <span class="star">⭐</span></td></tr>
+            <tr><td class="k">পদ ও শ্লোক</td><td><b class="hl">৪১৮টি</b> বাংলা পদ, <b class="hl">১৬১টি</b> সংস্কৃত শ্লোক <span class="star">⭐</span></td></tr>
+            <tr><td class="k">প্রধান চরিত্র</td><td><b class="hl">৩টি</b> — কৃষ্ণ, রাধা ও বড়াই (দূতী) <span class="star">⭐</span></td></tr>
+            <tr><td class="k">ছন্দ</td><td><b class="hl">পয়ার ও ত্রিপদী</b> (অক্ষরবৃত্ত রীতি)</td></tr>
+            <tr><td class="k">ভাষা</td><td>আদি-মধ্য বাংলা (মধ্যযুগীয় বাংলা)</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= আবিষ্কার ও প্রকাশ ================= -->
+      <section id="abishkar">
+        <div class="sec-head"><h2>আবিষ্কার ও প্রকাশ</h2><span class="pri a">Priority A</span></div>
+        <p class="sec-note">কে, কবে, কোথা থেকে — এই তিনটি প্রশ্ন প্রায় প্রতি বছরই কোনো না কোনো বিশ্ববিদ্যালয়ে আসে।</p>
+        <div class="card">
+          <h3>পুঁথি উদ্ধার</h3>
+          <ul class="facts">
+            <li><span class="star">⭐</span> আবিষ্কারক: <strong>বসন্তরঞ্জন রায় বিদ্বদ্বল্লভ</strong> — কলকাতা বিশ্ববিদ্যালয়ের পুঁথিশালার অধ্যক্ষ। ‘বিদ্বদ্বল্লভ’ তাঁর উপাধি।</li>
+            <li><span class="star">⭐</span> আবিষ্কারের সাল: <strong>১৯০৯ খ্রিস্টাব্দ (১৩১৬ বঙ্গাব্দ)</strong> — চর্যাপদ আবিষ্কারের (১৯০৭) মাত্র দুই বছর পর।</li>
+            <li><span class="star">⭐</span> আবিষ্কারের স্থান: পশ্চিমবঙ্গের <strong>বাঁকুড়া জেলার কাঁকিল্যা গ্রামে</strong> (বিষ্ণুপুরের নিকটে) <strong>দেবেন্দ্রনাথ মুখোপাধ্যায়ের</strong> বাড়ির <strong>গোয়ালঘরের মাচা</strong> থেকে।</li>
+            <li>পুঁথিটি লেখা ছিল <strong>তুলোট কাগজে</strong>।</li>
+            <li>পুঁথিটি <strong>খণ্ডিত</strong> — প্রথমের দুটি পাতা, মাঝখানের কয়েকটি পাতা ও শেষের পাতাটি পাওয়া যায়নি। তাই পুঁথিতে গ্রন্থের নাম, রচনাকাল বা কবির পরিচয় লেখা ছিল না।</li>
+            <li>পুঁথির ভেতরে পাওয়া একটি <strong>চিরকুটে ‘শ্রীকৃষ্ণসন্দর্ব্ব’</strong> নামটি লেখা ছিল — জানা যায়, পুঁথিটি আগে বনবিষ্ণুপুরের রাজগ্রন্থাগারে এই নামেই রক্ষিত ছিল।</li>
+            <li>এই কাব্যের <strong>একটিমাত্র পুঁথিই</strong> পাওয়া গেছে — দ্বিতীয় কোনো পুঁথি আবিষ্কৃত হয়নি।</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>প্রকাশ</h3>
+          <ul class="facts">
+            <li><span class="star">⭐</span> প্রকাশকাল: <strong>১৯১৬ খ্রিস্টাব্দ (১৩২৩ বঙ্গাব্দ)</strong>।</li>
+            <li><span class="star">⭐</span> প্রকাশক: <strong>বঙ্গীয় সাহিত্য পরিষদ</strong>, কলকাতা।</li>
+            <li>সম্পাদক: <strong>বসন্তরঞ্জন রায়</strong> নিজেই — তিনিই কাব্যের নাম দেন <strong>‘শ্রীকৃষ্ণকীর্তন’</strong>।</li>
+            <li>গ্রন্থের <strong>মুখবন্ধ / ভূমিকা</strong> লেখেন <strong>রামেন্দ্রসুন্দর ত্রিবেদী</strong>; পুঁথির লিপিকাল নিয়ে আলোচনা করেন রাখালদাস বন্দ্যোপাধ্যায়।</li>
+            <li>পুঁথিটি বর্তমানে বঙ্গীয় সাহিত্য পরিষদের পুঁথিশালায় সংরক্ষিত আছে।</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= কবি পরিচিতি ================= -->
+      <section id="kobi">
+        <div class="sec-head"><h2>কবি পরিচিতি — বড়ু চণ্ডীদাস</h2><span class="pri a">Priority A</span></div>
+        <div class="card">
+          <ul class="facts">
+            <li><span class="star">⭐</span> তিনি <strong>মধ্যযুগের আদি (প্রথম) কবি</strong> এবং <strong>প্রাক্‌-চৈতন্য যুগের</strong> কবি।</li>
+            <li>কবির প্রকৃত নাম <strong>অনন্ত</strong>; ‘বড়ু’ তাঁর কৌলিক উপাধি (বাঁড়ুজ্যে / বন্দ্যোপাধ্যায়ের অপভ্রংশ বলে মনে করা হয়), ‘চণ্ডীদাস’ গুরুপ্রদত্ত নাম। কাব্যে তাঁর তিনটি ভণিতা পাওয়া যায় — ‘বড়ু চণ্ডীদাস’, ‘চণ্ডীদাস’ ও ‘অনন্ত বড়ু চণ্ডীদাস’।</li>
+            <li>তিনি ছিলেন <strong>বাশুলী (বিশালাক্ষী) দেবীর উপাসক</strong> ও সেবক। <span class="star">⭐</span></li>
+            <li>জন্মস্থান নিয়ে <strong>মতভেদ</strong> আছে — প্রচলিত মতে <strong>বীরভূমের নান্নুর</strong>; ড. মিহির চৌধুরী কামিল্যার মতে <strong>বাঁকুড়ার ছাতনা</strong>। পরীক্ষায় মতভেদসহ মনে রাখো।</li>
+            <li><strong>রচনাকাল</strong> নিয়েও মতভেদ: ড. মুহম্মদ শহীদুল্লাহর মতে <strong>১৪০০ খ্রিস্টাব্দ</strong>; গোপাল হালদারের মতে <strong>১৪৫০–১৫০০ খ্রিস্টাব্দের মধ্যে</strong>। সাধারণভাবে কাব্যটি চতুর্দশ শতকের শেষভাগ / পঞ্চদশ শতকের রচনা বলে ধরা হয়।</li>
+          </ul>
+        </div>
+        <div class="warn">
+          <h3>⚠ চণ্ডীদাস সমস্যা — এটা কী?</h3>
+          <ul class="facts">
+            <li>‘চণ্ডীদাস’ নামে <strong>একাধিক কবির</strong> পদ পাওয়া যায় — <strong>বড়ু চণ্ডীদাস, দ্বিজ চণ্ডীদাস, দীন চণ্ডীদাস ও পদাবলীর চণ্ডীদাস</strong>। এরা একই ব্যক্তি নাকি আলাদা — এই প্রশ্নের মীমাংসা হয়নি। এটাই <strong>‘চণ্ডীদাস সমস্যা’</strong>। <span class="star">⭐</span></li>
+            <li>শ্রীকৃষ্ণকীর্তনের কবি হলেন <strong>বড়ু চণ্ডীদাস</strong> — পদাবলীর চণ্ডীদাসের সঙ্গে গুলিয়ে ফেলো না।</li>
+            <li>শ্রীচৈতন্য চণ্ডীদাসের পদ আস্বাদন করতেন বলে চৈতন্যজীবনী গ্রন্থে উল্লেখ আছে।</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= ১৩ খণ্ড ================= -->
+      <section id="khando">
+        <div class="sec-head"><h2>১৩টি খণ্ড — ধারাবাহিক ক্রমে</h2><span class="pri a">Priority A</span></div>
+        <p class="sec-note">ক্রমটা মুখস্থ রাখো — “প্রথম খণ্ড / শেষ খণ্ড / কোন খণ্ডে কী ঘটে” — এই ধরনের প্রশ্ন আসে। মনে রাখার সূত্র: <b>জন্ম → তাম্বুল → দান → নৌকা → ভার → ছত্র → বৃন্দাবন → কালীয়দমন → যমুনা → হার → বাণ → বংশী → রাধাবিরহ</b></p>
+        <div class="card">
+          <ol class="khanda">
+            <li><div><span class="kn">জন্মখণ্ড</span><div class="kd">কাব্যের শুরু — কৃষ্ণের জন্মকথা; নারদ চরিত্রের আগমন। পদ সংখ্যা মাত্র ৯টি।</div></div></li>
+            <li><div><span class="kn">তাম্বুলখণ্ড</span><div class="kd">বড়াইয়ের হাতে তাম্বুল (পান) পাঠিয়ে কৃষ্ণের প্রেম নিবেদন — এখান থেকেই রাধা-কৃষ্ণ লীলাকাহিনির সূত্রপাত। বড়াইয়ের সঙ্গে কৃষ্ণের প্রথম সাক্ষাৎ এই খণ্ডে।</div></div></li>
+            <li><div><span class="kn">দানখণ্ড</span><span class="tag">বৃহত্তম — ১১২ পদ ⭐</span><div class="kd">ঘাটে দানী (শুল্ক আদায়কারী) সেজে কৃষ্ণ রাধার পথ আটকান। রাধা-কৃষ্ণের প্রথম সাক্ষাৎ ও কথোপকথন এই খণ্ডে। সংস্কৃত শ্লোকও সবচেয়ে বেশি — ৪৬টি। গ্রীষ্ম ঋতুর বর্ণনা আছে।</div></div></li>
+            <li><div><span class="kn">নৌকাখণ্ড</span><div class="kd">মাঝি সেজে কৃষ্ণ নৌকায় রাধাকে যমুনা পার করেন। বর্ষা ঋতুর বর্ণনা আছে।</div></div></li>
+            <li><div><span class="kn">ভারখণ্ড</span><div class="kd">দই-দুধের ভার বহনের ছলে রাধার সঙ্গে সাক্ষাৎ। পুঁথি খণ্ডিত বলে এই খণ্ডের কাহিনি অসম্পূর্ণ।</div></div></li>
+            <li><div><span class="kn">ছত্রখণ্ড</span><div class="kd">ভারখণ্ডের অন্তর্গত অংশ — প্রখর রোদে রাধার মাথায় ছত্র (ছাতা) ধরে কৃষ্ণের সেবা।</div></div></li>
+            <li><div><span class="kn">বৃন্দাবনখণ্ড</span><div class="kd">বৃন্দাবনে রাধা-কৃষ্ণের রাসলীলা — একে ‘ভাগবতের রাস’ বলা হয়।</div></div></li>
+            <li><div><span class="kn">কালীয়দমনখণ্ড</span><div class="kd">যমুনার কালীয় নাগকে কৃষ্ণের দমন। যমুনা অংশের অন্তর্গত পর্ব।</div></div></li>
+            <li><div><span class="kn">যমুনাখণ্ড</span><div class="kd">যমুনায় জল আনতে যাওয়ার পর্ব; বস্ত্রহরণের ঘটনা এই অংশের অন্তর্গত। (কোনো কোনো সংস্করণে বস্ত্রহরণকে আলাদা খণ্ড হিসেবে গণনা করা হয়।)</div></div></li>
+            <li><div><span class="kn">হারখণ্ড</span><span class="tag t2">ক্ষুদ্রতম — ৫ পদ</span><div class="kd">হার (গলার মালা/অলংকার) হারানো নিয়ে ঘটনা। পুরো কাব্যে সবচেয়ে কম পদ এই খণ্ডে।</div></div></li>
+            <li><div><span class="kn">বাণখণ্ড</span><div class="kd">কামদেবের বাণে বিদ্ধ হয়ে কৃষ্ণের ব্যাকুল অবস্থা ও রাধার প্রতি আকুলতা।</div></div></li>
+            <li><div><span class="kn">বংশীখণ্ড</span><div class="kd">কৃষ্ণের বাঁশির সুরে রাধার চিত্ত ব্যাকুল — কাব্যের সবচেয়ে বিখ্যাত পঙ্‌ক্তিটি এই খণ্ডের।</div></div></li>
+            <li><div><span class="kn">রাধাবিরহ</span><span class="tag">শেষ ও শ্রেষ্ঠ খণ্ড ⭐</span><div class="kd">কৃষ্ণের মথুরা গমনে রাধার বিরহবেদনা। নামের সঙ্গে ‘খণ্ড’ শব্দটি না থাকায় অনেকে এটিকে <b>প্রক্ষিপ্ত</b> (পরে যোগ করা) মনে করেন। বৈষ্ণব পদাবলীর ‘মাথুর’ পর্যায়ের পূর্বাভাস এই অংশে পাওয়া যায়।</div></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================= চরিত্র ================= -->
+      <section id="choritro">
+        <div class="sec-head"><h2>প্রধান চরিত্র — মাত্র ৩টি</h2><span class="pri a">Priority A</span></div>
+        <div class="chars">
+          <div class="char">
+            <div class="cn">কৃষ্ণ</div>
+            <p>এই কাব্যে কৃষ্ণ ভাগবতের ঐশ্বরিক অবতার নন — <b>লৌকিক, চতুর ও মানবিক প্রেমিক</b>। দানী, মাঝি ইত্যাদি ছদ্মবেশে তিনি রাধার কাছে পৌঁছান।</p>
+          </div>
+          <div class="char">
+            <div class="cn">রাধা</div>
+            <p>কাব্যের <b>সবচেয়ে নাটকীয় ও জীবন্ত চরিত্র</b>। বয়স <b>এগারো বছর</b>; পিতা <b>সাগর</b>, মাতা <b>পদ্মা (পদুমা)</b>, স্বামী <b>আইহন (অভিমন্যু)</b>। শুরুতে কৃষ্ণবিমুখ, পরে গভীর প্রেমে রূপ নেয়।</p>
+          </div>
+          <div class="char">
+            <div class="cn">বড়াই</div>
+            <p><b>দূতী</b> — রাধা ও কৃষ্ণের মধ্যে প্রেমের মধ্যস্থতাকারী। সম্পর্কে তিনি <b>রাধার মায়ের পিসি</b>। তিনিই কৃষ্ণের প্রেমবার্তা রাধার কাছে পৌঁছে দেন।</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <ul class="facts">
+            <li>অপ্রধান চরিত্র: নারদ, যশোদা, নন্দ, আইহন, বলরাম প্রমুখ।</li>
+            <li>চরিত্রগুলোর মধ্যে <strong>ঘাত-প্রতিঘাত, বাক্‌-বিতণ্ডা ও রাগ-অনুরাগ</strong> থাকায় কাব্যটি নাট্যরসে সমৃদ্ধ হয়েছে।</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= গঠন ও বৈশিষ্ট্য ================= -->
+      <section id="boishistho">
+        <div class="sec-head"><h2>গঠন ও সাহিত্যিক বৈশিষ্ট্য</h2><span class="pri b">Priority B</span></div>
+        <div class="card">
+          <ul class="facts">
+            <li><span class="star">⭐</span> ধরন: <strong>নাট্যগীতিকাব্য</strong> — এতে গীতিধর্ম, নাট্যধর্ম ও আখ্যানধর্ম তিনটিই আছে; কাব্যটি মূলত <strong>সংলাপধর্মী</strong>।</li>
+            <li>ছন্দ: <strong>পয়ার ও ত্রিপদী</strong> — অক্ষরবৃত্ত (মিশ্রকলাবৃত্ত) রীতির। সংলাপ পয়ার-ত্রিপদীতে রচিত বলে নাটকীয়তা বেড়েছে।</li>
+            <li>কাব্যে মোট <strong>৩২টি রাগ-রাগিণীর</strong> উল্লেখ আছে — পদগুলো গাওয়ার জন্য নির্দিষ্ট রাগ নির্দেশিত।</li>
+            <li>রস: প্রধানত <strong>শৃঙ্গার রস</strong>; এতে ঝুমুর গানের লক্ষণও দেখা যায়।</li>
+            <li>কাহিনির কালপরিক্রমা: কাহিনি শুরু <strong>বসন্ত ঋতুতে</strong>, সমাপ্তি <strong>শরৎ ঋতুতে</strong>।</li>
+            <li>জয়দেবের <strong>গীতগোবিন্দের</strong> গঠনগত প্রভাব স্পষ্ট — তবে কবি লৌকিক কাহিনিতে নিজস্ব মৌলিকত্ব যোগ করেছেন; কৃষ্ণ এখানে দেবতা নয়, বাংলার লৌকিক প্রেমিক।</li>
+            <li>ভাষার দিক থেকে এটি <strong>আদি-মধ্য বাংলার</strong> গুরুত্বপূর্ণ নিদর্শন — চর্যাপদের ভাষার পর বাংলা ভাষার বিকাশ বোঝার অন্যতম প্রধান সূত্র।</li>
+          </ul>
+        </div>
+
+        <div class="quote">
+          <p class="q">“কে না বাঁশী বাএ বড়ায়ি কালিনী নইকূলে।<br />কে না বাঁশী বাএ বড়ায়ি এ গোঠ গোকুলে।।”</p>
+          <p class="a">— কাব্যের সবচেয়ে বিখ্যাত পঙ্‌ক্তি, <b>বংশীখণ্ড</b> থেকে। বাঁশির সুর শুনে রাধার জিজ্ঞাসা। <span class="star">⭐</span> কোন খণ্ডের — এই প্রশ্নটি পরীক্ষায় আসে।</p>
+        </div>
+
+        <div class="quote">
+          <p class="q">“যেখানে শ্রীকৃষ্ণকীর্তন কাব্যের শেষ, সেখানে বৈষ্ণব পদাবলীর শুরু।”</p>
+          <p class="a">— শ্রীকৃষ্ণকীর্তনের মানবিক প্রেম যেখানে শেষ, বৈষ্ণব পদাবলীর ভক্তিমূলক প্রেম সেখান থেকে শুরু — এই ধারণা বোঝাতে উক্তিটি ব্যবহৃত হয়। রাধাবিরহ অংশে পদাবলীর মাথুর ও ভাবসম্মিলনের পূর্বাভাস আছে।</p>
+        </div>
+      </section>
+
+      <!-- ================= Trap ================= -->
+      <section id="trap">
+        <div class="sec-head"><h2>Admission Trap — যেখানে সবাই ভুল করে</h2><span class="pri a">Priority A</span></div>
+        <div class="card">
+          <table>
+            <tr><th style="width:44%;">বিভ্রান্তি</th><th>সঠিক তথ্য</th></tr>
+            <tr><td>আবিষ্কার ১৯০৭ না ১৯০৯?</td><td>চর্যাপদ — <b class="hl">১৯০৭</b> (হরপ্রসাদ শাস্ত্রী); শ্রীকৃষ্ণকীর্তন — <b class="hl">১৯০৯</b> (বসন্তরঞ্জন রায়)</td></tr>
+            <tr><td>দুটোর প্রকাশকালই এক?</td><td>হ্যাঁ — <b class="hl">দুটোই ১৯১৬ সালে</b> বঙ্গীয় সাহিত্য পরিষদ থেকে প্রকাশিত। এটা সবচেয়ে বড় ট্র্যাপ।</td></tr>
+            <tr><td>‘শ্রীকৃষ্ণকীর্তন’ নাম পুঁথিতেই ছিল?</td><td>না — পুঁথিতে নাম ছিল না; চিরকুটে ছিল <b class="hl">‘শ্রীকৃষ্ণসন্দর্ভ’</b>; ‘শ্রীকৃষ্ণকীর্তন’ নাম দেন <b class="hl">বসন্তরঞ্জন রায়</b></td></tr>
+            <tr><td>কবি পদাবলীর চণ্ডীদাস?</td><td>না — কবি <b class="hl">বড়ু চণ্ডীদাস</b>; একাধিক চণ্ডীদাসের বিভ্রান্তিই ‘চণ্ডীদাস সমস্যা’</td></tr>
+            <tr><td>বৃহত্তম খণ্ড রাধাবিরহ?</td><td>না — বৃহত্তম <b class="hl">দানখণ্ড (১১২ পদ)</b>; রাধাবিরহ (৬৯ পদ) হলো <b class="hl">শেষ ও শ্রেষ্ঠ</b> খণ্ড</td></tr>
+            <tr><td>ক্ষুদ্রতম খণ্ড জন্মখণ্ড?</td><td>পদসংখ্যায় সবচেয়ে ছোট <b class="hl">হারখণ্ড (৫ পদ)</b>; জন্ম ও ছত্রখণ্ডে ৯টি করে পদ</td></tr>
+            <tr><td>রাধাবিরহ কি মূল কাব্যের অংশ?</td><td>নামে ‘খণ্ড’ শব্দ না থাকায় অনেকে <b class="hl">প্রক্ষিপ্ত</b> মনে করেন — তবে ভাষা ও কাহিনির ধারাবাহিকতায় অনেক গবেষক একে মূল অংশই মানেন</td></tr>
+            <tr><td>কৃষ্ণ কি এখানে ভগবান?</td><td>না — এখানে কৃষ্ণ <b class="hl">লৌকিক মানব প্রেমিক</b>; ভাগবতের ঐশ্বর্যরূপ এখানে অনুপস্থিত</td></tr>
+            <tr><td>বড়াই কি রাধার সখী?</td><td>না — বড়াই <b class="hl">দূতী</b>, সম্পর্কে রাধার <b class="hl">মায়ের পিসি</b></td></tr>
+            <tr><td>আবিষ্কারস্থল নেপাল?</td><td>না — নেপালের রাজদরবার থেকে আবিষ্কৃত হয় <b class="hl">চর্যাপদ</b>; শ্রীকৃষ্ণকীর্তন <b class="hl">বাঁকুড়ার কাঁকিল্যা গ্রামের গোয়ালঘর</b> থেকে</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= MCQ ================= -->
+      <section id="mcq">
+        <div class="sec-head"><h2>সম্ভাব্য MCQ — নিজেকে যাচাই করো</h2><span class="pri a">Priority A</span></div>
+        <p class="sec-note">৩০টি সরাসরি প্রশ্ন। অপশনে ট্যাপ করলেই সঠিক-ভুল দেখতে পাবে, সঙ্গে ছোট ব্যাখ্যা।</p>
+        <div class="scorebar">
+          <span class="sc" id="scoreText">স্কোর: ০ / ০</span>
+          <span style="color:var(--ink-soft); font-size:.92rem;" id="scoreHint">অপশনে ট্যাপ করে উত্তর দাও</span>
+          <span class="spacer" style="flex:1;"></span>
+          <button class="btn" id="resetQuiz" type="button">আবার শুরু</button>
+        </div>
+        <div id="quiz"></div>
+      </section>
+
+      <!-- ================= Revision ================= -->
+      <section id="revision">
+        <div class="sec-head"><h2>Final Revision Sheet — পরীক্ষার আগের রাতে</h2><span class="pri b">Priority B</span></div>
+        <div class="card">
+          <ul class="facts rev">
+            <li>রচয়িতা — <strong>বড়ু চণ্ডীদাস</strong> (প্রকৃত নাম অনন্ত) • মধ্যযুগের আদি কবি • প্রাক্‌-চৈতন্য যুগ</li>
+            <li>আবিষ্কার — <strong>১৯০৯</strong>, বসন্তরঞ্জন রায় বিদ্বদ্বল্লভ, বাঁকুড়ার কাঁকিল্যা গ্রাম, দেবেন্দ্রনাথ মুখোপাধ্যায়ের গোয়ালঘর</li>
+            <li>প্রকাশ — <strong>১৯১৬</strong>, বঙ্গীয় সাহিত্য পরিষদ • ভূমিকা: রামেন্দ্রসুন্দর ত্রিবেদী</li>
+            <li>অপর নাম — <strong>শ্রীকৃষ্ণসন্দর্ভ</strong> • নামকরণ করেন বসন্তরঞ্জন রায়</li>
+            <li>খণ্ড — <strong>১৩টি</strong> • প্রথম: জন্মখণ্ড • শেষ: রাধাবিরহ • বড়: দানখণ্ড (১১২) • ছোট: হারখণ্ড (৫)</li>
+            <li>পদ — <strong>৪১৮টি</strong> • সংস্কৃত শ্লোক — <strong>১৬১টি</strong> • রাগ-রাগিণী — ৩২টি</li>
+            <li>চরিত্র — <strong>কৃষ্ণ, রাধা, বড়াই</strong> • বড়াই = দূতী, রাধার মায়ের পিসি</li>
+            <li>রাধা — বয়স ১১ • পিতা সাগর • মাতা পদ্মা • স্বামী আইহন</li>
+            <li>ছন্দ — <strong>পয়ার ও ত্রিপদী</strong> • ধরন — নাট্যগীতিকাব্য, সংলাপধর্মী</li>
+            <li>কবির উপাস্য — <strong>বাশুলী দেবী</strong> • জন্মস্থান বিতর্ক — নান্নুর বনাম ছাতনা</li>
+            <li>রচনাকাল বিতর্ক — শহীদুল্লাহ: ১৪০০ • গোপাল হালদার: ১৪৫০–১৫০০</li>
+            <li>বিখ্যাত পঙ্‌ক্তি — “কে না বাঁশী বাএ বড়ায়ি…” → <strong>বংশীখণ্ড</strong></li>
+            <li>মর্যাদা — চর্যাপদের পর <strong>দ্বিতীয় প্রাচীনতম</strong> নিদর্শন • মধ্যযুগের <strong>প্রথম</strong> কাব্য</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        <p>তথ্যসূত্র: বাংলাপিডিয়া (শ্রীকৃষ্ণকীর্তন ভুক্তি), বাংলা সাহিত্যের ইতিহাস গ্রন্থসমূহ ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার প্রশ্নধারা। মতভেদযুক্ত তথ্য (রচনাকাল, জন্মস্থান, রাধাবিরহের প্রক্ষিপ্ততা) মতভেদ উল্লেখ করেই দেওয়া হয়েছে — পরীক্ষায় অপশন দেখে সিদ্ধান্ত নিও।</p>
+      </footer>
+    </div>
+
+    <script>
+      /* ---------- Theme & font controls (in-memory only) ---------- */
+      var themeBtn = document.getElementById('themeBtn');
+      function currentTheme(){
+        var t = document.documentElement.getAttribute('data-theme');
+        if (t) return t;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      function paintThemeBtn(){
+        themeBtn.textContent = currentTheme() === 'dark' ? '☀️ দিনের মোড' : '🌙 রাতের মোড';
+      }
+      themeBtn.addEventListener('click', function(){
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        paintThemeBtn();
+      });
+      paintThemeBtn();
+
+      var fs = 1;
+      function applyFs(){
+        document.body.style.setProperty('--fs', fs);
+      }
+      document.getElementById('fontPlus').addEventListener('click', function(){
+        if (fs < 1.3) { fs = Math.round((fs + 0.08) * 100) / 100; applyFs(); }
+      });
+      document.getElementById('fontMinus').addEventListener('click', function(){
+        if (fs > 0.85) { fs = Math.round((fs - 0.08) * 100) / 100; applyFs(); }
+      });
+
+      /* ---------- MCQ data: [question, options[4], correctIndex, explanation] ---------- */
+      var QUESTIONS = [
+        ["‘শ্রীকৃষ্ণকীর্তন’ কাব্যের রচয়িতা কে?", ["বিদ্যাপতি", "বড়ু চণ্ডীদাস", "জ্ঞানদাস", "গোবিন্দদাস"], 1, "কাব্যের ভণিতায় ‘বড়ু চণ্ডীদাস’ নাম পাওয়া যায়; তাঁর প্রকৃত নাম অনন্ত।"],
+        ["‘শ্রীকৃষ্ণকীর্তন’ কাব্যের পুঁথি কে আবিষ্কার করেন?", ["হরপ্রসাদ শাস্ত্রী", "দীনেশচন্দ্র সেন", "বসন্তরঞ্জন রায় বিদ্বদ্বল্লভ", "রাখালদাস বন্দ্যোপাধ্যায়"], 2, "১৯০৯ সালে বসন্তরঞ্জন রায় পুঁথিটি উদ্ধার করেন। হরপ্রসাদ শাস্ত্রী আবিষ্কার করেন চর্যাপদ (১৯০৭)।"],
+        ["‘শ্রীকৃষ্ণকীর্তন’ কাব্যের পুঁথি কত সালে আবিষ্কৃত হয়?", ["১৯০৭ সালে", "১৯০৯ সালে", "১৯১৩ সালে", "১৯১৬ সালে"], 1, "১৯০৯ খ্রিস্টাব্দ (১৩১৬ বঙ্গাব্দ)। ১৯১৬ হলো প্রকাশের সাল — গুলিয়ে ফেলো না।"],
+        ["পুঁথিটি কোথা থেকে আবিষ্কৃত হয়?", ["নেপালের রাজদরবার থেকে", "ঢাকা বিশ্ববিদ্যালয় গ্রন্থাগার থেকে", "বাঁকুড়ার কাঁকিল্যা গ্রামের গোয়ালঘর থেকে", "শান্তিনিকেতনের পাঠভবন থেকে"], 2, "দেবেন্দ্রনাথ মুখোপাধ্যায়ের বাড়ির গোয়ালঘরের মাচা থেকে। নেপাল থেকে আবিষ্কৃত হয়েছিল চর্যাপদ।"],
+        ["‘শ্রীকৃষ্ণকীর্তন’ গ্রন্থাকারে কত সালে প্রকাশিত হয়?", ["১৯০৯ সালে", "১৯১৩ সালে", "১৯১৬ সালে", "১৯২০ সালে"], 2, "১৯১৬ সালে (১৩২৩ বঙ্গাব্দ) বঙ্গীয় সাহিত্য পরিষদ থেকে প্রকাশিত হয়।"],
+        ["কাব্যটি কোন প্রতিষ্ঠান থেকে প্রকাশিত হয়?", ["বঙ্গীয় সাহিত্য পরিষদ", "বাংলা একাডেমি", "ঢাকা বিশ্ববিদ্যালয়", "এশিয়াটিক সোসাইটি"], 0, "বসন্তরঞ্জন রায়ের সম্পাদনায় বঙ্গীয় সাহিত্য পরিষদ থেকে প্রকাশিত।"],
+        ["‘শ্রীকৃষ্ণকীর্তন’ কাব্যের অপর নাম কী?", ["শ্রীকৃষ্ণবিজয়", "শ্রীকৃষ্ণসন্দর্ভ", "কৃষ্ণলীলা", "গীতগোবিন্দ"], 1, "পুঁথির ভেতরের চিরকুটে ‘শ্রীকৃষ্ণসন্দর্ব্ব’ নামটি পাওয়া যায়।"],
+        ["‘শ্রীকৃষ্ণকীর্তন’ নামটি কে দেন?", ["রামেন্দ্রসুন্দর ত্রিবেদী", "হরপ্রসাদ শাস্ত্রী", "মুহম্মদ শহীদুল্লাহ", "বসন্তরঞ্জন রায়"], 3, "পুঁথিতে নাম ছিল না; সম্পাদক বসন্তরঞ্জন রায় এই নাম দেন।"],
+        ["প্রকাশিত গ্রন্থের মুখবন্ধ (ভূমিকা) কে লেখেন?", ["রামেন্দ্রসুন্দর ত্রিবেদী", "রবীন্দ্রনাথ ঠাকুর", "অক্ষয়কুমার মৈত্রেয়", "সুনীতিকুমার চট্টোপাধ্যায়"], 0, "রামেন্দ্রসুন্দর ত্রিবেদী মুখবন্ধ লেখেন; লিপিকাল নিয়ে লেখেন রাখালদাস বন্দ্যোপাধ্যায়।"],
+        ["‘শ্রীকৃষ্ণকীর্তন’ কাব্যে মোট কয়টি খণ্ড আছে?", ["১০টি", "১২টি", "১৩টি", "১৪টি"], 2, "জন্মখণ্ড থেকে রাধাবিরহ পর্যন্ত মোট ১৩টি খণ্ড।"],
+        ["কাব্যের প্রথম খণ্ড কোনটি?", ["তাম্বুলখণ্ড", "জন্মখণ্ড", "দানখণ্ড", "বৃন্দাবনখণ্ড"], 1, "প্রথম খণ্ড জন্মখণ্ড — কৃষ্ণের জন্মকথা দিয়ে কাব্যের শুরু।"],
+        ["কাব্যের শেষ খণ্ড কোনটি?", ["বংশীখণ্ড", "বাণখণ্ড", "হারখণ্ড", "রাধাবিরহ"], 3, "শেষ খণ্ড রাধাবিরহ — কৃষ্ণের মথুরা গমনে রাধার বিরহের বর্ণনা।"],
+        ["কাব্যের বৃহত্তম খণ্ড কোনটি?", ["রাধাবিরহ", "দানখণ্ড", "বংশীখণ্ড", "নৌকাখণ্ড"], 1, "দানখণ্ডে সবচেয়ে বেশি ১১২টি পদ ও ৪৬টি সংস্কৃত শ্লোক আছে।"],
+        ["কাব্যে মোট কয়টি বাংলা পদ আছে?", ["৪১২টি", "৪১৮টি", "৪২৫টি", "৪৫০টি"], 1, "মোট ৪১৮টি বাংলা পদ এবং ১৬১টি সংস্কৃত শ্লোক।"],
+        ["কাব্যে সংস্কৃত শ্লোকের সংখ্যা কত?", ["১৩৩টি", "১৫০টি", "১৬১টি", "১৮০টি"], 2, "মোট ১৬১টি সংস্কৃত শ্লোক; এর মধ্যে দানখণ্ডেই ৪৬টি।"],
+        ["কাব্যের প্রধান চরিত্র কয়টি?", ["২টি", "৩টি", "৪টি", "৫টি"], 1, "প্রধান চরিত্র ৩টি — কৃষ্ণ, রাধা ও বড়াই।"],
+        ["কাব্যে দূতীর ভূমিকা পালন করেন কে?", ["যশোদা", "ললিতা", "বড়াই", "বিশাখা"], 2, "বড়াই রাধা-কৃষ্ণের প্রেমের দূতী ও মধ্যস্থতাকারী; তিনি রাধার মায়ের পিসি।"],
+        ["কাব্যে রাধার স্বামীর নাম কী?", ["নন্দ", "আইহন", "সাগর", "বসুদেব"], 1, "রাধার স্বামী আইহন (অভিমন্যু); পিতা সাগর, মাতা পদ্মা।"],
+        ["কাব্যে রাধার বয়স কত বছর উল্লেখ আছে?", ["নয় বছর", "এগারো বছর", "চৌদ্দ বছর", "ষোলো বছর"], 1, "কাব্যে রাধার বয়স এগারো বছর।"],
+        ["“কে না বাঁশী বাএ বড়ায়ি কালিনী নইকূলে” — পঙ্‌ক্তিটি কোন খণ্ডের?", ["দানখণ্ডের", "নৌকাখণ্ডের", "বংশীখণ্ডের", "রাধাবিরহের"], 2, "এটি বংশীখণ্ডের বিখ্যাত পঙ্‌ক্তি — বাঁশির সুরে রাধার ব্যাকুল জিজ্ঞাসা।"],
+        ["কাব্যটি কোন ছন্দে রচিত?", ["মাত্রাবৃত্ত", "স্বরবৃত্ত", "পয়ার ও ত্রিপদী", "অমিত্রাক্ষর"], 2, "অক্ষরবৃত্ত রীতির পয়ার ও ত্রিপদী ছন্দে কাব্যটি রচিত।"],
+        ["‘শ্রীকৃষ্ণকীর্তন’ কোন ধরনের কাব্য?", ["মহাকাব্য", "নাট্যগীতিকাব্য", "আত্মজীবনীমূলক কাব্য", "ব্যঙ্গকাব্য"], 1, "গীতি, নাট্য ও আখ্যান — তিন ধর্মের সমন্বয়ে এটি নাট্যগীতিকাব্য; সংলাপবহুল।"],
+        ["বড়ু চণ্ডীদাস কোন দেবীর উপাসক ছিলেন?", ["দুর্গা", "কালী", "বাশুলী", "লক্ষ্মী"], 2, "তিনি বাশুলী (বিশালাক্ষী) দেবীর উপাসক ও সেবক ছিলেন।"],
+        ["বড়ু চণ্ডীদাসের প্রকৃত নাম কী?", ["অনন্ত", "কৃত্তিবাস", "কাশীরাম", "ভারতচন্দ্র"], 0, "প্রকৃত নাম অনন্ত; ‘বড়ু’ কৌলিক উপাধি, ‘চণ্ডীদাস’ গুরুপ্রদত্ত নাম।"],
+        ["‘চণ্ডীদাস সমস্যা’ বলতে কী বোঝায়?", ["কাব্যের ছন্দ নিয়ে বিতর্ক", "একাধিক চণ্ডীদাসের অস্তিত্ব নিয়ে জটিলতা", "পুঁথির লিপি নিয়ে বিতর্ক", "কাব্যের নামকরণ নিয়ে বিতর্ক"], 1, "বড়ু, দ্বিজ, দীন ও পদাবলীর চণ্ডীদাস — একাধিক কবির অস্তিত্বের প্রশ্নটিই চণ্ডীদাস সমস্যা।"],
+        ["কাব্যটির বিষয়বস্তু কী?", ["রাম-সীতার কাহিনি", "রাধা-কৃষ্ণের প্রণয়লীলা", "চৈতন্যের জীবনী", "মনসা দেবীর মাহাত্ম্য"], 1, "ভাগবত ও লৌকিক কাহিনি অবলম্বনে রাধা-কৃষ্ণের প্রণয়লীলাই এর বিষয়।"],
+        ["কাব্যের কোন খণ্ডকে অনেকে প্রক্ষিপ্ত মনে করেন?", ["জন্মখণ্ড", "ছত্রখণ্ড", "রাধাবিরহ", "হারখণ্ড"], 2, "নামে ‘খণ্ড’ শব্দ না থাকায় রাধাবিরহকে অনেকে প্রক্ষিপ্ত মনে করেন।"],
+        ["ড. মুহম্মদ শহীদুল্লাহর মতে কাব্যটির রচনাকাল কত?", ["১৩৫০ খ্রিস্টাব্দ", "১৪০০ খ্রিস্টাব্দ", "১৫০০ খ্রিস্টাব্দ", "১৫৫০ খ্রিস্টাব্দ"], 1, "শহীদুল্লাহর মতে ১৪০০; গোপাল হালদারের মতে ১৪৫০–১৫০০ খ্রিস্টাব্দের মধ্যে।"],
+        ["বাংলা সাহিত্যের ইতিহাসে ‘শ্রীকৃষ্ণকীর্তন’-এর স্থান কোনটি?", ["প্রথম প্রাচীনতম নিদর্শন", "চর্যাপদের পর দ্বিতীয় প্রাচীনতম নিদর্শন", "আধুনিক যুগের প্রথম কাব্য", "মঙ্গলকাব্যের প্রথম নিদর্শন"], 1, "প্রথম প্রাচীনতম নিদর্শন চর্যাপদ; শ্রীকৃষ্ণকীর্তন দ্বিতীয় এবং মধ্যযুগের প্রথম কাব্য।"],
+        ["কাব্যে মোট কয়টি রাগ-রাগিণীর উল্লেখ আছে?", ["২৪টি", "২৮টি", "৩২টি", "৪০টি"], 2, "পদগুলোর সঙ্গে মোট ৩২টি রাগ-রাগিণীর নির্দেশ পাওয়া যায়।"]
+      ];
+
+      var quizEl = document.getElementById('quiz');
+      var scoreText = document.getElementById('scoreText');
+      var scoreHint = document.getElementById('scoreHint');
+      var attempted = 0, correctCount = 0;
+      var bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+      function bn(n){ return String(n).split('').map(function(c){ return bnDigits[+c] || c; }).join(''); }
+      var optLetters = ['ক', 'খ', 'গ', 'ঘ'];
+
+      function updateScore(){
+        scoreText.textContent = 'স্কোর: ' + bn(correctCount) + ' / ' + bn(attempted) + '  (মোট ' + bn(QUESTIONS.length) + 'টি প্রশ্ন)';
+        if (attempted === QUESTIONS.length) {
+          scoreHint.textContent = correctCount >= 24 ? 'চমৎকার — পরীক্ষার জন্য তৈরি!' : (correctCount >= 15 ? 'ভালো — ভুলগুলোর ব্যাখ্যা আবার পড়ো।' : 'আরেকবার highlights পড়ে আবার চেষ্টা করো।');
+        } else {
+          scoreHint.textContent = 'অপশনে ট্যাপ করে উত্তর দাও';
+        }
+      }
+
+      function buildQuiz(){
+        quizEl.innerHTML = '';
+        attempted = 0; correctCount = 0; updateScore();
+        QUESTIONS.forEach(function(item, qi){
+          var q = item[0], opts = item[1], ans = item[2], exp = item[3];
+          var box = document.createElement('div'); box.className = 'mcq';
+          var qq = document.createElement('p'); qq.className = 'qq';
+          qq.innerHTML = '<span class="qn">' + bn(qi + 1) + '.</span> ';
+          qq.appendChild(document.createTextNode(q));
+          box.appendChild(qq);
+          var og = document.createElement('div'); og.className = 'opts';
+          var expEl = document.createElement('div'); expEl.className = 'exp';
+          expEl.innerHTML = '<b>ব্যাখ্যা:</b> ';
+          expEl.appendChild(document.createTextNode(exp));
+          opts.forEach(function(op, oi){
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = 'opt';
+            b.textContent = optLetters[oi] + '. ' + op;
+            b.addEventListener('click', function(){
+              var buttons = og.querySelectorAll('.opt');
+              buttons.forEach(function(x){ x.disabled = true; });
+              buttons[ans].classList.add('right');
+              if (oi === ans) { correctCount++; }
+              else { b.classList.add('wrong'); }
+              attempted++; updateScore();
+              expEl.classList.add('show');
+            });
+            og.appendChild(b);
+          });
+          box.appendChild(og);
+          box.appendChild(expEl);
+          quizEl.appendChild(box);
+        });
+      }
+      document.getElementById('resetQuiz').addEventListener('click', buildQuiz);
+      buildQuiz();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>চর্যাপদ Highlights — Varsity Admission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f2e9; --bg2:#efe6d6; --card:#fffdf7; --ink:#2b2118; --ink2:#5d4f3e;
+    --accent:#9a3b1e; --accent-soft:#f3ddd2; --gold:#b8862a; --gold-soft:#f6ecd4;
+    --line:#e0d3ba; --good:#1e7a3c; --good-bg:#e2f2e6; --bad:#b3261e; --bad-bg:#fbe7e4;
+    --hl:#ffe9a8; --shadow:0 2px 10px rgba(80,55,20,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171310; --bg2:#1f1915; --card:#241d17; --ink:#f0e7d8; --ink2:#c4b299;
+      --accent:#e08a63; --accent-soft:#3d271c; --gold:#d9a94f; --gold-soft:#33291a;
+      --line:#3d332a; --good:#7fd79a; --good-bg:#1d3325; --bad:#ff9d94; --bad-bg:#3d201d;
+      --hl:#6b5410; --shadow:0 2px 10px rgba(0,0,0,.35);
+    }
+  }
+  body[data-theme="light"]{ --bg:#f7f2e9; --bg2:#efe6d6; --card:#fffdf7; --ink:#2b2118; --ink2:#5d4f3e; --accent:#9a3b1e; --accent-soft:#f3ddd2; --gold:#b8862a; --gold-soft:#f6ecd4; --line:#e0d3ba; --good:#1e7a3c; --good-bg:#e2f2e6; --bad:#b3261e; --bad-bg:#fbe7e4; --hl:#ffe9a8; }
+  body[data-theme="dark"]{ --bg:#171310; --bg2:#1f1915; --card:#241d17; --ink:#f0e7d8; --ink2:#c4b299; --accent:#e08a63; --accent-soft:#3d271c; --gold:#d9a94f; --gold-soft:#33291a; --line:#3d332a; --good:#7fd79a; --good-bg:#1d3325; --bad:#ff9d94; --bad-bg:#3d201d; --hl:#6b5410; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.65}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+  h1,h2,h3{font-family:"Noto Serif Bengali","Hind Siliguri",serif;line-height:1.3;margin:0}
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:28px 22px;box-shadow:var(--shadow)}
+  .hero .kicker{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.04em}
+  .hero h1{font-size:44px;font-weight:800;margin:6px 0 4px}
+  .hero .sub{font-size:19px;color:var(--ink2);margin:0}
+  .hero .tagline{margin-top:12px;font-size:16px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+  .stat b{display:block;font-family:"Noto Serif Bengali",serif;font-size:24px;color:var(--accent)}
+  .stat span{font-size:13px;color:var(--ink2)}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:36px}}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+  .toolbar button,.toolbar a{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+  .toolbar button:active{transform:scale(.97)}
+
+  section{margin-top:34px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--accent);padding-bottom:6px;margin-bottom:16px}
+  .sec-head .no{font-family:"Noto Serif Bengali",serif;font-weight:800;color:var(--gold);font-size:20px}
+  .sec-head h2{font-size:26px;font-weight:800}
+  .sec-head p{margin:0 0 0 auto;color:var(--ink2);font-size:14px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+  .card + .card{margin-top:12px}
+  .card h3{font-size:20px;margin-bottom:8px}
+  .card p{margin:6px 0}
+  mark{background:var(--hl);color:inherit;padding:0 4px;border-radius:4px;font-weight:600}
+  .star{color:var(--bad);font-weight:700}
+  ul.tight{margin:6px 0;padding-left:22px}
+  ul.tight li{margin:5px 0}
+
+  /* Table */
+  .tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .tbl th,.tbl td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl th{width:38%;color:var(--accent);font-weight:700;background:var(--bg2)}
+  @media(max-width:560px){.tbl th{width:34%}}
+
+  /* Poets grid */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .poet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .poet h3{font-size:20px;color:var(--accent)}
+  .poet .badge{display:inline-block;background:var(--gold-soft);color:var(--gold);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin:4px 0 8px}
+  .poet p{margin:4px 0;font-size:16px}
+
+  /* Quotes */
+  .quote{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+  .quote + .quote{margin-top:12px}
+  .quote .line{font-family:"Noto Serif Bengali",serif;font-size:19px;font-weight:700}
+  .quote .who{color:var(--ink2);font-size:14px;margin-top:4px}
+  .quote .mean{font-size:15px;margin-top:6px;color:var(--ink2)}
+
+  /* Timeline */
+  .tl{position:relative;margin-left:8px;padding-left:22px;border-left:3px solid var(--gold-soft)}
+  .tl .ev{margin:0 0 16px;position:relative}
+  .tl .ev::before{content:"";position:absolute;left:-30px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
+  .tl .yr{font-family:"Noto Serif Bengali",serif;font-weight:800;color:var(--accent);font-size:19px}
+  .tl p{margin:2px 0}
+
+  .trap{background:var(--accent-soft);border:1px dashed var(--accent);border-radius:16px;padding:16px 18px}
+  .trap h3{color:var(--accent)}
+  .note{background:var(--gold-soft);border-radius:14px;padding:12px 16px;font-size:15.5px;margin-top:12px}
+
+  /* MCQ */
+  .scorebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+  .scorebar b{font-size:18px}
+  .scorebar button{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14.5px}
+  .mcq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin-top:12px}
+  .mcq .q{font-weight:600;font-size:17.5px;margin:0 0 10px}
+  .mcq .q .qn{color:var(--accent);font-weight:800}
+  .opts{display:grid;gap:8px}
+  .opt{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:16px;width:100%}
+  .opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:700}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .opt:disabled{opacity:1;cursor:default}
+  .exp{display:none;margin-top:10px;background:var(--gold-soft);border-radius:10px;padding:10px 14px;font-size:15px}
+  .exp.show{display:block}
+  footer{margin-top:44px;text-align:center;color:var(--ink2);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="kicker">বাংলা ১ম পত্র • প্রাচীন যুগ • Varsity Admission</div>
+    <h1>চর্যাপদ</h1>
+    <p class="sub">বাংলা সাহিত্যের আদি নিদর্শন — বৌদ্ধ সহজিয়া সিদ্ধাচার্যদের রচিত গীতিকবিতা</p>
+    <p class="tagline">পরীক্ষায় চর্যাপদ থেকে প্রশ্ন আসে মূলত <mark>আবিষ্কার-প্রকাশ, পদ ও পদকর্তার সংখ্যা, প্রধান পদকর্তা, সন্ধ্যা ভাষা আর বিখ্যাত পঙক্তি</mark> থেকে। এই পেজে শুধু সেই যাচাই করা তথ্যগুলোই হাইলাইট করা — <span class="star">*</span> চিহ্নিত লাইনগুলো সবচেয়ে বেশি জরুরি।</p>
+    <div class="stats">
+      <div class="stat"><b>১৯০৭</b><span>আবিষ্কার (নেপাল)</span></div>
+      <div class="stat"><b>১৯১৬</b><span>প্রকাশ (কলকাতা)</span></div>
+      <div class="stat"><b>৫১টি</b><span>মোট পদ (মূল পুঁথিতে)</span></div>
+      <div class="stat"><b>২৪ জন</b><span>পদকর্তা (সুকুমার সেন)</span></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <a href="#glance">একনজরে</a>
+    <a href="#poets">পদকর্তা</a>
+    <a href="#lines">বিখ্যাত পঙক্তি</a>
+    <a href="#traps">Trap</a>
+    <a href="#mcq">MCQ (৩০)</a>
+    <button id="themeBtn" type="button">🌙 / ☀️ থিম বদলাও</button>
+  </div>
+
+  <!-- 1. AT A GLANCE -->
+  <section id="glance">
+    <div class="sec-head"><span class="no">০১</span><h2>একনজরে চর্যাপদ</h2><p>সবচেয়ে বেশি আসা তথ্য</p></div>
+    <table class="tbl">
+      <tr><th>পরিচয়</th><td>বাংলা সাহিত্যের <mark>আদি / প্রাচীনতম নিদর্শন</mark>; প্রাচীন যুগের একমাত্র সাহিত্যিক নিদর্শন</td></tr>
+      <tr><th>রচয়িতা</th><td>বৌদ্ধ সহজিয়া সম্প্রদায়ের <mark>সিদ্ধাচার্য</mark> কবিগণ</td></tr>
+      <tr><th>আবিষ্কারক</th><td><span class="star">*</span> মহামহোপাধ্যায় <mark>হরপ্রসাদ শাস্ত্রী</mark></td></tr>
+      <tr><th>আবিষ্কার</th><td><span class="star">*</span> <mark>১৯০৭ সালে</mark>, নেপালের রাজদরবার গ্রন্থাগার (রয়েল লাইব্রেরি) থেকে; এটি ছিল তাঁর তৃতীয় নেপাল যাত্রা</td></tr>
+      <tr><th>প্রকাশ</th><td><span class="star">*</span> <mark>১৯১৬ সালে</mark>, কলকাতার বঙ্গীয় সাহিত্য পরিষদ থেকে</td></tr>
+      <tr><th>প্রকাশিত গ্রন্থের নাম</th><td>“<mark>হাজার বছরের পুরাণ বাঙ্গালা ভাষায় বৌদ্ধগান ও দোহা</mark>” — সম্পাদক হরপ্রসাদ শাস্ত্রী</td></tr>
+      <tr><th>মূল পুঁথির নাম</th><td>চর্যাশ্চর্যবিনিশ্চয় (টীকাকার মুনিদত্তের দেওয়া নাম); সুকুমার সেনের মতে মূল নাম ‘আশ্চর্যচর্যাচয়’</td></tr>
+      <tr><th>পদের সংখ্যা</th><td><span class="star">*</span> মূল পুঁথিতে ৫১টি পদ; পাওয়া গেছে <mark>সাড়ে ৪৬টি</mark> (৪৬টি পূর্ণ + ১টি খণ্ডিত)</td></tr>
+      <tr><th>পদকর্তার সংখ্যা</th><td><span class="star">*</span> সুকুমার সেনের মতে <mark>২৪ জন</mark>; মুহম্মদ শহীদুল্লাহর মতে ২৩ জন</td></tr>
+      <tr><th>ভাষা</th><td><span class="star">*</span> <mark>সন্ধ্যা ভাষা</mark> — আলো-আঁধারি / সাংকেতিক ভাষা; প্রাচীন বাংলা ভাষার রূপ</td></tr>
+      <tr><th>ছন্দ</th><td>মাত্রাবৃত্ত ছন্দের প্রাচীন রূপ — পাদাকুলক / পজ্ঝটিকা ছন্দ</td></tr>
+      <tr><th>ধর্মমত</th><td>বৌদ্ধ ধর্মের মহাযান শাখার <mark>সহজযান</mark> মতবাদ — তান্ত্রিক সাধনার গূঢ় তত্ত্ব</td></tr>
+      <tr><th>টীকাকার</th><td>মুনিদত্ত — সংস্কৃত ভাষায় টীকা রচনা করেন</td></tr>
+      <tr><th>তিব্বতি অনুবাদক</th><td>আচার্য কীর্তিচন্দ্র — ‘চর্যাগীতিকোষবৃত্তি’ নামে অনুবাদ করেন</td></tr>
+      <tr><th>বিশেষত্ব</th><td>পদগুলো গান আকারে গাওয়া হতো — প্রতিটি পদের সঙ্গে <mark>রাগ-রাগিণীর</mark> নাম উল্লেখ আছে</td></tr>
+    </table>
+    <div class="note">💡 <b>মনে রাখো:</b> চর্যাপদ আবিষ্কারের ফলেই প্রমাণিত হয় বাংলা ভাষা ও সাহিত্যের বয়স <b>হাজার বছরেরও বেশি</b> — তাই প্রকাশিত গ্রন্থের নামেই ‘হাজার বছরের পুরাণ’ কথাটি আছে।</div>
+  </section>
+
+  <!-- 2. DISCOVERY -->
+  <section>
+    <div class="sec-head"><span class="no">০২</span><h2>আবিষ্কার ও প্রকাশের গল্প</h2></div>
+    <div class="tl">
+      <div class="ev"><div class="yr">১৮৯৭ ও ১৮৯৮</div><p>হরপ্রসাদ শাস্ত্রী প্রথম ও দ্বিতীয়বার নেপাল যান প্রাচীন পুঁথির সন্ধানে।</p></div>
+      <div class="ev"><div class="yr">১৯০৭ <span class="star">*</span></div><p>তৃতীয়বার নেপাল গিয়ে রাজদরবার গ্রন্থাগার থেকে তিনি <mark>চর্যাপদের পুঁথি</mark> আবিষ্কার করেন। সঙ্গে পান ‘ডাকার্ণব’, ‘দোহাকোষ’ প্রভৃতি আরও পুঁথি।</p></div>
+      <div class="ev"><div class="yr">১৯১৬ <span class="star">*</span></div><p>বঙ্গীয় সাহিত্য পরিষদ থেকে তাঁর সম্পাদনায় প্রকাশিত হয় “হাজার বছরের পুরাণ বাঙ্গালা ভাষায় বৌদ্ধগান ও দোহা”।</p></div>
+      <div class="ev"><div class="yr">ভাষা-বিতর্কের নিষ্পত্তি</div><p>ড. মুহম্মদ শহীদুল্লাহ ও ড. সুনীতিকুমার চট্টোপাধ্যায় (তাঁর <i>Origin and Development of the Bengali Language</i> গ্রন্থে) গবেষণা করে প্রমাণ করেন — চর্যাপদের ভাষা <mark>বাংলা</mark>।</p></div>
+    </div>
+    <div class="card">
+      <h3>রচনাকাল নিয়ে মতভেদ <span class="star">*</span></h3>
+      <ul class="tight">
+        <li>ড. মুহম্মদ শহীদুল্লাহ — <mark>৬৫০–১২০০ খ্রিস্টাব্দ</mark></li>
+        <li>ড. সুনীতিকুমার চট্টোপাধ্যায় — <mark>৯৫০–১২০০ খ্রিস্টাব্দ</mark></li>
+        <li>হরপ্রসাদ শাস্ত্রী — দশম থেকে দ্বাদশ শতাব্দী</li>
+        <li>সাধারণভাবে গৃহীত: পাল আমলে, সপ্তম/দশম থেকে দ্বাদশ শতাব্দীর মধ্যে রচিত</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. POETS -->
+  <section id="poets">
+    <div class="sec-head"><span class="no">০৩</span><h2>প্রধান পদকর্তাগণ</h2><p>কে কতটি পদ, কে কোনটির জন্য বিখ্যাত</p></div>
+    <div class="grid">
+      <div class="poet">
+        <h3>লুইপা <span class="star">*</span></h3>
+        <span class="badge">আদি / প্রাচীনতম পদকর্তা</span>
+        <p>চর্যাপদের <mark>প্রথম পদের</mark> রচয়িতা — “কাআ তরুবর পঞ্চ বি ডাল”। মোট ২টি পদ পাওয়া গেছে (১ ও ২৯ নং)। পা (পাদ) শব্দ থেকে ‘পা’ উপাধি; পদকর্তাদের নামের শেষে সম্মানসূচক ‘পা’ যুক্ত থাকে।</p>
+      </div>
+      <div class="poet">
+        <h3>কাহ্নপা <span class="star">*</span></h3>
+        <span class="badge">সর্বাধিক পদের রচয়িতা — ১৩টি</span>
+        <p>সবচেয়ে বেশি পদ রচনা করেছেন — মোট <mark>১৩টি পদ</mark>। কাহ্নপা, কানুপা, কৃষ্ণাচার্য, কৃষ্ণপাদ — একই ব্যক্তির ভিন্ন ভিন্ন নাম। বিখ্যাত পদ: “নগর বাহিরে ডোম্বি তোহোরি কুড়িয়া” (১০ নং পদ)।</p>
+      </div>
+      <div class="poet">
+        <h3>ভুসুকুপা <span class="star">*</span></h3>
+        <span class="badge">দ্বিতীয় সর্বাধিক — ৮টি পদ</span>
+        <p>নিজেকে <mark>বাঙালি</mark> বলে পরিচয় দিয়েছেন — “আজি ভুসুকু বঙ্গালী ভইলী” (৪৯ নং পদ)। ‘বঙ্গালী’ শব্দের প্রাচীনতম ব্যবহার তাঁর পদেই। আসল নাম শান্তিদেব বলে ধারণা করা হয়।</p>
+      </div>
+      <div class="poet">
+        <h3>শবরপা</h3>
+        <span class="badge">লুইপার গুরু</span>
+        <p>বিখ্যাত পদ: “উঁচা উঁচা পাবত তহিঁ বসই শবরী বালী” (২৮ নং পদ)। শবরী পাহাড়ি জীবন ও প্রকৃতির চিত্র তাঁর পদে পাওয়া যায়।</p>
+      </div>
+      <div class="poet">
+        <h3>কুক্কুরীপা</h3>
+        <span class="badge">একমাত্র মহিলা পদকর্তা (মতান্তরে)</span>
+        <p>চর্যাপদের পদকর্তাদের মধ্যে একমাত্র নারী কবি বলে মনে করা হয়। তাঁর ৩টি পদ পাওয়া গেছে।</p>
+      </div>
+      <div class="poet">
+        <h3>সরহপা ও অন্যান্য</h3>
+        <span class="badge">আরও যাঁদের নাম আসে</span>
+        <p>সরহপা (দোহাকোষের রচয়িতা হিসেবেও খ্যাত), ঢেণ্ডণপা, দারিকপা, জয়নন্দীপা, ধামপা, তাড়কপা প্রমুখ। বিখ্যাত প্রবাদতুল্য পদ ঢেণ্ডণপার: “টালত মোর ঘর নাহি পড়বেষী”।</p>
+      </div>
+    </div>
+    <div class="note">📌 <b>সংখ্যাটা গুলিয়ে ফেলো না:</b> সর্বাধিক পদ <b>কাহ্নপা ১৩টি</b> → দ্বিতীয় <b>ভুসুকুপা ৮টি</b> → প্রথম পদ <b>লুইপা</b>। এই তিনটেই সবচেয়ে বেশি জিজ্ঞেস করা হয়।</div>
+  </section>
+
+  <!-- 4. LANGUAGE -->
+  <section>
+    <div class="sec-head"><span class="no">০৪</span><h2>ভাষা, ছন্দ ও ধর্মতত্ত্ব</h2></div>
+    <div class="card">
+      <h3>সন্ধ্যা ভাষা <span class="star">*</span></h3>
+      <p>চর্যাপদের ভাষাকে হরপ্রসাদ শাস্ত্রী নাম দিয়েছেন <mark>সন্ধ্যা ভাষা</mark> — অর্থাৎ আলো-আঁধারি ভাষা: বাইরে থেকে এক অর্থ, ভেতরে সাধনার গূঢ় অন্য অর্থ। কারণ, বৌদ্ধ সহজিয়া সাধকরা তাঁদের গোপন তান্ত্রিক সাধনতত্ত্ব সাধারণের কাছে গোপন রাখতে <mark>রূপক ও সাংকেতিক</mark> ভাষা ব্যবহার করেছেন।</p>
+      <ul class="tight">
+        <li>ভাষাটি প্রাচীন বাংলার রূপ — তাতে মাগধী অপভ্রংশের প্রভাব লক্ষ করা যায়।</li>
+        <li>বাংলা ছাড়াও অসমীয়া, ওড়িয়া, মৈথিলী ও হিন্দি ভাষাভাষীরা চর্যাপদকে নিজেদের আদি নিদর্শন বলে দাবি করে — তবে ভাষাতাত্ত্বিক গবেষণায় এটি বাংলার বলেই প্রমাণিত।</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>ছন্দ ও রূপ</h3>
+      <ul class="tight">
+        <li>ছন্দ: <mark>মাত্রাবৃত্ত</mark> ছন্দের আদি রূপ (পাদাকুলক / পজ্ঝটিকা)।</li>
+        <li>পদগুলো <mark>গেয় গান</mark> — প্রতিটি পদের মাথায় রাগের নাম আছে; প্রথম পদটি <mark>পটমঞ্জরী রাগে</mark> রচিত।</li>
+        <li>প্রতিটি পদে ধ্রুবপদ (ধাঁ) ও চরণের কাঠামো দেখা যায় — পরে এ ধারাই বৈষ্ণব পদাবলিকে প্রভাবিত করে।</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>ধর্মতত্ত্ব</h3>
+      <p>চর্যাপদ বৌদ্ধ <mark>মহাযান</mark> সম্প্রদায়ের <mark>সহজযান</mark> মতের তান্ত্রিক সাধন-সঙ্গীত। দেহতত্ত্ব, গুরুবাদ ও সহজানন্দের সাধনাই এর মূল বিষয়; পাশাপাশি সমকালীন বাংলার সমাজজীবন, নদী-নৌকা, শিকার, ডোম-শবর প্রভৃতি জনজীবনের বাস্তব ছবিও পাওয়া যায়।</p>
+    </div>
+  </section>
+
+  <!-- 5. FAMOUS LINES -->
+  <section id="lines">
+    <div class="sec-head"><span class="no">০৫</span><h2>বিখ্যাত পঙক্তি</h2><p>“কোন পঙক্তি কার রচনা?” — ঘনঘন আসে</p></div>
+    <div class="quote">
+      <div class="line">“কাআ তরুবর পঞ্চ বি ডাল। চঞ্চল চীএ পইঠা কাল।।” <span class="star">*</span></div>
+      <div class="who">— লুইপা, ১ নং পদ (চর্যাপদের প্রথম পদ)</div>
+      <div class="mean">ভাবার্থ: দেহরূপ বৃক্ষের পাঁচটি ডাল (পঞ্চেন্দ্রিয়); চঞ্চল চিত্তে কাল (মৃত্যু) প্রবেশ করে।</div>
+    </div>
+    <div class="quote">
+      <div class="line">“আজি ভুসুকু বঙ্গালী ভইলী। ণিঅ ঘরিণী চণ্ডালী লেলী।।” <span class="star">*</span></div>
+      <div class="who">— ভুসুকুপা, ৪৯ নং পদ</div>
+      <div class="mean">বিশেষত্ব: পদকর্তা নিজেকে ‘বঙ্গালী’ বলে পরিচয় দিয়েছেন — বাঙালি জাতিসত্তার প্রাচীনতম উল্লেখ।</div>
+    </div>
+    <div class="quote">
+      <div class="line">“অপণা মাংসে হরিণা বৈরী”</div>
+      <div class="who">— ভুসুকুপা, ৬ নং পদ</div>
+      <div class="mean">ভাবার্থ: নিজের মাংসের জন্যই হরিণ সবার শত্রু — আপন সত্তাই মানুষের বিপদের কারণ।</div>
+    </div>
+    <div class="quote">
+      <div class="line">“টালত মোর ঘর নাহি পড়বেষী। হাড়ীত ভাত নাঁহি নিতি আবেশী।।”</div>
+      <div class="who">— ঢেণ্ডণপা, ৩৩ নং পদ</div>
+      <div class="mean">ভাবার্থ: টিলার ওপর আমার ঘর, প্রতিবেশী নেই; হাঁড়িতে ভাত নেই, তবু নিত্য অতিথি আসে — দারিদ্র্যের বাস্তব চিত্র।</div>
+    </div>
+    <div class="quote">
+      <div class="line">“উঁচা উঁচা পাবত তহিঁ বসই শবরী বালী”</div>
+      <div class="who">— শবরপা, ২৮ নং পদ</div>
+      <div class="mean">ভাবার্থ: উঁচু উঁচু পর্বতে বাস করে শবরী বালিকা — পাহাড়ি জনজীবনের ছবি।</div>
+    </div>
+    <div class="quote">
+      <div class="line">“নগর বাহিরে ডোম্বি তোহোরি কুড়িয়া”</div>
+      <div class="who">— কাহ্নপা, ১০ নং পদ</div>
+      <div class="mean">ভাবার্থ: নগরের বাইরে ডোম্বি (ডোম নারী), তোমার কুঁড়েঘর — সমাজের প্রান্তিক মানুষের জীবনচিত্র।</div>
+    </div>
+  </section>
+
+  <!-- 6. TRAPS -->
+  <section id="traps">
+    <div class="sec-head"><span class="no">০৬</span><h2>Admission Trap</h2><p>যেখানে সবাই ভুল করে</p></div>
+    <div class="trap">
+      <h3>⚠ গুলিয়ে ফেলা যাবে না</h3>
+      <ul class="tight">
+        <li><b>আবিষ্কার ১৯০৭ ≠ প্রকাশ ১৯১৬</b> — দুটোই আলাদা প্রশ্নে আসে।</li>
+        <li><b>আবিষ্কারক হরপ্রসাদ শাস্ত্রী</b>, কিন্তু ভাষা যে বাংলা তা প্রমাণ করেন <b>শহীদুল্লাহ ও সুনীতিকুমার</b> — দুটো ভূমিকা আলাদা।</li>
+        <li>পদকর্তা <b>২৪ জন</b> (সুকুমার সেন) বনাম <b>২৩ জন</b> (শহীদুল্লাহ) — প্রশ্নে কার মত চাওয়া হয়েছে খেয়াল করো।</li>
+        <li>মোট পদ ৫১টি, কিন্তু <b>পাওয়া গেছে সাড়ে ৪৬টি</b> — ‘কতটি পদ পাওয়া গেছে’ প্রশ্নে উত্তর সাড়ে ৪৬টি।</li>
+        <li>প্রথম পদকর্তা <b>লুইপা</b>, কিন্তু সর্বাধিক পদ <b>কাহ্নপার (১৩টি)</b> — ‘প্রথম’ আর ‘সর্বাধিক’ এক নয়।</li>
+        <li>চর্যাপদ <b>বৌদ্ধ</b> সাহিত্য — হিন্দু বা বৈষ্ণব সাহিত্য নয়; তবে এটি পরবর্তী বৈষ্ণব পদাবলির পথ তৈরি করে।</li>
+        <li>‘সন্ধ্যা ভাষা’ মানে সন্ধ্যাবেলার ভাষা নয় — এর অর্থ <b>আলো-আঁধারি / সাংকেতিক</b> ভাষা।</li>
+        <li>চর্যাপদ আবিষ্কৃত হয় <b>নেপাল</b> থেকে, বাংলাদেশ থেকে নয়।</li>
+      </ul>
+    </div>
+    <div class="note">🧠 <b>মুখস্থের লাইন:</b> আবিষ্কার-প্রকাশ <b>০৭-১৬</b> → পদ <b>৫১, পাইছি সাড়ে ৪৬</b> → কবি <b>২৪</b> → প্রথম <b>লুই</b>, বেশি <b>কাহ্ন (১৩)</b>, দ্বিতীয় <b>ভুসুকু (৮)</b> → ভাষা <b>সন্ধ্যা</b>, ছন্দ <b>মাত্রাবৃত্ত</b> → টীকা <b>মুনিদত্ত</b>, অনুবাদ <b>কীর্তিচন্দ্র</b>।</div>
+  </section>
+
+  <!-- 7. MCQ -->
+  <section id="mcq">
+    <div class="sec-head"><span class="no">০৭</span><h2>সম্ভাব্য MCQ — ৩০টি</h2><p>অপশনে ট্যাপ করলেই উত্তর যাচাই হবে</p></div>
+    <div class="scorebar">
+      <b>স্কোর: <span id="score">০</span> / <span id="attempted">০</span></b>
+      <span style="color:var(--ink2);font-size:14px">উত্তর দেওয়া হয়েছে</span>
+      <button type="button" id="resetBtn">আবার শুরু করো</button>
+    </div>
+    <div id="mcqList"></div>
+  </section>
+
+  <footer>চর্যাপদ Highlights • বাংলা সাহিত্যের প্রাচীন যুগ • Varsity Admission প্রস্তুতির জন্য</footer>
+</div>
+
+<script>
+var QUESTIONS = [
+ {q:"চর্যাপদ আবিষ্কার করেন কে?", o:["রামমোহন রায়","হরপ্রসাদ শাস্ত্রী","দীনেশচন্দ্র সেন","সুকুমার সেন"], a:1, e:"মহামহোপাধ্যায় হরপ্রসাদ শাস্ত্রী ১৯০৭ সালে নেপাল থেকে চর্যাপদ আবিষ্কার করেন।"},
+ {q:"চর্যাপদ আবিষ্কৃত হয় কত সালে?", o:["১৯০৫","১৯০৭","১৯০৯","১৯১৬"], a:1, e:"১৯০৭ সালে আবিষ্কার; ১৯১৬ সালে প্রকাশ — দুটো আলাদা করে মনে রাখো।"},
+ {q:"চর্যাপদের পুঁথি কোথা থেকে আবিষ্কৃত হয়?", o:["কলকাতার এশিয়াটিক সোসাইটি","ঢাকা বিশ্ববিদ্যালয় গ্রন্থাগার","নেপালের রাজদরবার গ্রন্থাগার","বাঁকুড়ার গোয়ালঘর"], a:2, e:"নেপালের রাজদরবার গ্রন্থাগার থেকে। বাঁকুড়ার গোয়ালঘর থেকে আবিষ্কৃত হয় শ্রীকৃষ্ণকীর্তন।"},
+ {q:"চর্যাপদ প্রকাশিত হয় কত সালে?", o:["১৯০৭","১৯১৩","১৯১৬","১৯২৬"], a:2, e:"১৯১৬ সালে বঙ্গীয় সাহিত্য পরিষদ থেকে প্রকাশিত হয়।"},
+ {q:"চর্যাপদ কোন প্রতিষ্ঠান থেকে প্রকাশিত হয়?", o:["এশিয়াটিক সোসাইটি","বঙ্গীয় সাহিত্য পরিষদ","ঢাকা বিশ্ববিদ্যালয়","বাংলা একাডেমি"], a:1, e:"কলকাতার বঙ্গীয় সাহিত্য পরিষদ থেকে, হরপ্রসাদ শাস্ত্রীর সম্পাদনায়।"},
+ {q:"প্রকাশিত চর্যাপদ-গ্রন্থের নাম কী?", o:["চর্যাশ্চর্যবিনিশ্চয়","বৌদ্ধগান ও দোহা","হাজার বছরের পুরাণ বাঙ্গালা ভাষায় বৌদ্ধগান ও দোহা","আশ্চর্যচর্যাচয়"], a:2, e:"পূর্ণ নাম: ‘হাজার বছরের পুরাণ বাঙ্গালা ভাষায় বৌদ্ধগান ও দোহা’।"},
+ {q:"চর্যাপদের মূল পুঁথিতে মোট কতটি পদ ছিল?", o:["৪৬টি","৪৭টি","৫০টি","৫১টি"], a:3, e:"মূল পুঁথিতে ৫১টি পদ ছিল।"},
+ {q:"চর্যাপদের কতটি পদ পাওয়া গেছে?", o:["সাড়ে ৪৬টি","৪৮টি","৫০টি","৫১টি"], a:0, e:"৪৬টি পূর্ণ ও ১টি খণ্ডিত — মোট সাড়ে ৪৬টি পদ পাওয়া গেছে।"},
+ {q:"ড. সুকুমার সেনের মতে চর্যাপদের পদকর্তা কতজন?", o:["২২ জন","২৩ জন","২৪ জন","২৫ জন"], a:2, e:"সুকুমার সেনের মতে ২৪ জন; শহীদুল্লাহর মতে ২৩ জন।"},
+ {q:"ড. মুহম্মদ শহীদুল্লাহর মতে চর্যাপদের পদকর্তা কতজন?", o:["২৩ জন","২৪ জন","২১ জন","২৬ জন"], a:0, e:"শহীদুল্লাহর মতে ২৩ জন পদকর্তা।"},
+ {q:"চর্যাপদের প্রাচীনতম (আদি) পদকর্তা কে?", o:["কাহ্নপা","ভুসুকুপা","লুইপা","শবরপা"], a:2, e:"লুইপা চর্যাপদের আদি ও প্রাচীনতম পদকর্তা; প্রথম পদটি তাঁর রচনা।"},
+ {q:"চর্যাপদে সর্বাধিক পদ রচনা করেছেন কে?", o:["লুইপা","ভুসুকুপা","সরহপা","কাহ্নপা"], a:3, e:"কাহ্নপা সর্বাধিক ১৩টি পদ রচনা করেছেন।"},
+ {q:"কাহ্নপা মোট কতটি পদ রচনা করেন?", o:["৮টি","১০টি","১৩টি","১৫টি"], a:2, e:"কাহ্নপার পদ ১৩টি — সর্বাধিক।"},
+ {q:"ভুসুকুপা মোট কতটি পদ রচনা করেন?", o:["৫টি","৮টি","১১টি","১৩টি"], a:1, e:"ভুসুকুপা ৮টি পদ রচনা করেন — দ্বিতীয় সর্বাধিক।"},
+ {q:"চর্যাপদের প্রথম পদটির রচয়িতা কে?", o:["কাহ্নপা","লুইপা","ভুসুকুপা","ঢেণ্ডণপা"], a:1, e:"প্রথম পদ ‘কাআ তরুবর পঞ্চ বি ডাল’ লুইপার রচনা।"},
+ {q:"“কাআ তরুবর পঞ্চ বি ডাল” — পঙক্তিটি কার রচনা?", o:["শবরপা","কাহ্নপা","লুইপা","সরহপা"], a:2, e:"এটি লুইপার রচিত চর্যাপদের ১ নং পদের প্রথম পঙক্তি।"},
+ {q:"“আজি ভুসুকু বঙ্গালী ভইলী” — পঙক্তিটির রচয়িতা কে?", o:["ভুসুকুপা","কুক্কুরীপা","দারিকপা","জয়নন্দীপা"], a:0, e:"ভুসুকুপা ৪৯ নং পদে নিজেকে বাঙালি বলে পরিচয় দিয়েছেন।"},
+ {q:"নিজেকে ‘বাঙালি’ বলে পরিচয় দিয়েছেন কোন পদকর্তা?", o:["লুইপা","কাহ্নপা","ভুসুকুপা","শবরপা"], a:2, e:"ভুসুকুপা — ‘বঙ্গালী’ শব্দের প্রাচীনতম ব্যবহার তাঁর পদে।"},
+ {q:"“টালত মোর ঘর নাহি পড়বেষী” — পদটির রচয়িতা কে?", o:["ঢেণ্ডণপা","ধামপা","তাড়কপা","ভুসুকুপা"], a:0, e:"ঢেণ্ডণপার ৩৩ নং পদ — দারিদ্র্যের বাস্তব চিত্র।"},
+ {q:"“উঁচা উঁচা পাবত তহিঁ বসই শবরী বালী” — পদটি কার?", o:["কাহ্নপা","শবরপা","লুইপা","সরহপা"], a:1, e:"শবরপার ২৮ নং পদ।"},
+ {q:"চর্যাপদের ভাষাকে ‘সন্ধ্যা ভাষা’ বলেছেন কে?", o:["সুনীতিকুমার চট্টোপাধ্যায়","মুহম্মদ শহীদুল্লাহ","হরপ্রসাদ শাস্ত্রী","সুকুমার সেন"], a:2, e:"হরপ্রসাদ শাস্ত্রী চর্যার ভাষার নাম দেন সন্ধ্যা ভাষা।"},
+ {q:"‘সন্ধ্যা ভাষা’ বলতে কী বোঝায়?", o:["সন্ধ্যায় গাওয়া গানের ভাষা","আলো-আঁধারি / সাংকেতিক ভাষা","সংস্কৃত মিশ্রিত ভাষা","পালি ভাষা"], a:1, e:"সন্ধ্যা ভাষা অর্থ আলো-আঁধারি ভাষা — বাইরের অর্থের আড়ালে সাধনার গূঢ় অর্থ।"},
+ {q:"চর্যাপদ কোন ধর্মের সাহিত্য?", o:["হিন্দু","বৈষ্ণব","বৌদ্ধ","জৈন"], a:2, e:"চর্যাপদ বৌদ্ধ সহজিয়া সিদ্ধাচার্যদের রচনা।"},
+ {q:"চর্যাপদে কোন বৌদ্ধ মতবাদের প্রকাশ ঘটেছে?", o:["হীনযান","সহজযান","থেরবাদ","জেন"], a:1, e:"মহাযান শাখার সহজযান মতবাদের তান্ত্রিক সাধনতত্ত্ব।"},
+ {q:"চর্যাপদের টীকাকার কে?", o:["কীর্তিচন্দ্র","মুনিদত্ত","অভিনবগুপ্ত","শান্তরক্ষিত"], a:1, e:"মুনিদত্ত সংস্কৃত ভাষায় চর্যাপদের টীকা রচনা করেন।"},
+ {q:"চর্যাপদের তিব্বতি অনুবাদক কে?", o:["মুনিদত্ত","অতীশ দীপঙ্কর","কীর্তিচন্দ্র","হরপ্রসাদ শাস্ত্রী"], a:2, e:"আচার্য কীর্তিচন্দ্র ‘চর্যাগীতিকোষবৃত্তি’ নামে তিব্বতি অনুবাদ করেন।"},
+ {q:"চর্যাপদ কোন ছন্দে রচিত?", o:["অক্ষরবৃত্ত","মাত্রাবৃত্ত","স্বরবৃত্ত","গদ্যছন্দ"], a:1, e:"মাত্রাবৃত্ত ছন্দের প্রাচীন রূপ — পাদাকুলক / পজ্ঝটিকা ছন্দে।"},
+ {q:"ড. মুহম্মদ শহীদুল্লাহর মতে চর্যাপদের রচনাকাল কোনটি?", o:["৯৫০–১২০০ খ্রি.","৬৫০–১২০০ খ্রি.","১২০০–১৩৫০ খ্রি.","৪৫০–৬৫০ খ্রি."], a:1, e:"শহীদুল্লাহর মতে ৬৫০–১২০০ খ্রিস্টাব্দ; সুনীতিকুমারের মতে ৯৫০–১২০০।"},
+ {q:"চর্যাপদের প্রথম পদটি কোন রাগে রচিত?", o:["ভৈরবী","পটমঞ্জরী","মালকোষ","গুর্জরী"], a:1, e:"প্রথম পদটি পটমঞ্জরী রাগে রচিত — পদগুলো গেয় গান ছিল।"},
+ {q:"চর্যাপদের একমাত্র মহিলা পদকর্তা বলে কাকে মনে করা হয়?", o:["লক্ষ্মীঙ্করা","কুক্কুরীপা","ডোম্বিপা","শবরী"], a:1, e:"কুক্কুরীপাকে একমাত্র মহিলা পদকর্তা মনে করা হয় (মতান্তরে); তাঁর ৩টি পদ পাওয়া গেছে।"}
+];
+
+var bnDigits = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+function toBn(n){ return String(n).split("").map(function(c){ return /\d/.test(c) ? bnDigits[+c] : c; }).join(""); }
+var optLabels = ["ক","খ","গ","ঘ"];
+var list = document.getElementById("mcqList");
+var score = 0, attempted = 0;
+
+QUESTIONS.forEach(function(item, qi){
+  var card = document.createElement("div"); card.className = "mcq";
+  var q = document.createElement("p"); q.className = "q";
+  q.innerHTML = "<span class='qn'>" + toBn(qi+1) + ".</span> " + item.q;
+  card.appendChild(q);
+  var opts = document.createElement("div"); opts.className = "opts";
+  item.o.forEach(function(opt, oi){
+    var b = document.createElement("button"); b.type = "button"; b.className = "opt";
+    b.textContent = optLabels[oi] + ") " + opt;
+    b.addEventListener("click", function(){
+      if (card.dataset.done) return;
+      card.dataset.done = "1"; attempted++;
+      var buttons = opts.querySelectorAll(".opt");
+      buttons.forEach(function(x){ x.disabled = true; });
+      buttons[item.a].classList.add("correct");
+      if (oi === item.a){ score++; } else { b.classList.add("wrong"); }
+      exp.classList.add("show");
+      document.getElementById("score").textContent = toBn(score);
+      document.getElementById("attempted").textContent = toBn(attempted);
+    });
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+  var exp = document.createElement("div"); exp.className = "exp";
+  exp.innerHTML = "<b>সঠিক উত্তর:</b> " + optLabels[item.a] + ") " + item.o[item.a] + "<br>" + item.e;
+  card.appendChild(exp);
+  list.appendChild(card);
+});
+
+document.getElementById("resetBtn").addEventListener("click", function(){
+  score = 0; attempted = 0;
+  document.getElementById("score").textContent = "০";
+  document.getElementById("attempted").textContent = "০";
+  document.querySelectorAll(".mcq").forEach(function(card){
+    delete card.dataset.done;
+    card.querySelectorAll(".opt").forEach(function(b){ b.disabled = false; b.classList.remove("correct","wrong"); });
+    var e = card.querySelector(".exp"); if (e) e.classList.remove("show");
+  });
+  document.getElementById("mcq").scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var cur = document.body.getAttribute("data-theme");
+  if (!cur){ cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+  document.body.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+});
+</script>
+</body>
+</html>

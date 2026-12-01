@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>লোকসাহিত্য — Highlights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5ee; --surface:#fffdf7; --surface2:#efe9da; --ink:#22301f; --ink-soft:#4c5a48;
+    --line:#ddd5bf; --accent:#2e6b34; --accent-ink:#ffffff; --gold:#b07d1e; --terra:#b4502a;
+    --good:#1e7a35; --good-bg:#e2f2e2; --bad:#b3261e; --bad-bg:#fbe7e4;
+    --chip:#e9e2cd; --shadow:0 1px 3px rgba(40,50,30,.10);
+  }
+  [data-theme="dark"]{
+    --bg:#141a13; --surface:#1d261c; --surface2:#263122; --ink:#e8ecdd; --ink-soft:#b9c4ac;
+    --line:#3a4836; --accent:#7cc487; --accent-ink:#12240f; --gold:#e0aa4e; --terra:#e08a63;
+    --good:#8fd694; --good-bg:#1e3a22; --bad:#f0958c; --bad-bg:#40211d;
+    --chip:#2c382a; --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#141a13; --surface:#1d261c; --surface2:#263122; --ink:#e8ecdd; --ink-soft:#b9c4ac;
+      --line:#3a4836; --accent:#7cc487; --accent-ink:#12240f; --gold:#e0aa4e; --terra:#e08a63;
+      --good:#8fd694; --good-bg:#1e3a22; --bad:#f0958c; --bad-bg:#40211d;
+      --chip:#2c382a; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+    font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
+  h1,h2,h3{font-family:"Noto Serif Bengali","Hind Siliguri",serif;line-height:1.3;margin:0}
+  h1{font-size:2rem;font-weight:800}
+  h2{font-size:1.35rem;font-weight:700;margin-bottom:10px}
+  h3{font-size:1.08rem;font-weight:700}
+  p{margin:6px 0}
+  .sub{color:var(--ink-soft);font-size:.98rem}
+  header.top{border-bottom:3px double var(--gold);padding-bottom:14px;margin-bottom:16px}
+  .kicker{color:var(--terra);font-weight:700;font-size:.85rem;letter-spacing:.02em}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:8px;padding:8px 14px;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;min-height:40px}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .search{width:100%;margin-top:10px}
+  .search input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;
+    background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;min-height:44px}
+  nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;box-shadow:var(--shadow);margin:14px 0 22px}
+  nav.toc h2{font-size:1.05rem;margin-bottom:6px}
+  nav.toc ol{margin:0;padding-left:22px}
+  nav.toc a{color:var(--accent);text-decoration:none;font-weight:500}
+  nav.toc li{margin:3px 0}
+  section{margin:0 0 28px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);margin:10px 0}
+  .star{color:var(--gold);font-weight:700}
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0}
+  th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:.98rem}
+  th{background:var(--surface2);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  .tag{display:inline-block;background:var(--chip);border-radius:999px;padding:1px 10px;font-size:.82rem;font-weight:600;margin:2px 2px 2px 0}
+  ul.tight{margin:6px 0;padding-left:20px}
+  ul.tight li{margin:4px 0}
+  .trap{border:1px solid var(--terra);border-radius:10px;padding:12px 16px;background:var(--surface);margin:10px 0}
+  .trap h3{color:var(--terra)}
+  .note{color:var(--ink-soft);font-size:.92rem}
+  /* Quiz */
+  .quizbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  .score{font-weight:700;font-size:1.02rem}
+  .q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;box-shadow:var(--shadow)}
+  .q .qn{font-weight:700;margin-bottom:8px}
+  .opts{display:grid;gap:8px}
+  .opt{appearance:none;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:8px;padding:10px 12px;font:inherit;font-size:1rem;cursor:pointer;min-height:44px;width:100%}
+  .opt.correct{background:var(--good-bg);border-color:var(--good);font-weight:700}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+  .opt:disabled{cursor:default;opacity:1}
+  .expl{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;font-size:.95rem}
+  .q.done .expl{display:block}
+  .hidden{display:none !important}
+  footer{border-top:1px solid var(--line);padding-top:12px;color:var(--ink-soft);font-size:.9rem}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">বাংলা সাহিত্য · ভর্তি প্রস্তুতি</div>
+  <h1>লোকসাহিত্য</h1>
+  <p class="sub">এক নজরে সব পরীক্ষামুখী তথ্য — সংজ্ঞা ও বৈশিষ্ট্য, শ্রেণিবিভাগ, গীতিকা, লোকসংগীতের ধারা, সংগ্রাহক-গবেষক, Trap, আর ৩০টি সম্ভাব্য MCQ। <span class="star">⭐</span> চিহ্নিত লাইনগুলো ভর্তি-পরীক্ষার মানের সবচেয়ে গুরুত্বপূর্ণ।</p>
+  <div class="toolbar">
+    <button class="btn" id="themeBtn" type="button">🌙 Night Mode</button>
+    <button class="btn" id="modeBtn" type="button">পড়ার মোড: উত্তর লুকানো</button>
+  </div>
+  <div class="search">
+    <input id="searchBox" type="search" placeholder="খুঁজুন — যেমন: মহুয়া, ভাওয়াইয়া, ধাঁধা…" aria-label="খুঁজুন" />
+  </div>
+</header>
+
+<nav class="toc" aria-label="সূচিপত্র">
+  <h2>সূচিপত্র</h2>
+  <ol>
+    <li><a href="#eknojore">এক নজরে — মূল তথ্য</a></li>
+    <li><a href="#songya">সংজ্ঞা ও বৈশিষ্ট্য</a></li>
+    <li><a href="#shreni">শ্রেণিবিভাগ</a></li>
+    <li><a href="#gitika">গীতিকা — ময়মনসিংহ ও পূর্ববঙ্গ গীতিকা</a></li>
+    <li><a href="#lokgeeti">লোকসংগীতের ধারা ও অঞ্চল</a></li>
+    <li><a href="#chhara">ছড়া, ধাঁধা, প্রবাদ-প্রবচন</a></li>
+    <li><a href="#songrahok">সংগ্রাহক ও গবেষক</a></li>
+    <li><a href="#trap">Trap — যেখানে ভুল হয়</a></li>
+    <li><a href="#mcq">সম্ভাব্য MCQ — ৩০টি</a></li>
+    <li><a href="#revision">Final Revision Sheet</a></li>
+  </ol>
+</nav>
+
+<section id="eknojore">
+  <h2>১ · এক নজরে — মূল তথ্য</h2>
+  <table>
+    <tr><th style="width:38%">বিষয়</th><th>তথ্য</th></tr>
+    <tr><td>সংজ্ঞা <span class="star">⭐</span></td><td>লোকের <b>মুখে মুখে প্রচলিত</b> কাহিনী, গান, ছড়া ইত্যাদিই লোকসাহিত্য — অর্থাৎ কোনো জনগোষ্ঠীর <b>অলিখিত</b> সাহিত্য।</td></tr>
+    <tr><td>ইংরেজি প্রতিশব্দ</td><td>Folklore — শব্দটি প্রথম ব্যবহার করেন <b>উইলিয়াম থমস</b>।</td></tr>
+    <tr><td>আদি নিদর্শন <span class="star">⭐</span></td><td><b>ডাক ও খনার বচন</b>-কে লোকসাহিত্যের আদি নিদর্শন হিসেবে বিবেচনা করা হয়।</td></tr>
+    <tr><td>প্রাচীনতম ধারা</td><td><b>ছড়া</b>-কে লোকসাহিত্যের প্রাচীনতম নিদর্শনগুলোর প্রধান ধরা হয়।</td></tr>
+    <tr><td>প্রধান শাখা (৬টি)</td><td>ছড়া, গান, গীতিকা, কথা, ধাঁধা, প্রবাদ-প্রবচন।</td></tr>
+    <tr><td>ময়মনসিংহ গীতিকা <span class="star">⭐</span></td><td>প্রকাশ <b>১৯২৩</b> · সম্পাদক <b>দীনেশচন্দ্র সেন</b> · সংগ্রাহক <b>চন্দ্রকুমার দে</b> · প্রকাশক কলকাতা বিশ্ববিদ্যালয় · <b>১০টি পালা</b> · বিশ্বের <b>২৩টি ভাষায়</b> অনূদিত।</td></tr>
+    <tr><td>পূর্ববঙ্গ গীতিকা</td><td>প্রকাশ <b>১৯২৬</b> · সম্পাদক দীনেশচন্দ্র সেন · তিন খণ্ডে প্রকাশিত।</td></tr>
+    <tr><td>ঠাকুরমার ঝুলি <span class="star">⭐</span></td><td>রূপকথার সংকলন · সংকলক <b>দক্ষিণারঞ্জন মিত্র মজুমদার</b> · ভূমিকা লিখেছেন <b>রবীন্দ্রনাথ ঠাকুর</b>।</td></tr>
+  </table>
+</section>
+
+<section id="songya">
+  <h2>২ · সংজ্ঞা ও বৈশিষ্ট্য</h2>
+  <div class="card">
+    <p><b>সংজ্ঞা:</b> যে সাহিত্য কোনো নির্দিষ্ট লেখকের কলমে নয়, সাধারণ মানুষের মুখে মুখে সৃষ্টি হয়ে প্রজন্ম থেকে প্রজন্মে চলে আসে, তাই লোকসাহিত্য। এতে পল্লীজীবনের সুখ-দুঃখ, প্রেম-বিরহ, বিশ্বাস ও অভিজ্ঞতা সহজ ভাষায় ফুটে ওঠে।</p>
+    <h3>বৈশিষ্ট্য</h3>
+    <ul class="tight">
+      <li><span class="star">⭐</span> <b>রচয়িতা অনামা/অজ্ঞাত</b> — এটি কোনো একক ব্যক্তির নয়, <b>সমষ্টিগত সৃষ্টি</b>।</li>
+      <li><span class="star">⭐</span> <b>মৌখিক প্রচলন</b> — লেখা নয়, মুখে মুখে ও স্মৃতিতে বহমান।</li>
+      <li><b>পরিবর্তনশীল</b> — মুখে মুখে ফিরতে ফিরতে নতুন নতুন রূপ ও আঞ্চলিক পাঠভেদ তৈরি হয়।</li>
+      <li><b>সহজ-সরল ভাষা</b> — আড়ম্বর নেই; আঞ্চলিক ভাষার ছাপ থাকে।</li>
+      <li><b>কালের বাঁধন নেই</b> — নির্দিষ্ট রচনাকাল অধিকাংশ ক্ষেত্রে জানা যায় না।</li>
+    </ul>
+  </div>
+</section>
+
+<section id="shreni">
+  <h2>৩ · শ্রেণিবিভাগ</h2>
+  <div class="grid">
+    <div class="card searchable"><h3>ছড়া</h3><p>শিশুদের আনন্দের জন্য সৃষ্ট ছন্দোবদ্ধ ছোট রচনা। রবীন্দ্রনাথ ঠাকুর বহু লোকছড়া সংগ্রহ করে <b>‘ছেলেভুলানো ছড়া’</b> নামে সংরক্ষণ করেন।</p></div>
+    <div class="card searchable"><h3>গান (লোকগীতি)</h3><p>মুখে মুখে প্রচলিত গান — ভাটিয়ালি, ভাওয়াইয়া, বাউল, জারি, সারি, গম্ভীরা ইত্যাদি এর অন্তর্গত।</p></div>
+    <div class="card searchable"><h3>গীতিকা</h3><p>ইংরেজি <b>Ballad</b>-এর বাংলা রূপ। গেয়ে শোনানো কাহিনীকাব্য; সাধারণত প্রেমকাহিনী বা বীরত্বের আখ্যান, অনেকগুলোই বিয়োগান্ত। যেমন: ময়মনসিংহ গীতিকা, নাথ গীতিকা।</p></div>
+    <div class="card searchable"><h3>কথা</h3><p>রূপকথা, উপকথা, ব্রতকথা, গীতিকথা — মুখে বলা গদ্য-কাহিনীর ধারা।</p></div>
+    <div class="card searchable"><h3>ধাঁধা</h3><p>অপর নাম <b>হেঁয়ালি</b>। প্রশ্নের ছলে বুদ্ধি যাচাইয়ের রচনা — উত্তর লুকিয়ে থাকে ইঙ্গিতে।</p></div>
+    <div class="card searchable"><h3>প্রবাদ-প্রবচন</h3><p>প্রজন্মের অভিজ্ঞতা সংক্ষিপ্ত, তীক্ষ্ণ বাক্যে প্রকাশ — যেমন খনার বচনে কৃষি ও আবহাওয়ার অভিজ্ঞতা ধরা আছে।</p></div>
+  </div>
+</section>
+
+<section id="gitika">
+  <h2>৪ · গীতিকা — ময়মনসিংহ ও পূর্ববঙ্গ গীতিকা</h2>
+  <div class="card">
+    <h3>ময়মনসিংহ গীতিকা <span class="star">⭐</span></h3>
+    <ul class="tight">
+      <li>তৎকালীন পূর্ব-ময়মনসিংহ (বর্তমান নেত্রকোণা-কিশোরগঞ্জ) অঞ্চলে প্রচলিত পালাগানের সংকলন।</li>
+      <li><b>সংগ্রাহক:</b> চন্দ্রকুমার দে (নেত্রকোণার কেন্দুয়ার আইথর গ্রামের বাসিন্দা; কলকাতা বিশ্ববিদ্যালয়ের পালাগান সংগ্রাহক পদে নিযুক্ত হন)।</li>
+      <li><b>সম্পাদক:</b> ড. দীনেশচন্দ্র সেন — <b>১৯২৩</b> সালে কলকাতা বিশ্ববিদ্যালয় থেকে প্রকাশিত।</li>
+      <li>প্রথম খণ্ডে <b>১০টি পালা</b>; বিশ্বের <b>২৩টি ভাষায়</b> অনূদিত।</li>
+      <li>দস্যু কেনারামের পালা ছাড়া বাকি নয়টি পালাই মূলত নর-নারীর লৌকিক প্রেমের কাহিনী — কোনোটি মিলনান্ত, কোনোটি বিয়োগান্ত।</li>
+    </ul>
+    <h3 style="margin-top:12px">১০টি পালা ও রচয়িতা</h3>
+    <table>
+      <tr><th>পালা</th><th>রচয়িতা</th></tr>
+      <tr><td><b>মহুয়া</b> <span class="star">⭐</span> (শ্রেষ্ঠ পালা হিসেবে খ্যাত)</td><td>দ্বিজ কানাই</td></tr>
+      <tr><td>মলুয়া</td><td>অজ্ঞাত (ভণিতায় চন্দ্রাবতীর নাম থাকায় তাঁর রচনা বলে ধারণা করা হয়)</td></tr>
+      <tr><td>চন্দ্রাবতী</td><td>নয়নচাঁদ ঘোষ</td></tr>
+      <tr><td>কমলা</td><td>দ্বিজ ঈশান</td></tr>
+      <tr><td>দেওয়ান ভাবনা</td><td>চন্দ্রাবতী</td></tr>
+      <tr><td>দস্যু কেনারামের পালা</td><td>চন্দ্রাবতী</td></tr>
+      <tr><td>রূপবতী</td><td>অজ্ঞাত</td></tr>
+      <tr><td>কঙ্ক ও লীলা</td><td>দামোদর দাস, রঘুসুত, শ্রীনাথ বেনিয়া ও নয়নচাঁদ ঘোষ</td></tr>
+      <tr><td>কাজলরেখা</td><td>অজ্ঞাত</td></tr>
+      <tr><td>দেওয়ানা মদিনা</td><td>মনসুর বয়াতী</td></tr>
+    </table>
+    <p><b>মহুয়া পালা:</b> প্রধান চরিত্র — <b>মহুয়া, নদের চাঁদ ও হুমরা বেদে</b>। বেদেকন্যা মহুয়া ও জমিদারপুত্র নদের চাঁদের প্রেমের বিয়োগান্ত কাহিনী; রোমান্টিক ট্র্যাজেডি ধাঁচের।</p>
+  </div>
+  <div class="card">
+    <h3>পূর্ববঙ্গ গীতিকা</h3>
+    <p>ময়মনসিংহ গীতিকার সাফল্যের পর দীনেশচন্দ্র সেন ময়মনসিংহ, নোয়াখালী, চট্টগ্রামসহ পূর্ববঙ্গের নানা অঞ্চল থেকে আরও পালা সংগ্রহ করে সম্পাদনা করেন — <b>১৯২৬</b> সালে তিন খণ্ডে ‘পূর্ববঙ্গ গীতিকা’ প্রকাশিত হয়। উল্লেখযোগ্য পালা: মইষাল বন্ধু, ভেলুয়া, কমলারাণী, আয়না বিবি, শ্যামরায়। স্থানীয় মানুষ এসব পালাকে <b>‘পালাগান’</b> বলে; ইংরেজি Ballad-এর বাংলা প্রতিশব্দ হিসেবে দীনেশচন্দ্র সেন <b>‘গীতিকা’</b> শব্দটি ব্যবহার করেন।</p>
+  </div>
+  <div class="card">
+    <h3>নাথ গীতিকা</h3>
+    <p>গীতিকার আরেকটি ধারা — নাথ সম্প্রদায়ের সাধকদের কাহিনী নিয়ে রচিত। গোপীচন্দ্র, ময়নামতী ও মানিকচন্দ্রের আখ্যান এর অন্তর্গত।</p>
+  </div>
+</section>
+
+<section id="lokgeeti">
+  <h2>৫ · লোকসংগীতের ধারা ও অঞ্চল</h2>
+  <table>
+    <tr><th>ধারা</th><th>অঞ্চল / পরিচয়</th></tr>
+    <tr class="searchable"><td><b>ভাওয়াইয়া</b> <span class="star">⭐</span></td><td>উত্তরবঙ্গ — রংপুর অঞ্চল; গরুর গাড়ির গাড়োয়ানদের গান হিসেবে পরিচিত। ‘চটকা’ এরই একটি রূপ।</td></tr>
+    <tr class="searchable"><td><b>ভাটিয়ালি</b> <span class="star">⭐</span></td><td>নদীমাতৃক ভাটি অঞ্চল — নৌকার মাঝিদের গান; দীর্ঘ টানা সুর ও বিরহের ভাব প্রধান।</td></tr>
+    <tr class="searchable"><td><b>গম্ভীরা</b> <span class="star">⭐</span></td><td>চাঁপাইনবাবগঞ্জ ও রাজশাহী অঞ্চল (মালদহসহ); নানা-নাতির সংলাপে সমাজের কথা।</td></tr>
+    <tr class="searchable"><td><b>বাউল গান</b></td><td>কুষ্টিয়া-নদীয়া অঞ্চলকেন্দ্রিক; প্রধান সাধক-কবি <b>লালন শাহ</b>। দেহতত্ত্ব ও মানবতাবাদের গান।</td></tr>
+    <tr class="searchable"><td><b>জারি গান</b></td><td>কারবালার শোককাহিনীভিত্তিক; মহররম উপলক্ষে গাওয়া হয়।</td></tr>
+    <tr class="searchable"><td><b>সারি গান</b></td><td>নৌকাবাইচ ও দলবদ্ধ শ্রমের সঙ্গে যুক্ত ছন্দোবদ্ধ গান।</td></tr>
+    <tr class="searchable"><td><b>ঘাটু গান</b></td><td>হাওর অঞ্চল (সিলেট-ময়মনসিংহ) — বর্ষায় নৌকা থেকে গাওয়া হয়।</td></tr>
+    <tr class="searchable"><td><b>মুর্শিদি ও মারফতি</b></td><td>সুফি-পীরকেন্দ্রিক আধ্যাত্মিক গান।</td></tr>
+    <tr class="searchable"><td><b>কবিগান</b></td><td>দুই কবিয়ালের তাৎক্ষণিক যুক্তি-তর্ক ও গানের প্রতিযোগিতা।</td></tr>
+    <tr class="searchable"><td><b>ঝুমুর</b></td><td>পশ্চিমাঞ্চল (পুরুলিয়া-বাঁকুড়া) ও চা-বাগান অঞ্চলে প্রচলিত।</td></tr>
+  </table>
+</section>
+
+<section id="chhara">
+  <h2>৬ · ছড়া, ধাঁধা, প্রবাদ-প্রবচন</h2>
+  <div class="card searchable">
+    <h3>ছড়া</h3>
+    <p>লোকসাহিত্যের প্রাচীনতম ধারাগুলোর একটি। ঘুমপাড়ানি ছড়া, খেলার ছড়া প্রভৃতি ভাগে পড়ে। মূল উদ্দেশ্য শিশুমনে আনন্দ ও কল্পনার জগৎ তৈরি।</p>
+  </div>
+  <div class="card searchable">
+    <h3>ধাঁধা (হেঁয়ালি)</h3>
+    <p>রূপক ও ইঙ্গিতের আড়ালে প্রশ্ন — শ্রোতাকে উত্তর খুঁজতে হয়। বুদ্ধি ও পর্যবেক্ষণ যাচাইয়ের প্রাচীন লোকরীতি।</p>
+  </div>
+  <div class="card searchable">
+    <h3>প্রবাদ-প্রবচন ও খনার বচন</h3>
+    <p>দীর্ঘ অভিজ্ঞতার সার সংক্ষিপ্ত বাক্যে — এটাই প্রবাদ। <b>খনার বচন</b> মূলত কৃষি, আবহাওয়া ও প্রকৃতি-পর্যবেক্ষণভিত্তিক প্রবচনের বিখ্যাত সংগ্রহ; <b>ডাক ও খনার বচন</b> লোকসাহিত্যের আদি নিদর্শন বলে বিবেচিত।</p>
+  </div>
+</section>
+
+<section id="songrahok">
+  <h2>৭ · সংগ্রাহক ও গবেষক</h2>
+  <table>
+    <tr><th>নাম</th><th>অবদান</th></tr>
+    <tr class="searchable"><td><b>দীনেশচন্দ্র সেন</b> <span class="star">⭐</span></td><td>লোকসাহিত্য গবেষক ও বাংলা সাহিত্যের ইতিহাসকার। ‘ময়মনসিংহ গীতিকা’ (১৯২৩) ও ‘পূর্ববঙ্গ গীতিকা’ (১৯২৬) সম্পাদনা করে বাংলার লোকসাহিত্যকে বিশ্বদরবারে পৌঁছে দেন।</td></tr>
+    <tr class="searchable"><td><b>চন্দ্রকুমার দে</b> <span class="star">⭐</span></td><td>ময়মনসিংহ গীতিকার পালাগুলোর <b>সংগ্রাহক</b>। ‘মহিলা কবি চন্দ্রাবতী’ প্রবন্ধের মাধ্যমে দীনেশচন্দ্র সেনের নজরে আসেন।</td></tr>
+    <tr class="searchable"><td><b>দক্ষিণারঞ্জন মিত্র মজুমদার</b> <span class="star">⭐</span></td><td>বৃহত্তর ময়মনসিংহ অঞ্চল থেকে রূপকথা সংগ্রহ করে ‘ঠাকুরমার ঝুলি’ প্রকাশ করেন। পরের সংকলন: ঠাকুরদাদার ঝুলি (১৯০৯), ঠানদিদির থলে (১৯০৯), দাদামশায়ের থলে (১৯১৩)। ঠাকুরমার ঝুলির ভূমিকা লেখেন রবীন্দ্রনাথ ঠাকুর।</td></tr>
+    <tr class="searchable"><td><b>মুহম্মদ মনসুরউদ্দীন</b></td><td>লোকসংগীতের সংকলন <b>‘হারামণি’</b>-এর সংগ্রাহক-সম্পাদক।</td></tr>
+    <tr class="searchable"><td><b>জসীমউদ্দীন</b></td><td>‘পল্লীকবি’। দীনেশচন্দ্র সেনের অধীনে লোকসাহিত্য সংগ্রহের কাজে যুক্ত ছিলেন; পল্লীজীবন ও লোকঐতিহ্য তাঁর কবিতার প্রধান উপজীব্য।</td></tr>
+    <tr class="searchable"><td><b>আশুতোষ ভট্টাচার্য</b></td><td>লোকসাহিত্য গবেষক; ‘বাংলার লোকসাহিত্য’ গ্রন্থের রচয়িতা।</td></tr>
+  </table>
+  <p class="note">ঠাকুরমার ঝুলির প্রকাশসাল নিয়ে সূত্রভেদ আছে — বাংলাপিডিয়া ১৯০৭ সাল উল্লেখ করেছে; কোনো কোনো সূত্রে ১৯০৬ পাওয়া যায়। পরীক্ষায় বাংলাপিডিয়া/পাঠ্যবই অনুযায়ী উত্তর দিতে হবে।</p>
+</section>
+
+<section id="trap">
+  <h2>৮ · Trap — যেখানে ভুল হয়</h2>
+  <div class="trap searchable">
+    <h3>সংগ্রাহক ≠ সম্পাদক</h3>
+    <p>ময়মনসিংহ গীতিকার <b>সংগ্রাহক চন্দ্রকুমার দে</b>, <b>সম্পাদক দীনেশচন্দ্র সেন</b>। প্রশ্নে দুটোই অপশনে থাকে — কোনটা চাওয়া হয়েছে খেয়াল করো।</p>
+  </div>
+  <div class="trap searchable">
+    <h3>ময়মনসিংহ গীতিকা (১৯২৩) ≠ পূর্ববঙ্গ গীতিকা (১৯২৬)</h3>
+    <p>দুটোরই সম্পাদক দীনেশচন্দ্র সেন, কিন্তু সাল আলাদা। পূর্ববঙ্গ গীতিকা তিন খণ্ডে প্রকাশিত।</p>
+  </div>
+  <div class="trap searchable">
+    <h3>চন্দ্রাবতী — পালা, আবার রচয়িতাও</h3>
+    <p>‘চন্দ্রাবতী’ একটি <b>পালার নাম</b> (রচয়িতা নয়নচাঁদ ঘোষ), আবার কবি চন্দ্রাবতী নিজে ‘দেওয়ান ভাবনা’ ও ‘দস্যু কেনারামের পালা’-র <b>রচয়িতা</b>। দুটো গুলিয়ে ফেলা সবচেয়ে সাধারণ ভুল।</p>
+  </div>
+  <div class="trap searchable">
+    <h3>ভাওয়াইয়া ≠ ভাটিয়ালি</h3>
+    <p>ভাওয়াইয়া — উত্তরবঙ্গ/রংপুর, গাড়োয়ানের গান। ভাটিয়ালি — ভাটি অঞ্চল, নৌকার মাঝির গান। অঞ্চল বদলে দিলেই উত্তর ভুল।</p>
+  </div>
+  <div class="trap searchable">
+    <h3>ঠাকুরমার ঝুলি — সংকলক, মৌলিক লেখক নন</h3>
+    <p>গল্পগুলো লোকমুখে প্রচলিত রূপকথা; দক্ষিণারঞ্জন <b>সংগ্রহ ও সংকলন</b> করেছেন। ভূমিকা তাঁর নয় — <b>রবীন্দ্রনাথ ঠাকুরের</b>।</p>
+  </div>
+</section>
+
+<section id="mcq">
+  <h2>৯ · সম্ভাব্য MCQ — ৩০টি</h2>
+  <p class="sub">অপশনে ট্যাপ করলেই উত্তর যাচাই হবে। ‘Ans’ মোডে বদলালে সব উত্তর একসঙ্গে দেখা যাবে।</p>
+  <div class="quizbar">
+    <span class="score" id="scoreText">স্কোর: 0 / 0</span>
+    <button class="btn" id="wrongBtn" type="button">শুধু ভুলগুলো দেখাও</button>
+    <button class="btn" id="resetBtn" type="button">Reset</button>
+  </div>
+  <div id="quiz"></div>
+</section>
+
+<section id="revision">
+  <h2>১০ · Final Revision Sheet</h2>
+  <div class="card">
+    <ul class="tight">
+      <li>লোকসাহিত্য = মুখে মুখে প্রচলিত, অলিখিত, সমষ্টিগত সৃষ্টি; রচয়িতা অনামা।</li>
+      <li>Folklore শব্দের প্রবক্তা — উইলিয়াম থমস।</li>
+      <li>আদি নিদর্শন — ডাক ও খনার বচন · প্রাচীনতম ধারা — ছড়া।</li>
+      <li>৬ শাখা — ছড়া, গান, গীতিকা, কথা, ধাঁধা, প্রবাদ-প্রবচন।</li>
+      <li>গীতিকা = Ballad · ধাঁধা = হেঁয়ালি।</li>
+      <li>ময়মনসিংহ গীতিকা — ১৯২৩ · ১০ পালা · ২৩ ভাষা · সংগ্রাহক চন্দ্রকুমার দে · সম্পাদক দীনেশচন্দ্র সেন · কলকাতা বিশ্ববিদ্যালয়।</li>
+      <li>মহুয়া — দ্বিজ কানাই · নদের চাঁদ ও হুমরা বেদে।</li>
+      <li>দেওয়ানা মদিনা — মনসুর বয়াতী · কমলা — দ্বিজ ঈশান · চন্দ্রাবতী (পালা) — নয়নচাঁদ ঘোষ।</li>
+      <li>পূর্ববঙ্গ গীতিকা — ১৯২৬ · তিন খণ্ড।</li>
+      <li>ঠাকুরমার ঝুলি — দক্ষিণারঞ্জন মিত্র মজুমদার · ভূমিকা রবীন্দ্রনাথ ঠাকুর।</li>
+      <li>ভাওয়াইয়া — রংপুর · ভাটিয়ালি — ভাটি/মাঝি · গম্ভীরা — চাঁপাইনবাবগঞ্জ · বাউল — লালন শাহ।</li>
+      <li>হারামণি — মুহম্মদ মনসুরউদ্দীন · পল্লীকবি — জসীমউদ্দীন।</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>সূত্র: বাংলাপিডিয়া (মৈমনসিংহ গীতিকা; মিত্রমজুমদার, দক্ষিণারঞ্জন) ও পাঠ্যবইভিত্তিক লোকসাহিত্য-আলোচনা। মতভেদের জায়গায় তা উল্লেখ করা হয়েছে।</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- Theme toggle (in-memory only) ---------- */
+  var root=document.documentElement, themeBtn=document.getElementById('themeBtn');
+  function isDark(){
+    if(root.getAttribute('data-theme')) return root.getAttribute('data-theme')==='dark';
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function syncThemeBtn(){ themeBtn.textContent = isDark() ? '☀️ Day Mode' : '🌙 Night Mode'; }
+  themeBtn.addEventListener('click',function(){
+    root.setAttribute('data-theme', isDark() ? 'light' : 'dark'); syncThemeBtn();
+  });
+  syncThemeBtn();
+
+  /* ---------- Quiz data ---------- */
+  var QUESTIONS=[
+    {q:"লোকসাহিত্য বলতে বোঝায় —",o:["দেবতার স্তুতিমূলক রচনা","লোকের মুখে মুখে প্রচলিত কাহিনী, গান, ছড়া ইত্যাদি","গ্রামীণ প্রণয়োপাখ্যান","নগরজীবনের উপন্যাস"],a:1,e:"লোকসাহিত্য হলো জনগোষ্ঠীর অলিখিত, মৌখিকভাবে প্রচলিত সাহিত্য।"},
+    {q:"লোকসাহিত্যের প্রধান বৈশিষ্ট্য কোনটি?",o:["নির্দিষ্ট প্রকাশকাল","ছাপাখানায় প্রকাশ","রচয়িতা অনামা ও মৌখিক প্রচলন","একক লেখকের স্বাক্ষর"],a:2,e:"লোকসাহিত্য সমষ্টিগত সৃষ্টি — রচয়িতার নাম জানা যায় না, মুখে মুখে চলে।"},
+    {q:"‘Folklore’ শব্দটি প্রথম ব্যবহার করেন —",o:["দীনেশচন্দ্র সেন","উইলিয়াম থমস","রবীন্দ্রনাথ ঠাকুর","আশুতোষ ভট্টাচার্য"],a:1,e:"ইংরেজি Folklore শব্দটির প্রবক্তা উইলিয়াম থমস।"},
+    {q:"লোকসাহিত্যের আদি নিদর্শন হিসেবে বিবেচিত —",o:["মঙ্গলকাব্য","চর্যাপদ","ডাক ও খনার বচন","পুঁথিসাহিত্য"],a:2,e:"ডাক ও খনার বচনকে লোকসাহিত্যের আদি নিদর্শন ধরা হয়।"},
+    {q:"খনার বচন মূলত কোন বিষয়ভিত্তিক?",o:["যুদ্ধ ও রাজনীতি","কৃষি ও আবহাওয়া","ধর্মীয় আচার","প্রেম ও বিরহ"],a:1,e:"খনার বচনে কৃষিকাজ, বৃষ্টি ও প্রকৃতি-পর্যবেক্ষণের অভিজ্ঞতা ধরা আছে।"},
+    {q:"লোকসাহিত্যের প্রাচীনতম ধারা হিসেবে ধরা হয় —",o:["ছড়া","গীতিকা","উপন্যাস","নাটক"],a:0,e:"ছড়াকে লোকসাহিত্যের প্রাচীনতম নিদর্শনগুলোর প্রধান বলা হয়।"},
+    {q:"ময়মনসিংহ গীতিকা প্রথম প্রকাশিত হয় —",o:["১৯০৭ সালে","১৯১৬ সালে","১৯২৩ সালে","১৯২৬ সালে"],a:2,e:"১৯২৩ সালে কলকাতা বিশ্ববিদ্যালয় থেকে প্রকাশিত হয়।"},
+    {q:"ময়মনসিংহ গীতিকার সম্পাদক —",o:["চন্দ্রকুমার দে","দক্ষিণারঞ্জন মিত্র মজুমদার","দীনেশচন্দ্র সেন","মুহম্মদ মনসুরউদ্দীন"],a:2,e:"সম্পাদক দীনেশচন্দ্র সেন; সংগ্রাহক চন্দ্রকুমার দে — দুটো গুলিয়ো না।"},
+    {q:"ময়মনসিংহ গীতিকার পালাগুলোর সংগ্রাহক —",o:["দীনেশচন্দ্র সেন","চন্দ্রকুমার দে","জসীমউদ্দীন","কাঙাল হরিনাথ"],a:1,e:"নেত্রকোণার চন্দ্রকুমার দে গ্রামে গ্রামে ঘুরে পালাগুলো সংগ্রহ করেন।"},
+    {q:"ময়মনসিংহ গীতিকা প্রকাশ করে —",o:["বঙ্গীয় সাহিত্য পরিষৎ","ঢাকা বিশ্ববিদ্যালয়","কলকাতা বিশ্ববিদ্যালয়","বাংলা একাডেমি"],a:2,e:"কলকাতা বিশ্ববিদ্যালয় থেকে দীনেশচন্দ্র সেনের সম্পাদনায় প্রকাশিত।"},
+    {q:"ময়মনসিংহ গীতিকার প্রথম খণ্ডে পালার সংখ্যা —",o:["৮টি","১০টি","১৩টি","২৪টি"],a:1,e:"প্রথম খণ্ডে মোট ১০টি পালা সংকলিত হয়।"},
+    {q:"ময়মনসিংহ গীতিকা বিশ্বের কতটি ভাষায় অনূদিত?",o:["১২টি","১৮টি","২৩টি","৩০টি"],a:2,e:"গীতিকাটি বিশ্বের ২৩টি ভাষায় অনূদিত/মুদ্রিত হয়।"},
+    {q:"‘মহুয়া’ পালার রচয়িতা —",o:["নয়নচাঁদ ঘোষ","মনসুর বয়াতী","দ্বিজ কানাই","দ্বিজ ঈশান"],a:2,e:"মহুয়া পালার রচয়িতা দ্বিজ কানাই।"},
+    {q:"মহুয়া পালায় মহুয়ার প্রেমিক —",o:["হুমরা বেদে","নদের চাঁদ","কেনারাম","দেওয়ান ভাবনা"],a:1,e:"জমিদারপুত্র নদের চাঁদ; হুমরা বেদে মহুয়ার পালক পিতা।"},
+    {q:"‘দেওয়ানা মদিনা’ পালার রচয়িতা —",o:["মনসুর বয়াতী","দ্বিজ কানাই","চন্দ্রাবতী","রঘুসুত"],a:0,e:"দেওয়ানা মদিনার রচয়িতা মনসুর বয়াতী।"},
+    {q:"‘চন্দ্রাবতী’ পালার রচয়িতা —",o:["চন্দ্রাবতী নিজে","দামোদর দাস","নয়নচাঁদ ঘোষ","দ্বিজ ঈশান"],a:2,e:"পালাটির নাম চন্দ্রাবতী হলেও রচয়িতা নয়নচাঁদ ঘোষ — এটাই Trap।"},
+    {q:"‘দস্যু কেনারামের পালা’-র রচয়িতা —",o:["দ্বিজ কানাই","চন্দ্রাবতী","মনসুর বয়াতী","অজ্ঞাত"],a:1,e:"দস্যু কেনারামের পালা ও দেওয়ান ভাবনা — দুটোই চন্দ্রাবতীর রচনা।"},
+    {q:"‘কমলা’ পালার রচয়িতা —",o:["দ্বিজ ঈশান","দ্বিজ কানাই","নয়নচাঁদ ঘোষ","শ্রীনাথ বেনিয়া"],a:0,e:"কমলা পালা রচনা করেন দ্বিজ ঈশান।"},
+    {q:"পূর্ববঙ্গ গীতিকা প্রকাশিত হয় —",o:["১৯২৩ সালে","১৯২৬ সালে","১৯০৯ সালে","১৯৩২ সালে"],a:1,e:"১৯২৬ সালে তিন খণ্ডে, দীনেশচন্দ্র সেনের সম্পাদনায়।"},
+    {q:"‘ঠাকুরমার ঝুলি’-র সংকলক —",o:["উপেন্দ্রকিশোর রায়চৌধুরী","দক্ষিণারঞ্জন মিত্র মজুমদার","সুকুমার রায়","অবনীন্দ্রনাথ ঠাকুর"],a:1,e:"বৃহত্তর ময়মনসিংহ অঞ্চল থেকে রূপকথা সংগ্রহ করে তিনি সংকলনটি প্রকাশ করেন।"},
+    {q:"‘ঠাকুরমার ঝুলি’-র ভূমিকা লিখেছেন —",o:["দীনেশচন্দ্র সেন","ঈশ্বরচন্দ্র বিদ্যাসাগর","রবীন্দ্রনাথ ঠাকুর","বঙ্কিমচন্দ্র চট্টোপাধ্যায়"],a:2,e:"ভূমিকা লিখে দেন রবীন্দ্রনাথ ঠাকুর।"},
+    {q:"দক্ষিণারঞ্জন মিত্র মজুমদারের সংকলন কোনটি?",o:["হারামণি","ঠাকুরদাদার ঝুলি","বাংলার লোকসাহিত্য","ময়মনসিংহ গীতিকা"],a:1,e:"ঠাকুরদাদার ঝুলি (১৯০৯) তাঁরই সংকলন; হারামণি মনসুরউদ্দীনের।"},
+    {q:"ভাওয়াইয়া গান কোন অঞ্চলের?",o:["চট্টগ্রাম","খুলনা","রংপুর (উত্তরবঙ্গ)","বরিশাল"],a:2,e:"ভাওয়াইয়া উত্তরবঙ্গের, বিশেষত রংপুর অঞ্চলের গাড়োয়ানদের গান।"},
+    {q:"গম্ভীরা গানের প্রসিদ্ধ অঞ্চল —",o:["চাঁপাইনবাবগঞ্জ","সিলেট","কুষ্টিয়া","পটুয়াখালী"],a:0,e:"গম্ভীরা চাঁপাইনবাবগঞ্জ-রাজশাহী (মালদহসহ) অঞ্চলের লোকগান।"},
+    {q:"ভাটিয়ালি গান কাদের সঙ্গে যুক্ত?",o:["কৃষকদের","নৌকার মাঝিদের","গাড়োয়ানদের","তাঁতিদের"],a:1,e:"ভাটিয়ালি ভাটি অঞ্চলের মাঝিদের দীর্ঘ টানা সুরের গান।"},
+    {q:"ধাঁধার অপর নাম —",o:["প্রবচন","হেঁয়ালি","পাঁচালী","ব্রতকথা"],a:1,e:"ধাঁধাকে হেঁয়ালিও বলা হয়।"},
+    {q:"‘গীতিকা’-র ইংরেজি প্রতিশব্দ —",o:["Folklore","Epic","Ballad","Rhyme"],a:2,e:"Ballad-এর বাংলা প্রতিশব্দ হিসেবে দীনেশচন্দ্র সেন ‘গীতিকা’ ব্যবহার করেন।"},
+    {q:"বাউল গানের প্রসিদ্ধ সাধক-কবি —",o:["লালন শাহ","হাছন রাজা","রাধারমণ দত্ত","শাহ আবদুল করিম"],a:0,e:"বাউল ধারার প্রধান সাধক-কবি লালন শাহ (কুষ্টিয়া অঞ্চল)।"},
+    {q:"‘হারামণি’ লোকসংগীত-সংকলনের সংগ্রাহক —",o:["আশুতোষ ভট্টাচার্য","মুহম্মদ মনসুরউদ্দীন","চন্দ্রকুমার দে","জসীমউদ্দীন"],a:1,e:"হারামণি মুহম্মদ মনসুরউদ্দীনের বিখ্যাত লোকসংগীত সংকলন।"},
+    {q:"‘পল্লীকবি’ হিসেবে খ্যাত —",o:["জীবনানন্দ দাশ","জসীমউদ্দীন","সুকান্ত ভট্টাচার্য","আল মাহমুদ"],a:1,e:"জসীমউদ্দীন পল্লীকবি নামে খ্যাত; লোকসাহিত্য সংগ্রহের কাজেও যুক্ত ছিলেন।"}
+  ];
+
+  var quizEl=document.getElementById('quiz');
+  var scoreText=document.getElementById('scoreText');
+  var answered=0, correct=0, showAnswers=false;
+
+  function updateScore(){ scoreText.textContent='স্কোর: '+correct+' / '+answered+'  (মোট প্রশ্ন: '+QUESTIONS.length+')'; }
+
+  QUESTIONS.forEach(function(item,qi){
+    var box=document.createElement('div'); box.className='q'; box.setAttribute('data-q',qi);
+    var qn=document.createElement('div'); qn.className='qn'; qn.textContent=(qi+1)+'. '+item.q; box.appendChild(qn);
+    var opts=document.createElement('div'); opts.className='opts';
+    item.o.forEach(function(txt,oi){
+      var b=document.createElement('button'); b.type='button'; b.className='opt';
+      b.textContent='কখগঘ'[oi]+') '+txt;
+      b.setAttribute('data-opt',oi);
+      b.addEventListener('click',function(){ answer(box,item,b,oi); });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+    var ex=document.createElement('div'); ex.className='expl';
+    ex.innerHTML='<b>সঠিক উত্তর:</b> '+item.o[item.a]+'<br>'+item.e;
+    box.appendChild(ex);
+    quizEl.appendChild(box);
+  });
+
+  function answer(box,item,btn,oi){
+    if(box.classList.contains('done')) return;
+    box.classList.add('done'); answered++;
+    var opts=box.querySelectorAll('.opt');
+    opts.forEach(function(o){ o.disabled=true; });
+    opts[item.a].classList.add('correct');
+    if(oi===item.a){ correct++; } else { btn.classList.add('wrong'); box.setAttribute('data-wrong','1'); }
+    updateScore();
+  }
+
+  /* Reading / Ans mode toggle */
+  var modeBtn=document.getElementById('modeBtn');
+  modeBtn.addEventListener('click',function(){
+    showAnswers=!showAnswers;
+    modeBtn.textContent = showAnswers ? 'Ans মোড: উত্তর দেখানো হচ্ছে' : 'পড়ার মোড: উত্তর লুকানো';
+    document.querySelectorAll('.q').forEach(function(box,qi){
+      var item=QUESTIONS[qi], opts=box.querySelectorAll('.opt');
+      if(showAnswers){
+        box.classList.add('done'); opts.forEach(function(o){o.disabled=true;});
+        opts[item.a].classList.add('correct');
+      }else if(!box.getAttribute('data-locked')){
+        /* only clear reveal for boxes not answered by tap */
+        if(!box.getAttribute('data-tapped')){
+          box.classList.remove('done'); opts.forEach(function(o){o.disabled=false;o.classList.remove('correct');});
+        }
+      }
+    });
+  });
+  /* track tapped answers so mode toggle doesn't erase scoring */
+  quizEl.addEventListener('click',function(e){
+    var box=e.target.closest ? e.target.closest('.q') : null;
+    if(box && box.classList.contains('done')) box.setAttribute('data-tapped','1');
+  },true);
+
+  /* Show only wrong */
+  var wrongOnly=false, wrongBtn=document.getElementById('wrongBtn');
+  wrongBtn.addEventListener('click',function(){
+    wrongOnly=!wrongOnly;
+    wrongBtn.textContent = wrongOnly ? 'সব প্রশ্ন দেখাও' : 'শুধু ভুলগুলো দেখাও';
+    document.querySelectorAll('.q').forEach(function(box){
+      if(wrongOnly && !box.getAttribute('data-wrong')) box.classList.add('hidden');
+      else box.classList.remove('hidden');
+    });
+  });
+
+  /* Reset */
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    answered=0; correct=0; showAnswers=false;
+    modeBtn.textContent='পড়ার মোড: উত্তর লুকানো';
+    wrongOnly=false; wrongBtn.textContent='শুধু ভুলগুলো দেখাও';
+    document.querySelectorAll('.q').forEach(function(box){
+      box.classList.remove('done','hidden'); box.removeAttribute('data-wrong'); box.removeAttribute('data-tapped');
+      box.querySelectorAll('.opt').forEach(function(o){ o.disabled=false; o.classList.remove('correct','wrong'); });
+    });
+    updateScore();
+  });
+  updateScore();
+
+  /* ---------- Search filter ---------- */
+  var searchBox=document.getElementById('searchBox');
+  searchBox.addEventListener('input',function(){
+    var term=searchBox.value.trim().toLowerCase();
+    document.querySelectorAll('.searchable, .q, #eknojore tr, #songrahok tr, #lokgeeti tr').forEach(function(el){
+      if(!term){ el.classList.remove('hidden'); return; }
+      el.classList.toggle('hidden', el.textContent.toLowerCase().indexOf(term)===-1);
+    });
+  });
+})();
+</script>
+</body>
+</html>
