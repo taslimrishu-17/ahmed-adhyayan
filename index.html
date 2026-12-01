@@ -167,6 +167,12 @@
   .tools-hl-row .lbl{font-size:.85rem;font-weight:700;color:var(--ink2)}
   .tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
   .tools-grid .hl-btn{flex-direction:column;gap:5px;padding:10px 4px;font-size:.8rem;font-weight:700;text-align:center;justify-content:center;min-height:56px;line-height:1.25}
+  .tools-grid .hl-btn.on{background:var(--accent-soft);color:var(--accent);border:1.5px solid var(--accent)}
+  .tools-hl-style{display:flex;align-items:center;gap:8px;padding:8px 2px 0}
+  .tools-hl-style .lbl{font-weight:700;font-size:.9rem}
+  .hl-style-seg{display:flex;gap:4px}
+  .hl-style-seg button{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:5px 9px;font-size:.8rem;font-weight:700;color:var(--ink)}
+  .hl-style-seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
   .tools-grid .hl-btn svg{width:20px;height:20px}
   .cdot{width:24px;height:24px;border-radius:50%;border:2.5px solid transparent;padding:0}
   .cdot.on{border-color:var(--ink)}
@@ -293,6 +299,8 @@
       </select>
       <button type="button" class="mini-btn" id="view-list-btn" title="List"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg> List</button>
       <button type="button" class="mini-btn" id="view-grid-btn" title="Grid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg> Grid</button>
+      <button type="button" class="mini-btn" id="open-file-btn" title="Open a TXT, Markdown or HTML file"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Open file</button>
+      <input id="import-file-input" type="file" accept=".txt,.md,.html,.htm,text/plain,text/html" hidden>
     </div>
     <div class="tag-chips" id="tag-chips"></div>
     <div class="hl-search-res" id="hl-search-results"></div>
@@ -398,6 +406,7 @@
           <option value="serif-bn">Noto Serif Bengali</option>
           <option value="tiro">Tiro Bangla</option>
           <option value="anek">Anek Bangla</option>
+      <option value="custom">Custom uploaded font</option>
         </select>
       </div>
       <div class="field"><label>Font size</label>
@@ -483,6 +492,14 @@
     <button class="cdot" type="button" data-color="pink" style="background:#ffc9d6" aria-label="Pink"></button>
     <button class="hl-btn" id="hl-apply" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Highlight</button>
   </div>
+  <div class="tools-hl-style">
+    <span class="lbl">Style:</span>
+    <div class="hl-style-seg" id="hl-style-seg">
+      <button type="button" data-hlstyle="fill" class="on">Fill</button>
+      <button type="button" data-hlstyle="underline">Underline</button>
+      <button type="button" data-hlstyle="strike">Strike</button>
+    </div>
+  </div>
   <div class="tools-grid">
     <button class="hl-btn ghost" id="hl-clear" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg> Clear highlights</button>
     <button class="hl-btn ghost" id="reader-bookmark" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Bookmark</button>
@@ -492,6 +509,10 @@
     <button class="hl-btn ghost" id="focus-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Focus</button>
     <button class="hl-btn ghost" id="tts-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Read aloud</button>
     <button class="hl-btn ghost" id="word-search-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Look up word</button>
+    <button class="hl-btn ghost" id="sel-translate" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Translate</button>
+    <button class="hl-btn ghost" id="sel-copy" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy text</button>
+    <button class="hl-btn ghost" id="sel-share" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
+    <button class="hl-btn ghost" id="autoscroll-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8l6 6 6-6"/><path d="M6 14l6 6 6-6"/></svg> Auto-scroll</button>
   </div>
 </div>
 
@@ -514,6 +535,7 @@
       <option value="serif-bn">Noto Serif Bengali</option>
       <option value="tiro">Tiro Bangla</option>
       <option value="anek">Anek Bangla</option>
+      <option value="custom">Custom uploaded font</option>
     </select>
   </div>
   <div class="field"><label>Font size: <span id="aa-size-now"></span></label>
@@ -532,6 +554,36 @@
       <button type="button" data-margin="normal">Normal</button>
       <button type="button" data-margin="wide">Wide</button>
     </div>
+  </div>
+  <div class="field"><label>Keep screen on while reading</label>
+    <div class="seg" id="aa-keepscreen-seg">
+      <button type="button" data-keep="off">Off</button>
+      <button type="button" data-keep="on">On</button>
+    </div>
+    <p class="hint">The screen will not turn off while you read. Needs the installed app.</p>
+  </div>
+  <div class="field"><label>Brightness: <span id="aa-bright-now"></span></label>
+    <input type="range" id="aa-bright-range" min="10" max="100" step="5">
+    <p class="hint">In the installed app this sets the screen brightness; on the web copy it dims the page instead.</p>
+  </div>
+  <div class="field"><label>Tap zones</label>
+    <div class="seg" id="aa-tapzones-seg">
+      <button type="button" data-tz="off">Off</button>
+      <button type="button" data-tz="scroll">Scroll</button>
+    </div>
+    <p class="hint">Scroll: tap the left edge to go up, the right edge to go down. Centre tap still shows the top bar.</p>
+  </div>
+  <div class="field"><label>Auto-scroll speed: <span id="aa-autospeed-now"></span></label>
+    <input type="range" id="aa-autospeed-range" min="1" max="8" step="1">
+    <p class="hint">Start auto-scroll from the Tools sheet. It pauses when you touch the page.</p>
+  </div>
+  <div class="field"><label>Custom font (TTF / OTF)</label>
+    <div style="display:flex;gap:8px">
+      <button class="btn ghost" id="aa-font-upload-btn" type="button" style="flex:1">Upload font</button>
+      <button class="btn ghost" id="aa-font-remove-btn" type="button" style="flex:1">Remove font</button>
+    </div>
+    <input id="aa-font-input" type="file" accept=".ttf,.otf,font/ttf,font/otf" hidden>
+    <p class="hint" id="aa-font-now">No custom font. The font is stored only on this device (max 2 MB).</p>
   </div>
   <div class="row">
     <button class="btn ghost" id="aa-focus-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Focus mode</button>
@@ -602,14 +654,19 @@
 'use strict';
 var KEY = 'aa_state_v1';
 var FONT_STEPS = [16, 17, 18, 19, 20];
-var HL_CSS = '.hl-yellow{background:#ffe98a!important;color:#111!important}.hl-green{background:#b7e4c7!important;color:#111!important}.hl-pink{background:#ffc9d6!important;color:#111!important}';
+var HL_CSS = '.hl-yellow{background:#ffe98a!important;color:#111!important}.hl-green{background:#b7e4c7!important;color:#111!important}.hl-pink{background:#ffc9d6!important;color:#111!important}' +
+'.hl-u{background:transparent!important;text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px!important}' +
+'.hl-u.hl-yellow{text-decoration-color:#c98a12!important}.hl-u.hl-green{text-decoration-color:#2e7d6b!important}.hl-u.hl-pink{text-decoration-color:#c2275a!important}' +
+'.hl-s{background:transparent!important;text-decoration:line-through!important;text-decoration-thickness:2px!important}' +
+'.hl-s.hl-yellow{text-decoration-color:#c98a12!important}.hl-s.hl-green{text-decoration-color:#2e7d6b!important}.hl-s.hl-pink{text-decoration-color:#c2275a!important}';
 var FIND_CSS = '.aa-find{background:#ffbf47!important;color:#111!important;border-radius:2px}.aa-find-now{outline:2px solid #b3261e!important}';
 var READER_FONTS = {
   'default': '"Hind Siliguri",system-ui,sans-serif',
   'hind': '"Hind Siliguri",system-ui,sans-serif',
   'serif-bn': '"Noto Serif Bengali","Hind Siliguri",serif',
   'tiro': '"Tiro Bangla","Noto Serif Bengali",serif',
-  'anek': '"Anek Bangla","Hind Siliguri",sans-serif'
+  'anek': '"Anek Bangla","Hind Siliguri",sans-serif',
+  'custom': '"AaCustom","Hind Siliguri",system-ui,sans-serif'
 };
 var PAGE_THEMES = {
   light: { bg: '#FFFFFF', fg: '#1C1A17' },
@@ -729,7 +786,7 @@ function defaultState(){
     profile: { name: 'Taslim Rishad', userId: 'AA-001', photo: '' },
     theme: 'light', themeId: 'cream', fontSize: 16, accent: 'gold', customCss: '',
     customThemes: [],
-    readerSettings: { page: 'light', fontFamily: 'default', fontSize: 17, lineHeight: 1.7, margin: 'normal', focus: false },
+    readerSettings: { page: 'light', fontFamily: 'default', fontSize: 17, lineHeight: 1.7, margin: 'normal', focus: false, hlStyle: 'fill', autoSpeed: 3, keepScreen: false, brightness: 100, tapZones: 'off', customFont: null },
     hlLabels: { yellow: 'Important', green: 'Definition', pink: 'Revision' },
     sections: [
       { id: 'sec-eng', name: 'English Grammar', files: [
@@ -822,6 +879,12 @@ function load(){
   if(typeof rs.fontSize !== 'number') rs.fontSize = 17;
   if(typeof rs.lineHeight !== 'number') rs.lineHeight = 1.7;
   if(!rs.margin) rs.margin = 'normal';
+  if(!rs.hlStyle) rs.hlStyle = 'fill';
+  if(typeof rs.autoSpeed !== 'number') rs.autoSpeed = 3;
+  if(typeof rs.keepScreen !== 'boolean') rs.keepScreen = false;
+  if(typeof rs.brightness !== 'number') rs.brightness = 100;
+  if(!rs.tapZones) rs.tapZones = 'off';
+  hlStyle = rs.hlStyle;
   if(!state.hlLabels) state.hlLabels = { yellow: 'Important', green: 'Definition', pink: 'Revision' };
   if(!state.progress) state.progress = {};
   if(!state.stats || !state.stats.secondsByDay) state.stats = { secondsByDay: {}, finished: [] };
@@ -854,6 +917,7 @@ function ensureDefaultFiles(){
   });
 }
 function findFile(fileId){
+  if(transientFiles[fileId]) return { file: transientFiles[fileId], section: null };
   for(var i = 0; i < state.sections.length; i++){
     var files = state.sections[i].files;
     for(var j = 0; j < files.length; j++){
@@ -1155,6 +1219,10 @@ function downloadFile(fileId){
   var found = findFile(fileId); if(!found) return;
   var f = found.file;
   var fileName = (f.type === 'asset' || f.type === 'pdf') ? f.src.split('/').pop() : safeFileName(f.title) + '.html';
+  if(f.type === 'import'){
+    if(!downloadTextViaBridge(fileName, f.content)) fallbackDownload(fileName, f.content);
+    return;
+  }
   if(f.type === 'note'){
     var html = noteDoc(f);
     if(!downloadTextViaBridge(fileName, html)) fallbackDownload(fileName, html);
@@ -1574,7 +1642,7 @@ function applyHighlightsToDoc(doc, fileId){
     var after = node.splitText(idx);
     after.splitText(h.text.length);
     var span = doc.createElement('span');
-    span.className = 'hl-' + h.color;
+    span.className = hlSpanClass(h);
     span.setAttribute('data-hid', h.id);
     after.parentNode.replaceChild(span, after);
     span.appendChild(after);
@@ -1788,6 +1856,7 @@ function applyReaderStyle(doc){
     doc.head.appendChild(st);
   }
   st.textContent = readerStyleCss();
+  applyCustomFontFace(doc);
   if(doc.body){
     if(state.readerSettings.focus) doc.body.classList.add('aa-focus');
     else doc.body.classList.remove('aa-focus');
@@ -1816,6 +1885,7 @@ function openFile(fileId, scrollHid, scrollY){
   var found = findFile(fileId); if(!found) return;
   if(found.file.type === 'pdf'){ downloadFile(fileId); return; }
   currentFile = found.file;
+  stopAutoScroll(true);
   pendingScrollHid = scrollHid || null;
   readerOpenedAt = Date.now();
   $('reader-title').textContent = found.file.title;
@@ -1865,16 +1935,24 @@ function openFile(fileId, scrollHid, scrollY){
       } catch(e){}
     }
     attachReaderCentreTap(doc, win);
+    attachReaderTapZones(doc, win);
+    applyBrightness();
+    applyCustomFontFace(doc);
+    applyKeepScreen();
+    setReaderActiveBridge(true);
     markFocusParagraph();
   };
   if(found.file.type === 'asset'){
     frame.removeAttribute('srcdoc');
     frame.src = found.file.src;
+  } else if(found.file.type === 'import'){
+    frame.removeAttribute('src');
+    frame.srcdoc = found.file.content;
   } else {
     frame.removeAttribute('src');
     frame.srcdoc = noteDoc(found.file);
   }
-  recordOpen(found.file);
+  if(found.file.type !== 'import') recordOpen(found.file);
   $('view-reader').classList.add('active');
 }
 function closeReader(){
@@ -1901,6 +1979,10 @@ function closeReader(){
   if(rt) rt.classList.remove('hidden');
   $('view-reader').classList.remove('active');
   currentFile = null;
+  stopAutoScroll(true);
+  restoreBrightness();
+  applyKeepScreen();
+  setReaderActiveBridge(false);
   renderContinue(); renderSections(); renderStats(); renderHome();
 }
 function doHighlight(){
@@ -1916,7 +1998,7 @@ function doHighlight(){
   var range = sel.getRangeAt(0);
   var hid = uid('h');
   var span = doc.createElement('span');
-  span.className = 'hl-' + hlColor;
+  span.className = hlSpanClass({ color: hlColor, style: hlStyle });
   span.setAttribute('data-hid', hid);
   try { range.surroundContents(span); }
   catch(e){
@@ -1924,7 +2006,7 @@ function doHighlight(){
     catch(e2){ toast('This part cannot be highlighted'); return; }
   }
   sel.removeAllRanges();
-  (state.highlights[currentFile.id] = state.highlights[currentFile.id] || []).push({ id: hid, text: text, color: hlColor, fileTitle: currentFile.title, note: '' });
+  (state.highlights[currentFile.id] = state.highlights[currentFile.id] || []).push({ id: hid, text: text, color: hlColor, style: hlStyle, fileTitle: currentFile.title, note: '' });
   save(); renderHighlights(); renderReview(); renderFlashcards(); toast('Highlight saved');
 }
 function clearFileHighlights(){
@@ -2097,6 +2179,16 @@ function syncReaderSettingsUI(){
   var fs2 = $('aa-font-sel'); if(fs2) fs2.value = rs.fontFamily;
   var range = $('aa-size-range'); if(range) range.value = rs.fontSize;
   var now = $('aa-size-now'); if(now) now.textContent = toBn(rs.fontSize) + 'px';
+  var ks = $('aa-keepscreen-seg');
+  if(ks) ks.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-keep') === 'on') === !!rs.keepScreen); });
+  var br = $('aa-bright-range'); if(br) br.value = rs.brightness;
+  var brn = $('aa-bright-now'); if(brn) brn.textContent = toBn(rs.brightness) + '%';
+  var tz = $('aa-tapzones-seg');
+  if(tz) tz.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tz') === rs.tapZones); });
+  var asr = $('aa-autospeed-range'); if(asr) asr.value = rs.autoSpeed;
+  var asn = $('aa-autospeed-now'); if(asn) asn.textContent = 'Speed ' + toBn(rs.autoSpeed);
+  var fn = $('aa-font-now');
+  if(fn) fn.textContent = rs.customFont ? ('Custom font: ' + rs.customFont.name + ' (stored only on this device, max 2 MB).') : 'No custom font. The font is stored only on this device (max 2 MB).';
   var fb = $('focus-btn'); if(fb) fb.innerHTML = rs.focus ? ic('target', 15) + ' Focus: On' : ic('target', 15) + ' Focus';
   var fb2 = $('aa-focus-btn'); if(fb2) fb2.innerHTML = rs.focus ? ic('target', 15) + ' Focus mode: On' : ic('target', 15) + ' Focus mode';
 }
@@ -2108,6 +2200,287 @@ function setReaderSetting(key, value){
     if(doc) applyReaderStyle(doc);
   } catch(e){}
   if(key === 'focus') markFocusParagraph();
+  if(key === 'brightness') applyBrightness();
+  if(key === 'keepScreen') applyKeepScreen();
+  if(key === 'autoSpeed' && autoScrollTimer){ clearInterval(autoScrollTimer); autoScrollTimer = setInterval(autoScrollStep, 50); }
+}
+/* ---------- Moon+ Reader facilities (v4.6) ---------- */
+/* Highlight styles: fill (default), underline, strikethrough. Stored per
+   highlight as h.style; highlights saved before v4.6 have no style = fill. */
+var hlStyle = 'fill';
+function hlSpanClass(h){
+  var c = 'hl-' + (h.color || 'yellow');
+  if(h.style === 'underline') c += ' hl-u';
+  else if(h.style === 'strike') c += ' hl-s';
+  return c;
+}
+function syncHlStyleUI(){
+  var seg = $('hl-style-seg');
+  if(seg) seg.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-hlstyle') === hlStyle); });
+}
+function setHlStyle(style){
+  if(style !== 'fill' && style !== 'underline' && style !== 'strike') style = 'fill';
+  hlStyle = style;
+  state.readerSettings.hlStyle = style;
+  save(); syncHlStyleUI();
+}
+
+/* ---------- selection actions: translate / copy / share ---------- */
+function readerSelectionText(){
+  var win = null;
+  try { win = $('reader-frame').contentWindow; } catch(e){}
+  if(!win || !win.getSelection) return '';
+  try { return win.getSelection().toString().trim(); } catch(e){ return ''; }
+}
+function openExternalUrl(url){
+  try {
+    var w = window.open(url, '_blank');
+    if(!w){
+      var a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    return true;
+  } catch(e){ return false; }
+}
+function hasBengali(s){ return /[\u0980-\u09FF]/.test(s); }
+function translateUrl(text){
+  var t = String(text || '').split(/\s+/).slice(0, 60).join(' ');
+  var tl = hasBengali(t) ? 'en' : 'bn';
+  return 'https://translate.google.com/?sl=auto&tl=' + tl + '&text=' + encodeURIComponent(t) + '&op=translate';
+}
+function translateSelection(){
+  var text = readerSelectionText();
+  if(!text){ toast('Select some text first'); return false; }
+  if(openExternalUrl(translateUrl(text))){ toast('Opening translation — needs internet'); return true; }
+  toast('Could not open translation'); return false;
+}
+function copyTextToClipboard(text, doneMsg){
+  function done(){ toast(doneMsg || 'Copied'); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e){ toast('Copy failed'); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+  return true;
+}
+function copySelection(){
+  var text = readerSelectionText();
+  if(!text){ toast('Select some text first'); return false; }
+  return copyTextToClipboard(text, 'Copied');
+}
+function shareSelection(){
+  var text = readerSelectionText();
+  if(!text){ toast('Select some text first'); return false; }
+  if(window.Android && window.Android.shareText){
+    try { window.Android.shareText(text); return true; } catch(e){}
+  }
+  if(navigator.share){
+    try { navigator.share({ text: text }); return true; } catch(e){}
+  }
+  copyTextToClipboard(text, 'Copied — share it from any app');
+  return true;
+}
+
+/* ---------- auto-scroll ---------- */
+var autoScrollTimer = null;
+function autoScrollStep(){
+  var win = null, doc = null;
+  try { win = $('reader-frame').contentWindow; doc = $('reader-frame').contentDocument; } catch(e){}
+  if(!win) return;
+  var speed = state.readerSettings.autoSpeed || 3;
+  try { win.scrollBy(0, speed); } catch(e){}
+  if(doc && win){
+    var max = ((doc.documentElement && doc.documentElement.scrollHeight) || (doc.body && doc.body.scrollHeight) || 0) - (win.innerHeight || 0);
+    if(max > 0 && (win.scrollY || 0) >= max - 2) stopAutoScroll(true);
+  }
+}
+function startAutoScroll(){
+  if(!currentFile){ toast('Open a file first'); return false; }
+  stopAutoScroll(true);
+  autoScrollTimer = setInterval(autoScrollStep, 50);
+  syncAutoScrollBtn();
+  toast('Auto-scroll on — touch the page to pause');
+  return true;
+}
+function stopAutoScroll(silent){
+  if(autoScrollTimer){ clearInterval(autoScrollTimer); autoScrollTimer = null; }
+  syncAutoScrollBtn();
+  if(!silent) toast('Auto-scroll off');
+}
+function toggleAutoScroll(){ if(autoScrollTimer) stopAutoScroll(); else startAutoScroll(); }
+function syncAutoScrollBtn(){
+  var b = $('autoscroll-btn');
+  if(b) b.classList.toggle('on', !!autoScrollTimer);
+}
+
+/* ---------- brightness & keep screen on (native bridge; CSS fallback) ---------- */
+function hasBrightnessBridge(){ return !!(window.Android && window.Android.setBrightness); }
+function applyBrightness(){
+  var level = state.readerSettings.brightness || 100;
+  if(hasBrightnessBridge()){
+    try { window.Android.setBrightness(level); } catch(e){}
+  }
+  try {
+    var doc = $('reader-frame').contentDocument;
+    if(doc && doc.body) doc.body.style.filter = hasBrightnessBridge() ? '' : (level >= 100 ? '' : 'brightness(' + (level / 100) + ')');
+  } catch(e){}
+}
+function restoreBrightness(){
+  if(hasBrightnessBridge()){
+    try { window.Android.setBrightness(-1); } catch(e){}
+  }
+}
+function applyKeepScreen(){
+  if(window.Android && window.Android.setKeepScreenOn){
+    try { window.Android.setKeepScreenOn(!!(currentFile && state.readerSettings.keepScreen)); } catch(e){}
+  }
+}
+function setReaderActiveBridge(on){
+  if(window.Android && window.Android.setReaderActive){
+    try { window.Android.setReaderActive(!!on); } catch(e){}
+  }
+}
+/* Volume keys turn pages while reading (native dispatchKeyEvent -> here). */
+function onVolumeKey(dir){
+  if(!currentFile) return false;
+  var win = null;
+  try { win = $('reader-frame').contentWindow; } catch(e){}
+  if(!win) return false;
+  var step = (win.innerHeight || 600) * 0.85 * (dir > 0 ? 1 : -1);
+  try { win.scrollBy({ top: step, behavior: 'smooth' }); }
+  catch(e){ try { win.scrollBy(0, step); } catch(e2){} }
+  return true;
+}
+
+/* ---------- tap zones (reader) ---------- */
+var tapDown = null;
+function attachReaderTapZones(doc, win){
+  try {
+    if(!doc) return;
+    doc.addEventListener('pointerdown', function(ev){
+      tapDown = { x: ev.clientX || 0, y: ev.clientY || 0, t: Date.now() };
+    });
+    doc.addEventListener('pointerup', function(ev){
+      if(!tapDown) return;
+      var dx = (ev.clientX || 0) - tapDown.x, dy = (ev.clientY || 0) - tapDown.y;
+      var dt = Date.now() - tapDown.t;
+      tapDown = null;
+      if(Math.abs(dx) > 10 || Math.abs(dy) > 10 || dt > 400) return;
+      if(state.readerSettings.tapZones !== 'scroll') return;
+      var t = ev.target;
+      if(t && t.closest && t.closest('a,button,input,select,textarea,[data-hid],mark')) return;
+      var sel = null;
+      try { sel = win.getSelection(); } catch(e){}
+      if(sel && !sel.isCollapsed) return;
+      var ww = (win && win.innerWidth) || 0;
+      var x = ev.clientX || 0;
+      if(!ww || !win) return;
+      var step = (win.innerHeight || 600) * 0.85;
+      if(x < ww * 0.18){ try { win.scrollBy({ top: -step, behavior: 'smooth' }); } catch(e){ try { win.scrollBy(0, -step); } catch(e2){} } }
+      else if(x > ww * 0.82){ try { win.scrollBy({ top: step, behavior: 'smooth' }); } catch(e){ try { win.scrollBy(0, step); } catch(e2){} } }
+    });
+  } catch(e){}
+}
+
+/* ---------- custom reader font (TTF/OTF upload) ---------- */
+var CUSTOM_FONT_MAX = 2 * 1024 * 1024;
+function customFontDataUrl(){ return (state.readerSettings.customFont && state.readerSettings.customFont.data) || ''; }
+function applyCustomFontFace(doc){
+  if(!doc || !doc.head) return;
+  var old = doc.getElementById('aa-custom-font');
+  if(old) old.remove();
+  var data = customFontDataUrl();
+  if(!data) return;
+  var st = doc.createElement('style');
+  st.id = 'aa-custom-font';
+  st.textContent = "@font-face{font-family:'AaCustom';src:url(" + data + ") format('truetype');font-display:swap}";
+  doc.head.appendChild(st);
+}
+function handleCustomFontFile(file){
+  if(!file) return;
+  if(!/(\.ttf|\.otf)$/i.test(file.name || '')){ toast('Pick a .ttf or .otf font file'); return; }
+  if(file.size > CUSTOM_FONT_MAX){ toast('Font is too big — max 2 MB'); return; }
+  var rd = new FileReader();
+  rd.onload = function(){
+    state.readerSettings.customFont = { name: file.name, data: rd.result };
+    setReaderSetting('fontFamily', 'custom');
+    toast('Custom font added: ' + file.name);
+  };
+  rd.onerror = function(){ toast('Could not read the font file'); };
+  rd.readAsDataURL(file);
+}
+function removeCustomFont(){
+  state.readerSettings.customFont = null;
+  if(state.readerSettings.fontFamily === 'custom') setReaderSetting('fontFamily', 'default');
+  else { save(); syncReaderSettingsUI(); }
+  toast('Custom font removed');
+}
+
+/* ---------- import a TXT / Markdown / HTML file (opens for this session) ---------- */
+var transientFiles = {};
+function sanitizeImportedHtml(html){
+  var doc = new DOMParser().parseFromString(html, 'text/html');
+  var bad = doc.querySelectorAll('script,iframe,object,embed,form,input,button,textarea,select,link,meta,style,base,frame,frameset,title');
+  Array.prototype.forEach.call(bad, function(el){ el.remove(); });
+  Array.prototype.forEach.call(doc.querySelectorAll('*'), function(el){
+    Array.prototype.slice.call(el.attributes || []).forEach(function(attr){
+      var n = attr.name.toLowerCase(), v = (attr.value || '').trim().toLowerCase();
+      if(n.indexOf('on') === 0 || n === 'style' || n === 'srcdoc' ||
+         ((n === 'href' || n === 'src' || n === 'xlink:href') && (v.indexOf('javascript:') === 0 || v.indexOf('data:text/html') === 0))){
+        el.removeAttribute(attr.name);
+      }
+    });
+  });
+  return doc.body ? doc.body.innerHTML : '';
+}
+function textToHtml(text, title){
+  var lines = String(text || '').replace(/\r\n/g, '\n').split('\n');
+  var out = ['<h1>' + esc(title || 'Imported file') + '</h1>'];
+  var buf = [];
+  function flush(){
+    if(!buf.length) return;
+    out.push('<p>' + buf.join('<br>') + '</p>');
+    buf = [];
+  }
+  lines.forEach(function(ln){
+    var t = ln.trim();
+    if(!t){ flush(); return; }
+    var h = t.match(/^(#{1,3})\s+(.*)$/);
+    if(h){ flush(); out.push('<h' + (h[1].length + 1) + '>' + esc(h[2]) + '</h' + (h[1].length + 1) + '>'); return; }
+    buf.push(esc(ln));
+  });
+  flush();
+  return '<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>' + out.join('') + '</body></html>';
+}
+function openImportedFile(file){
+  if(!file) return false;
+  var name = file.name || 'Imported file';
+  var isHtml = /(\.html?|\.htm)$/i.test(name);
+  var isText = /(\.txt|\.md|\.markdown)$/i.test(name);
+  if(!isHtml && !isText){ toast('Open a .txt, .md or .html file'); return false; }
+  var rd = new FileReader();
+  rd.onload = function(){
+    var content;
+    if(isHtml){
+      var body = sanitizeImportedHtml(String(rd.result || ''));
+      content = '<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>' + body + '</body></html>';
+    } else {
+      content = textToHtml(String(rd.result || ''), name);
+    }
+    var f = { id: uid('imp'), title: name.replace(/\.[^.]+$/, ''), meta: 'Imported file', type: 'import', content: content };
+    transientFiles[f.id] = f;
+    openFile(f.id);
+    toast('Opened for this session — not saved to the library');
+  };
+  rd.onerror = function(){ toast('Could not read the file'); };
+  rd.readAsText(file);
+  return true;
 }
 
 /* ---------- export & backup ---------- */
@@ -2221,6 +2594,7 @@ function toggleReaderTools(){
 function attachReaderCentreTap(doc, win){
   try {
     if(doc) doc.addEventListener('pointerdown', function(ev){
+      if(autoScrollTimer) stopAutoScroll();
       var top = document.querySelector('.reader-top');
       if(!top || !top.classList.contains('hidden')) return;
       var y = ev.clientY || 0, h = (win && win.innerHeight) || 0;
@@ -2331,9 +2705,29 @@ function bindEvents(){
       document.querySelectorAll('.cdot').forEach(function(x){ x.classList.toggle('on', x === c); });
     };
   });
+  document.querySelectorAll('#hl-style-seg button').forEach(function(b){
+    b.onclick = function(){ setHlStyle(b.getAttribute('data-hlstyle')); };
+  });
+  $('sel-translate').onclick = translateSelection;
+  $('sel-copy').onclick = copySelection;
+  $('sel-share').onclick = shareSelection;
+  $('autoscroll-btn').onclick = toggleAutoScroll;
   $('aa-open-btn').onclick = function(){ setReaderTools(false); syncReaderSettingsUI(); $('aa-sheet').classList.add('on'); };
   $('aa-close').onclick = function(){ $('aa-sheet').classList.remove('on'); };
   $('aa-focus-btn').onclick = function(){ setReaderSetting('focus', !state.readerSettings.focus); };
+  $('aa-keepscreen-seg').querySelectorAll('button').forEach(function(b){
+    b.onclick = function(){ setReaderSetting('keepScreen', b.getAttribute('data-keep') === 'on'); };
+  });
+  $('aa-tapzones-seg').querySelectorAll('button').forEach(function(b){
+    b.onclick = function(){ setReaderSetting('tapZones', b.getAttribute('data-tz')); };
+  });
+  $('aa-bright-range').addEventListener('input', function(){ setReaderSetting('brightness', parseInt($('aa-bright-range').value, 10)); });
+  $('aa-autospeed-range').addEventListener('input', function(){ setReaderSetting('autoSpeed', parseInt($('aa-autospeed-range').value, 10)); });
+  $('aa-font-upload-btn').onclick = function(){ var i = $('aa-font-input'); if(i) i.click(); };
+  $('aa-font-input').addEventListener('change', function(ev){ var f = ev.target.files && ev.target.files[0]; if(f) handleCustomFontFile(f); ev.target.value = ''; });
+  $('aa-font-remove-btn').onclick = removeCustomFont;
+  $('open-file-btn').onclick = function(){ var i = $('import-file-input'); if(i) i.click(); };
+  $('import-file-input').addEventListener('change', function(ev){ var f = ev.target.files && ev.target.files[0]; if(f) openImportedFile(f); ev.target.value = ''; });
   $('focus-btn').onclick = function(){ setReaderSetting('focus', !state.readerSettings.focus); };
   $('tts-btn').onclick = speakReader;
   $('aa-tts-btn').onclick = speakReader;
@@ -2949,7 +3343,30 @@ window.__aa = {
   aiStartVoice: aiStartVoice,
   aiSuggest: aiSuggest,
   onVoiceResult: aiOnVoiceResult,
-  onVoiceError: aiOnVoiceError
+  onVoiceError: aiOnVoiceError,
+  /* Moon+ facilities (v4.6) */
+  setHlStyle: setHlStyle,
+  getHlStyle: function(){ return hlStyle; },
+  hlSpanClass: hlSpanClass,
+  translateUrl: translateUrl,
+  translateSelection: translateSelection,
+  copySelection: copySelection,
+  shareSelection: shareSelection,
+  toggleAutoScroll: toggleAutoScroll,
+  startAutoScroll: startAutoScroll,
+  stopAutoScroll: stopAutoScroll,
+  autoScrollActive: function(){ return !!autoScrollTimer; },
+  applyBrightness: applyBrightness,
+  restoreBrightness: restoreBrightness,
+  applyKeepScreen: applyKeepScreen,
+  onVolumeKey: onVolumeKey,
+  attachReaderTapZones: attachReaderTapZones,
+  sanitizeImportedHtml: sanitizeImportedHtml,
+  textToHtml: textToHtml,
+  openImportedFile: openImportedFile,
+  handleCustomFontFile: handleCustomFontFile,
+  removeCustomFont: removeCustomFont,
+  applyCustomFontFace: applyCustomFontFace
 };
 load();
 ensureDefaultFiles();
@@ -2970,6 +3387,8 @@ renderNoteSectionOptions();
 $('custom-css').value = state.customCss || '';
 $('sort-sel').value = state.sort;
 bindEvents();
+syncHlStyleUI();
+syncReaderSettingsUI();
 showView('home');
 })();
 </script>
