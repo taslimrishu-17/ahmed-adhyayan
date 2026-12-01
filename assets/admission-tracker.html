@@ -314,7 +314,6 @@ footer{margin-top:34px;color:var(--ink3);font-size:12.5px;line-height:1.6;text-a
       <button class="stat" type="button" data-goto="unis"><span class="big">11</span><span class="lab">Universities — one card each, tap to open</span></button>
       <button class="stat" type="button" data-goto="unis"><span class="big" id="statOpen">3</span><span class="lab">Applications open right now</span></button>
       <button class="stat" type="button" data-goto="countdown"><span class="big">30</span><span class="lab">Confirmed exam dates on the countdown list</span></button>
-      <button class="stat" type="button" data-goto="fees"><span class="big" id="planUnits">RU A</span><span class="lab">Your confirmed plan</span></button>
     </div>
 
   </div>
@@ -383,7 +382,7 @@ footer{margin-top:34px;color:var(--ink3);font-size:12.5px;line-height:1.6;text-a
       <p class="sec-sub">The same fee table as the tracker, now interactive. Your selections are saved on this device — tick the units you will apply to and they will still be here when you come back.</p>
       <div class="tool">
         <h3>Application fees</h3>
-        <p class="tp">Tick only the universities you will actually apply to — the total below adds up just those, and nothing else. Your confirmed plan, RU A, starts ticked.</p>
+        <p class="tp">Tick only the universities you will actually apply to — the total below adds up just those, and nothing else.</p>
         <div class="fee-list" id="feeList"></div>
         <div class="fee-total"><span class="t">Your total</span><span class="v" id="feeTotal">৳0</span></div>
         <p class="fee-note">Includes JU’s 1.2% service charge. BUP and CoU service charges are extra where they apply. KU’s fee is the 2025–26 figure carried forward — KU C may be ৳1,300 (+৳300).</p>
@@ -471,7 +470,7 @@ var UNIS = [
    admit:"Not announced yet",
    examTxt:"B 12 Feb · C 13 Feb · A 20 Feb 2027 — 8 regional centres",
    fee:"A ৳1,320 · B ৳1,100 · C ৳1,320 (10% service charge included)",
-   site:"https://admission.ru.ac.bd", siteTxt:"admission.ru.ac.bd", mine:"Your plan: RU A only — ৳1,320",
+   site:"https://admission.ru.ac.bd", siteTxt:"admission.ru.ac.bd",
    details:[
      ["2026–27 নিশ্চিত","<b>Eligibility:</b> HSC 2025 &amp; 2026 — second-timers allowed. Your own stream’s GPA rule follows you into every unit: humanities needs <b>3.00</b> in each of SSC &amp; HSC, total <b>6.50</b> (4th subject included). All three streams may apply to all three units."],
      ["2026–27 নিশ্চিত","<b>Marks — A unit:</b> MCQ only, 100 marks, 80 questions, 1 hour. Bangla 35 + English 35 + GK 30. Each correct answer 1.25, negative −0.25. Pass 40. No GPA marks added. Syllabus: HSC 2025 &amp; 2026 board syllabus."],
@@ -734,7 +733,7 @@ var EXAMS = [
  {label:"CU D1", sub:"Chattogram", date:"2027-02-08T11:00:00"},
  {label:"RU B-unit", sub:"8 regional centres", date:"2027-02-12T11:00:00"},
  {label:"RU C-unit", sub:"8 regional centres", date:"2027-02-13T11:00:00"},
- {label:"RU A-unit — your exam", sub:"8 regional centres · your confirmed plan: RU A only", date:"2027-02-20T11:00:00"},
+ {label:"RU A-unit", sub:"8 regional centres", date:"2027-02-20T11:00:00"},
  {label:"GST B-unit (Humanities)", sub:"One test · 23 member universities · 11:00 AM–12:00 PM", date:"2027-03-19T11:00:00"},
  {label:"GST C & D", sub:"11:00 AM–12:00 PM · D (Architecture) 3:00–4:00 PM", date:"2027-03-20T11:00:00"},
  {label:"GST A-unit (Science)", sub:"11:00 AM–12:00 PM", date:"2027-03-27T11:00:00"},
@@ -823,7 +822,7 @@ document.getElementById("checkBtn").addEventListener("click", function(){
 /* ================= FEE PLANNER ================= */
 var FEES = [
  {id:"du-b", name:"DU B", short:"DU B", amt:1200, def:false},
- {id:"ru-a", name:"RU A — your plan", short:"RU A", amt:1320, def:true},
+ {id:"ru-a", name:"RU A", short:"RU A", amt:1320, def:false},
  {id:"ru-c", name:"RU C", short:"RU C", amt:1320, def:false},
  {id:"cu-b", name:"CU B", short:"CU B", amt:1000, def:false},
  {id:"cu-d", name:"CU D", short:"CU D", amt:1000, def:false},
@@ -873,7 +872,6 @@ function feeUpdate(){
   });
   var t = fmt(Math.round(total*100)/100);
   document.getElementById("feeTotal").textContent = t;
-  document.getElementById("planUnits").textContent = sel.length ? sel.join(", ") : "nothing selected yet";
 }
 function feeSave(){
   var ids=[];
