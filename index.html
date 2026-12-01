@@ -150,14 +150,24 @@
   /* ---------- reader ---------- */
   #view-reader{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column}
   #view-reader.active{display:flex}
-  .reader-top{padding:10px 12px;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .reader-top h2{flex:1;font-size:1rem;min-width:120px}
-  .reader-prog{height:4px;background:var(--surface2);flex-basis:100%;border-radius:99px;overflow:hidden}
-  .reader-prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
-  .hl-tools{display:none;align-items:center;gap:6px;padding:8px 12px;border-bottom:1.5px solid var(--line);flex-wrap:wrap;background:var(--surface)}
-  .hl-tools.on{display:flex}
+  .reader-top{position:relative;height:48px;flex:0 0 auto;padding:0 10px;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:8px;box-sizing:border-box;overflow:hidden;transition:margin-top .25s ease,opacity .2s ease;background:var(--bg)}
+  .reader-top.hidden{margin-top:-52px;opacity:0}
+  .reader-top h2{flex:1;font-size:1rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+  .reader-top #reader-back{font-size:.92rem;white-space:nowrap;padding:6px 2px}
+  .reader-top .tbtn{flex:0 0 auto;width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px}
   #tools-toggle.on,#rotate-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
-  .hl-tools .lbl{font-size:.85rem;font-weight:700;color:var(--ink2)}
+  .reader-prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--surface2);overflow:hidden}
+  .reader-prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
+  /* reader tools bottom sheet (replaces the old inline .hl-tools rows) */
+  .sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:28;display:none}
+  .sheet-backdrop.on{display:block}
+  .tools-sheet{padding:10px 14px 22px;z-index:29}
+  .tools-grip{width:40px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 12px}
+  .tools-hl-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .tools-hl-row .lbl{font-size:.85rem;font-weight:700;color:var(--ink2)}
+  .tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .tools-grid .hl-btn{flex-direction:column;gap:5px;padding:10px 4px;font-size:.8rem;font-weight:700;text-align:center;justify-content:center;min-height:56px;line-height:1.25}
+  .tools-grid .hl-btn svg{width:20px;height:20px}
   .cdot{width:24px;height:24px;border-radius:50%;border:2.5px solid transparent;padding:0}
   .cdot.on{border-color:var(--ink)}
   .hl-btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:7px 13px;font-weight:700;font-size:.92rem}
@@ -191,7 +201,7 @@
 
 
   /* ---------- icons (v4.1: inline SVG, no emoji as UI icons) ---------- */
-  button svg,.chip svg,.mini-btn svg,.hl-btn svg,.open-btn svg,.icon-btn svg,.seg button svg,.tag-chip svg,.set-block h3 svg,.sheet h3 svg,.review-card h3 svg,.fc-card h3 svg,.row-label svg,.sec-row svg,.hl-item svg,.reader-top svg,.hl-tools svg,.stat svg{vertical-align:-3px}
+  button svg,.chip svg,.mini-btn svg,.hl-btn svg,.open-btn svg,.icon-btn svg,.seg button svg,.tag-chip svg,.set-block h3 svg,.sheet h3 svg,.review-card h3 svg,.fc-card h3 svg,.row-label svg,.sec-row svg,.hl-item svg,.reader-top svg,.tools-sheet svg,.stat svg{vertical-align:-3px}
   .icon-btn{display:inline-flex;align-items:center;gap:6px}
   .mini-btn{display:inline-flex;align-items:center;gap:5px}
   .hl-btn{display:inline-flex;align-items:center;gap:5px}
@@ -417,26 +427,9 @@
   <div class="reader-top">
     <button class="icon-btn" id="reader-back" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg> Library</button>
     <h2 id="reader-title"></h2>
-    <button class="hl-btn ghost" id="tools-toggle" type="button" title="Show/hide tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg> Tools</button>
-    <button class="hl-btn ghost" id="rotate-btn" type="button" title="Rotate phone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Rotate</button>
+    <button class="tbtn" id="rotate-btn" type="button" title="Rotate phone" aria-label="Rotate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button>
+    <button class="tbtn" id="tools-toggle" type="button" title="Tools" aria-label="Tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg></button>
     <div class="reader-prog"><i id="reader-prog-bar"></i></div>
-  </div>
-  <div class="hl-tools">
-    <span class="lbl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Highlight:</span>
-    <button class="cdot on" type="button" data-color="yellow" style="background:#ffe98a" aria-label="Yellow"></button>
-    <button class="cdot" type="button" data-color="green" style="background:#b7e4c7" aria-label="Green"></button>
-    <button class="cdot" type="button" data-color="pink" style="background:#ffc9d6" aria-label="Pink"></button>
-    <button class="hl-btn" id="hl-apply" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Highlight</button>
-    <button class="hl-btn ghost" id="hl-clear" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg> Clear this file’s highlights</button>
-    <button class="hl-btn ghost" id="reader-bookmark" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Bookmark</button>
-    <button class="hl-btn" id="reader-download" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Download</button>
-  </div>
-  <div class="hl-tools">
-    <button class="hl-btn ghost" id="aa-open-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg> Aa Settings</button>
-    <button class="hl-btn ghost" id="find-open-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg> Find</button>
-    <button class="hl-btn ghost" id="focus-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Focus</button>
-    <button class="hl-btn ghost" id="tts-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Read aloud</button>
-    <button class="hl-btn ghost" id="word-search-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Look up word</button>
   </div>
   <div class="find-bar" id="find-bar">
     <input id="find-input" type="search" placeholder="Find in this file…">
@@ -457,6 +450,29 @@
     <iframe id="reader-frame" title="reader"></iframe>
   </div>
 </section>
+
+<!-- ===== Reader tools bottom sheet (floating; never pushes text down) ===== -->
+<div class="sheet-backdrop" id="tools-backdrop"></div>
+<div class="sheet tools-sheet" id="tools-sheet">
+  <div class="tools-grip"></div>
+  <div class="tools-hl-row">
+    <span class="lbl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Highlight:</span>
+    <button class="cdot on" type="button" data-color="yellow" style="background:#ffe98a" aria-label="Yellow"></button>
+    <button class="cdot" type="button" data-color="green" style="background:#b7e4c7" aria-label="Green"></button>
+    <button class="cdot" type="button" data-color="pink" style="background:#ffc9d6" aria-label="Pink"></button>
+    <button class="hl-btn" id="hl-apply" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Highlight</button>
+  </div>
+  <div class="tools-grid">
+    <button class="hl-btn ghost" id="hl-clear" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg> Clear highlights</button>
+    <button class="hl-btn ghost" id="reader-bookmark" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Bookmark</button>
+    <button class="hl-btn" id="reader-download" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Download</button>
+    <button class="hl-btn ghost" id="aa-open-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg> Aa Settings</button>
+    <button class="hl-btn ghost" id="find-open-btn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg> Find</button>
+    <button class="hl-btn ghost" id="focus-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Focus</button>
+    <button class="hl-btn ghost" id="tts-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Read aloud</button>
+    <button class="hl-btn ghost" id="word-search-btn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Look up word</button>
+  </div>
+</div>
 
 <!-- ===== Aa bottom sheet ===== -->
 <div class="sheet" id="aa-sheet">
@@ -1763,6 +1779,9 @@ function openFile(fileId, scrollHid, scrollY){
   stopTts(true);
   clearFind();
   setReaderTools(false);
+  var rt = document.querySelector('.reader-top');
+  if(rt) rt.classList.remove('hidden');
+  lastReaderScrollY = 0;
   syncRotateBtn();
   frame.onload = function(){
     var doc = frame.contentDocument;
@@ -1789,10 +1808,17 @@ function openFile(fileId, scrollHid, scrollY){
           var bar = $('reader-prog-bar');
           if(bar) bar.style.width = pos.pct + '%';
           if(state.readerSettings.focus) markFocusParagraph();
+          var top = document.querySelector('.reader-top');
+          if(top){
+            var y = win.scrollY || win.pageYOffset || 0;
+            if(y > lastReaderScrollY + 4 && y > 80) top.classList.add('hidden');
+            else if(y < lastReaderScrollY - 4) top.classList.remove('hidden');
+            lastReaderScrollY = y;
+          }
         });
       } catch(e){}
     }
-    attachReaderAutoCollapse(doc, win);
+    attachReaderCentreTap(doc, win);
     markFocusParagraph();
   };
   if(found.file.type === 'asset'){
@@ -1824,6 +1850,9 @@ function closeReader(){
   }
   stopTts(true);
   resetRotate();
+  setReaderTools(false);
+  var rt = document.querySelector('.reader-top');
+  if(rt) rt.classList.remove('hidden');
   $('view-reader').classList.remove('active');
   currentFile = null;
   renderContinue(); renderSections(); renderStats(); renderHome();
@@ -2126,34 +2155,31 @@ function loadRoutine(){
   if(f) f.src = routineSrc();
 }
 
-/* ---------- reader toolbar (collapsed by default) ---------- */
+/* ---------- reader toolbar: floating bottom sheet (2026-12-01 redesign) ----------
+   The sheet is a fixed overlay with a dim backdrop; it never pushes the
+   reading text down (supersedes the old auto-collapse fix, removed). */
+var lastReaderScrollY = 0;
 function setReaderTools(open){
-  var tools = document.querySelectorAll('.hl-tools');
-  for(var i = 0; i < tools.length; i++) tools[i].classList.toggle('on', !!open);
+  var sheet = $('tools-sheet'), bd = $('tools-backdrop');
+  if(sheet) sheet.classList.toggle('on', !!open);
+  if(bd) bd.classList.toggle('on', !!open);
   var btn = $('tools-toggle');
   if(btn) btn.classList.toggle('on', !!open);
 }
-/* Auto-collapse the tools once the user starts reading, so the toolbar never
-   blocks the page while the tools are open. Only collapses when open (the
-   guard also keeps the programmatic scrollTo on file-open from doing
-   anything). Never auto-opens; the Tools toggle still works manually. */
-function autoCollapseReaderTools(){
-  var tools = document.querySelectorAll('.hl-tools');
-  if(tools.length > 0 && tools[0].classList.contains('on')) setReaderTools(false);
-}
-function attachReaderAutoCollapse(doc, win){
-  try {
-    if(win) win.addEventListener('scroll', autoCollapseReaderTools, { passive: true });
-    if(doc){
-      doc.addEventListener('pointerdown', autoCollapseReaderTools);
-      doc.addEventListener('touchstart', autoCollapseReaderTools, { passive: true });
-    }
-  } catch(e){}
-}
 function toggleReaderTools(){
-  var tools = document.querySelectorAll('.hl-tools');
-  var open = tools.length > 0 && !tools[0].classList.contains('on');
-  setReaderTools(open);
+  var sheet = $('tools-sheet');
+  setReaderTools(sheet ? !sheet.classList.contains('on') : true);
+}
+/* Centre tap brings the hidden top bar back (scroll up does the same). */
+function attachReaderCentreTap(doc, win){
+  try {
+    if(doc) doc.addEventListener('pointerdown', function(ev){
+      var top = document.querySelector('.reader-top');
+      if(!top || !top.classList.contains('hidden')) return;
+      var y = ev.clientY || 0, h = (win && win.innerHeight) || 0;
+      if(h && y > h * 0.25 && y < h * 0.75) top.classList.remove('hidden');
+    });
+  } catch(e){}
 }
 
 /* ---------- reader rotate (native bridge; hidden when no bridge) ---------- */
@@ -2230,6 +2256,16 @@ function bindEvents(){
   $('view-grid-btn').onclick = function(){ state.viewMode = 'grid'; save(); renderSections(); };
   $('reader-back').onclick = closeReader;
   $('tools-toggle').onclick = toggleReaderTools;
+  $('tools-backdrop').onclick = function(){ setReaderTools(false); };
+  (function(){
+    var sheet = $('tools-sheet'); if(!sheet) return;
+    var dragY = null;
+    sheet.addEventListener('pointerdown', function(e){ dragY = (e.clientY != null) ? e.clientY : null; });
+    sheet.addEventListener('pointerup', function(e){
+      if(dragY != null && e.clientY != null && e.clientY - dragY > 60) setReaderTools(false);
+      dragY = null;
+    });
+  })();
   $('rotate-btn').onclick = toggleRotate;
   $('reader-bookmark').onclick = saveBookmark;
   $('reader-download').onclick = function(){ if(currentFile) downloadFile(currentFile.id); };
@@ -2248,14 +2284,14 @@ function bindEvents(){
       document.querySelectorAll('.cdot').forEach(function(x){ x.classList.toggle('on', x === c); });
     };
   });
-  $('aa-open-btn').onclick = function(){ syncReaderSettingsUI(); $('aa-sheet').classList.add('on'); };
+  $('aa-open-btn').onclick = function(){ setReaderTools(false); syncReaderSettingsUI(); $('aa-sheet').classList.add('on'); };
   $('aa-close').onclick = function(){ $('aa-sheet').classList.remove('on'); };
   $('aa-focus-btn').onclick = function(){ setReaderSetting('focus', !state.readerSettings.focus); };
   $('focus-btn').onclick = function(){ setReaderSetting('focus', !state.readerSettings.focus); };
   $('tts-btn').onclick = speakReader;
   $('aa-tts-btn').onclick = speakReader;
   $('word-search-btn').onclick = searchSelection;
-  $('find-open-btn').onclick = function(){ $('find-bar').classList.add('on'); var i = $('find-input'); if(i) i.focus(); };
+  $('find-open-btn').onclick = function(){ setReaderTools(false); $('find-bar').classList.add('on'); var i = $('find-input'); if(i) i.focus(); };
   $('find-close').onclick = clearFind;
   $('find-input').addEventListener('input', runFind);
   $('find-next').onclick = function(){ jumpFind(1); };
