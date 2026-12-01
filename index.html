@@ -297,7 +297,7 @@
 </head>
 <body>
 <div id="splash"><img data-logo alt="RishúX logo"><div class="splash-name">RishúX</div></div>
-<header>
+<header id="app-header">
   <div class="brand-row">
     <p class="tagline"><img class="brand-logo" data-logo alt="RishúX logo">RishúX</p>
     <div class="date-chip" id="date-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="date-chip-text"><span class="date-chip-date" id="date-line"></span><span class="date-chip-time" id="time-line"></span></span></div>
@@ -3033,6 +3033,10 @@ function showView(name){
   });
   var navBtns = document.querySelectorAll('#bottom-nav button');
   for(var i = 0; i < navBtns.length; i++) navBtns[i].classList.toggle('on', navBtns[i].getAttribute('data-view') === name);
+  /* Header rule: the app header (name, theme, app name, time/date) shows ONLY on
+     Home and Settings. Every other section renders full screen, nothing stuck. */
+  var appHdr = $('app-header');
+  if(appHdr) appHdr.style.display = (name === 'home' || name === 'settings') ? '' : 'none';
   if(name === 'highlights'){ renderHighlights(); renderBookmarks(); renderReview(); renderFlashcards(); }
   if(name === 'add') renderNoteSectionOptions();
   if(name === 'home'){ renderHome(); }
