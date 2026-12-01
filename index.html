@@ -150,17 +150,17 @@
   /* ---------- reader ---------- */
   #view-reader{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column}
   #view-reader.active{display:flex}
-  .reader-top{padding:12px 14px;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .reader-top h2{flex:1;font-size:1.05rem;min-width:120px}
+  .reader-top{padding:10px 12px;border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .reader-top h2{flex:1;font-size:1rem;min-width:120px}
   .reader-prog{height:4px;background:var(--surface2);flex-basis:100%;border-radius:99px;overflow:hidden}
   .reader-prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
-  .hl-tools{display:none;align-items:center;gap:8px;padding:10px 14px;border-bottom:1.5px solid var(--line);flex-wrap:wrap;background:var(--surface)}
+  .hl-tools{display:none;align-items:center;gap:6px;padding:8px 12px;border-bottom:1.5px solid var(--line);flex-wrap:wrap;background:var(--surface)}
   .hl-tools.on{display:flex}
   #tools-toggle.on,#rotate-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
-  .hl-tools .lbl{font-size:.9rem;font-weight:700;color:var(--ink2)}
-  .cdot{width:28px;height:28px;border-radius:50%;border:2.5px solid transparent;padding:0}
+  .hl-tools .lbl{font-size:.85rem;font-weight:700;color:var(--ink2)}
+  .cdot{width:24px;height:24px;border-radius:50%;border:2.5px solid transparent;padding:0}
   .cdot.on{border-color:var(--ink)}
-  .hl-btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-weight:700}
+  .hl-btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:7px 13px;font-weight:700;font-size:.92rem}
   .hl-btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
   .find-bar{display:none;align-items:center;gap:8px;padding:10px 14px;border-bottom:1.5px solid var(--line);background:var(--surface2);flex-wrap:wrap}
   .find-bar.on{display:flex}
@@ -1749,6 +1749,7 @@ function openFile(fileId, scrollHid, scrollY){
         });
       } catch(e){}
     }
+    attachReaderAutoCollapse(doc, win);
     markFocusParagraph();
   };
   if(found.file.type === 'asset'){
@@ -2088,6 +2089,23 @@ function setReaderTools(open){
   for(var i = 0; i < tools.length; i++) tools[i].classList.toggle('on', !!open);
   var btn = $('tools-toggle');
   if(btn) btn.classList.toggle('on', !!open);
+}
+/* Auto-collapse the tools once the user starts reading, so the toolbar never
+   blocks the page while the tools are open. Only collapses when open (the
+   guard also keeps the programmatic scrollTo on file-open from doing
+   anything). Never auto-opens; the Tools toggle still works manually. */
+function autoCollapseReaderTools(){
+  var tools = document.querySelectorAll('.hl-tools');
+  if(tools.length > 0 && tools[0].classList.contains('on')) setReaderTools(false);
+}
+function attachReaderAutoCollapse(doc, win){
+  try {
+    if(win) win.addEventListener('scroll', autoCollapseReaderTools, { passive: true });
+    if(doc){
+      doc.addEventListener('pointerdown', autoCollapseReaderTools);
+      doc.addEventListener('touchstart', autoCollapseReaderTools, { passive: true });
+    }
+  } catch(e){}
 }
 function toggleReaderTools(){
   var tools = document.querySelectorAll('.hl-tools');
