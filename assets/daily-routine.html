@@ -100,6 +100,9 @@ a{color:inherit}
 .task{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line2)}
 .task:first-of-type{border-top:0;padding-top:2px}
 .check{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);background:var(--bg2);flex:none;display:grid;place-items:center;font-size:14px;color:transparent;margin-top:1px;padding:0;min-height:26px}
+.pct{flex:none;min-width:42px;height:26px;border-radius:999px;border:1px solid var(--line2);background:var(--chip);color:var(--muted);font-size:11px;font-weight:700;margin-top:1px;padding:0 7px;cursor:pointer}
+.pct.part{background:var(--gold-bg);border-color:var(--gold-bg);color:var(--green)}
+.pct.full{background:var(--green);border-color:var(--green);color:var(--on-green)}
 .task.done .check{background:var(--green);border-color:var(--green);color:var(--on-green)}
 .task.done .t-title{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
 .t-title{font-weight:600;font-size:15px;line-height:1.35}
@@ -302,7 +305,7 @@ a{color:inherit}
       </section>
   </div>
 
-  <!-- FOCUS TIMER MODAL (opens from a task's Focus button) -->
+  <!-- FOCUS TIMER MODAL (per-task Focus buttons removed; timer code kept) -->
   <div class="modal-overlay hidden" id="timerModal" role="dialog" aria-modal="true" aria-labelledby="timerModalTitle">
     <div class="modal-card">
       <h3 id="timerModalTitle">Focus Timer</h3>
@@ -505,6 +508,18 @@ var TODAY_ISO="2026-12-01";
 var selectedISO=TODAY_ISO;
 var viewYear=2026, viewMonth=11; // December 2026 (0-based month)
 var doneIds={}, backlogDone={};
+// Per-task progress percent (0–100), the Space's model: tick = 100, unticked = 0,
+// and the left percent badge cycles 0→25→50→75→100 (the Space's quick-percent values).
+var taskProg={}, backlogProg={};
+var BN_DIGITS=['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function bn(n){ return String(n).replace(/[0-9]/g,function(d){ return BN_DIGITS[+d]; }); }
+var PCT_STEPS=[0,25,50,75,100];
+function progOf(id){ return (taskProg[id]!=null)?taskProg[id]:(doneIds[id]?100:0); }
+function backlogProgOf(id){ return (backlogProg[id]!=null)?backlogProg[id]:(backlogDone[id]?100:0); }
+function setProg(id,p){ taskProg[id]=p; if(p>=100) doneIds[id]=true; else delete doneIds[id]; }
+function setBacklogProg(id,p){ backlogProg[id]=p; if(p>=100) backlogDone[id]=true; else delete backlogDone[id]; }
+function nextPct(p){ var i=PCT_STEPS.indexOf(p); return PCT_STEPS[(i<0?0:i+1)%PCT_STEPS.length]; }
+function paintPct(row,p){ var b=row.querySelector('.pct'); if(!b) return; b.textContent=bn(p)+'%'; b.classList.toggle('full',p>=100); b.classList.toggle('part',p>0&&p<100); b.setAttribute('aria-label','Progress '+p+' percent — tap to change'); }
 
 function parseISO(s){ var p=s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
 function toISO(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
@@ -550,12 +565,16 @@ function loadAdded(){
     });
     (data.done||[]).forEach(function(id){ doneIds[id]=true; });
     (data.backlogDone||[]).forEach(function(id){ backlogDone[id]=true; });
+    if(data.prog) Object.keys(data.prog).forEach(function(id){ var p=parseInt(data.prog[id],10); if(!isNaN(p)) taskProg[id]=Math.max(0,Math.min(100,p)); });
+    if(data.backlogProg) Object.keys(data.backlogProg).forEach(function(id){ var p=parseInt(data.backlogProg[id],10); if(!isNaN(p)) backlogProg[id]=Math.max(0,Math.min(100,p)); });
+    if(data.prog) Object.keys(taskProg).forEach(function(id){ if(taskProg[id]>=100) doneIds[id]=true; else delete doneIds[id]; });
+    if(data.backlogProg) Object.keys(backlogProg).forEach(function(id){ if(backlogProg[id]>=100) backlogDone[id]=true; else delete backlogDone[id]; });
     ASSIGNMENTS.sort(function(x,y){ return x.date<y.date?-1:(x.date>y.date?1:0); });
   }catch(e){}
 }
 function persistAdded(){
   try{
-    localStorage.setItem(ADDED_KEY, JSON.stringify({tasks:addedTasks, done:Object.keys(doneIds), backlogDone:Object.keys(backlogDone)}));
+    localStorage.setItem(ADDED_KEY, JSON.stringify({tasks:addedTasks, done:Object.keys(doneIds), backlogDone:Object.keys(backlogDone), prog:taskProg, backlogProg:backlogProg}));
   }catch(e){}
 }
 loadAdded();
@@ -641,7 +660,7 @@ function renderTasks(tasks, info){
   tasks.forEach(function(t){
     var row=document.createElement('div'); row.className='task'+(doneIds[t.id]?' done':'');
     row.dataset.subject=subjectOf(t); row.dataset.type=typeOf(t);
-    row.innerHTML='<button class="check" aria-label="Mark done">✓</button><div><div class="t-title"></div><div class="t-meta"></div><div class="t-note"></div><div class="t-note t-extra"></div></div><div class="task-actions"><button class="timer-btn">◷ Focus</button></div>';
+    row.innerHTML='<button class="pct" aria-label="Progress"></button><div><div class="t-title"></div><div class="t-meta"></div><div class="t-note"></div><div class="t-note t-extra"></div></div><div class="task-actions"><button class="check" aria-label="Mark done">✓</button></div>';
     row.querySelector('.t-title').textContent=t.title;
     row.querySelector('.t-note').textContent=t.detail||'';
     row.querySelector('.t-extra').textContent=t.note||'';
@@ -651,11 +670,17 @@ function renderTasks(tasks, info){
     var dt=document.createElement('span'); dt.className='chip duec'; dt.textContent='Date: '+fmtDateShort(t.date); meta.appendChild(dt);
     if(t.rev){ var rv=document.createElement('span'); rv.className='chip'; rv.textContent='Revision'; meta.appendChild(rv); }
     if(t.due){ var dc=document.createElement('span'); dc.className='chip duec'; dc.textContent='Due: '+fmtDateShort(t.due); meta.appendChild(dc); }
+    paintPct(row, progOf(t.id));
     row.querySelector('.check').addEventListener('click',function(){
-      if(doneIds[t.id]) delete doneIds[t.id]; else doneIds[t.id]=true;
-      row.classList.toggle('done'); persistAdded(); updateProgress(); renderOverdue();
+      setProg(t.id, progOf(t.id)>=100?0:100);
+      row.classList.toggle('done', progOf(t.id)>=100); paintPct(row, progOf(t.id));
+      persistAdded(); updateProgress(); renderOverdue();
     });
-    row.querySelector('.timer-btn').addEventListener('click',function(){ openTimer(t.title); startTimer(); });
+    row.querySelector('.pct').addEventListener('click',function(){
+      setProg(t.id, nextPct(progOf(t.id)));
+      row.classList.toggle('done', progOf(t.id)>=100); paintPct(row, progOf(t.id));
+      persistAdded(); updateProgress(); renderOverdue();
+    });
     list.appendChild(row);
   });
   applyFilter(); updateProgress();
@@ -698,12 +723,19 @@ function renderBacklog(){
   document.getElementById('backlogCount').textContent=BACKLOG.length;
   BACKLOG.forEach(function(b){
     var row=document.createElement('div'); row.className='task'+(backlogDone[b.id]?' done':'');
-    row.innerHTML='<button class="check" aria-label="Mark done">✓</button><div><div class="t-title"></div><div class="t-meta"><span class="chip">Bangla</span><span class="chip">Backlog</span></div><div class="t-note"></div></div>';
+    row.innerHTML='<button class="pct" aria-label="Progress"></button><div><div class="t-title"></div><div class="t-meta"><span class="chip">Bangla</span><span class="chip">Backlog</span></div><div class="t-note"></div></div><div class="task-actions"><button class="check" aria-label="Mark done">✓</button></div>';
     row.querySelector('.t-title').textContent=b.title;
     row.querySelector('.t-note').textContent=b.detail;
+    paintPct(row, backlogProgOf(b.id));
     row.querySelector('.check').addEventListener('click',function(){
-      if(backlogDone[b.id]) delete backlogDone[b.id]; else backlogDone[b.id]=true;
-      row.classList.toggle('done'); persistAdded();
+      setBacklogProg(b.id, backlogProgOf(b.id)>=100?0:100);
+      row.classList.toggle('done', backlogProgOf(b.id)>=100); paintPct(row, backlogProgOf(b.id));
+      persistAdded();
+    });
+    row.querySelector('.pct').addEventListener('click',function(){
+      setBacklogProg(b.id, nextPct(backlogProgOf(b.id)));
+      row.classList.toggle('done', backlogProgOf(b.id)>=100); paintPct(row, backlogProgOf(b.id));
+      persistAdded();
     });
     box.appendChild(row);
   });
@@ -719,18 +751,23 @@ function renderOverdue(){
   list.innerHTML='';
   items.forEach(function(t){
     var row=document.createElement('div'); row.className='task';
-    row.innerHTML='<button class="check" aria-label="Mark done">✓</button><div><div class="t-title"></div><div class="t-meta"></div><div class="t-note"></div></div><div class="task-actions"><button class="timer-btn">◷ Focus</button></div>';
+    row.innerHTML='<button class="pct" aria-label="Progress"></button><div><div class="t-title"></div><div class="t-meta"></div><div class="t-note"></div></div><div class="task-actions"><button class="check" aria-label="Mark done">✓</button></div>';
     row.querySelector('.t-title').textContent=t.title;
     row.querySelector('.t-note').textContent=t.detail||'';
     var meta=row.querySelector('.t-meta');
     var subj=document.createElement('span'); subj.className='chip'; subj.textContent=subjectOf(t); meta.appendChild(subj);
     var typ=document.createElement('span'); typ.className='chip'+(t.kind==='exam'?' pri':''); typ.textContent=typeOf(t); meta.appendChild(typ);
     var dt=document.createElement('span'); dt.className='chip duec'; dt.textContent='Date: '+fmtDateShort(t.date); meta.appendChild(dt);
+    paintPct(row, progOf(t.id));
     row.querySelector('.check').addEventListener('click',function(){
-      doneIds[t.id]=true; persistAdded(); updateProgress(); renderOverdue();
+      setProg(t.id, 100); persistAdded(); updateProgress(); renderOverdue();
       renderTasks(tasksFor(selectedISO), dayInfo(selectedISO));
     });
-    row.querySelector('.timer-btn').addEventListener('click',function(){ openTimer(t.title); startTimer(); });
+    row.querySelector('.pct').addEventListener('click',function(){
+      setProg(t.id, nextPct(progOf(t.id)));
+      persistAdded(); updateProgress(); renderOverdue();
+      renderTasks(tasksFor(selectedISO), dayInfo(selectedISO));
+    });
     list.appendChild(row);
   });
 }
