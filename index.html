@@ -224,6 +224,27 @@
   .sec-row .sec-cnt{font-size:.85rem;color:var(--ink2);white-space:nowrap}
   #toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40;max-width:90%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* AI assistant (v4.5): small transparent floating symbol + panel */
+  #ai-fab{position:fixed;right:14px;bottom:78px;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(185,138,47,.55);background:rgba(185,138,47,.82);color:#fff;display:flex;align-items:center;justify-content:center;z-index:26;cursor:pointer;opacity:.82;box-shadow:0 6px 18px rgba(0,0,0,.22);padding:0}
+  #ai-fab.listening{animation:ai-pulse 1.1s ease-in-out infinite;opacity:1}
+  @keyframes ai-pulse{0%{box-shadow:0 0 0 0 rgba(185,138,47,.55)}70%{box-shadow:0 0 0 12px rgba(185,138,47,0)}100%{box-shadow:0 0 0 0 rgba(185,138,47,0)}}
+  #ai-timer-pill{position:fixed;right:14px;bottom:132px;display:none;background:var(--ink);color:var(--bg);border:none;border-radius:999px;padding:7px 12px;font-size:.85rem;font-weight:700;z-index:26;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+  #ai-timer-pill.on{display:inline-flex;align-items:center;gap:5px}
+  #ai-sheet{z-index:31}
+  #ai-msgs{max-height:38vh;overflow:auto;margin-bottom:10px}
+  .ai-msg{max-width:88%;padding:9px 12px;border-radius:14px;margin:0 0 8px;font-size:.95rem;line-height:1.55;white-space:pre-line}
+  .ai-msg.me{margin-left:auto;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+  .ai-msg.ai{margin-right:auto;background:var(--surface2);color:var(--ink);border-bottom-left-radius:4px}
+  .ai-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .ai-chip{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-size:.85rem;font-weight:600;color:var(--ink);cursor:pointer}
+  .ai-input-row{display:flex;gap:8px;align-items:center}
+  .ai-input-row input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 12px;font-size:1rem;font-family:inherit;outline:none}
+  .ai-input-row input:focus{border-color:var(--accent)}
+  .ai-mic{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .ai-picks{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+  .ai-pick{background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:10px 12px;font-size:.92rem;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+  #ai-suggest{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .ai-suggest{background:var(--surface2);border:1.5px solid var(--line);border-radius:999px;padding:6px 11px;font-size:.82rem;font-weight:600;color:var(--ink2);cursor:pointer}
 </style>
 <style id="custom-style"></style>
 </head>
@@ -553,6 +574,29 @@
 </nav>
 
 <div id="toast"></div>
+
+<!-- ===== AI assistant (v4.5) — floating symbol + panel ===== -->
+<button id="ai-fab" type="button" aria-label="AI সহকারী"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></button>
+<button id="ai-timer-pill" type="button" aria-label="Timer"></button>
+<div class="sheet-backdrop" id="ai-backdrop"></div>
+<div class="sheet" id="ai-sheet">
+  <button class="close-x" id="ai-close" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg></button>
+  <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg> AI সহকারী</h3>
+  <p class="hint" style="margin:0 0 10px">আসল AI নয় — ফোনের ভেতরেই চলা ছোট সহকারী। লিখে বা মাইকে বলো, কাজ করে দেবে।</p>
+  <div id="ai-msgs"></div>
+  <div class="ai-chips">
+    <button type="button" class="ai-chip" data-cmd="টাইমার ২৫ মিনিট">টাইমার ২৫ মিনিট</button>
+    <button type="button" class="ai-chip" data-cmd="ডার্ক থিম করো">ডার্ক থিম</button>
+    <button type="button" class="ai-chip" data-cmd="আজকের রুটিন">আজকের রুটিন</button>
+    <button type="button" class="ai-chip" data-cmd="কী করতে পারো">কী করতে পারো</button>
+  </div>
+  <div id="ai-suggest"></div>
+  <div class="ai-input-row">
+    <input id="ai-input" type="text" placeholder="বলো, কী করবো? যেমন: টাইমার ২৫ মিনিট" autocomplete="off">
+    <button class="ai-mic" id="ai-mic" type="button" aria-label="Voice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></button>
+    <button class="hl-btn" id="ai-send" type="button">পাঠাও</button>
+  </div>
+</div>
 <script>
 (function(){
 'use strict';
@@ -630,7 +674,9 @@ var ICONS = {
   file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
   calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
   rotate: '<path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
-  more: '<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>'
+  more: '<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/>',
+  spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>',
 };
 function ic(name, size, filled){
   size = size || 16;
@@ -687,49 +733,49 @@ function defaultState(){
     hlLabels: { yellow: 'Important', green: 'Definition', pink: 'Revision' },
     sections: [
       { id: 'sec-eng', name: 'English Grammar', files: [
-        { id: 'f-modal', title: 'Modal, Causative & Subjunctive', meta: 'Rules, Previous Questions & Self Test', type: 'asset', src: 'assets/modal-causative-subjunctive.html' },
-        { id: 'f-tense', title: 'Tense', meta: 'Rules, Previous Questions & Self Test', type: 'asset', src: 'assets/tense-visual-infographic.html' },
-        { id: 'f-adj', title: 'Adjective & Degree', meta: 'Rules, Previous Questions & Self Test', type: 'asset', src: 'assets/adjective-degree-visual.html' },
-        { id: 'f-sent', title: 'Sentence Complete', meta: 'Kinds & Transformation', type: 'asset', src: 'assets/sentence-complete.html' },
-        { id: 'f-engtopics', title: 'English Grammar — 6 Topics', meta: 'Inversion • Parallelism • Pin Point Error • Misc Terms • Silent Letter', type: 'asset', src: 'assets/english-topics-combined.html' },
-        { id: 'f-ows', title: 'One Word Substitution', meta: 'English Bichitra', type: 'asset', src: 'assets/one-word-substitution.html' },
-        { id: 'f-conjmaster', title: 'Conjunctions — Rules, Previous Questions & Self Test', meta: '103 questions', type: 'asset', src: 'assets/conjunctions-master.html' },
-        { id: 'f-noun', title: 'Noun & Its Classification', meta: 'English Grammar Notes • PDF', type: 'pdf', src: 'assets/noun-notes.pdf' },
-        { id: 'f-trans', title: 'Transformation of Parts of Speech', meta: '162 word families • PDF', type: 'pdf', src: 'assets/transformation-parts-of-speech.pdf' }
+        { id: 'f-modal', title: 'Modal, Causative & Subjunctive', meta: 'Rules, Previous Questions & Self Test', type: 'asset', src: 'modal-causative-subjunctive.html' },
+        { id: 'f-tense', title: 'Tense', meta: 'Rules, Previous Questions & Self Test', type: 'asset', src: 'tense-visual-infographic.html' },
+        { id: 'f-adj', title: 'Adjective & Degree', meta: 'Rules, Previous Questions & Self Test', type: 'asset', src: 'adjective-degree-visual.html' },
+        { id: 'f-sent', title: 'Sentence Complete', meta: 'Kinds & Transformation', type: 'asset', src: 'sentence-complete.html' },
+        { id: 'f-engtopics', title: 'English Grammar — 6 Topics', meta: 'Inversion • Parallelism • Pin Point Error • Misc Terms • Silent Letter', type: 'asset', src: 'english-topics-combined.html' },
+        { id: 'f-ows', title: 'One Word Substitution', meta: 'English Bichitra', type: 'asset', src: 'one-word-substitution.html' },
+        { id: 'f-conjmaster', title: 'Conjunctions — Rules, Previous Questions & Self Test', meta: '103 questions', type: 'asset', src: 'conjunctions-master.html' },
+        { id: 'f-noun', title: 'Noun & Its Classification', meta: 'English Grammar Notes • PDF', type: 'pdf', src: 'noun-notes.pdf' },
+        { id: 'f-trans', title: 'Transformation of Parts of Speech', meta: '162 word families • PDF', type: 'pdf', src: 'transformation-parts-of-speech.pdf' }
       ]},
       { id: 'sec-test', name: 'Test Sets', files: [
-        { id: 'f-conj', title: 'Conjunctions — Self Test Set 1', meta: '70 questions', type: 'asset', src: 'assets/conjunction-self-test-set-1.html' },
-        { id: 'f-cp', title: 'Clause & Phrase — Self Test Set 1', meta: '53 questions', type: 'asset', src: 'assets/clause-phrase-self-test-set-1.html' }
+        { id: 'f-conj', title: 'Conjunctions — Self Test Set 1', meta: '70 questions', type: 'asset', src: 'conjunction-self-test-set-1.html' },
+        { id: 'f-cp', title: 'Clause & Phrase — Self Test Set 1', meta: '53 questions', type: 'asset', src: 'clause-phrase-self-test-set-1.html' }
       ]},
       { id: 'sec-bn', name: 'Bangla', files: [
-        { id: 'f-bak2', title: 'বাংলা ভাষার ব্যাকরণ — দ্বিতীয় অধ্যায়', meta: 'ধ্বনিতত্ত্ব • 206 MCQs', type: 'asset', src: 'assets/bakaran-ch2.html' },
-        { id: 'f-bak3', title: 'বাংলা ভাষার ব্যাকরণ — তৃতীয় অধ্যায়', meta: '281 MCQs', type: 'asset', src: 'assets/bakaran-ch3.html' },
-        { id: 'f-bak4', title: 'বাংলা ভাষার ব্যাকরণ — চতুর্থ অধ্যায়', meta: '374 MCQs', type: 'asset', src: 'assets/bakaran-ch4.html' },
-        { id: 'f-bak5', title: 'বাংলা ভাষার ব্যাকরণ — পঞ্চম অধ্যায়', meta: 'বাচ্য • উক্তি • যতিচিহ্ন • 85 MCQs', type: 'asset', src: 'assets/bakaran-ch5.html' },
-        { id: 'f-karokmap', title: 'কারক ও বিভক্তি — Visual Map', meta: 'সম্পূর্ণ লাইন-ভিত্তিক ম্যাপ', type: 'asset', src: 'assets/karok-bibhakti-visual-map.html' },
-        { id: 'f-karokpyq', title: 'কারক, বিভক্তি, সম্বন্ধ ও সম্বোধন — PYQ', meta: 'Previous Questions', type: 'asset', src: 'assets/karok-bibhakti-pyq.html' },
-        { id: 'f-abhi', title: 'অভিধান — বর্ণানুক্রম', meta: 'Dictionary', type: 'asset', src: 'assets/abhidhan-dictionary.html' },
-        { id: 'f-pari', title: 'পারিভাষিক শব্দ', meta: '1,442 entries', type: 'asset', src: 'assets/paribhashik-shobdo.html' },
-        { id: 'f-ekkotha', title: 'এক কথায় প্রকাশ — Memory Infographic', meta: 'মনে রাখার কৌশল', type: 'asset', src: 'assets/ek-kothay-prokash.html' },
-        { id: 'f-bcsek', title: 'BCS এক কথায় প্রকাশ — Tap to Reveal', meta: 'Tap to Reveal', type: 'asset', src: 'assets/bcs-ek-kothay-prokash.html' },
-        { id: 'f-synanto', title: 'Synonym & Antonym A–J — Mind-Map', meta: 'Node Diagram Mind-Map', type: 'asset', src: 'assets/synanto-a-j.html' }
+        { id: 'f-bak2', title: 'বাংলা ভাষার ব্যাকরণ — দ্বিতীয় অধ্যায়', meta: 'ধ্বনিতত্ত্ব • 206 MCQs', type: 'asset', src: 'bakaran-ch2.html' },
+        { id: 'f-bak3', title: 'বাংলা ভাষার ব্যাকরণ — তৃতীয় অধ্যায়', meta: '281 MCQs', type: 'asset', src: 'bakaran-ch3.html' },
+        { id: 'f-bak4', title: 'বাংলা ভাষার ব্যাকরণ — চতুর্থ অধ্যায়', meta: '374 MCQs', type: 'asset', src: 'bakaran-ch4.html' },
+        { id: 'f-bak5', title: 'বাংলা ভাষার ব্যাকরণ — পঞ্চম অধ্যায়', meta: 'বাচ্য • উক্তি • যতিচিহ্ন • 85 MCQs', type: 'asset', src: 'bakaran-ch5.html' },
+        { id: 'f-karokmap', title: 'কারক ও বিভক্তি — Visual Map', meta: 'সম্পূর্ণ লাইন-ভিত্তিক ম্যাপ', type: 'asset', src: 'karok-bibhakti-visual-map.html' },
+        { id: 'f-karokpyq', title: 'কারক, বিভক্তি, সম্বন্ধ ও সম্বোধন — PYQ', meta: 'Previous Questions', type: 'asset', src: 'karok-bibhakti-pyq.html' },
+        { id: 'f-abhi', title: 'অভিধান — বর্ণানুক্রম', meta: 'Dictionary', type: 'asset', src: 'abhidhan-dictionary.html' },
+        { id: 'f-pari', title: 'পারিভাষিক শব্দ', meta: '1,442 entries', type: 'asset', src: 'paribhashik-shobdo.html' },
+        { id: 'f-ekkotha', title: 'এক কথায় প্রকাশ — Memory Infographic', meta: 'মনে রাখার কৌশল', type: 'asset', src: 'ek-kothay-prokash.html' },
+        { id: 'f-bcsek', title: 'BCS এক কথায় প্রকাশ — Tap to Reveal', meta: 'Tap to Reveal', type: 'asset', src: 'bcs-ek-kothay-prokash.html' },
+        { id: 'f-synanto', title: 'Synonym & Antonym A–J — Mind-Map', meta: 'Node Diagram Mind-Map', type: 'asset', src: 'synanto-a-j.html' }
       ]},
       { id: 'sec-lit', name: 'Bangla Literature', files: [
-        { id: 'f-sahitya', title: 'সাহিত্য পাঠ — বাংলা প্রথম পত্র', meta: 'বিশ্লেষণ', type: 'asset', src: 'assets/sahitya-path-bishleshon.html' },
-        { id: 'f-kobita12', title: '১২টি কবিতা — লেখক পরিচিতি ও পাঠ পরিচিতি', meta: 'লেখক পরিচিতি', type: 'asset', src: 'assets/12-kobita-lekhok-porichiti.html' },
-        { id: 'f-lalsalu', title: 'লালসালু — উপন্যাস', meta: '641 items • সহপাঠ', type: 'asset', src: 'assets/lalsalu.html' },
-        { id: 'f-kirtan', title: 'শ্রীকৃষ্ণকীর্তন — Highlights', meta: 'Highlights', type: 'asset', src: 'assets/sri-krishna-kirtan-highlights.html' },
-        { id: 'f-charya', title: 'চর্যাপদ — Highlights', meta: 'Varsity Admission', type: 'asset', src: 'assets/charyapod-highlights.html' },
-        { id: 'f-lok', title: 'লোকসাহিত্য — Highlights', meta: 'Highlights', type: 'asset', src: 'assets/loksahitya-highlights.html' },
-        { id: 'f-potrika', title: 'পত্রিকা, সাময়িকী ও সম্পাদক — Highlights', meta: 'Highlights', type: 'asset', src: 'assets/potrika-highlights.html' },
-        { id: 'f-upadhi', title: 'কবি-সাহিত্যিকদের উপাধি ও ছদ্মনাম — Highlights', meta: '38 MCQs • Self Test', type: 'asset', src: 'assets/upadhi-chhoddonam-highlights.html' },
-        { id: 'f-songbad', title: 'বাংলা সংবাদপত্র ও সাময়িকপত্র — সংশোধিত তালিকা', meta: '৩০টি পত্রিকা • PDF', type: 'pdf', src: 'assets/songbadpotro-samoyikpotro.pdf' }
+        { id: 'f-sahitya', title: 'সাহিত্য পাঠ — বাংলা প্রথম পত্র', meta: 'বিশ্লেষণ', type: 'asset', src: 'sahitya-path-bishleshon.html' },
+        { id: 'f-kobita12', title: '১২টি কবিতা — লেখক পরিচিতি ও পাঠ পরিচিতি', meta: 'লেখক পরিচিতি', type: 'asset', src: '12-kobita-lekhok-porichiti.html' },
+        { id: 'f-lalsalu', title: 'লালসালু — উপন্যাস', meta: '641 items • সহপাঠ', type: 'asset', src: 'lalsalu.html' },
+        { id: 'f-kirtan', title: 'শ্রীকৃষ্ণকীর্তন — Highlights', meta: 'Highlights', type: 'asset', src: 'sri-krishna-kirtan-highlights.html' },
+        { id: 'f-charya', title: 'চর্যাপদ — Highlights', meta: 'Varsity Admission', type: 'asset', src: 'charyapod-highlights.html' },
+        { id: 'f-lok', title: 'লোকসাহিত্য — Highlights', meta: 'Highlights', type: 'asset', src: 'loksahitya-highlights.html' },
+        { id: 'f-potrika', title: 'পত্রিকা, সাময়িকী ও সম্পাদক — Highlights', meta: 'Highlights', type: 'asset', src: 'potrika-highlights.html' },
+        { id: 'f-upadhi', title: 'কবি-সাহিত্যিকদের উপাধি ও ছদ্মনাম — Highlights', meta: '38 MCQs • Self Test', type: 'asset', src: 'upadhi-chhoddonam-highlights.html' },
+        { id: 'f-songbad', title: 'বাংলা সংবাদপত্র ও সাময়িকপত্র — সংশোধিত তালিকা', meta: '৩০টি পত্রিকা • PDF', type: 'pdf', src: 'songbadpotro-samoyikpotro.pdf' }
       ]},
       { id: 'sec-gk', name: 'GK', files: [
-        { id: 'f-gk', title: 'GK Supplement 2026-27', meta: '2,841 MCQs • 30 chapters', type: 'asset', src: 'assets/gk-supplement-all-mcq.html' },
-        { id: 'f-ritu', title: 'ঋতুবর্ণন — 100 MCQ', meta: 'Varsity Kha • PDF', type: 'pdf', src: 'assets/ritubarnon-100-mcq.pdf' },
-        { id: 'f-confu', title: 'GK Confusion Postmortem — History Notes', meta: 'Parts 1–10 • PDF', type: 'pdf', src: 'assets/gk-confusion-postmortem-history.pdf' },
-        { id: 'f-acad', title: 'Academic to Admission', meta: '৪৬ পৃষ্ঠা • PDF', type: 'pdf', src: 'assets/academic-to-admission.pdf' }
+        { id: 'f-gk', title: 'GK Supplement 2026-27', meta: '2,841 MCQs • 30 chapters', type: 'asset', src: 'gk-supplement-all-mcq.html' },
+        { id: 'f-ritu', title: 'ঋতুবর্ণন — 100 MCQ', meta: 'Varsity Kha • PDF', type: 'pdf', src: 'ritubarnon-100-mcq.pdf' },
+        { id: 'f-confu', title: 'GK Confusion Postmortem — History Notes', meta: 'Parts 1–10 • PDF', type: 'pdf', src: 'gk-confusion-postmortem-history.pdf' },
+        { id: 'f-acad', title: 'Academic to Admission', meta: '৪৬ পৃষ্ঠা • PDF', type: 'pdf', src: 'academic-to-admission.pdf' }
       ]}
     ],
     highlights: {},
@@ -1922,6 +1968,7 @@ function runFind(){
   clearFind();
   var q = ($('find-input').value || '').trim();
   if(!q || !currentFile) return;
+  var bar = $('find-bar'); if(bar) bar.classList.add('on');
   var doc = null;
   try { doc = $('reader-frame').contentDocument; } catch(e){}
   if(!doc || !doc.body) return;
@@ -2393,6 +2440,7 @@ function bindEvents(){
     window.location.reload();
   };
   bindActionSheet();
+  bindAssistant();
 }
 function stepFont(dir){
   var i = FONT_STEPS.indexOf(state.fontSize);
@@ -2402,6 +2450,459 @@ function stepFont(dir){
   if(j >= FONT_STEPS.length) j = FONT_STEPS.length - 1;
   state.fontSize = FONT_STEPS[j];
   save(); applyAppearance();
+}
+
+/* ---------- AI assistant (v4.5) ---------- */
+/* Small on-device assistant: fixed typed/voice commands only. It is NOT a real
+   LLM — there is no server and no API key, so it only understands the commands
+   listed in aiHelpText(). Bengali + English, Bengali digits included. */
+var AI_NL = String.fromCharCode(10);
+var BN_DIGITS = {'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+function aiNormDigits(s){ return String(s == null ? '' : s).replace(/[০-৯]/g, function(d){ return BN_DIGITS[d]; }); }
+function aiNorm(s){ return aiNormDigits(String(s == null ? '' : s).toLowerCase()).split(String.fromCharCode(8204)).join('').split(String.fromCharCode(8205)).join('').replace(/ +/g, ' ').trim(); }
+function aiHelpText(){
+  return ['আমি এই অ্যাপের ছোট সহকারী — আসল AI নই, ফোনের ভেতরেই চলি।',
+    '• টাইমার: "টাইমার ২৫ মিনিট" / "টাইমার থামাও"',
+    '• থিম: "ডার্ক থিম করো" / "Nord থিম"',
+    '• ফাইল: "লালসালু খোলো" / "open GK" / "আগেরটা খোলো"',
+    '• "আজকের রুটিন", "আজ কতক্ষণ পড়েছি", "রিভিশন দাও"',
+    '• "বুকমার্ক করো", "এই ফাইলের হাইলাইট", "এই ফাইলে খুঁজো …"',
+    '• "হোম", "লাইব্রেরি", "হাইলাইটস", "সেটিংস", "পড়ে শোনাও", "ফন্ট বড় করো"'].join(AI_NL);
+}
+var AI_THEMES = [
+  { id: 'cream', words: ['cream', 'ক্রিম', 'light', 'লাইট', 'day', 'দিন'] },
+  { id: 'paper', words: ['paper', 'পেপার', 'সাদা'] },
+  { id: 'sage', words: ['sage', 'সেজ'] },
+  { id: 'notion', words: ['notion', 'নোশন'] },
+  { id: 'libby', words: ['libby', 'লিবি', 'maroon', 'মেরুন'] },
+  { id: 'nord', words: ['nord', 'নর্ড', 'dark', 'ডার্ক', 'night', 'রাত', 'অন্ধকার'] },
+  { id: 'rosepine', words: ['rose', 'রোজ', 'rosé', 'pine', 'পাইন'] },
+  { id: 'everforest', words: ['everforest', 'এভারফরেস্ট', 'forest', 'বন'] },
+  { id: 'oled', words: ['oled', 'ওলেড', 'black', 'কালো'] },
+  { id: 'neon', words: ['neon', 'নিয়ন'] },
+  { id: 'boldgrad', words: ['bold', 'বোল্ড', 'gradient', 'গ্রেডিয়েন্ট'] },
+  { id: 'brutal', words: ['brutal', 'ব্রুটাল', 'neubrutal', 'নিউব্রুটাল'] }
+];
+function aiMatchTheme(t){
+  var hasThemeWord = /(থিম|theme)/.test(t);
+  var i, j, w;
+  for(i = 0; i < AI_THEMES.length; i++){
+    for(j = 0; j < AI_THEMES[i].words.length; j++){
+      w = AI_THEMES[i].words[j];
+      if(w === 'day' || w === 'দিন' || w === 'light' || w === 'লাইট') continue;
+      if(t.indexOf(w) !== -1) return AI_THEMES[i].id;
+    }
+  }
+  if(hasThemeWord){
+    for(i = 0; i < AI_THEMES.length; i++){
+      for(j = 0; j < AI_THEMES[i].words.length; j++){
+        if(t.indexOf(AI_THEMES[i].words[j]) !== -1) return AI_THEMES[i].id;
+      }
+    }
+  }
+  return null;
+}
+function parseAiCommand(raw){
+  var t = aiNorm(raw);
+  if(!t) return { intent: 'empty' };
+  var m;
+  if(/(টাইমার|timer|ফোকাস|focus)/.test(t) && /(থামাও|বন্ধ|stop|শেষ করো)/.test(t)) return { intent: 'timer_stop' };
+  if(/(টাইমার|timer)/.test(t) || (/(ফোকাস|focus)/.test(t) && /[0-9]/.test(t))){
+    m = t.match(/([0-9]{1,3})/);
+    var min = m ? parseInt(m[1], 10) : 25;
+    if(min < 1) min = 1; if(min > 180) min = 180;
+    return { intent: 'timer_start', minutes: min };
+  }
+  if(/^(ফোকাস|focus)( মোড| mode)?$/.test(t)) return { intent: 'focus_toggle' };
+  var themeId = aiMatchTheme(t);
+  if(themeId) return { intent: 'theme', themeId: themeId };
+  if(/(থিম|theme)/.test(t)) return { intent: 'theme_unknown' };
+  if(/(পড়ে শোনাও|শোনাও|read aloud|read it)/.test(t)) return { intent: 'read_aloud' };
+  if(/(ফন্ট|font|অক্ষর|লেখা)/.test(t)){
+    if(/(বড়|বাড়াও|বড় করো|bigger|larger|বৃদ্ধি)/.test(t)) return { intent: 'font_up' };
+    if(/(ছোট|কমাও|ছোট করো|smaller|কমান)/.test(t)) return { intent: 'font_down' };
+  }
+  if(/(আগেরটা|আগের ফাইল|শেষ ফাইল|যেটা পড়ছিলে|resume|continue|আবার শুরু)/.test(t)) return { intent: 'resume' };
+  if(/(আজ কতক্ষণ|কতক্ষণ পড়েছি|কত মিনিট পড়েছি|আজকের পড়া|how long.*read|reading stats|আজকের হিসাব|কতক্ষণ পড়লাম)/.test(t)) return { intent: 'stats' };
+  if(/(^| )(রিভিশন|রিভিউ|review)( |$)/.test(t)) return { intent: 'review' };
+  if(/(বুকমার্ক|bookmark)/.test(t) && /(করো|দাও|রাখো|কর|add|save)/.test(t)) return { intent: 'bookmark_current' };
+  if(/(এই ফাইলের|এই বইয়ের|current file)/.test(t) && /(হাইলাইট|highlight)/.test(t)) return { intent: 'file_highlights' };
+  m = t.match(/^(?:এই ফাইলে|এই বইয়ে|in this file) +(?:খুঁজো|খুঁজে|find|খুঁজুন) +(.+)$/);
+  if(m) return { intent: 'find_in_file', query: m[1].trim() };
+  m = t.match(/^(?:এই ফাইলে|এই বইয়ে) +(.+?) +(?:খুঁজো|খুঁজে|find)$/);
+  if(m) return { intent: 'find_in_file', query: m[1].trim() };
+  var openQ = null;
+  m = t.match(/^(খোলো|খুলো|open) +(.+)$/);
+  if(m) openQ = m[2];
+  else { m = t.match(/^(.+?) +(খোলো|খুলো|open|পড়ো)$/); if(m) openQ = m[1]; }
+  if(openQ){
+    openQ = openQ.replace(/^(ফাইল|file|বই) +/, '').replace(/ +(ফাইল|file|টা|টি)$/, '').trim();
+    if(openQ) return { intent: 'open_file', query: openQ };
+  }
+  if(/(রুটিন|routine)/.test(t)) return { intent: 'tab', view: 'routine' };
+  if(/(হোম|home|হোমপেজ)/.test(t)) return { intent: 'tab', view: 'home' };
+  if(/(লাইব্রেরি|library|বইয়ের তাক)/.test(t)) return { intent: 'tab', view: 'library' };
+  if(/(বুকমার্ক|bookmark)/.test(t)) return { intent: 'tab', view: 'highlights' };
+  if(/(হাইলাইট|highlight)/.test(t)) return { intent: 'tab', view: 'highlights' };
+  if(/(ফেভারিট|favourite|favorite|প্রিয়)/.test(t)) return { intent: 'favourites' };
+  if(/(সেটিংস|settings|সেটিং)/.test(t)) return { intent: 'tab', view: 'settings' };
+  if(/(নতুন নোট|নোট লেখো|নোট লিখ|add (a )?note|নোট লেখ)/.test(t)) return { intent: 'tab', view: 'add' };
+  m = t.match(/^(খোঁজো|খুঁজো|খুঁজে দাও|search|খুঁজুন) +(.+)$/);
+  if(m) return { intent: 'search', query: m[2].trim() };
+  if(/(কী করতে পারো|কি করতে পারো|কী পারো|help|সাহায্য|সহায়তা)/.test(t)) return { intent: 'help' };
+  return { intent: 'unknown' };
+}
+function aiFindFiles(q){
+  var nq = aiNorm(q);
+  var files = allFiles();
+  var scored = [];
+  files.forEach(function(f){
+    var title = aiNorm(f.title);
+    var score = -1;
+    if(title === nq) score = 4;
+    else if(title.indexOf(nq) === 0) score = 3;
+    else if(title.indexOf(nq) !== -1) score = 2;
+    else {
+      var words = nq.split(' ');
+      var hit = false;
+      for(var i = 0; i < words.length; i++){ if(words[i] && title.indexOf(words[i]) !== -1){ hit = true; break; } }
+      if(hit) score = 1;
+    }
+    if(score >= 0) scored.push({ file: f, score: score });
+  });
+  scored.sort(function(a, b){ return b.score - a.score; });
+  return scored;
+}
+/* ---------- countdown timer (v4.5 — no timer existed before) ---------- */
+var aiTimer = { id: null, endAt: 0, totalMin: 0 };
+function aiStartTimer(min){
+  aiStopTimer(true);
+  aiTimer.totalMin = min;
+  aiTimer.endAt = Date.now() + min * 60000;
+  aiTimer.id = setInterval(aiTimerTick, 1000);
+  aiTimerTick();
+  var pill = $('ai-timer-pill'); if(pill) pill.classList.add('on');
+}
+function aiTimerTick(){
+  var left = aiTimer.endAt - Date.now();
+  var pill = $('ai-timer-pill');
+  if(left <= 0){
+    aiStopTimer(true);
+    if(pill) pill.classList.remove('on');
+    toast('টাইমার শেষ হয়েছে — বিরতি নাও');
+    try { if(navigator.vibrate) navigator.vibrate(200); } catch(e){}
+    return;
+  }
+  var s = Math.ceil(left / 1000);
+  var mm = Math.floor(s / 60), ss = s % 60;
+  if(pill) pill.innerHTML = ic('clock', 14) + ' ' + mm + ':' + (ss < 10 ? '0' : '') + ss;
+}
+function aiStopTimer(silent){
+  if(aiTimer.id){ clearInterval(aiTimer.id); aiTimer.id = null; }
+  var pill = $('ai-timer-pill'); if(pill) pill.classList.remove('on');
+  if(!silent) toast('টাইমার বন্ধ হয়েছে');
+}
+/* ---------- panel + messages ---------- */
+function setAiPanel(open){
+  $('ai-sheet').classList.toggle('on', !!open);
+  $('ai-backdrop').classList.toggle('on', !!open);
+  var f = $('ai-fab'); if(f) f.style.display = open ? 'none' : '';
+  if(open){
+    aiGreet();
+    aiSuggest('');
+    var i = $('ai-input'); if(i){ try { i.focus(); } catch(e){} }
+  }
+}
+function aiGreet(){
+  var box = $('ai-msgs'); if(!box || box.children.length) return;
+  var h = new Date().getHours();
+  var g = h < 5 ? 'শুভ রাত্রি' : h < 12 ? 'শুভ সকাল' : h < 17 ? 'শুভ দুপুর' : h < 20 ? 'শুভ সন্ধ্যা' : 'শুভ রাত্রি';
+  aiAddMsg('ai', g + '! আমি তোমার ছোট সহকারী। বলো, কী করবো?');
+}
+function aiAddMsg(role, text){
+  var box = $('ai-msgs'); if(!box) return;
+  var d = document.createElement('div');
+  d.className = 'ai-msg ' + (role === 'user' ? 'me' : 'ai');
+  d.textContent = text;
+  box.appendChild(d);
+  try { box.scrollTop = box.scrollHeight; } catch(e){}
+}
+function aiShowPicks(files){
+  var box = $('ai-msgs'); if(!box) return;
+  var wrap = document.createElement('div');
+  wrap.className = 'ai-picks';
+  files.forEach(function(f){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'ai-pick'; b.textContent = f.title;
+    b.onclick = function(){ setAiPanel(false); openFile(f.id); };
+    wrap.appendChild(b);
+  });
+  box.appendChild(wrap);
+  try { box.scrollTop = box.scrollHeight; } catch(e){}
+}
+/* ---------- suggestions + recent commands ---------- */
+var AI_SUGGESTIONS = ['টাইমার ২৫ মিনিট', 'টাইমার থামাও', 'ডার্ক থিম করো', 'Nord থিম', 'আজকের রুটিন', 'আগেরটা খোলো', 'আজ কতক্ষণ পড়েছি', 'রিভিশন দাও', 'বুকমার্ক করো', 'এই ফাইলের হাইলাইট', 'ফন্ট বড় করো', 'পড়ে শোনাও', 'লালসালু খোলো', 'খোঁজো Conjunction', 'কী করতে পারো'];
+var aiRecent = [];
+function aiRemember(raw){
+  var t = String(raw || '').trim(); if(!t) return;
+  var n = aiNorm(t);
+  for(var i = 0; i < aiRecent.length; i++){ if(aiNorm(aiRecent[i]) === n){ aiRecent.splice(i, 1); break; } }
+  aiRecent.unshift(t);
+  if(aiRecent.length > 5) aiRecent.length = 5;
+}
+function aiSuggest(q){
+  var box = $('ai-suggest'); if(!box) return;
+  box.innerHTML = '';
+  var nq = aiNorm(q);
+  var list = [];
+  var i;
+  if(!nq){ list = aiRecent.slice(0, 4); }
+  else {
+    for(i = 0; i < AI_SUGGESTIONS.length; i++){ if(aiNorm(AI_SUGGESTIONS[i]).indexOf(nq) !== -1) list.push(AI_SUGGESTIONS[i]); }
+    list = list.slice(0, 4);
+  }
+  list.forEach(function(s){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'ai-suggest'; b.textContent = s;
+    b.onclick = function(){ runAiCommand(s, 'typed'); };
+    box.appendChild(b);
+  });
+}
+/* ---------- floating symbol: context tap ---------- */
+function aiCurrentView(){
+  if($('view-reader').classList.contains('active')) return 'reader';
+  var v = document.querySelector('.view.active');
+  return v ? v.id.replace('view-', '') : 'home';
+}
+function aiFabTap(){
+  if(aiCurrentView() === 'home'){ setAiPanel(true); return; }
+  aiListenDirect();
+}
+function aiListenDirect(){
+  if(aiVoiceAvailable()){ aiStartVoice(); return; }
+  toast('এই ফোনে ভয়েস চলে না — লিখে বলো');
+  setAiPanel(true);
+}
+/* ---------- voice ---------- */
+var aiListening = false, aiRecog = null;
+function hasVoiceBridge(){ try { return !!(window.Android && window.Android.startVoiceInput); } catch(e){ return false; } }
+function aiVoiceAvailable(){
+  if(hasVoiceBridge()) return true;
+  return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+}
+function syncAiFab(){ var f = $('ai-fab'); if(f) f.classList.toggle('listening', aiListening); }
+function syncAiMicButtons(){
+  var show = aiVoiceAvailable();
+  var ms = document.querySelectorAll('.ai-mic');
+  for(var i = 0; i < ms.length; i++) ms[i].style.display = show ? '' : 'none';
+}
+function aiStartVoice(){
+  if(aiListening) return;
+  if(hasVoiceBridge()){
+    try { window.Android.startVoiceInput(); aiListening = true; syncAiFab(); return; } catch(e){ aiListening = false; }
+  }
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(SR){
+    try {
+      aiRecog = new SR();
+      aiRecog.lang = 'bn-BD';
+      aiRecog.interimResults = false;
+      aiRecog.maxAlternatives = 1;
+      aiRecog.onresult = function(ev){
+        var t = '';
+        try { t = ev.results[0][0].transcript; } catch(e){}
+        aiListening = false; syncAiFab();
+        if(t) aiHandleVoiceText(t);
+      };
+      aiRecog.onerror = function(){ aiListening = false; syncAiFab(); toast('শোনা যায়নি — আবার চেষ্টা করো'); };
+      aiRecog.onend = function(){ if(aiListening){ aiListening = false; syncAiFab(); } };
+      aiRecog.start();
+      aiListening = true; syncAiFab();
+      return;
+    } catch(e){ aiListening = false; }
+  }
+  toast('এই ফোনে ভয়েস চলে না — লিখে বলো');
+  setAiPanel(true);
+}
+function aiHandleVoiceText(text){ return runAiCommand(text, 'voice'); }
+/* Native bridge callbacks (called from MainActivity SpeechRecognizer). */
+function aiOnVoiceResult(text){ aiListening = false; syncAiFab(); if(text) aiHandleVoiceText(String(text)); }
+function aiOnVoiceError(code){ aiListening = false; syncAiFab(); toast('শোনা যায়নি — আবার চেষ্টা করো'); }
+/* Spoken confirmation (voice commands only — hands-free). */
+function aiSpeak(text){
+  try {
+    if(!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    var u = new window.SpeechSynthesisUtterance(text);
+    u.lang = 'bn-BD';
+    window.speechSynthesis.speak(u);
+  } catch(e){}
+}
+/* ---------- run a command ---------- */
+function aiLeaveReader(){ if($('view-reader').classList.contains('active')) closeReader(); }
+function runAiCommand(raw, source){
+  var p = parseAiCommand(raw);
+  if(!p || p.intent === 'empty') return '';
+  aiRemember(raw);
+  var reply = '';
+  var needPanel = false;
+  var i, best, scored, top;
+  if(p.intent === 'timer_start'){ aiStartTimer(p.minutes); reply = 'টাইমার চালু হলো — ' + p.minutes + ' মিনিট। শেষ হলে জানিয়ে দেবো।'; }
+  else if(p.intent === 'timer_stop'){
+    if(aiTimer.id){ aiStopTimer(); reply = 'টাইমার বন্ধ করে দিয়েছি।'; }
+    else reply = 'এখন কোনো টাইমার চলছে না।';
+  }
+  else if(p.intent === 'focus_toggle'){
+    if($('view-reader').classList.contains('active')){ setReaderSetting('focus', !state.readerSettings.focus); reply = state.readerSettings.focus ? 'ফোকাস মোড চালু করেছি।' : 'ফোকাস মোড বন্ধ করেছি।'; }
+    else reply = 'ফোকাস মোড পড়ার সময় কাজ করে — আগে একটা ফাইল খোলো।';
+  }
+  else if(p.intent === 'theme'){ applyTheme(p.themeId); var tn = themeById(p.themeId); reply = 'থিম বদলে দিয়েছি — ' + (tn ? tn.name : p.themeId) + '।'; }
+  else if(p.intent === 'theme_unknown'){ reply = 'কোন থিম চাও? যেমন: ডার্ক, Cream, Nord, Rosé Pine, Neon।'; }
+  else if(p.intent === 'read_aloud'){
+    if(!$('view-reader').classList.contains('active')){ reply = 'আগে একটা ফাইল খোলো, তারপর পড়ে শোনাবো।'; }
+    else { speakReader(); reply = ttsSpeaking ? 'পড়ে শোনাচ্ছি…' : 'পড়া থামিয়ে দিয়েছি।'; }
+  }
+  else if(p.intent === 'font_up' || p.intent === 'font_down'){
+    var dir = p.intent === 'font_up' ? 1 : -1;
+    if($('view-reader').classList.contains('active')){
+      var cur = (state.readerSettings && state.readerSettings.fontSize) || 17;
+      setReaderSetting('fontSize', Math.min(22, Math.max(15, cur + dir)));
+    } else { stepFont(dir); }
+    reply = dir > 0 ? 'ফন্ট বড় করে দিয়েছি।' : 'ফন্ট ছোট করে দিয়েছি।';
+  }
+  else if(p.intent === 'resume'){
+    if(state.lastOpened && state.lastOpened.fileId){
+      setAiPanel(false);
+      openFile(state.lastOpened.fileId, null, state.lastOpened.scrollY || 0);
+      reply = '‘' + state.lastOpened.title + '’ — যেখানে থামলে সেখান থেকেই খুলে দিয়েছি।';
+    } else reply = 'এখনো কোনো ফাইল খোলা হয়নি।';
+  }
+  else if(p.intent === 'stats'){
+    var today = minutesForDay(todayKey());
+    var week = weekMinutes();
+    var fin = (state.stats.finished || []).length;
+    var streak = currentStreak();
+    reply = 'আজ ' + today + ' মিনিট পড়েছো • এই সপ্তাহে ' + week + ' মিনিট • ' + fin + 'টা ফাইল শেষ • ' + streak + ' দিনের স্ট্রিক।';
+  }
+  else if(p.intent === 'review'){
+    setAiPanel(false);
+    aiLeaveReader();
+    showView('highlights');
+    var rb = $('review-box'); if(rb){ try { rb.scrollIntoView({ block: 'start' }); } catch(e){} }
+    reply = 'আজকের রিভিশন (Review 5) দেখাচ্ছি।';
+  }
+  else if(p.intent === 'bookmark_current'){
+    if($('view-reader').classList.contains('active') && currentFile){ saveBookmark(); reply = 'বুকমার্ক করে রেখেছি।'; }
+    else reply = 'আগে একটা ফাইল খোলো, তারপর বুকমার্ক করবো।';
+  }
+  else if(p.intent === 'file_highlights'){
+    if($('view-reader').classList.contains('active') && currentFile){
+      var ft = currentFile.title;
+      hlFilter.file = currentFile.id;
+      var sel = $('hl-filter-file'); if(sel) sel.value = currentFile.id;
+      renderHighlights();
+      setAiPanel(false);
+      aiLeaveReader();
+      showView('highlights');
+      reply = '‘' + ft + '’-এর হাইলাইটগুলো দেখাচ্ছি।';
+    } else reply = 'আগে একটা ফাইল খোলো।';
+  }
+  else if(p.intent === 'find_in_file'){
+    if($('view-reader').classList.contains('active') && currentFile){
+      setAiPanel(false);
+      var bar = $('find-bar'); if(bar) bar.classList.add('on');
+      var fi = $('find-input'); if(fi) fi.value = p.query;
+      runFind();
+      var cnt = $('find-count') ? $('find-count').textContent : '';
+      reply = (cnt && cnt.indexOf('No matches') === -1) ? '‘' + p.query + '’ — ' + cnt + '।' : '‘' + p.query + '’ এই ফাইলে পেলাম না।';
+    } else reply = 'আগে একটা ফাইল খোলো, তারপর এই ফাইলে খুঁজবো।';
+  }
+  else if(p.intent === 'open_file'){
+    scored = aiFindFiles(p.query);
+    if(!scored.length){ reply = '‘' + p.query + '’ নামে কোনো ফাইল পেলাম না।'; }
+    else {
+      top = scored[0].score;
+      best = [];
+      for(i = 0; i < scored.length; i++){ if(scored[i].score === top) best.push(scored[i].file); }
+      if(best.length === 1){
+        setAiPanel(false);
+        openFile(best[0].id);
+        reply = '‘' + best[0].title + '’ খুলে দিয়েছি।';
+      } else {
+        needPanel = true;
+        reply = 'কোনটা খুলবো? নিচে থেকে বেছে নাও:';
+      }
+    }
+    var panelOpen2 = $('ai-sheet').classList.contains('on');
+    if(panelOpen2 || needPanel){
+      aiAddMsg('user', raw); aiAddMsg('ai', reply);
+      if(best && best.length > 1) aiShowPicks(best.slice(0, 5));
+      if(needPanel) setAiPanel(true);
+    } else toast(reply);
+    if(source === 'voice' && reply && !needPanel) aiSpeak(reply);
+    return reply;
+  }
+  else if(p.intent === 'tab'){
+    setAiPanel(false);
+    aiLeaveReader();
+    showView(p.view);
+    reply = p.view === 'routine' ? 'আজকের রুটিন দেখাচ্ছি।' : p.view === 'home' ? 'হোমে নিয়ে যাচ্ছি।' : p.view === 'library' ? 'লাইব্রেরি খুলে দিয়েছি।' : p.view === 'highlights' ? 'হাইলাইটস দেখাচ্ছি।' : p.view === 'settings' ? 'সেটিংস খুলে দিয়েছি।' : 'খুলে দিয়েছি।';
+  }
+  else if(p.intent === 'favourites'){
+    setAiPanel(false);
+    aiLeaveReader();
+    libFilter = 'fav';
+    document.querySelectorAll('#filter-chips .chip').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-filter') === 'fav'); });
+    showView('library'); renderSections();
+    reply = 'ফেভারিট ফাইলগুলো দেখাচ্ছি।';
+  }
+  else if(p.intent === 'search'){
+    setAiPanel(false);
+    aiLeaveReader();
+    showView('library');
+    var s = $('search');
+    s.value = p.query;
+    s.dispatchEvent(new window.Event('input', { bubbles: true }));
+    reply = '‘' + p.query + '’ খুঁজছি।';
+  }
+  else if(p.intent === 'help'){ needPanel = true; reply = aiHelpText(); }
+  else { reply = 'বুঝতে পারিনি। আমি পারি: টাইমার, থিম বদল, ফাইল খোলা, রুটিন, খোঁজা, পড়ে শোনানো, ফন্ট বড়/ছোট। "কী করতে পারো" লিখলে পুরো তালিকা দেখাবো।'; }
+  var panelOpen = $('ai-sheet').classList.contains('on');
+  if(panelOpen || needPanel){ aiAddMsg('user', raw); aiAddMsg('ai', reply); if(needPanel) setAiPanel(true); }
+  else toast(reply);
+  if(source === 'voice' && reply && !needPanel) aiSpeak(reply);
+  return reply;
+}
+function aiSendTyped(){
+  var input = $('ai-input'); if(!input) return;
+  var text = input.value.trim(); if(!text) return;
+  input.value = '';
+  aiSuggest('');
+  runAiCommand(text, 'typed');
+}
+function bindAssistant(){
+  var fab = $('ai-fab');
+  if(fab) fab.onclick = aiFabTap;
+  var pill = $('ai-timer-pill');
+  if(pill) pill.onclick = function(){ setAiPanel(true); };
+  var bd = $('ai-backdrop');
+  if(bd) bd.onclick = function(){ setAiPanel(false); };
+  var close = $('ai-close');
+  if(close) close.onclick = function(){ setAiPanel(false); };
+  var send = $('ai-send');
+  if(send) send.onclick = aiSendTyped;
+  var input = $('ai-input');
+  if(input){
+    input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); aiSendTyped(); } });
+    input.addEventListener('input', function(){ aiSuggest(input.value); });
+    input.addEventListener('focus', function(){ aiSuggest(input.value); });
+  }
+  var mic = $('ai-mic');
+  if(mic) mic.onclick = function(){ aiStartVoice(); };
+  document.querySelectorAll('.ai-chip').forEach(function(c){
+    c.onclick = function(){ var cmd = c.getAttribute('data-cmd'); if(cmd) runAiCommand(cmd, 'typed'); };
+  });
+  syncAiMicButtons();
 }
 
 /* ---------- init ---------- */
@@ -2436,7 +2937,19 @@ window.__aa = {
   routineSrc: routineSrc,
   renderProfile: renderProfile,
   handlePhotoFile: handlePhotoFile,
-  speakReader: speakReader
+  speakReader: speakReader,
+  parseAiCommand: parseAiCommand,
+  runAiCommand: runAiCommand,
+  setAiPanel: setAiPanel,
+  aiStartTimer: aiStartTimer,
+  aiStopTimer: aiStopTimer,
+  aiFabTap: aiFabTap,
+  aiCurrentView: aiCurrentView,
+  aiVoiceAvailable: aiVoiceAvailable,
+  aiStartVoice: aiStartVoice,
+  aiSuggest: aiSuggest,
+  onVoiceResult: aiOnVoiceResult,
+  onVoiceError: aiOnVoiceError
 };
 load();
 ensureDefaultFiles();
