@@ -187,8 +187,10 @@ button.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .det-sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--shadow-sm);margin-top:14px}
 .det-sec h3{font-size:16.5px;font-weight:800;line-height:1.4;margin:0}
 .det-sec .lbl + h3{margin-top:9px}
-.det-sec p{margin:10px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.8}
-.det-sec p b{color:var(--ink)}
+.det-sec .det-lines{margin-top:10px}
+.det-sec .det-line{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px;color:var(--ink2);line-height:1.65}
+.det-sec .det-line:last-child{border-bottom:none;padding-bottom:0}
+.det-sec .det-line b{color:var(--ink)}
 .det-sec .site-row{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .site-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;text-decoration:none;
   border:1px solid var(--line2);border-radius:10px;padding:8px 13px;color:var(--acc);background:var(--card2)}
@@ -397,7 +399,6 @@ footer{margin-top:34px;color:var(--ink3);font-size:12.5px;line-height:1.6;text-a
       <p class="sec-sub">For all 11 universities: which subjects a humanities student can get from units outside their own stream — the headline figures, each labelled by session. NOT FOUND is shown as জানা যায়নি on the detail cards.</p>
       <div class="cross-grid">
         <div class="cross"><span class="big">51 seats</span><h3>DU Science (Ka) — 2025–26 অনুযায়ী</h3><p>Only 4 departments open to humanities: <span class="bn">গণিত</span> 3, <span class="bn">পরিসংখ্যান</span> 3, <span class="bn">মনোবিজ্ঞান</span> 20, <span class="bn">ভূগোল ও পরিবেশ</span> 25. Separate paper: Bangla, English, ICT + one of Maths / Statistics / Psychology / Economics / Geography.</p></div>
-        <div class="cross"><span class="big">1,106</span><h3>JU — no stream cap</h3><p>Seats a humanities student can contest across JU’s units — the most open cross-stream route of all 11. Exams run 10–21 January 2027 on the JU campus, Savar only.</p></div>
         <div class="cross"><span class="big">B only</span><h3>GST cluster — A &amp; C closed</h3><p>For humanities students the GST test is the B unit only (19 March 2027). A (Science) and C (Business) are closed to humanities. One test, 23 member universities for 2026–27.</p></div>
         <div class="cross"><span class="big">8.00</span><h3>DU IBA — the GPA trap</h3><p>IBA (BBA) needs a total of 8.00 with 3.50 in each exam — higher than DU B-unit’s 7.50 / 3.00. 120 seats, open to all streams on merit. Fee ৳1,500.</p></div>
         <div class="cross"><span class="big">25 seats</span><h3>DU Business (Ga) — 2025–26 অনুযায়ী</h3><p>All 9 departments are reachable, but humanities holds only 25 seats. Condition: GPA ≥ 3.00 in HSC 200-mark Economics or Statistics.</p></div>
@@ -460,9 +461,9 @@ var UNIS = [
    fee:"B unit ৳1,200 · IBA ৳1,500",
    site:"https://admission.eis.du.ac.bd", siteTxt:"admission.eis.du.ac.bd",
    details:[
-     ["2026–27 নিশ্চিত","<b>Eligibility (humanities):</b> SSC 2021–2024, HSC 2026 only — no second-timers. B-unit (Kha): total GPA <b>7.50</b>, minimum <b>3.00</b> in each, 4th subject included. IBA: total <b>8.00</b>, 3.50 each. Fine Arts: 6.50 / 3.00."],
-     ["2026–27 নিশ্চিত","<b>Marks — B unit:</b> Bangla MCQ 15 + Written 20 = 35 · English 15 + 20 = 35 · GK MCQ 30. Merit 120 = test 100 + GPA 20. Negative −0.25 per wrong MCQ. Pass: total 40, with MCQ minimums Bangla 5, English 5, GK 10 and written minimum 11."],
-     ["2025–26 অনুযায়ী","<b>Seats — B unit:</b> 2,934 total, of which humanities 1,694. Cross-stream: Science (Ka) gives humanities only 51 seats in 4 departments; Business (Ga) 25 seats, needing HSC Economics/Statistics GPA ≥ 3.00."]
+     ["2026–27 নিশ্চিত","<b>Eligibility (humanities):</b> SSC 2021–2024, HSC 2026 only — no second-timers · B-unit (Kha): total GPA <b>7.50</b>, minimum <b>3.00</b> in each, 4th subject included · IBA: total <b>8.00</b>, 3.50 each · Fine Arts: 6.50 / 3.00."],
+     ["2026–27 নিশ্চিত","<b>Marks — B unit:</b> Bangla MCQ 15 + Written 20 = 35 · English 15 + 20 = 35 · GK MCQ 30 · Merit 120 = test 100 + GPA 20 · Negative −0.25 per wrong MCQ · Pass: total 40, with MCQ minimums Bangla 5, English 5, GK 10 and written minimum 11."],
+     ["2025–26 অনুযায়ী","<b>Seats — B unit:</b> 2,934 total, of which humanities 1,694 · Cross-stream: Science (Ka) gives humanities only 51 seats in 4 departments · Business (Ga) 25 seats, needing HSC Economics/Statistics GPA ≥ 3.00."]
    ]},
  { id:"ru", n:"02", short:"RU", name:"University of Rajshahi", line:"A (Humanities) · B (Business) · C (Science)",
    apply:{from:"2026-11-15T12:00:00", to:"2026-11-30T23:59:59"}, applyTxt:"15 – 30 November 2026",
@@ -472,9 +473,9 @@ var UNIS = [
    fee:"A ৳1,320 · B ৳1,100 · C ৳1,320 (10% service charge included)",
    site:"https://admission.ru.ac.bd", siteTxt:"admission.ru.ac.bd",
    details:[
-     ["2026–27 নিশ্চিত","<b>Eligibility:</b> HSC 2025 &amp; 2026 — second-timers allowed. Your own stream’s GPA rule follows you into every unit: humanities needs <b>3.00</b> in each of SSC &amp; HSC, total <b>6.50</b> (4th subject included). All three streams may apply to all three units."],
-     ["2026–27 নিশ্চিত","<b>Marks — A unit:</b> MCQ only, 100 marks, 80 questions, 1 hour. Bangla 35 + English 35 + GK 30. Each correct answer 1.25, negative −0.25. Pass 40. No GPA marks added. Syllabus: HSC 2025 &amp; 2026 board syllabus."],
-     ["2026–27 নিশ্চিত","<b>Cross-stream:</b> B unit holds 31 humanities seats of 544; C unit gives non-science students 40 seats in 3 departments only. English, Law and Law &amp; Land Administration add a 50-mark written test for the top 1,500 MCQ passers."]
+     ["2026–27 নিশ্চিত","<b>Eligibility:</b> HSC 2025 &amp; 2026 — second-timers allowed · Your own stream’s GPA rule follows you into every unit: humanities needs <b>3.00</b> in each of SSC &amp; HSC, total <b>6.50</b> (4th subject included) · All three streams may apply to all three units."],
+     ["2026–27 নিশ্চিত","<b>Marks — A unit:</b> MCQ only, 100 marks, 80 questions, 1 hour · Bangla 35 · English 35 · GK 30 · Each correct answer 1.25, negative −0.25 · Pass 40 · No GPA marks added · Syllabus: HSC 2025 &amp; 2026 board syllabus."],
+     ["2026–27 নিশ্চিত","<b>Cross-stream:</b> B unit holds 31 humanities seats of 544 · C unit gives non-science students 40 seats in 3 departments only · English, Law and Law &amp; Land Administration add a 50-mark written test for the top 1,500 MCQ passers."]
    ]},
  { id:"bup", n:"03", short:"BUP", name:"Bangladesh University of Professionals", line:"Admission by faculty",
    apply:{from:"2026-12-01T00:00:00", to:"2027-01-05T23:59:59"}, applyTxt:"1 December 2026 – 5 January 2027",
@@ -484,8 +485,8 @@ var UNIS = [
    fee:"৳1,200 per faculty",
    site:"https://admission.bup.edu.bd", siteTxt:"admission.bup.edu.bd",
    details:[
-     ["2026–27 নিশ্চিত","<b>Eligibility (combined SSC+HSC total only — no separate minimums in the circular):</b> FASS — humanities <b>7.50</b>; FSSS — humanities <b>8.00</b>; FBS — humanities <b>7.50</b>. FASS English needs at least ‘A−’ in English in both SSC and HSC. Science-only: FST, FET, FMS (9.00)."],
-     ["2026–27 নিশ্চিত","<b>Marks:</b> FASS &amp; FSSS — 100 MCQ in 1 hour: English 40 + GK 40 + Bangla 20, same paper for all streams. Negative marking <b>−0.50</b> per wrong answer. Final merit: MCQ 55% + HSC 25% + SSC 20%."]
+     ["2026–27 নিশ্চিত","<b>Eligibility (combined SSC+HSC total only — no separate minimums in the circular):</b> FASS — humanities <b>7.50</b> · FSSS — humanities <b>8.00</b> · FBS — humanities <b>7.50</b> · FASS English needs at least ‘A−’ in English in both SSC and HSC · Science-only: FST, FET, FMS (9.00)."],
+     ["2026–27 নিশ্চিত","<b>Marks:</b> FASS &amp; FSSS — 100 MCQ in 1 hour · English 40 · GK 40 · Bangla 20 · Same paper for all streams · Negative marking <b>−0.50</b> per wrong answer · Final merit: MCQ 55% + HSC 25% + SSC 20%."]
    ]},
  { id:"cu", n:"04", short:"CU", name:"University of Chittagong", line:"Units A, B, C, D + B1, B2, D1",
    apply:{from:"2026-12-10T00:00:00", to:"2027-01-10T23:59:59"}, applyTxt:"10 December 2026 – 10 January 2027",
@@ -495,7 +496,7 @@ var UNIS = [
    fee:"B ৳1,000 · D ৳1,000",
    site:"https://admission.cu.ac.bd", siteTxt:"admission.cu.ac.bd",
    details:[
-     ["Note","<b>Humanities route:</b> B and D units. A unit (science) is closed to humanities. The ৳1,000 fee rests on a 2026–27 secondary summary and the 2025–26 figure — not yet verified from CU’s own PDF."]
+     ["Note","<b>Humanities route:</b> B and D units · A unit (science) is closed to humanities · The ৳1,000 fee rests on a 2026–27 secondary summary and the 2025–26 figure — not yet verified from CU’s own PDF."]
    ]},
  { id:"cou", n:"05", short:"CoU", name:"Cumilla University", line:"Units A, B, C",
    status:"warn", applyTxt:"Conflicting: 10 – 31 Dec 2026 vs from 1 Jan 2027",
@@ -505,7 +506,7 @@ var UNIS = [
    fee:"৳1,000 · C unit priced in the fee list",
    site:"https://cou.ac.bd", siteTxt:"cou.ac.bd",
    details:[
-     ["2026–27 নিশ্চিত","<b>Seats:</b> 1,070 total — A 360 · B 470 · C 240. Exam: 100 marks, MCQ. A unit is science-only; B (6 Feb, 3:00 PM) is the humanities day."],
+     ["2026–27 নিশ্চিত","<b>Seats:</b> 1,070 total · A 360 · B 470 · C 240 · Exam: 100 marks, MCQ · A unit is science-only · B (6 Feb, 3:00 PM) is the humanities day."],
      ["Note","<b>Caution:</b> secondary guides say a candidate may apply to only one unit — verify this in the 2026–27 circular when it publishes."]
    ]},
  { id:"ku", n:"06", short:"KU", name:"Khulna University", line:"Units A, B, C, D",
@@ -515,8 +516,8 @@ var UNIS = [
    fee:"C ৳1,000 — 2025–26 figure carried forward",
    site:"https://admission.ku.ac.bd", siteTxt:"admission.ku.ac.bd",
    details:[
-     ["Note","<b>Humanities route:</b> KU C is open to humanities students. KU A &amp; B sit on 4 February; C &amp; D on 5 February."],
-     ["2025–26 অনুযায়ী","<b>Fees:</b> KU’s figures are last session’s, carried forward; C unit may be ৳1,300 (+৳300). No 2026–27 application window announced yet."]
+     ["Note","<b>Humanities route:</b> KU C is open to humanities students · KU A &amp; B sit on 4 February · C &amp; D on 5 February."],
+     ["2025–26 অনুযায়ী","<b>Fees:</b> KU’s figures are last session’s, carried forward · C unit may be ৳1,300 (+৳300) · No 2026–27 application window announced yet."]
    ]},
  { id:"hstu", n:"07", short:"HSTU", name:"Hajee Mohammad Danesh Sci. & Tech. University", line:"D Unit: English, Economics, Sociology & Development Studies",
    status:"warn", applyTxt:"Not announced yet", applyNote:"",
@@ -526,7 +527,7 @@ var UNIS = [
    site:"https://hstu.ac.bd/admission", siteTxt:"hstu.ac.bd/admission",
    details:[
      ["Note","<b>Why conflicting:</b> the 24–28 January window rests on a single press notice and sits against the directive that tests run after 1 February 2027. Treat it as unconfirmed until HSTU’s own circular appears."],
-     ["Note","<b>Humanities route:</b> the D unit — English, Economics, Sociology and Development Studies."]
+     ["Note","<b>Humanities route:</b> the D unit · English · Economics · Sociology · Development Studies."]
    ]},
  { id:"ju", n:"08", short:"JU", name:"Jahangirnagar University", line:"Tests on JU campus, Savar only",
    apply:{from:"2026-11-22T00:00:00", to:"2026-12-15T23:59:59"}, applyTxt:"22 November – 15 December 2026",
@@ -536,7 +537,7 @@ var UNIS = [
    fee:"B ৳800 · C ৳800 (+1.2% service charge)",
    site:"https://admission.juniv.edu", siteTxt:"admission.juniv.edu",
    details:[
-     ["2026–27 নিশ্চিত","<b>Scale:</b> 1,848 seats in 37 departments and institutes across 7 units (A, B, C, C-1, D, E, IBA-JU). Law is now admitted through the B unit."],
+     ["2026–27 নিশ্চিত","<b>Scale:</b> 1,848 seats in 37 departments and institutes across 7 units (A, B, C, C-1, D, E, IBA-JU) · Law is now admitted through the B unit."],
      ["Cross-stream","<b>No stream cap:</b> a humanities student can contest <b>1,106 seats</b> across JU’s units — the widest cross-stream opening of all 11 universities."]
    ]},
  { id:"jnu", n:"09", short:"JnU", name:"Jagannath University", line:"Own test, 5 units (A–E), all in Dhaka",
@@ -548,9 +549,9 @@ var UNIS = [
    site:"https://jnuadmission.com", siteTxt:"jnuadmission.com",
    details:[
      ["Verified","<b>Portal:</b> the circular’s admission.jnu.ac.bd redirects to <b>jnuadmission.com</b> — the same official portal (JnU crest, Undergraduate Admission Test 2026–27). It is genuine, not an alternate site."],
-          ["2026–27 নিশ্চিত (JnU ভর্তি নির্দেশিকা, ২৫ নভেম্বর ২০২৬)","<b>Seats:</b> <b>2,957</b> total — A 888 · B 825 · C 546 · D 635 · E 63 — 142 more than 2025–26 (2,815). Only A (science) is closed to humanities. Some secondary sites list a ৳1,000 fee; the official notice (11 Nov 2026) says ৳1,200 for A–D and ৳1,500 for E."],
-     ["2026–27 নিশ্চিত","<b>GPA minima (each exam / total):</b> A 3.00 / 7.00 · B 3.00 / 6.00 · C 3.00 / 6.50 · D 3.00 / 6.00 · E 2.75 / 5.50. Versus earlier press reports, the per-exam minimum rose from 2.75 to 3.00 for B and D, and from 2.50 to 2.75 for E."],
-     ["2026–27 নিশ্চিত","<b>Quota:</b> quota claims are taken <b>after</b> the test result, at the subject-choice stage — not in the first application (JnU notice, 29 Nov 2026). Quota candidates need at least 24 out of 72 in the test and at least 6 marks in each subject."]
+          ["2026–27 নিশ্চিত (JnU ভর্তি নির্দেশিকা, ২৫ নভেম্বর ২০২৬)","<b>Seats:</b> <b>2,957</b> total · A 888 · B 825 · C 546 · D 635 · E 63 · 142 more than 2025–26 (2,815) · Only A (science) is closed to humanities · Some secondary sites list a ৳1,000 fee; the official notice (11 Nov 2026) says ৳1,200 for A–D and ৳1,500 for E."],
+     ["2026–27 নিশ্চিত","<b>GPA minima (each exam / total):</b> A 3.00 / 7.00 · B 3.00 / 6.00 · C 3.00 / 6.50 · D 3.00 / 6.00 · E 2.75 / 5.50 · Versus earlier press reports, the per-exam minimum rose from 2.75 to 3.00 for B and D, and from 2.50 to 2.75 for E."],
+     ["2026–27 নিশ্চিত","<b>Quota:</b> quota claims are taken <b>after</b> the test result, at the subject-choice stage — not in the first application (JnU notice, 29 Nov 2026) · Quota candidates need at least 24 out of 72 in the test and at least 6 marks in each subject."]
    ]},
  { id:"sust", n:"10", short:"SUST", name:"Shahjalal University of Science and Technology", line:"B Unit open to humanities students",
    status:"warn", applyTxt:"Not announced yet", applyNote:"",
@@ -560,7 +561,7 @@ var UNIS = [
    site:"https://sust.edu", siteTxt:"sust.edu",
    details:[
      ["Note","<b>Why conflicting:</b> SUST’s own notice says 17–18 January 2027; the 9 Nov 2026 decision puts all tests after 1 February 2027. No confirmed date yet — do not plan travel around either."],
-     ["Note","<b>Humanities route:</b> the B unit. SUST has no dedicated admission portal URL verified yet."]
+     ["Note","<b>Humanities route:</b> the B unit · SUST has no dedicated admission portal URL verified yet."]
    ]},
  { id:"gst", n:"11", short:"GST", name:"GST Cluster Admission", line:"One admission test · 23 member universities for 2026–27",
    status:"exam", applyTxt:"Not announced yet — the 2026–27 GST circular has not been published",
@@ -569,7 +570,7 @@ var UNIS = [
    fee:"—",
    site:"https://gstadmission.ac.bd", siteTxt:"gstadmission.ac.bd",
    details:[
-     ["2026–27","<b>One entry only:</b> GST stays a single card — no separate cards for member universities. Three new members join for 2026–27: Bogura University, Thakurgaon University and Meherpur University."],
+     ["2026–27","<b>One entry only:</b> GST stays a single card — no separate cards for member universities · Three new members join for 2026–27 · Bogura University · Thakurgaon University · Meherpur University."],
      ["Cross-stream","<b>Humanities = B unit only.</b> A (Science) and C (Business) are closed to humanities students."]
    ]}
 ];
@@ -657,7 +658,8 @@ function openDetail(i){
     var head = parts.title
       ? "<span class='lbl"+old+"'>"+d[0]+"</span><h3>"+parts.title+"</h3>"
       : "<h3>"+d[0]+"</h3>";
-    return "<section class='det-sec'>"+head+"<p>"+parts.body+"</p></section>";
+    var lines = parts.body.split(" · ").map(function(item){ return "<span class='det-line'>"+item+"</span>"; }).join("");
+    return "<section class='det-sec'>"+head+"<div class='det-lines'>"+lines+"</div></section>";
   }).join("");
   document.getElementById("detailBody").innerHTML =
     "<div class='detail-card'>"
@@ -680,6 +682,21 @@ function openDetail(i){
 document.getElementById("backBtn").addEventListener("click", function(){ showView("unis"); });
 document.getElementById("prevUni").addEventListener("click", function(){ if(curIdx>0) openDetail(curIdx-1); });
 document.getElementById("nextUni").addEventListener("click", function(){ if(curIdx<UNIS.length-1) openDetail(curIdx+1); });
+
+/* ---- external links: open in the phone's default browser via the shell helper when available ---- */
+document.addEventListener("click", function(e){
+  var t = e.target;
+  var a = t && t.closest ? t.closest("a.site-link, a[href^='http://'], a[href^='https://']") : null;
+  if(!a) return;
+  var url = a.getAttribute("href");
+  if(!url || (url.indexOf("http://")!==0 && url.indexOf("https://")!==0)) return;
+  try{
+    if(window.top && typeof window.top.openExternalUrl === "function"){
+      e.preventDefault();
+      window.top.openExternalUrl(url);
+    }
+  }catch(err){}
+});
 
 /* ---- search + filter ---- */
 var curFilter="all";
