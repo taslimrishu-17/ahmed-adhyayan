@@ -314,7 +314,7 @@ footer{margin-top:34px;color:var(--ink3);font-size:12.5px;line-height:1.6;text-a
       <button class="stat" type="button" data-goto="unis"><span class="big">11</span><span class="lab">Universities — one card each, tap to open</span></button>
       <button class="stat" type="button" data-goto="unis"><span class="big" id="statOpen">3</span><span class="lab">Applications open right now</span></button>
       <button class="stat" type="button" data-goto="countdown"><span class="big">30</span><span class="lab">Confirmed exam dates on the countdown list</span></button>
-      <button class="stat" type="button" data-goto="fees"><span class="big" id="planTotal">৳1,320</span><span class="lab" id="planUnits">Your confirmed plan — RU A</span></button>
+      <button class="stat" type="button" data-goto="fees"><span class="big" id="planUnits">RU A</span><span class="lab">Your confirmed plan</span></button>
     </div>
 
   </div>
@@ -873,8 +873,7 @@ function feeUpdate(){
   });
   var t = fmt(Math.round(total*100)/100);
   document.getElementById("feeTotal").textContent = t;
-  document.getElementById("planTotal").textContent = t;
-  document.getElementById("planUnits").textContent = "Your confirmed plan — " + (sel.length ? sel.join(", ") : "nothing selected yet");
+  document.getElementById("planUnits").textContent = sel.length ? sel.join(", ") : "nothing selected yet";
 }
 function feeSave(){
   var ids=[];
