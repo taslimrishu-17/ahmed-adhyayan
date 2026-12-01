@@ -110,12 +110,13 @@
 
   /* ---------- layout / views ---------- */
   main{max-width:760px;margin:0 auto;padding:18px 16px 104px}
+  main.bleed{padding:18px 16px 46px}
   .view{display:none}
   .view.active{display:block}
 
   /* ---------- daily routine ---------- */
-  #routine-frame{width:100%;height:calc(100vh - 150px);min-height:420px;border:0;display:block;background:var(--surface)}
-  #tracker-frame{width:100%;height:calc(100vh - 150px);min-height:420px;border:0;display:block;background:var(--surface)}
+  #routine-frame{width:100%;height:calc(100vh - 64px);min-height:420px;border:0;display:block;background:var(--surface)}
+  #tracker-frame{width:100%;height:calc(100vh - 64px);min-height:420px;border:0;display:block;background:var(--surface)}
   .search{margin:0 0 16px}
 
   /* ---------- sections & cards ---------- */
@@ -2991,6 +2992,11 @@ function showView(name){
      Home and Settings. Every other section renders full screen, nothing stuck. */
   var appHdr = $('app-header');
   if(appHdr) appHdr.style.display = (name === 'home' || name === 'settings') ? '' : 'none';
+  /* Full-screen rule: Routine and Tracker use the full screen — no empty band
+     at the bottom. The header is hidden on these views and the nav is ~46px,
+     so the frames fill to the nav and main keeps only nav-height bottom padding. */
+  var mn = document.querySelector('main');
+  if(mn) mn.classList.toggle('bleed', name === 'routine' || name === 'tracker');
   if(name === 'highlights'){ renderHighlights(); renderBookmarks(); renderReview(); renderFlashcards(); }
   if(name === 'add') renderNoteSectionOptions();
   if(name === 'home'){ renderHome(); }
