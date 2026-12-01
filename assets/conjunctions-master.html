@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Conjunctions — Rules, Previous Questions &amp; Self Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+
+      :root{
+        --bg:#f7f3ea; --bg2:#efe8d8; --card:#fffdf7; --ink:#1c2430; --ink2:#4a5462; --line:#ddd3bd;
+        --gold:#b07d10; --gold-soft:#f3e5c3;
+        --time:#0e7c7b; --time-soft:#d9efee;
+        --contrast:#c2491d; --contrast-soft:#fbe3d8;
+        --cause:#a86e0a; --cause-soft:#f6ead0;
+        --pairs:#1e5aa8; --pairs-soft:#dce9f8;
+        --cond:#2e7d32; --cond-soft:#def0de;
+        --comp:#a21c4f; --comp-soft:#f9dde7;
+        --ok:#1e7d32; --ok-soft:#e0f2e2; --bad:#b3261e; --bad-soft:#fbe3e1;
+        --hack-bg:#fff7dd; --hack-line:#e5c96a;
+        --shadow:0 2px 10px rgba(60,45,10,.08);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#14181f; --bg2:#1a1f28; --card:#1e242e; --ink:#eef1f5; --ink2:#aeb8c4; --line:#333d4b;
+          --gold:#d9a92e; --gold-soft:#3a3016;
+          --time:#3fbdbb; --time-soft:#17393a;
+          --contrast:#ef835e; --contrast-soft:#40241a;
+          --cause:#ddaa45; --cause-soft:#3d3016;
+          --pairs:#6ea8ec; --pairs-soft:#1b2c44;
+          --cond:#6fc474; --cond-soft:#1d3320;
+          --comp:#e77ba4; --comp-soft:#3d1e2b;
+          --ok:#7cc98a; --ok-soft:#1d3320; --bad:#f0928c; --bad-soft:#3d201d;
+          --hack-bg:#2c2716; --hack-line:#6b5a22;
+          --shadow:0 2px 10px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+      .wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+
+      /* ---------- Hero ---------- */
+      .hero{padding:38px 0 8px;text-align:left}
+      .hero .kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:4px 14px;background:var(--gold-soft)}
+      .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:16px 0 6px;font-weight:700}
+      .hero h1 .amp{color:var(--gold)}
+      .hero .sub{font-size:clamp(16px,2.6vw,20px);color:var(--ink2);max-width:640px;margin:0}
+      .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+      .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;box-shadow:var(--shadow)}
+      .stat b{display:block;font-size:22px;line-height:1.1}
+      .stat span{font-size:13px;color:var(--ink2)}
+      .source-line{margin-top:14px;font-size:13.5px;color:var(--ink2)}
+      .source-line b{color:var(--ink)}
+
+      /* ---------- Controls (scroll with page, never sticky) ---------- */
+      .controls{margin:26px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+      .controls input[type=search]{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+      .controls input[type=search]:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+      .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+      .chip{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+      .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .no-results{display:none;text-align:center;padding:28px 10px;color:var(--ink2);font-size:16px}
+
+      /* ---------- Golden hacks ---------- */
+      .section-head{display:flex;align-items:baseline;gap:12px;margin:40px 0 14px;flex-wrap:wrap}
+      .section-head h2{font-size:clamp(24px,4vw,32px);margin:0;line-height:1.15}
+      .section-head p{margin:0;color:var(--ink2);font-size:15px}
+      .hacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+      .hack-card{background:var(--hack-bg);border:1.5px dashed var(--hack-line);border-radius:14px;padding:16px 18px}
+      .hack-card .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;font-size:15px;margin-bottom:8px}
+      @media (prefers-color-scheme: dark){.hack-card .n{color:#14181f}}
+      .hack-card h3{margin:0 0 4px;font-size:17px}
+      .hack-card p{margin:0;font-size:15px;color:var(--ink2)}
+      .hack-card p b{color:var(--ink)}
+
+      /* ---------- Family sections & cards ---------- */
+      .family{margin-top:44px}
+      .family-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+      .family-dot{width:16px;height:16px;border-radius:5px;flex:none}
+      .family-head h2{margin:0;font-size:clamp(22px,3.6vw,29px)}
+      .family-head .tag{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+      .family .lede{color:var(--ink2);margin:2px 0 16px;font-size:15.5px;max-width:720px}
+      .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+      .card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--fc,#999);border-radius:14px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+      .card h3{margin:0;font-size:21px;line-height:1.25}
+      .card h3 .bn{font-size:15px;color:var(--ink2);font-weight:600}
+      .use-rows{display:flex;flex-direction:column;gap:6px}
+      .use-row{font-size:14.5px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 11px}
+      .use-row b{color:var(--fc)}
+      .formula{font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:9px;padding:9px 12px;line-height:1.7;overflow-wrap:anywhere}
+      .formula .plus{opacity:.55;font-weight:400}
+      .hack{font-size:15px;background:var(--hack-bg);border:1.5px dashed var(--hack-line);border-radius:10px;padding:9px 12px}
+      .hack b{color:var(--gold)}
+      .ex{font-size:15.5px;margin:0;padding-left:2px}
+      .ex .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink2);text-transform:uppercase;margin-right:6px}
+      .ex mark{background:transparent;color:var(--fc);font-weight:700;padding:0}
+      .trap{font-size:14.5px;border-radius:10px;padding:9px 12px;background:var(--bad-soft);color:var(--ink)}
+      .trap b{color:var(--bad)}
+      .bite{margin-top:auto;border-top:1px dashed var(--line);padding-top:10px}
+      .bite .q{font-size:14.5px;margin:0 0 6px}
+      .bite .q .src{color:var(--ink2);font-size:13px;font-weight:600}
+      .bite .opts{font-size:14px;color:var(--ink2);margin:0 0 8px}
+      .bite button{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:8px;border:1.5px solid var(--fc);background:transparent;color:var(--fc);cursor:pointer}
+      .bite .ans{display:none;margin-top:8px;font-size:14.5px;background:var(--ok-soft);border-radius:9px;padding:8px 12px}
+      .bite.open .ans{display:block}
+      .f-time{--fc:var(--time)} .f-contrast{--fc:var(--contrast)} .f-cause{--fc:var(--cause)} .f-pairs{--fc:var(--pairs)} .f-cond{--fc:var(--cond)} .f-comp{--fc:var(--comp)}
+      .soft-time{background:var(--time-soft);color:var(--time)} .soft-contrast{background:var(--contrast-soft);color:var(--contrast)} .soft-cause{background:var(--cause-soft);color:var(--cause)} .soft-pairs{background:var(--pairs-soft);color:var(--pairs)} .soft-cond{background:var(--cond-soft);color:var(--cond)} .soft-comp{background:var(--comp-soft);color:var(--comp)}
+
+      /* ---------- Confusion matrix ---------- */
+      .matrix{display:flex;flex-direction:column;gap:10px}
+      .mrow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+      .mcell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;box-shadow:var(--shadow)}
+      .mcell b{display:block;font-size:16px}
+      .mcell .no{color:var(--bad);font-weight:700}
+      .mcell .yes{color:var(--ok);font-weight:700}
+      .vs{align-self:center;font-weight:700;font-size:13px;color:var(--ink2);border:1.5px solid var(--line);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+      @media (max-width:560px){.mrow{grid-template-columns:1fr}.vs{margin:0 auto}}
+
+      /* ---------- Test ---------- */
+      .test-shell{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+      .scorebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+      .scorebar .score{font-size:19px;font-weight:700}
+      .progress{flex:1;min-width:140px;height:12px;background:var(--bg2);border-radius:99px;overflow:hidden}
+      .progress i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+      .reset-btn{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:9px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+      .quiz-q{border-top:1px solid var(--line);padding:18px 0 6px}
+      .quiz-q:first-of-type{border-top:none}
+      .quiz-q .qn{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+      .quiz-q .stem{font-size:17.5px;font-weight:600;margin:4px 0 2px}
+      .quiz-q .src{font-size:13px;color:var(--ink2);font-weight:600}
+      .quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+      @media (max-width:560px){.quiz-opts{grid-template-columns:1fr}}
+      .opt{font:inherit;text-align:left;font-size:15.5px;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+      .opt .letter{font-weight:700;flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+      .opt:hover{border-color:var(--gold)}
+      .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+      .opt.correct .letter{background:var(--ok);color:#fff;border-color:var(--ok)}
+      .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+      .opt.wrong .letter{background:var(--bad);color:#fff;border-color:var(--bad)}
+      .opt:disabled{cursor:default;opacity:1}
+      .opt.dim{opacity:.55}
+      .explain{display:none;margin-top:10px;font-size:15px;background:var(--gold-soft);border-radius:10px;padding:10px 14px}
+      .explain.show{display:block}
+      .final-msg{display:none;margin-top:16px;font-size:17px;font-weight:600;background:var(--ok-soft);border-radius:12px;padding:14px 16px;text-align:center}
+      .final-msg.show{display:block}
+      footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--ink2)}
+      @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress i{transition:none}}
+    
+/* ---------- New: question sections ---------- */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.toc a{font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.toc a:hover{border-color:var(--gold)}
+.qsearch{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-top:16px}
+.qsearch:focus{outline:2px solid var(--gold);outline-offset:1px}
+.qsec{margin-top:48px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--sc,#1e5aa8);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.qsec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.qsec-head h2{margin:0;font-size:clamp(22px,3.6vw,29px)}
+.qsec-head .cnt{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.qsec-head .sub{color:var(--ink2);font-size:15px;margin:0}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 6px}
+.mode-btn{font:inherit;font-size:14.5px;font-weight:700;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mode-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.act-btn{font:inherit;font-size:14.5px;font-weight:700;padding:8px 16px;border-radius:9px;border:1.5px solid var(--sc,#1e5aa8);background:transparent;color:var(--sc,#1e5aa8);cursor:pointer}
+.act-btn.primary{background:var(--sc,#1e5aa8);color:#fff}
+.act-btn:disabled{opacity:.45;cursor:default}
+.scorebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.scorebar .score{font-size:18px;font-weight:700}
+.qcard{border-top:1px solid var(--line);padding:18px 0 6px}
+.qcard:first-of-type{border-top:none}
+.q-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.qno{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--gold);text-transform:uppercase}
+.srctag{flex:none;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid var(--line);white-space:nowrap}
+.stem{font-size:17.5px;font-weight:600;margin:6px 0 2px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+@media (max-width:560px){.qopts{grid-template-columns:1fr}}
+.qopt{font:inherit;text-align:left;font-size:15.5px;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.qopt .letter{font-weight:700;flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.qopt:hover{border-color:var(--gold)}
+.qopt.selected{border-color:var(--gold);background:var(--gold-soft)}
+.qopt.selected .letter{background:var(--gold);color:#fff;border-color:var(--gold)}
+.qopt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.qopt.correct .letter{background:var(--ok);color:#fff;border-color:var(--ok)}
+.qopt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.qopt.wrong .letter{background:var(--bad);color:#fff;border-color:var(--bad)}
+.qopt:disabled{cursor:default;opacity:1}
+.qopt.dim{opacity:.55}
+.rulechip{margin-top:10px;font-size:14.5px;background:var(--hack-bg);border:1.5px dashed var(--hack-line);border-radius:9px;padding:8px 12px}
+.rulechip b{color:var(--gold)}
+.explain{display:none;margin-top:10px;font-size:15px;background:var(--gold-soft);border-radius:10px;padding:10px 14px}
+.explain .ex-line{margin-top:8px}
+.explain .ex-line:first-child{margin-top:0}
+.explain .ex-label{font-weight:700;color:var(--gold)}
+.show-ans .explain{display:block}
+.qcard.hide-hints .rulechip{display:none}
+.qcard.answered .explain{display:block}
+.qsec.show-wrong-only .qcard:not(.was-wrong){display:none}
+.submit-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.submit-row .act-btn{font-size:15.5px;padding:10px 22px}
+.mode-hint{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
+.final-msg{display:none;margin-top:16px;font-size:17px;font-weight:600;background:var(--ok-soft);border-radius:12px;padding:14px 16px;text-align:center}
+.final-msg.show{display:block}
+.no-results{display:none;text-align:center;padding:28px 10px;color:var(--ink2);font-size:16px}
+/* ---------- Floating menu (user asked: small button, bottom corner) ---------- */
+.menu-fab{position:fixed;right:16px;bottom:16px;z-index:50;font:inherit;font-size:15px;font-weight:700;padding:12px 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.menu-panel{position:fixed;right:16px;bottom:76px;z-index:50;width:min(320px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:14px;display:none}
+.menu-panel.open{display:block}
+.menu-panel h3{margin:2px 0 10px;font-size:17px}
+.menu-panel a{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
+.menu-panel a:hover{background:var(--bg)}
+.menu-panel a span{color:var(--ink2);font-size:13px}
+.menu-close{float:right;font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<span class="kicker">English Grammar • Conjunction</span>
+<h1>Conjunctions <span class="amp">—</span><br />Rules, Previous Questions &amp; Self Test</h1>
+<p class="sub">আগে রুলগুলো ভিজুয়াল ইনফোগ্রাফিকে পড়ো, তারপর বইয়ের আসল ভর্তি পরীক্ষার প্রশ্ন আর সেলফ টেস্ট — প্রতিটি সেকশনে Reading Mode আর Quiz Mode আলাদা।</p>
+<div class="hero-stats">
+<div class="stat"><b>103</b><span>প্রশ্ন</span></div>
+<div class="stat"><b>10</b><span>সেকশন</span></div>
+<div class="stat"><b>22</b><span>রুল কার্ড</span></div>
+<div class="stat"><b>6</b><span>Golden Hacks</span></div>
+</div>
+<p class="source-line">সূত্র: <b>English Bichitra (Joykoly Publications)</b> — Conjunction অধ্যায়, pp. 168–173। প্রশ্ন ও উত্তর বই থেকে নেওয়া; ব্যাখ্যা একই নিয়ম সহজ করে বলা। প্রতিটি প্রশ্নের কোণায় ছোট করে লেখা আছে কোন পরীক্ষায়, কত সালে এসেছে।</p>
+<input type="search" class="qsearch" id="qSearch" placeholder="প্রশ্ন খোঁজো — যেমন: hardly, despite, lest…" aria-label="প্রশ্ন খোঁজো" />
+<div class="toc" id="toc"><a href="#rules">📖 রুলস</a><a href="#sec-du">DU · 20</a><a href="#sec-jnu">JnU · 2</a><a href="#sec-ju">JU · 9</a><a href="#sec-ru">RU · 8</a><a href="#sec-cu">CU · 19</a><a href="#sec-gst">GST · 9</a><a href="#sec-other">অন্যান্য বিশ্ববিদ্যালয় · 3</a><a href="#sec-job">চাকরি / BCS · 3</a><a href="#sec-st1">Self Test-1 · 15</a><a href="#sec-st2">Self Test-2 · 15</a></div>
+</header>
+
+<div id="rules">
+<!-- ================= GOLDEN HACKS ================= -->
+      <div class="section-head" id="rules-head">
+        <h2>⚡ Golden Hacks — ৩০ সেকেন্ডে মুখস্থ</h2>
+        <p>পরীক্ষার হলে শুধু এই ছয়টা মনে থাকলেই অর্ধেক conjunction প্রশ্ন শেষ।</p>
+      </div>
+      <div class="hacks">
+        <div class="hack-card"><span class="n">1</span><h3>No sooner → than, বাকিরা → when/before</h3><p><b>No sooner</b> এর জুটি শুধুই <b>than</b>। <b>Scarcely / Hardly</b> এর জুটি <b>when</b> বা <b>before</b> — কখনোই than নয়।</p></div>
+        <div class="hack-card"><span class="n">2</span><h3>Although একাই যথেষ্ট</h3><p>Although থাকলে বাক্যে আর <b>but</b> বা <b>so</b> বসে না। “Although he is poor, <s>but</s> he is honest” — but কেটে দিলেই সঠিক।</p></div>
+        <div class="hack-card"><span class="n">3</span><h3>Unless নিজেই negative</h3><p>Unless = <b>if … not</b>। তাই unless-এর clause-এ আবার <b>not/no</b> বসালে double negative — ভুল।</p></div>
+        <div class="hack-card"><span class="n">4</span><h3>As if মানেই tense এক ধাপ পেছনে</h3><p>আগে <b>present</b> থাকলে as if-এর পরে <b>past</b>; আগে <b>past</b> থাকলে পরে <b>past perfect</b>। যেন অবাস্তব কল্পনা — তাই tense পিছিয়ে যায়।</p></div>
+        <div class="hack-card"><span class="n">5</span><h3>Since-এর tense জুটি</h3><p><b>Present perfect + since + past indefinite</b> অথবা <b>Past indefinite + since + past perfect</b>। এই দুই জুটিই duration বোঝায়।</p></div>
+        <div class="hack-card"><span class="n">6</span><h3>So বনাম Such — noun দেখো</h3><p>Noun না থাকলে <b>so + adjective</b>; noun থাকলে <b>such + (a/an) + adjective + noun</b>। দুটোর পরেই ফলাফলে <b>that</b>।</p></div>
+      </div>
+
+      <!-- ================= FAMILY: TIME ================= -->
+      <section class="family" data-family="time">
+        <div class="family-head"><span class="family-dot" style="background:var(--time)"></span><h2>সময়ের দল</h2><span class="tag soft-time">Time</span></div>
+        <p class="lede">কখন ঘটল, কতক্ষণ চলল, কোনটা আগে কোনটা পরে — এই পরিবারের সবাই সময় নিয়ে কাজ করে। Tense-এর জুটি মেলানোই এখানকার খেলা।</p>
+        <div class="cards">
+
+          <article class="card f-time" data-name="since থেকে যেহেতু কারণ duration present perfect past">
+            <h3>Since <span class="bn">— থেকে / যেহেতু</span></h3>
+            <div class="use-rows">
+              <div class="use-row"><b>① কারণ:</b> since = যেহেতু (because-এর formal রূপ)</div>
+              <div class="use-row"><b>② সময়:</b> কোনো কাজ শুরু হওয়ার মুহূর্ত থেকে (duration)</div>
+            </div>
+            <div class="formula">Present Perfect <span class="plus">+</span> since <span class="plus">+</span> Past Indefinite<br />Past Indefinite <span class="plus">+</span> since <span class="plus">+</span> Past Perfect</div>
+            <div class="hack"><b>হ্যাক:</b> “have passed / has been” দেখলেই since খোঁজো — since-এর পরে সবসময় অতীতের সেই starting point।</div>
+            <p class="ex"><span class="lbl">Ex</span><mark>Since</mark> we were late, we decided to go by taxi. <span style="color:var(--ink2)">(কারণ)</span></p>
+            <p class="ex"><span class="lbl">Ex</span>Some days have passed <mark>since</mark> his father died. <span style="color:var(--ink2)">(সময়)</span></p>
+            <p class="ex"><span class="lbl">Ex</span>It was ten years <mark>since</mark> we had first met.</p>
+            <div class="bite">
+              <p class="q">Two months have passed ——. <span class="src">[RU, A: 18–19]</span></p>
+              <p class="opts">A) after I met you &nbsp;B) since I met you &nbsp;C) before I met you &nbsp;D) because I met you</p>
+              <button type="button">উত্তর দেখো</button>
+              <p class="ans"><b>Ans: B) since I met you</b> — have passed (present perfect) + since + past indefinite: ঠিক বইয়ের জুটি।</p>
+            </div>
+          </article>
+
+          <article class="card f-time" data-name="while যখন চলমান continuous contrast অথচ">
+            <h3>While <span class="bn">— যখন / চলাকালে</span></h3>
+            <div class="use-rows">
+              <div class="use-row"><b>① সময়:</b> একটি ঘটনা চলার মধ্যে আরেকটি ঘটে — চলমান অংশে <b>continuous</b> tense</div>
+              <div class="use-row"><b>② বিপরীত:</b> দুটি বিপরীত ছবি পাশাপাশি বোঝাতেও while</div>
+            </div>
+            <div class="formula">Present Indefinite <span class="plus">+</span> while <span class="plus">+</span> Present Continuous<br />Past Indefinite <span class="plus">+</span> while <span class="plus">+</span> Past Continuous</div>
+            <div class="hack"><b>হ্যাক:</b> while-এর পরের কাজটা “চলছিল” ভাব দিলেই continuous — is sleeping, was walking।</div>
+            <p class="ex"><span class="lbl">Ex</span>Don't make a noise <mark>while</mark> your father is sleeping.</p>
+            <p class="ex"><span class="lbl">Ex</span>I saw a blind man <mark>while</mark> I was walking along the road.</p>
+            <p class="ex"><span class="lbl">Ex</span>My younger brother was reading <mark>while</mark> I was watching TV. <span style="color:var(--ink2)">(দুটি কাজ একসাথে)</span></p>
+          </article>
+
+          <article class="card f-time" data-name="till until পর্যন্ত যতক্ষণ না formal informal">
+            <h3>Till / Until <span class="bn">— পর্যন্ত / যতক্ষণ না</span></h3>
+            <div class="use-rows">
+              <div class="use-row"><b>অর্থ একই</b> — শুধু <b>until</b> বেশি formal, <b>till</b> বেশি informal</div>
+            </div>
+            <div class="trap"><b>ফাঁদ:</b> till/until-এর clause-এ কোনো <b>negative word বসে না</b>। “Do <b>not</b> leave until I come” — not আছে মূল clause-এ, until-এর ভেতরে নয়।</div>
+            <p class="ex"><span class="lbl">Ex</span>Wait here <mark>till</mark> I come back.</p>
+            <p class="ex"><span class="lbl">Ex</span>Do not leave <mark>until</mark> I come.</p>
+            <div class="bite">
+              <p class="q">Bake the cakes —— they are firm to the touch. <span class="src">[CU, C: 10–11]</span></p>
+              <p class="opts">A) while &nbsp;B) when &nbsp;C) as &nbsp;D) until</p>
+              <button type="button">উত্তর দেখো</button>
+              <p class="ans"><b>Ans: D) until</b> — “যতক্ষণ না শক্ত হয়” — সময়ের সীমা বোঝাতে until।</p>
+            </div>
+          </article>
+
+          <article class="card f-time" data-name="as soon as যেইমাত্র no sooner বিকল্প same tense">
+            <h3>As soon as <span class="bn">— যেইমাত্র</span></h3>
+            <div class="use-rows">
+              <div class="use-row"><b>No sooner…than</b>-এর সহজ বিকল্প — একটা ঘটতেই আরেকটা ঘটে</div>
+              <div class="use-row"><b>দুই অংশে একই tense</b> ব্যবহৃত হয়</div>
+            </div>
+            <div class="hack"><b>হ্যাক:</b> Inversion-এর ঝামেলা এড়াতে চাইলে as soon as — গঠন সোজা, tense দুই পাশে হুবহু এক।</div>
+            <p class="ex"><span class="lbl">Ex</span>I opened the door <mark>as soon as</mark> I heard the bell.</p>
+            <p class="ex"><span class="lbl">Ex</span><mark>As soon as</mark> I arrived at the station, the train came.</p>
+            <div class="bite">
+              <p class="q">Join the two sentences: “The train started. He reached the station.” <span class="src">[SAU, 2006–07]</span></p>
+              <p class="opts">A) as soon as &nbsp;B) after &nbsp;C) but &nbsp;D) before</p>
+              <button type="button">উত্তর দেখো</button>
+              <p class="ans"><b>Ans: A) as soon as</b> — “সে পৌঁছাতেই ট্রেন ছাড়ল” — যেইমাত্র ভাব।</p>
+            </div>
+          </article>
+
+          <article class="card f-time" data-name="no sooner than scarcely hardly when before হতে না হতেই inversion">
+            <h3>No sooner…than / Scarcely…when / Hardly…when <span class="bn">— হতে না হতেই</span></h3>
+            <div class="use-rows">
+              <div class="use-row">একটি কাজ <b>হতে না হতেই</b> আরেকটি কাজ ঘটে বোঝাতে — বাক্য <b>had দিয়ে উল্টে (inversion)</b> শুরু হয়</div>
+            </div>
+            <div class="formula">No sooner <span class="plus">+</span> had <span class="plus">+</span> Sub <span class="plus">+</span> V₃ <span class="plus">+</span> than <span class="plus">+</span> Sub <span class="plus">+</span> V₂<br />Scarcely/Hardly <span class="plus">+</span> had <span class="plus">+</span> Sub <span class="plus">+</span> V₃ <span class="plus">+</span> when/before <span class="plus">+</span> Sub <span class="plus">+</span> V₂</div>
+            <div class="hack"><b>হ্যাক:</b> জুটি কখনোই মেশে না — <b>No sooner → than</b>; <b>Scarcely/Hardly → when/before</b>। Option-এ “No sooner…when” দেখলেই কেটে দাও।</div>
+            <p class="ex"><span class="lbl">Ex</span><mark>No sooner</mark> had he left <mark>than</mark> I came.</p>
+            <p class="ex"><span class="lbl">Ex</span><mark>Scarcely</mark> had I entered into the room <mark>when</mark> the phone rang.</p>
+            <p class="ex"><span class="lbl">Ex</span><mark>Hardly</mark> had we seen them <mark>before</mark> the car came to us.</p>
+            <div class="bite">
+              <p class="q">Hardly had the train stopped ——. <span class="src">[JKKN IU, D: 18–19]</span></p>
+              <p class="opts">A) than we got down &nbsp;B) as we got down &nbsp;C) before we got down &nbsp;D) if we got down</p>
+              <button type="button">উত্তর দেখো</button>
+              <p class="ans"><b>Ans: C) before we got down</b> — Hardly-এর জুটি when/before; than শুধু No sooner-এর সাথে।</p>
+            </div>
+          </article>
+
+          <article class="card f-time" data-name="as যখন যেহেতু কারণ as long as শর্ত">
+            <h3>As <span class="bn">— যখন / যেহেতু</span></h3>
+            <div class="use-rows">
+              <div class="use-row"><b>① কারণ:</b> “যেহেতু” অর্থে — <i>As the sun was shining, I decided to go out.</i></div>
+              <div class="use-row"><b>② সময়:</b> “যখন/যত এগোল” অর্থে — <i>As the day went on, the weather got worse.</i></div>
+              <div class="use-row"><b>③ শর্ত:</b> <b>as long as</b> = যতক্ষণ/যদি শর্ত মানা হয়</div>
+            </div>
+            <div class="hack"><b>হ্যাক:</b> As একাই তিন চরিত্র — কারণ, সময়, শর্ত। কোনটা, তা বুঝতে পুরো বাক্যের অর্থ পড়ো; “কারণ” ভাব আসলে since-এর বদলিও হতে পারে।</div>
+            <div class="bite">
+              <p class="q">You can drive my car —— you drive carefully. <span class="src">[BRUR, F: 12–13]</span></p>
+              <p class="opts">A) as (long as) &nbsp;B) as well &nbsp;C) as well as &nbsp;D) unless</p>
+              <button type="button">উত্তর দেখো</button>
+              <p class="ans"><b>Ans: A) as (long as)</b> — “যতক্ষণ সাবধানে চালাবে” — শর্ত বোঝাতে as long as।</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= FAMILY: CONTRAST ================= -->
+      <section class="family" data-family="contrast">
+        <div class="family-head"><span class="family-dot" style="background:var(--contrast)"></span><h2>বিপরীতের দল</h2><span class="tag soft-contrast">Contrast</span></div>
+        <p class="lede">আশা একরকম, ঘটল আরেক রকম — এই পরিবার সেই উল্টো টানটাই দেখায়। সবচেয়ে বড় ফাঁদ: although-এর পাশে but বসানো।</p>
+        <div class="cards">
+
+          <article class="card f-contrast" data-name="although যদিও contrast but so trap despite in spite of">
+            <h3>Although <span class="bn">— যদিও</span></h3>
+            <div class="use-rows">
+              <div class="use-row">বিপরীতধর্মী দুটি clause জোড়া লাগায় — subordinate conjunction</div>
+            </div>
+            <div class="trap"><b>ফাঁদ:</b> Although-এর বাক্যে <b>but / so বসে না</b>। আর <b>despite / in spite of</b>-এর পরে clause নয়, noun phrase বসে — clause থাকলে although-ই লাগবে।</div>
+            <p class="ex"><span class="lbl">Ex</span><mark>Although</mark> traffic in Dhaka city is increasing, no one is doing anything about it.</p>
+            <p class="ex"><span class="lbl">Ex</span><mark>Although</mark> he is poor, he is honest.</p>
+            <div class="bite">
+              <p class="q">I could not sleep —— very tired. <span class="src">[BSMRSTU, B: 11–12]</span></p>
+              <p class="opts">A) despite I was &nbsp;B) although I was &nbsp;C) despite &nbsp;D) in spite of</p>
+              <button type="button">উত্তর দেখো</button>
+              <p class="ans"><b>Ans: B) although I was</b> — পরে পূর্ণ clause (I was) আছে, তাই despite/in spite of চলবে না।</p>
+            </div>
+            <div class="bite">
+              <p class="q">Which one is the correct sentence? <span class="src">[JnU, D: 16–17]</span></p>
+              <p class="opts">A) Although he is poor and he is honest.<br />B) Although he is poor, so he is honest.<br />C) Although he is poor, but he is honest.<br />D) Although he is poor, he is honest.</p>
+              <button type="button">উত্তর দেখো</button>
+              <p class="ans"><b>Ans: D</b> — although একাই যথেষ্ট; so/but/and বাড়তি হলেই ভুল।</p>
+            </div>
+          </article>
+
+          <article class="card f-contrast" data-name="and but যোগ বিপরীত fair dark">
+            <h3>And / But <span class="bn">— এবং / কিন্তু</span></h3>
+            <div class="use-rows">
+              <div class="use-row"><b>And:</b> দুটি সমজাতীয়/মিলের বিষয় যুক্ত করে</div>
+              <div class="use-row"><b>But:</b> দুটি বিপরীত বিষয় যুক্ত করে</div>
+            </div>
+            <div class="hack"><b>হ্যাক:</b> দুই অংশের ভাব মিললে and, উল্টো হলে but — অর্থই বলে দেবে, গঠন নয়।</div>
+            <p class="ex"><span class="lbl">Ex</span>He is honest <mark>and</mark> leads a very simple life.</p>
+            <p class="ex"><span class="lbl">Ex</span>He is honest <mark>but</mark> overlooks dishonesty of others.</p>
+            <div class="bite">
+              <p class="q">I am fair —— my sister is dark. <span class="src">[HSTU, B: 14–15]</span></p>
+              <p class="opts">A) because of &nbsp;B) because &nbsp;C) but &nbsp;D) that</p>
+              <button type="button">উত্তর দেখো</button>
+              <p class="ans"><b>Ans: C) but</b> — fair বনাম dark: সরাসরি বিপরীত, তাই but।</p>
+            </div>
+          </article>
+
+          <article class="card f-contrast" data-name="nevertheless তথাপি তবুও সত্ত্বেও semicolon">
+            <h3>Nevertheless <span class="bn">— তথাপি / তবুও</span></h3>
+            <div class="use-rows">
+              <div class="use-row">বিপরীতধর্মী ধারণা প্রকাশে — “এত কিছুর পরেও” ভাব</div>
+              <div class="use-row">আগের অংশের শেষে সাধারণত <b>semicolon (;)</b> বসে</div>
+            </div>
+            <div class="hack"><b>হ্যাক:</b> nevertheless = although-এর উল্টো গঠন: although কারণের আগে বসে, nevertheless ফলাফলের আগে — মাঝখানে semicolon দেখলেই চেনা যায়।</div>
+            <p class="ex"><span class="lbl">Ex</span>She was very tired; <mark>nevertheless</mark>, she finished her work.</p>
+            <p class="ex"><span class="lbl">Ex</span>The plan was risky; <mark>nevertheless</mark>, they decided to proceed.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= FAMILY: CAUSE & RESULT ================= -->
+      <section class="family" data-family="cause">
+        <div class="family-head"><span class="family-dot" style="background:var(--cause)"></span><h2>কারণ ও ফলাফলের দল</h2><span class="tag soft-cause">Cause &amp; Result</span></div>
+        <p class="lede">“কেন” আর “তাই কী হলো” — এই পরিবার কারণ থেকে ফলাফলের দিকে যায়। So/Such জুটির পার্থক্য noun আছে কি না, তাতেই।</p>
+        <div class="cards">
+
+          <article class="card f-cause" data-name="therefore তাই ফলে result conclusion">
+            <h3>Therefore <span class="bn">— তাই / ফলে</span></h3>
+            <div class="use-rows">
+              <div class="use-row">সদ্য বর্ণিত বিষয়ের <b>যুক্তিনির্ভর ফলাফল</b> দেখাতে</div>
+            </div>
+            <div class="hack"><b>হ্যাক:</b> “তাই/সুতরাং” বাংলায় মাথায় এলে therefore — because-এর ঠিক উল্টো দিক: because কারণের আগে, therefore ফলাফলের আগে।</div>
+            <p class="ex"><span class="lbl">Ex</span>Their car was bigger, <mark>therefore</mark> more comfortable.</p>
+            <p class="ex"><span class="lbl">Ex</span>2a equals 10 and <mark>therefore</mark> a equals 5.</p>
+          </article>
+
+          <article class="card f-cause" data-name="so that এত যে result adjective">
+            <h3>So … that <span class="bn">— এত … যে</span></h3>
+            <div class="formula">so <span class="plus">+</span> adjective/adverb <span class="plus">+</span> that <span class="plus">+</span> ফলাফল</div>
+            <div class="hack"><b>হ্যাক:</b> “এত ঘুম পেয়েছিল <b>যে</b>…” — বাংলার “যে”-টাই that; আগের অংশে শুধু adjective থাকলে so।</div>
+            <p class="ex"><span class="lbl">Ex</span>I was <mark>so</mark> sleepy <mark>that</mark> I couldn't keep my eyes open.</p>
+            <p class="ex"><span class="lbl">Ex</span>The movie was <mark>so</mark> interesting <mark>that</mark> I watched it twice.</p>
+          </article>
+
+          <article class="card f-cause" data-name="such that এমন যে noun result">
+            <h3>Such … that <span class="bn">— এমন … যে</span></h3>
+            <div class="formula">such <span class="plus">+</span> (a/an) <span class="plus">+</span> adjective <span class="plus">+</span> noun <span class="plus">+</span> that <span class="plus">+</span> ফলাফল</div>
+            <div class="trap"><b>ফাঁদ:</b> মাঝখানে <b>noun থাকলেই such</b> — “so charming girl” ভুল, “<b>such a</b> charming girl” সঠিক। Countable noun হলে a/an ভুলো না।</div>
+            <p class="ex"><span class="lbl">Ex</span>She is <mark>such a</mark> charming girl <mark>that</mark> everybody stares at her.</p>
+            <p class="ex"><span class="lbl">Ex</span>It was <mark>such a</mark> hot day <mark>that</mark> we stayed indoors.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= FAMILY: PAIRS ================= -->
+      <section class="family" data-family="pairs">
+        <div class="family-head"><span class="family-dot" style="background:var(--pairs)"></span><h2>জোড়া শব্দের দল</h2><span class="tag soft-pairs">Correlative Pairs</span></div>
+        <p class="lede">এরা সবসময় জোড়ায় আসে — একটাকে দেখলে অন্যটা খুঁজতে হয়। দুই অংশের গঠন সমান্তরাল (parallel) রাখাই এদের নিয়ম।</p>
+        <div class="cards">
+
+          <article class="card f-pairs" data-name="either or হয় অথবা choice বিকল্প">
+            <h3>Either … or <span class="bn">— হয় … অথবা</span></h3>
+            <div class="use-rows">
+              <div class="use-row">দুটি বিকল্পের মধ্যে <b>যেকোনো একটি</b> বোঝাতে</div>
+            </div>
+            <p class="ex"><span class="lbl">Ex</span>You can <mark>either</mark> stay here <mark>or</mark> go with us.</p>
+            <p class="ex"><span class="lbl">Ex</span><mark>Either</mark> he <mark>or</mark> his friend received the prize.</p>
+          </article>
+
+          <article class="card f-pairs" data-name="neither nor না একটিও না negative">
+            <h3>Neither … nor <span class="bn">— না … না</span></h3>
+            <div class="use-rows">
+              <div class="use-row">না-বোধক অর্থে — দুটির মধ্যে <b>একটিও না</b></div>
+            </div>
+            <div class="hack"><b>হ্যাক:</b> Neither…nor নিজেই negative বাক্য — আলাদা করে not লাগে না। Either-এর negative সংস্করণ মনে রাখো: either→neither, or→nor।</div>
+            <p class="ex"><span class="lbl">Ex</span>Jamal's car is <mark>neither</mark> green <mark>nor</mark> brown.</p>
+            <p class="ex"><span class="lbl">Ex</span><mark>Neither</mark> he <mark>nor</mark> his father is guilty.</p>
+          </article>
+
+          <article class="card f-pairs" data-name="not only but also শুধু নয় আরও parallel জোর">
+            <h3>Not only … but also <span class="bn">— শুধু … নয়, … ও</span></h3>
+            <div class="use-rows">
+              <div class="use-row">দুটি সমতুল্য তথ্য যুক্ত করে বাক্যের অর্থের ওপর <b>জোর</b> দিতে</div>
+              <div class="use-row">দুই অংশের word-গঠন <b>একই ধরনের</b> হতে হয় (parallel)</div>
+            </div>
+            <p class="ex"><span class="lbl">Ex</span>He ate <mark>not only</mark> pizza <mark>but also</mark> the cake.</p>
+            <p class="ex"><span class="lbl">Ex</span>He is <mark>not only</mark> a liar <mark>but also</mark> a thief.</p>
+            <div class="bite">
+              <p class="q">Complete the sentence: —— went there. <span class="src">[KU, A: 2010–11]</span></p>
+              <p class="opts">A) Not only I but also my brother<br />B) I not only but also my brother<br />C) Not only I went but also my brother<br />D) I only but not my brother</p>
+              <button type="button">উত্তর দেখো</button>
+              <p class="ans"><b>Ans: A) Not only I but also my brother</b> — জুটি পূর্ণ, আর “went there” দুজনেরই জন্য খাটে।</p>
+            </div>
+          </article>
+
+          <article class="card f-pairs" data-name="or অথবা warning সতর্কবার্তা বিকল্প">
+            <h3>Or <span class="bn">— অথবা / নইলে</span></h3>
+            <div class="use-rows">
+              <div class="use-row"><b>① বিকল্প:</b> দুটির মধ্যে একটি বেছে নেওয়া</div>
+              <div class="use-row"><b>② সতর্কবার্তা:</b> “না হলে খারাপ হবে” — otherwise-এর কাছাকাছি অর্থ</div>
+            </div>
+            <p class="ex"><span class="lbl">Ex</span>Work hard <mark>or</mark> you will fail in the examination.</p>
+            <p class="ex"><span class="lbl">Ex</span>Do <mark>or</mark> die.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= FAMILY: CONDITION ================= -->
+      <section class="family" data-family="cond">
+        <div class="family-head"><span class="family-dot" style="background:var(--cond)"></span><h2>শর্তের দল</h2><span class="tag soft-cond">Condition</span></div>
+        <p class="lede">“যদি…”, “যদি না…”, “না হলে…” — শর্ত আর তার ফল। Unless-এর double-negative ফাঁদটা এখানকার সবচেয়ে বিখ্যাত।</p>
+        <div class="cards">
+
+          <article class="card f-cond" data-name="unless যদি না if not negative trap">
+            <h3>Unless <span class="bn">— যদি না</span></h3>
+            <div class="formula">Unless <span class="plus">=</span> if <span class="plus">+</span> not</div>
+            <div class="trap"><b>ফাঁদ:</b> Unless নিজেই একটি <b>negative word</b> — এর clause-এ <b>no/not বসে না</b>। তবে বাক্যের <i>অন্য</i> clause-এ no/not/never থাকতে পারে: “Law can <b>never</b> be enforced unless…”</div>
+            <p class="ex"><span class="lbl">Ex</span><mark>Unless</mark> a check is signed, it is invalid.</p>
+            <p class="ex"><span class="lbl">Ex</span>Law can never be enforced <mark>unless</mark> fear supports it.</p>
+            <div class="bite">
+              <p class="q">I will not sing the song —— you sing it with me. <span class="src">[CU, A: 18–19]</span></p>
+              <p class="opts">A) because &nbsp;B) unless &nbsp;C) lest &nbsp;D) for</p>
+              <button type="button">উত্তর দেখো</button>
+              <p class="ans"><b>Ans: B) unless</b> — “তুমি সাথে না গাইলে গাইব না” = if you do not sing → unless।</p>
+            </div>
+          </article>
+
+          <article class="card f-cond" data-name="in case if যদি সতর্কতা precaution শর্ত">
+            <h3>In case / If <span class="bn">— যদি (সতর্কতা / শর্ত)</span></h3>
+            <div class="use-rows">
+              <div class="use-row"><b>If:</b> খাঁটি শর্ত — ঘটলে তখন ব্যবস্থা</div>
+              <div class="use-row"><b>In case:</b> পূর্ব সতর্কতা — ঘটতে পারে ভেবে <b>আগেই</b> প্রস্তুতি</div>
+            </div>
+            <div class="hack"><b>হ্যাক:</b> কাজটা <b>আগে থেকেই</b> করে রাখলে in case; ঘটনা ঘটার <b>পরে</b> প্রতিক্রিয়া হলে if। নম্বর লিখে রাখা = আগের প্রস্তুতি → in case।</div>
+            <p class="ex"><span class="lbl">Ex</span>I'll open the umbrella <mark>if</mark> it rains.</p>
+            <p class="ex"><span class="lbl">Ex</span>I'll write down the phone number <mark>in case</mark> I forget.</p>
+          </article>
+
+          <article class="card f-cond" data-name="otherwise অন্যথায় নইলে ফল warning">
+            <h3>Otherwise <span class="bn">— অন্যথায় / নইলে</span></h3>
+            <div class="use-rows">
+              <div class="use-row">কাজটা <b>না হলে</b> ফল কী হতো/হতে পারে — সেই আশঙ্কা প্রকাশ করে</div>
+            </div>
+            <div class="hack"><b>হ্যাক:</b> আগের অংশে একটা নির্দেশ/ব্যবস্থা, পরের অংশে “না হলে বিপদ” — এই ছক দেখলেই otherwise।</div>
+            <p class="ex"><span class="lbl">Ex</span>My parents lend me the money, <mark>otherwise</mark> I couldn't have afforded the trip.</p>
+            <div class="bite">
+              <p class="q">Show your ticket; —— you will not be allowed to enter. <span class="src">[DU, D: 98–99]</span></p>
+              <p class="opts">A) if &nbsp;B) whom &nbsp;C) otherwise &nbsp;D) lest</p>
+              <button type="button">উত্তর দেখো</button>
+              <p class="ans"><b>Ans: C) otherwise</b> — টিকিট না দেখালে ঢুকতে দেওয়া হবে না: “নইলে” ভাব।</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= FAMILY: COMPARISON ================= -->
+      <section class="family" data-family="comp">
+        <div class="family-head"><span class="family-dot" style="background:var(--comp)"></span><h2>তুলনা ও কল্পনার দল</h2><span class="tag soft-comp">Comparison</span></div>
+        <p class="lede">“কার মতো”, “হুবহু একই”, আর “যেন সত্যি” — তুলনা আর অবাস্তব কল্পনা। As if-এর tense-shift এখানকার সিগনেচার হ্যাক।</p>
+        <div class="cards">
+
+          <article class="card f-comp" data-name="as as so as তুলনা comparison মতো positive negative">
+            <h3>As … as / So … as <span class="bn">— …এর মতো</span></h3>
+            <div class="use-rows">
+              <div class="use-row"><b>হ্যাঁ-বোধক</b> বাক্যে সাধারণত <b>as … as</b></div>
+              <div class="use-row"><b>না-বোধক</b> বাক্যে <b>so … as</b> বসে (as … as-ও চলতে পারে)</div>
+            </div>
+            <div class="formula">Sub <span class="plus">+</span> be <span class="plus">+</span> as <span class="plus">+</span> adjective <span class="plus">+</span> as <span class="plus">+</span> Sub</div>
+            <p class="ex"><span class="lbl">Ex</span>Tuhin is <mark>as</mark> beautiful <mark>as</mark> Rahul.</p>
+            <p class="ex"><span class="lbl">Ex</span>She is beautiful but she is not <mark>so</mark> beautiful <mark>as</mark> her mother.</p>
+            <p class="ex"><span class="lbl">Ex</span>She is not <mark>as</mark> tall <mark>as</mark> her sister.</p>
+          </article>
+
+          <article class="card f-comp" data-name="as if as though যেন unreal tense shift were past perfect">
+            <h3>As if / As though <span class="bn">— যেন</span></h3>
+            <div class="formula">Present Indefinite <span class="plus">+</span> as if <span class="plus">+</span> Past Indefinite<br />Past Indefinite <span class="plus">+</span> as if <span class="plus">+</span> Past Perfect</div>
+            <div class="hack"><b>হ্যাক:</b> As if মানেই <b>অবাস্তব ভান</b> — তাই tense সবসময় এক ধাপ পেছনে। Be-verb এলে <b>were</b> বসে: “as if he <b>were</b> a scientist”।</div>
+            <p class="ex"><span class="lbl">Ex</span>The man talks <mark>as if</mark> he knew me.</p>
+            <p class="ex"><span class="lbl">Ex</span>He behaved <mark>as though</mark> he had been a king.</p>
+            <div class="bite">
+              <p class="q">He speaks —— he were a scientist. <span class="src">[JKKN IU, C: 18–19]</span></p>
+              <p class="opts">A) whether &nbsp;B) if &nbsp;C) like &nbsp;D) as if</p>
+              <button type="button">উত্তর দেখো</button>
+              <p class="ans"><b>Ans: D) as if</b> — “were” দেখলেই বুঝবে এটা unreal কল্পনা → as if/as though।</p>
+            </div>
+          </article>
+
+          <article class="card f-comp" data-name="the same as that একই হুবহু similar alike">
+            <h3>The same … as / that <span class="bn">— হুবহু একই</span></h3>
+            <div class="use-rows">
+              <div class="use-row">একই জাতীয় ব্যক্তি, বস্তু বা বিষয়ের মধ্যে <b>সাদৃশ্য/অভিন্নতা</b> বোঝাতে</div>
+            </div>
+            <div class="hack"><b>হ্যাক:</b> “একই জিনিস” বোঝালে <b>the same as</b> — similar মানে শুধু “একরকম”, same মানে “হুবহু ওটাই”। Option-এ জুটি আকারে এলে same কে as থেকে আলাদা কোরো না।</div>
+            <p class="ex"><span class="lbl">Ex</span>This is <mark>the same</mark> book <mark>as/that</mark> you wanted.</p>
+            <p class="ex"><span class="lbl">Ex</span>This laptop is <mark>the same</mark> that I wanted to buy.</p>
+            <div class="bite">
+              <p class="q">Although we often use 'speed' and 'velocity' interchangeably in a technical sense, speed is not always —— velocity. <span class="src">[DU, C: 02–03]</span></p>
+              <p class="opts">A) the same as &nbsp;B) alike &nbsp;C) similar &nbsp;D) as good as</p>
+              <button type="button">উত্তর দেখো</button>
+              <p class="ans"><b>Ans: A) the same as</b> — fixed জুটি the same … as; similar হলে পরে to লাগত।</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= CONFUSION MATRIX ================= -->
+      <div class="section-head">
+        <h2>🔀 Confusion Matrix — যেখানে সবাই আটকায়</h2>
+        <p>ডান-বাম মিলিয়ে পড়ো: কোন জুটি ঠিক, কোনটা পরীক্ষার ফাঁদ।</p>
+      </div>
+      <div class="matrix">
+        <div class="mrow">
+          <div class="mcell"><b>No sooner … than</b><span class="yes">✓ একমাত্র জুটি than</span> — No sooner had he left than I came.</div>
+          <div class="vs">VS</div>
+          <div class="mcell"><b>Scarcely / Hardly … when/before</b><span class="no">✗ than নয়</span> — Hardly had we seen them before the car came.</div>
+        </div>
+        <div class="mrow">
+          <div class="mcell"><b>Although + clause</b><span class="yes">✓ but/so ছাড়া</span> — Although he is poor, he is honest.</div>
+          <div class="vs">VS</div>
+          <div class="mcell"><b>Despite / In spite of + noun</b><span class="no">✗ clause বসে না</span> — clause থাকলে although নাও।</div>
+        </div>
+        <div class="mrow">
+          <div class="mcell"><b>So + adjective + that</b><span class="yes">✓ noun নেই</span> — so sleepy that…</div>
+          <div class="vs">VS</div>
+          <div class="mcell"><b>Such + a + adjective + noun + that</b><span class="yes">✓ noun আছে</span> — such a hot day that…</div>
+        </div>
+        <div class="mrow">
+          <div class="mcell"><b>Unless = if + not</b><span class="no">✗ clause-এ not নয়</span> — Unless a check is signed, it is invalid.</div>
+          <div class="vs">VS</div>
+          <div class="mcell"><b>If + শর্ত</b><span class="yes">✓ not থাকতেই পারে</span> — If it does not rain, we will go.</div>
+        </div>
+        <div class="mrow">
+          <div class="mcell"><b>Since = কারণ (যেহেতু)</b>Since we were late, we decided to go by taxi.</div>
+          <div class="vs">VS</div>
+          <div class="mcell"><b>Since = সময় (থেকে)</b>Some days have passed since his father died.</div>
+        </div>
+        <div class="mrow">
+          <div class="mcell"><b>As … as (হ্যাঁ-বোধক)</b>Tuhin is as beautiful as Rahul.</div>
+          <div class="vs">VS</div>
+          <div class="mcell"><b>So … as (না-বোধক)</b>She is not so beautiful as her mother.</div>
+        </div>
+        <div class="mrow">
+          <div class="mcell"><b>Till (informal)</b>Wait here till I come back.</div>
+          <div class="vs">VS</div>
+          <div class="mcell"><b>Until (formal)</b>Do not leave until I come. <span style="color:var(--ink2)">— অর্থ হুবহু এক।</span></div>
+        </div>
+      </div>
+
+      
+</div>
+
+<div id="qsections"></div>
+<p class="no-results" id="noResults">কিছু পাওয়া গেল না — অন্য শব্দে খোঁজো।</p>
+
+<footer>
+<p>সূত্র: <b>English Bichitra — Joykoly Publications</b>, Conjunction অধ্যায় (pp. 168–173)। মনে রাখো: <b>জুটি ভাঙে না, although একা, unless-এ double negative নয়।</b></p>
+</footer>
+</div>
+
+<button class="menu-fab" id="menuFab" type="button" aria-expanded="false">☰ সূচিপত্র</button>
+<div class="menu-panel" id="menuPanel" role="dialog" aria-label="সূচিপত্র">
+<button class="menu-close" id="menuClose" type="button">✕ বন্ধ</button>
+<h3>📑 সূচিপত্র</h3>
+<a href="#rules">📖 রুলস — Golden Hacks ও কার্ড<span>22 কার্ড</span></a><a href="#sec-du">DU — ঢাকা বিশ্ববিদ্যালয়<span>20টি</span></a><a href="#sec-jnu">JnU — জগন্নাথ বিশ্ববিদ্যালয়<span>2টি</span></a><a href="#sec-ju">JU — জাহাঙ্গীরনগর বিশ্ববিদ্যালয়<span>9টি</span></a><a href="#sec-ru">RU — রাজশাহী বিশ্ববিদ্যালয়<span>8টি</span></a><a href="#sec-cu">CU — চট্টগ্রাম বিশ্ববিদ্যালয়<span>19টি</span></a><a href="#sec-gst">GST — গুচ্ছ ভর্তি পরীক্ষা<span>9টি</span></a><a href="#sec-other">অন্যান্য বিশ্ববিদ্যালয় — MBBS · CKRUET<span>3টি</span></a><a href="#sec-job">চাকরি / BCS — BCS · ব্যাংক · নিবন্ধন<span>3টি</span></a><a href="#sec-st1">Self Test-1 — নিজে যাচাই করো<span>15টি</span></a><a href="#sec-st2">Self Test-2 — নিজে যাচাই করো<span>15টি</span></a>
+</div>
+
+<script>
+var DATA = [{"id": "du", "title": "DU", "sub": "ঢাকা বিশ্ববিদ্যালয়", "color": "#1e5aa8", "qs": [{"stem": "We didn't win the match, we were happy with team's performance —.", "opts": ["although", "though", "also", "despite"], "ans": 1, "tag": "DU-A · 24-25", "why": "বাক্যের শেষে **though** বসে — **Subject + Verb + … , though**। 'We didn't win the match' আর 'we were happy' — দুটি বিপরীত ভাব, তাই শেষে though। Although বাক্যের শুরুতে বা মাঝে বসে, শেষে নয়।", "wrong": "A) although — although বাক্যের শেষে বসে না, শুরুতে বসে। C) also — also যোগের অর্থ দেয়, বিপরীত বোঝায় না। D) despite — despite-এর পরে noun phrase লাগে, এখানে পূর্ণ clause আছে।", "rule": "… , though."}, {"stem": "Certain serious diseases can be successfully treated — detected in an initial stage.", "opts": ["if", "lest", "whether", "unless"], "ans": 0, "tag": "DU-B · 24-25", "why": "শর্ত বোঝাতে **if** — **if + Subject + Verb (present), Subject + can + Verb**। 'যদি প্রাথমিক পর্যায়ে ধরা পড়ে, তবে চিকিৎসা সফল হয়' — শর্তের গঠন।", "wrong": "B) lest — lest = যাতে না, ভয়ের অর্থ দেয়; শর্ত নয়। C) whether — whether = কি না, প্রশ্ন বা সন্দেহ বোঝায়। D) unless — unless = যদি না, অর্থ উল্টে যেত।", "rule": "if + শর্ত"}, {"stem": "— the hustles and bustles of the city, she has found a peaceful park to take rest.", "opts": ["Amidst", "Although", "Since", "Nevertheless"], "ans": 0, "tag": "DU-B · 24-25", "why": "**Amidst** = মাঝে — **Amidst + noun phrase**। 'the hustles and bustles of the city' একটি noun phrase, তার আগে amidst বসে শহরের কোলাহলের মাঝে অর্থ দেয়।", "wrong": "B) Although — although-এর পরে clause লাগে, noun phrase নয়। C) Since — since কারণ বা সময় বোঝায়, 'মাঝে' নয়। D) Nevertheless — nevertheless = তবুও, বাক্যের মাঝে বা শেষে বসে, শুরুতে noun phrase-এর আগে নয়।", "rule": "Amidst + noun"}, {"stem": "— I am minor, I cannot drive yet.", "opts": ["Being", "Due", "Evidently", "Since"], "ans": 3, "tag": "DU-B · 24-25", "why": "কারণ বোঝাতে **Since** — **Since + Subject + Verb, Subject + Verb**। 'যেহেতু আমি নাবালক, তাই গাড়ি চালাতে পারি না' — কারণের গঠন।", "wrong": "A) Being — Being দিয়ে গঠন হতো 'Being a minor, I cannot drive' — এখানে শূন্যস্থানে clause দরকার। B) Due — Due to + noun phrase লাগে, Due একা clause-এর আগে বসে না। C) Evidently — Evidently = স্পষ্টতই, কারণ বোঝায় না।", "rule": "Since = যেহেতু"}, {"stem": "The whole incident did not last long, but —.", "opts": ["It happened only yesterday", "It felt like eternity", "It was forgotten quickly", "It took just a few seconds"], "ans": 1, "tag": "DU-Science · 23-24", "why": "**but**-এর পরে বিপরীত idea আসে — **Subject + Verb + … , but + বিপরীত idea**। ঘটনাটা অল্প সময়ের ছিল, কিন্তু মনে হলো অনন্তকাল — এটাই বিপরীত ভাব।", "wrong": "A) It happened only yesterday — 'গতকাল ঘটেছে' বিপরীত ভাব নয়, সময়ের কথা। C) It was forgotten quickly — ভুলে যাওয়া আর 'অল্প সময় স্থায়ী হওয়া' একই দিকের কথা, বিপরীত নয়। D) It took just a few seconds — এটাও 'অল্প সময়' — বিপরীত নয়, একই ভাব।", "rule": "but + বিপরীত"}, {"stem": "It looks easy — is hard to deal with.", "opts": ["but", "and", "yet", "so"], "ans": 0, "tag": "DU-C · 20-21", "why": "দুটি বিপরীতধর্মী clause-কে **but** যুক্ত করে — **Subject + Verb + … , but + Subject + Verb**। 'দেখতে সহজ' বনাম 'মোকাবিলা করা কঠিন' — সরাসরি বিপরীত।", "wrong": "B) and — and মিলের ভাব যুক্ত করে, বিপরীত নয়। C) yet — yet সাধারণত বাক্যের মাঝে 'তবুও' অর্থে বসে, এখানে but-ই স্বাভাবিক। D) so — so ফলাফল বোঝায়, বিপরীত নয়।", "rule": "বিপরীত clause + but"}, {"stem": "Hardly had he reached Dhaka — his sister received him.", "opts": ["after", "before", "then", "than"], "ans": 1, "tag": "DU-C · 20-21", "why": "**Hardly had + Subject + V3 + before/when + Subject + V2** — 'Hardly had he reached Dhaka before his sister received him' — পৌঁছাতে না পৌঁছাতেই।", "wrong": "A) after — Hardly-এর জুটি after নয়। C) then — then সময়ের ক্রম বোঝায়, জুটি নয়। D) than — than শুধু No sooner-এর সাথে বসে, Hardly-এর সাথে নয়।", "rule": "Hardly had … + before"}, {"stem": "Succeeding in college often is a challenge for students. —, most colleges provide services designed to help students.", "opts": ["Moreover", "In addition", "Therefore", "As a result"], "ans": 2, "tag": "DU-A · 18-19", "why": "ফলাফল বোঝাতে **Therefore** — **কারণ + . Therefore, + ফলাফল**। কলেজে সফল হওয়া কঠিন, তাই কলেজগুলো সাহায্যের ব্যবস্থা করে — কারণ থেকে ফল।", "wrong": "A) Moreover — Moreover = এছাড়াও, নতুন তথ্য যোগ করে; ফল বোঝায় না। B) In addition — In addition-ও যোগের অর্থ দেয়, ফল নয়। D) As a result — অর্থ কাছাকাছি, কিন্তু Therefore যুক্তিনির্ভর সিদ্ধান্ত বোঝায় বলে বইয়ের উত্তর এটাই।", "rule": "Therefore = তাই"}, {"stem": "I will stay with you — there is a room free.", "opts": ["as much as", "as many as", "as long as", "as important as"], "ans": 2, "tag": "DU · re-exam 18-19", "why": "**as long as** = যতক্ষণ পর্যন্ত — **Subject + Verb + as long as + Subject + Verb**। 'যতক্ষণ ফাঁকা রুম আছে, ততক্ষণ তোমার সাথে থাকব' — শর্তসাপেক্ষ সময়।", "wrong": "A) as much as — as much as = যতটা (পরিমাণ), সময় নয়। B) as many as — as many as = যতগুলো (সংখ্যা), সময় নয়। D) as important as — as important as = ততটা গুরুত্বপূর্ণ, তুলনা বোঝায়।", "rule": "as long as = যতক্ষণ"}, {"stem": "You have to take the full course of your antibiotics — you feel better —, your illness will simply return.", "opts": ["although, so that", "even if, otherwise", "so that, or", "unless, and"], "ans": 1, "tag": "DU-A · 17-18", "why": "**even if + Subject + Verb, otherwise + Subject + Verb** — 'এমনকি যদিও ভালো লাগে, তবু পুরো কোর্স শেষ করতে হবে; নইলে অসুখ ফিরে আসবে' — even if শর্ত, otherwise তার বিপরীত ফল।", "wrong": "A) although, so that — although-এর পরে so that বসে না, আর অর্থও মেলে না। C) so that, or — so that উদ্দেশ্য বোঝায়, এখানে শর্ত দরকার। D) unless, and — unless = যদি না, অর্থ উল্টে যায়: 'যদি না ভালো লাগে' নয়, 'যদিও ভালো লাগে'।", "rule": "even if … otherwise"}, {"stem": "They like to keep their old houses rather than build new ones — it is very difficult and expensive to maintain them.", "opts": ["because", "even though", "on the contrary", "for example"], "ans": 0, "tag": "DU-A · 16-17", "why": "কারণ বোঝাতে **because** — **Subject + Verb + because + Subject + Verb**। পুরনো বাড়ি রাখতে চায় কারণ নতুন বাড়ি বানানো ও রক্ষণাবেক্ষণ কঠিন ও ব্যয়বহুল।", "wrong": "B) even though — even though = যদিও, বিপরীত বোঝায়; এখানে কারণ দরকার। C) on the contrary — on the contrary = বরং উল্টো, বিপরীত মত বোঝায়। D) for example — for example = উদাহরণস্বরূপ, কারণ নয়।", "rule": "because = কারণ"}, {"stem": "The referee blew the whistle to end the game — there were two minutes left.", "opts": ["therefore", "since", "although", "however"], "ans": 2, "tag": "DU-D · 16-17", "why": "**although + Subject + Verb** — 'যদিও দুই মিনিট বাকি ছিল, তবু রেফারি খেলা শেষের বাঁশি বাজালেন' — বিপরীত ভাব।", "wrong": "A) therefore — therefore ফল বোঝায়, বিপরীত নয়। B) since — since কারণ বোঝায়; এখানে কারণ নয়, বিপরীত ভাব। D) however — however = তবে, সাধারণত বাক্যের শুরুতে বা মাঝে আলাদাভাবে বসে, এখানে although-ই স্বাভাবিক।", "rule": "Although + clause"}, {"stem": "— all his attempts to solve the problem, he failed.", "opts": ["After", "Despite", "Because", "Before", "During"], "ans": 1, "tag": "DU-C · 15-16", "why": "**Despite + noun phrase** — 'all his attempts' একটি noun phrase, তার আগে Despite বসে 'সব চেষ্টা সত্ত্বেও' অর্থ দেয়।", "wrong": "A) After — After = পরে, সময় বোঝায়; সত্ত্বেও নয়। C) Because — Because-এর পরে clause লাগে, noun phrase নয়। D) Before — Before = আগে, সময় বোঝায়। E) During — During = চলাকালে, সময় বোঝায়।", "rule": "Despite + noun"}, {"stem": "Everyone ate snake soup — Halima.", "opts": ["and", "so", "but", "all so"], "ans": 2, "tag": "DU-A · 15-16", "why": "**but = except / ব্যতীত** — **Everyone + Verb + … but + নাম**। 'হালিমা ছাড়া সবাই snake soup খেয়েছিল' — এখানে but-এর অর্থ except।", "wrong": "A) and — and যোগের অর্থ দেয়, 'ছাড়া' নয়। B) so — so ফল বোঝায়। D) all so — all so বলে কোনো গঠন নেই।", "rule": "but = ছাড়া"}, {"stem": "— Mr. Kamran's old age, he is capable of working with full productivity.", "opts": ["Despite", "In spite", "Through", "Have"], "ans": 0, "tag": "DU-C · 10-11", "why": "**Despite + noun phrase** — 'Mr. Kamran's old age' একটি noun phrase, তার আগে Despite বসে 'বয়স সত্ত্বেও' অর্থ দেয়।", "wrong": "B) In spite — In spite একা বসে না, In spite of লাগে। C) Through — Through = দিয়ে বা মাধ্যমে, সত্ত্বেও নয়। D) Have — Have এখানে কোনো অর্থ দেয় না।", "rule": "Despite + noun"}, {"stem": "Find out the incorrect option: Professor Chowdhury teaches both anthropology as well as sociology each fall.", "opts": ["teaches", "both", "anthropology", "each fall"], "ans": 1, "tag": "DU-D · 10-11", "why": "**Both … and** — **Both + X + and + Y**। 'both anthropology as well as sociology' ভুল, কারণ both-এর জুটি শুধুই and। তাই ভুল অংশ both।", "wrong": "A) teaches — teaches verb ঠিক আছে, subject-verb মিলেছে। C) anthropology — শব্দটি ঠিক আছে, ভুল জুটিতে। D) each fall — each fall সময়ের phrase, ঠিক আছে।", "rule": "Both … and"}, {"stem": "I'll write down the phone number — I forget.", "opts": ["if", "unless", "even though", "in case"], "ans": 3, "tag": "DU-B · 07-08", "why": "**in case + Subject + Verb** — **আগের প্রস্তুতি: Subject + Verb + in case + Subject + Verb**। ফোন নম্বর লিখে রাখছি, যদি ভুলে যাই — ঘটার আগেই প্রস্তুতি।", "wrong": "A) if — if = যদি, ঘটনার পরে প্রতিক্রিয়া বোঝায়; এখানে আগের প্রস্তুতি। B) unless — unless = যদি না, অর্থ উল্টে যায়। C) even though — even though = যদিও, বিপরীত বোঝায়।", "rule": "in case = আগের প্রস্তুতি"}, {"stem": "I was annoyed; — I kept quiet.", "opts": ["then", "when", "still", "and"], "ans": 2, "tag": "DU-A · 06-07", "why": "**still = তবুও** — **Subject + Verb + … ; still + Subject + Verb**। 'আমি বিরক্ত ছিলাম; তবুও আমি চুপ ছিলাম' — বিপরীত ভাবের পরে still।", "wrong": "A) then — then = তারপর, সময়ের ক্রম বোঝায়। B) when — when = যখন, সময় বোঝায়। D) and — and যোগের অর্থ দেয়, বিপরীত ভাব নয়।", "rule": "still = তবুও"}, {"stem": "He is yet to get a suitable job — his good results.", "opts": ["in spite", "in spite off", "despite", "though"], "ans": 2, "tag": "DU 7 College · 21-22", "why": "**Despite + noun phrase** — 'his good results' একটি noun phrase, তার আগে Despite বসে 'ভালো ফল সত্ত্বেও' অর্থ দেয়।", "wrong": "A) in spite — In spite একা বসে না, In spite of লাগে। B) in spite off — off বানান ভুল; সঠিক রূপ In spite of। D) though — though-এর পরে clause লাগে, noun phrase নয়।", "rule": "Despite + noun"}, {"stem": "He made the same mistake — his sister.", "opts": ["as", "which", "so", "that did"], "ans": 0, "tag": "DU 7 College · 20-21", "why": "**the same + noun + as + …** — **the same mistake as his sister (made)**। 'একই ভুল' বোঝাতে the same-এর জুটি as।", "wrong": "B) which — which relative pronoun, তুলনার জুটি নয়। C) so — so এখানে কোনো গঠন দেয় না। D) that did — that did দিয়ে বাক্যটি অসম্পূর্ণ হয়।", "rule": "the same … as"}]}, {"id": "jnu", "title": "JnU", "sub": "জগন্নাথ বিশ্ববিদ্যালয়", "color": "#7b5ea7", "qs": [{"stem": "Which one of the following sentences uses an appropriate connector?", "opts": ["Leisure is the moment as a man is totally free from his work.", "It is a time since a man is his own master.", "If we look at the developed countries, we will see that people love to spend their leisure in different ways.", "Or they never idle away their leisure time."], "ans": 2, "tag": "JnU-E · 24-25", "why": "**If + Subject + Verb, Subject + will + Verb** — শর্তের গঠন। 'If we look at the developed countries, we will see…' — শর্ত ও ফল দুটোই ঠিক আছে।", "wrong": "A) Leisure is the moment as … — as এখানে 'যে সময়' অর্থে ভুলভাবে ব্যবহৃত। B) It is a time since … — since কারণ বা সময় বোঝায়, 'যে সময়' নয়। D) Or they never idle … — Or দিয়ে বাক্য শুরু করা যায় না, আর অর্থও মেলে না।", "rule": "If + শর্ত"}, {"stem": "— they are tropical birds, parrots can live in temperate or even cold climate.", "opts": ["Despite", "Even though", "Nevertheless", "In spite of"], "ans": 1, "tag": "JnU-D · 16-17", "why": "**Even though + Subject + Verb** — 'যদিও তারা গ্রীষ্মমণ্ডলীয় পাখি, তবু ঠান্ডা জলবায়ুতেও বাঁচতে পারে' — বিপরীত ভাবের clause।", "wrong": "A) Despite — Despite-এর পরে noun phrase লাগে, clause নয়। C) Nevertheless — Nevertheless = তবুও, বাক্যের শুরুতে clause-এর আগে এভাবে বসে না। D) In spite of — In spite of-এর পরেও noun phrase লাগে, clause নয়।", "rule": "Even though + clause"}]}, {"id": "ju", "title": "JU", "sub": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়", "color": "#0e7c7b", "qs": [{"stem": "Choose the correct sentence-", "opts": ["Both Akib, Jahir, and Mina are going on the tour", "Both Akib, Jahir as well as Mina are going on the tour.", "Both Akib and Jahir as well as Mina are going on the tour.", "Both Akib, Jahir and Mina are going on the tour."], "ans": 2, "tag": "JU-B · 24-25", "why": "**Both … and … as well as …** — **Both + A + and + B + as well as + C**। তিনজন বোঝাতে Both Akib and Jahir as well as Mina — দুইয়ের বেশি হলে এই গঠন।", "wrong": "A) Both Akib, Jahir, and Mina — Both-এর পরে and ছাড়া কমা দিয়ে তালিকা চলে না। B) Both Akib, Jahir as well as Mina — Both-এর পরে and না থাকায় গঠন ভাঙে। D) Both Akib, Jahir and Mina — Both … and গঠনে and-এর আগে কমা নয়, সরাসরি and লাগে।", "rule": "Both … and … as well as"}, {"stem": "Wait till the train stops. The underlined word is:", "opts": ["adverb", "preposition", "conjunction", "adjective"], "ans": 2, "tag": "JU-IBA · 24-25", "why": "**Till + Subject + Verb** — till এখানে দুটি clause ('Wait' ও 'the train stops') যুক্ত করেছে, তাই এটি conjunction।", "wrong": "A) adverb — adverb verb-কে বিশেষিত করে, clause যুক্ত করে না। B) preposition — preposition-এর পরে noun phrase বসে, clause নয়। D) adjective — adjective noun-কে বিশেষিত করে।", "rule": "till = conjunction"}, {"stem": "Which of the following is a compound conjunction?", "opts": ["so big that", "although", "as long as", "all of the above"], "ans": 2, "tag": "JU-A · 22-23", "why": "**compound conjunction = একাধিক শব্দে গঠিত conjunction** — **as + long + as**। As long as তিনটি শব্দ মিলে একটি conjunction।", "wrong": "A) so big that — so … that একটি গঠন হলেও বইয়ের উত্তর as long as; so big that-কে compound conjunction হিসেবে ধরা হয় না। B) although — although একটিমাত্র শব্দ, simple conjunction। D) all of the above — সবগুলো সঠিক নয়।", "rule": "as long as"}, {"stem": "Complete the sentence: Despite his best efforts to conceal his anger, —.", "opts": ["we could detect that he was very happy.", "he failed to give us an impression of his agony.", "he succeeded in camouflaging his emotions.", "people came to know that he was annoyed."], "ans": 3, "tag": "JU-B · 21-22", "why": "**Despite + noun phrase, + বিপরীত ফল** — রাগ লুকানোর সর্বোচ্চ চেষ্টা সত্ত্বেও মানুষ বুঝে গেল সে বিরক্ত — এটাই বিপরীত ফল।", "wrong": "A) we could detect that he was very happy — রাগ লুকিয়ে খুশি ধরা পড়ার কথা নয়, অর্থ মেলে না। B) he failed to give us an impression of his agony — 'agony' (যন্ত্রণা) প্রসঙ্গের বাইরে। C) he succeeded in camouflaging his emotions — সফল হলে 'বুঝে গেল' হতো না, বিপরীত ফল নয়।", "rule": "Despite … বিপরীত ফল"}, {"stem": "Although initial investigations pointed towards him —.", "opts": ["the preceding events corroborated his involvement in the crime", "the additional information confirmed his guilt", "the subsequent events established that he was guilt", "the subsequent events proved that he was innocent"], "ans": 3, "tag": "JU-B · 21-22", "why": "**Although + Subject + Verb, + বিপরীত ফল** — প্রাথমিক তদন্ত তার দিকে ইঙ্গিত করলেও পরের ঘটনায় সে নির্দোষ প্রমাণিত হলো — এটাই বিপরীত ফল।", "wrong": "A) the preceding events corroborated his involvement — এতে বিপরীত ভাব নেই, একই দিকের কথা। B) the additional information confirmed his guilt — দোষ প্রমাণিত হওয়া Although-এর বিপরীত ফল নয়। C) the subsequent events established that he was guilt — 'was guilt' ভুল (guilty হবে), আর অর্থও একই দিকের।", "rule": "Although … বিপরীত ফল"}, {"stem": "— some employers oppose the very existence of unions, many theorists felt the necessity of unions.", "opts": ["Because", "Due to", "However", "Although"], "ans": 3, "tag": "JU-A · 18-19", "why": "**Although + Subject + Verb** — 'যদিও কিছু নিয়োগকর্তা ইউনিয়নের অস্তিত্বের বিরোধিতা করে, তবু অনেক তাত্ত্বিক এর প্রয়োজন অনুভব করেন' — বিপরীত ভাব।", "wrong": "A) Because — Because কারণ বোঝায়, বিপরীত নয়। B) Due to — Due to + noun phrase লাগে, clause নয়। C) However — However = তবে, বাক্যের শুরুতে এভাবে clause-এর আগে বসে না।", "rule": "Although + clause"}, {"stem": "I went to the market and purchased sweets and ate them. The underlined word is a/an:", "opts": ["Preposition", "Conjunction", "Interjection", "None of the above"], "ans": 1, "tag": "JU-C · 18-19", "why": "**and = conjunction** — **Clause + and + Clause**। 'I went to the market' ও 'purchased sweets' — and দুটি clause যুক্ত করেছে।", "wrong": "A) Preposition — preposition-এর পরে noun phrase বসে। C) Interjection — interjection আবেগ প্রকাশ করে (Oh! Ah!)। D) None of the above — and স্পষ্টতই conjunction।", "rule": "and = conjunction"}, {"stem": "She couldn't qualify for the race — having trained very hard.", "opts": ["in spite of", "however", "although", "regardless"], "ans": 0, "tag": "JU-C · 18-19", "why": "**In spite of + verb-ing** — **In spite of + V-ing, Subject + Verb**। 'কঠোর অনুশীলন সত্ত্বেও সে দৌড়ে যোগ্যতা অর্জন করতে পারেনি'।", "wrong": "B) however — however = তবে, এখানে সত্ত্বেও অর্থ দরকার। C) although — although-এর পরে clause লাগে, verb-ing phrase নয়। D) regardless — regardless-এর পরে of লাগে (regardless of), একা বসে না।", "rule": "In spite of + V-ing"}, {"stem": "Although she was tired, she went to work. In the sentence, 'Although' is a/an —", "opts": ["preposition", "interjection", "adverb", "conjunction"], "ans": 3, "tag": "JU-C · 18-19", "why": "**Although + Subject + Verb, Subject + Verb** — Although দুটি clause যুক্ত করে, তাই এটি subordinate conjunction।", "wrong": "A) preposition — preposition-এর পরে noun phrase বসে, clause নয়। B) interjection — interjection আবেগ প্রকাশ করে। C) adverb — adverb verb-কে বিশেষিত করে, clause যুক্ত করে না।", "rule": "Although = conjunction"}]}, {"id": "ru", "title": "RU", "sub": "রাজশাহী বিশ্ববিদ্যালয়", "color": "#b07d10", "qs": [{"stem": "This must not happen again, — you will be dismissed.", "opts": ["so", "and", "but", "or"], "ans": 3, "tag": "RU-C · 24-25", "why": "**or = নইলে** — **আদেশ / সতর্কবার্তা + or + খারাপ ফল**। 'আবার যেন না ঘটে, নইলে বরখাস্ত করা হবে' — or এখানে otherwise-এর মতো।", "wrong": "A) so — so ফল বোঝায়, সতর্কবার্তা নয়। B) and — and যোগের অর্থ দেয়। C) but — but বিপরীত বোঝায়, সতর্কবার্তা নয়।", "rule": "or = নইলে"}, {"stem": "Identify the conjunction in the sentence 'I will go to the market like I am invisible'.", "opts": ["to", "the", "market", "like"], "ans": 3, "tag": "RU-C · 23-24", "why": "**like = conjunction** — 'I will go to the market like I am invisible' — like এখানে দুটি clause যুক্ত করেছে, তাই conjunction।", "wrong": "A) to — to preposition বা infinitive marker, clause যুক্ত করে না। B) the — the article। C) market — market noun।", "rule": "like = conjunction"}, {"stem": "He is better than you — he helps the poor.", "opts": ["which", "for which", "that", "in that"], "ans": 3, "tag": "RU-A · 22-23", "why": "**in that = এই কারণে যে** — **Subject + be + better + in that + Subject + Verb**। 'সে তোমার চেয়ে ভালো, এই কারণে যে সে গরিবকে সাহায্য করে'।", "wrong": "A) which — which relative pronoun, কারণ বোঝায় না। B) for which — for which = যার জন্য, এখানে মেলে না। C) that — that দিয়ে কারণের অর্থ আসে না।", "rule": "in that = কারণে"}, {"stem": "Despite of the increase in train fare, most people still prefer to travel by train. (Identify the redundant word/idiom/phrase)", "opts": ["despite of", "still", "prefer", "travel"], "ans": 0, "tag": "RU-B · 22-23", "why": "**Despite-এর সাথে of বসে না** — **Despite + noun phrase**। 'Despite of' ভুল, সঠিক রূপ Despite। তাই বাড়তি অংশ despite of।", "wrong": "B) still — still = তবুও, বাক্যে দরকারি। C) prefer — prefer মূল verb, বাদ দেওয়া যায় না। D) travel — travel মূল verb-এর অংশ।", "rule": "Despite (of নয়)"}, {"stem": "Try hard lest you — fail.", "opts": ["might", "should", "may", "must"], "ans": 1, "tag": "RU-B · 21-22", "why": "**lest + Subject + should/might + Verb-এর base form** — 'Try hard lest you should fail' — ভয় বা সতর্কতা বোঝাতে lest-এর পরে should।", "wrong": "A) might — Lest-এর পরে might-ও বসে, তবে বইয়ের উত্তর should। C) may — may Lest-এর পরে বসে না। D) must — must Lest-এর পরে বসে না।", "rule": "lest + should/might + V1"}, {"stem": "— together in one place, they form a community.", "opts": ["When people who live", "When people living", "Whenever people live", "Whenever living people"], "ans": 2, "tag": "RU-B · 21-22", "why": "**Whenever + Subject + Verb, Subject + Verb** — 'যখনই মানুষ একসাথে বাস করে, তখনই তারা সম্প্রদায় গঠন করে' — বারবার ঘটার শর্ত।", "wrong": "A) When people who live — who live দিয়ে বাক্যটি অসম্পূর্ণ হয়। B) When people living — living দিয়ে পূর্ণ clause হয় না। D) Whenever living people — living people দিয়ে subject + verb-এর গঠন হয় না।", "rule": "Whenever + Sub + Verb"}, {"stem": "— the candidate did not have very good grades, he managed to impress the board with his wonderful art of communication.", "opts": ["Even", "Since", "Though", "Despite"], "ans": 2, "tag": "RU-A · 18-19", "why": "**Though + Subject + Verb** — 'যদিও প্রার্থীর ভালো গ্রেড ছিল না, তবু সে বোর্ডকে মুগ্ধ করল' — বিপরীত ভাব।", "wrong": "A) Even — Even একা এখানে কোনো গঠন দেয় না। B) Since — Since কারণ বোঝায়, বিপরীত নয়। D) Despite — Despite-এর পরে noun phrase লাগে, clause নয়।", "rule": "Though + clause"}, {"stem": "Jamil is reading Shakespeare closely — he can get better marks in that course.", "opts": ["so that", "for", "because", "while"], "ans": 0, "tag": "RU-A · 18-19", "why": "**so that + Subject + Verb** — **Subject + Verb + so that + Subject + can + Verb**। 'যাতে বা যেন কোর্সে ভালো নম্বর পায়' — উদ্দেশ্য বোঝাতে so that।", "wrong": "B) for — for কারণ বোঝায়, উদ্দেশ্য নয়। C) because — because কারণ বোঝায়; এখানে উদ্দেশ্য দরকার। D) while — while সময় বা বিপরীত বোঝায়।", "rule": "so that = যাতে"}]}, {"id": "cu", "title": "CU", "sub": "চট্টগ্রাম বিশ্ববিদ্যালয়", "color": "#c2491d", "qs": [{"stem": "Ivanka speaks English fluently, — she knows French.", "opts": ["however", "moreover", "but", "because"], "ans": 1, "tag": "CU-C · 24-25", "why": "**moreover = এছাড়াও** — **Subject + Verb + … , moreover + Subject + Verb**। ইংরেজি সাবলীলভাবে বলে, এছাড়াও ফরাসি জানে — নতুন তথ্য যোগ।", "wrong": "A) however — however = তবে, বিপরীত বোঝায়; এখানে যোগের ভাব। C) but — but বিপরীত বোঝায়। D) because — because কারণ বোঝায়।", "rule": "moreover = এছাড়াও"}, {"stem": "— the situation infuriated him, he did his best to hide his anger.", "opts": ["Because", "As", "Though", "Since"], "ans": 2, "tag": "CU-C · 24-25", "why": "**Though + Subject + Verb** — 'যদিও পরিস্থিতি তাকে ক্ষুব্ধ করেছিল, তবু সে রাগ লুকানোর চেষ্টা করল' — বিপরীত ভাব।", "wrong": "A) Because — Because কারণ বোঝায়, বিপরীত নয়। B) As — As কারণ বা সময় বোঝায়। D) Since — Since কারণ বোঝায়।", "rule": "Though + clause"}, {"stem": "The hybrid cars have — the features of a luxury car but also the efficiency of using less fuel than the normal cars.", "opts": ["that", "additionally", "all", "not only"], "ans": 3, "tag": "CU-C · 24-25", "why": "**Not only … but also …** — **Not only + X + but also + Y**। 'শুধু বিলাসবহুল গাড়ির বৈশিষ্ট্যই নয়, কম জ্বালানির সাশ্রয়ও' — জোড়া গঠন।", "wrong": "A) that — that দিয়ে জোড়া গঠন হয় না। B) additionally — additionally = অতিরিক্তভাবে, but also-এর জুটি নয়। C) all — all এখানে কোনো অর্থ দেয় না।", "rule": "Not only … but also"}, {"stem": "— the field was flooded heavily, the farmer ploughed the land.", "opts": ["Therefore", "Though", "Dummy", "Prime"], "ans": 1, "tag": "CU-D · 24-25", "why": "**Though + Subject + Verb** — 'যদিও মাঠ ভারীভাবে প্লাবিত হয়েছিল, তবু কৃষক জমি চাষ করল' — বিপরীত ভাব।", "wrong": "A) Therefore — Therefore ফল বোঝায়। C) Dummy — Dummy = নকল বা ভুয়া, এখানে অর্থহীন। D) Prime — Prime = প্রধান, এখানে অর্থহীন।", "rule": "Though + clause"}, {"stem": "You can lead a horse to water, — make it drink.", "opts": ["you can't", "and you can't", "but you can't", "then you can't"], "ans": 2, "tag": "CU-B · 22-23", "why": "**but + বিপরীত** — প্রবাদ: **You can lead a horse to water, but you can't make it drink**। পানির কাছে নেওয়া যায়, কিন্তু পান করানো যায় না।", "wrong": "A) you can't — but ছাড়া বাক্যটি অসম্পূর্ণ থাকে। B) and you can't — and যোগের অর্থ দেয়, বিপরীত নয়। D) then you can't — then সময়ের ক্রম বোঝায়।", "rule": "but + বিপরীত"}, {"stem": "You didn't cooperate — me —.", "opts": ["with .... and you should do it", "with ....but you should do it", "at .... but you ought to", "with .... but you should've done it"], "ans": 3, "tag": "CU-B · 22-23", "why": "**should've + V3** — **Subject + should've + V3**। 'তোমার সাথে সহযোগিতা করা উচিত ছিল' — অতীতের অনুতাপ বোঝাতে should've done।", "wrong": "A) with … and you should do it — and দিয়ে বিপরীত ভাব আসে না, আর should do বর্তমানের কথা। B) with … but you should do it — should do বর্তমান বা ভবিষ্যতের কথা, অতীতের অনুতাপ নয়। C) at … but you ought to — cooperate-এর সাথে at বসে না, with বসে।", "rule": "should've + V3"}, {"stem": "He could not get the job — his qualifications.", "opts": ["though", "moreover", "even though", "despite"], "ans": 3, "tag": "CU-D · 22-23", "why": "**Despite + noun phrase** — 'his qualifications' একটি noun phrase, তার আগে Despite বসে 'যোগ্যতা সত্ত্বেও' অর্থ দেয়।", "wrong": "A) though — though-এর পরে clause লাগে, noun phrase নয়। B) moreover — moreover = এছাড়াও, সত্ত্বেও নয়। C) even though — even though-এর পরেও clause লাগে।", "rule": "Despite + noun"}, {"stem": "Nasima hasn't begun working on her PhD — working on her master's.", "opts": ["still because she is yet", "yet because she is still", "still while she is already", "yet as a result she is still"], "ans": 1, "tag": "CU-B · 21-22", "why": "**yet because she is still …** — **Subject + hasn't + V3 + yet because + Subject + is + still + V-ing**। 'এখনও PhD শুরু করেনি কারণ এখনও মাস্টার্স করছে' — yet + still-এর গঠন।", "wrong": "A) still because she is yet — yet বাক্যের শেষে বসে, is yet হয় না। C) still while she is already — already = ইতিমধ্যে, অর্থ উল্টে যায়। D) yet as a result she is still — as a result ফল বোঝায়, কারণ নয়।", "rule": "yet because … still"}, {"stem": "—, I think we must go ahead with the original plan.", "opts": ["Instead of some members objections", "Despite of some member's objections", "Notwithstanding some member's objections", "In spite of some members objections", "Notwithstanding some members' objections"], "ans": 3, "tag": "CU-C · 21-22", "why": "**In spite of + noun phrase** — 'some members objections' একটি noun phrase, তার আগে In spite of বসে 'আপত্তি সত্ত্বেও' অর্থ দেয়।", "wrong": "A) Instead of some members objections — Instead of = পরিবর্তে, সত্ত্বেও নয়। B) Despite of some member's objections — Despite-এর সাথে of বসে না। C) Notwithstanding some member's objections — member's (একবচন) দিয়ে অর্থ বদলে যায়। E) Notwithstanding some members' objections — অর্থগতভাবে সঠিক হলেও বইয়ের উত্তর D।", "rule": "In spite of + noun"}, {"stem": "— living in the water, whales breathe air.", "opts": ["Despite", "For", "Though", "Now"], "ans": 0, "tag": "CU-D · 21-22", "why": "**Despite + verb-ing** — **Despite + V-ing, Subject + Verb**। 'পানিতে বাস করা সত্ত্বেও তিমি বাতাসে শ্বাস নেয়'।", "wrong": "B) For — For কারণ বোঝায়। C) Though — Though-এর পরে clause লাগে, verb-ing নয়। D) Now — Now = এখন, সময় বোঝায়।", "rule": "Despite + V-ing"}, {"stem": "Wait here —.", "opts": ["while I come back", "till I come back", "until I have come back", "unless I come back"], "ans": 1, "tag": "CU-D · 21-22", "why": "**till + Present Indefinite** — **Wait here till + Subject + Verb (present)**। 'আমি ফিরে না আসা পর্যন্ত এখানে অপেক্ষা করো' — till-এর পরে present indefinite।", "wrong": "A) while I come back — while = যখন, 'পর্যন্ত' নয়। C) until I have come back — have come back present perfect, till/until-এর পরে সাধারণত present indefinite বসে। D) unless I come back — unless = যদি না, অর্থ উল্টে যায়।", "rule": "till + Present Indefinite"}, {"stem": "TV has numerous advantages. —, it has few disadvantages.", "opts": ["So", "However", "Notwithstanding", "Despite"], "ans": 1, "tag": "CU-B · 20-21", "why": "**However = তবে** — **Sentence. However, Sentence**। দুটি বিপরীতধর্মী sentence যুক্ত করতে However বাক্যের শুরুতে বসে।", "wrong": "A) So — So ফল বোঝায়, বিপরীত নয়। C) Notwithstanding — Notwithstanding = সত্ত্বেও, preposition হিসেবে noun phrase-এর আগে বসে। D) Despite — Despite-এর পরে noun phrase লাগে, পূর্ণ sentence নয়।", "rule": "However = তবে"}, {"stem": "The reform bill was passed in the parliament — the objections.", "opts": ["instead of", "despite", "in spite", "despite of"], "ans": 1, "tag": "CU-B · 18-19", "why": "**despite + noun phrase** — 'the objections' একটি noun phrase, তার আগে despite বসে 'আপত্তি সত্ত্বেও' অর্থ দেয়।", "wrong": "A) instead of — instead of = পরিবর্তে, সত্ত্বেও নয়। C) in spite — In spite একা বসে না, In spite of লাগে। D) despite of — Despite-এর সাথে of বসে না।", "rule": "despite + noun"}, {"stem": "She went out — the fact that it was snowing.", "opts": ["despite", "even though", "although", "though"], "ans": 0, "tag": "CU-B · 18-19", "why": "**despite + noun phrase** — 'the fact' একটি noun phrase, তার আগে despite বসে। 'the fact that it was snowing' — তুষারপাতের সত্যটি সত্ত্বেও।", "wrong": "B) even though — even though-এর পরে clause লাগে; এখানে noun phrase (the fact) আছে। C) although — although-এর পরেও clause লাগে। D) though — though-এর পরেও clause লাগে।", "rule": "Despite + noun phrase"}, {"stem": "— your assistance, I would have failed.", "opts": ["But", "But for", "With", "In spite"], "ans": 1, "tag": "CU-A · 18-19", "why": "**But for = ছাড়া / নইলে** — **But for + noun phrase, Subject + would have + V3**। 'তোমার সাহায্য ছাড়া আমি ফেল করতাম' — third conditional-এর গঠন।", "wrong": "A) But — But একা এখানে 'ছাড়া' অর্থ দেয় না। C) With — With = সাথে, উল্টো অর্থ। D) In spite — In spite একা বসে না, In spite of লাগে।", "rule": "But for = ছাড়া"}, {"stem": "Build up your career — you — repent.", "opts": ["lest, should", "lest, must", "or, should be", "and, must"], "ans": 0, "tag": "CU-A · 18-19", "why": "**lest + Subject + should + Verb-এর base form** — 'Build up your career lest you should repent' — ভবিষ্যতের অনুতাপ এড়াতে lest-এর পরে should।", "wrong": "B) lest, must — must Lest-এর পরে বসে না। C) or, should be — or দিয়ে lest-এর অর্থ আসে না। D) and, must — and দিয়ে সতর্কবার্তার অর্থ আসে না।", "rule": "lest + should + V1"}, {"stem": "We'll find a hotel — we arrive in Jakarta.", "opts": ["while", "when", "until", "as long as"], "ans": 1, "tag": "CU-B · 18-19", "why": "**when + Subject + Verb** — **Subject + will + Verb + when + Subject + Verb**। 'যখন জাকার্তায় পৌঁছাব, তখন হোটেল খুঁজব' — সময়ের গঠন।", "wrong": "A) while — while = যখন (চলমান), এখানে পৌঁছানোর মুহূর্ত বোঝায়। C) until — until = পর্যন্ত, অর্থ মেলে না। D) as long as — as long as = যতক্ষণ, শর্ত বোঝায়।", "rule": "when = যখন"}, {"stem": "The child went out — his mother had told him not to.", "opts": ["even", "even if", "in spite of", "even though"], "ans": 3, "tag": "CU-G1 · 15-16", "why": "**Even though + Subject + Verb** — 'যদিও তার মা বাইরে যেতে নিষেধ করেছিল, তবু শিশুটি বাইরে গেল' — বিপরীত ভাবের clause।", "wrong": "A) even — Even একা এখানে কোনো গঠন দেয় না। B) even if — even if = যদিও (শর্ত), এখানে অতীতের সত্য ঘটনা — even though দরকার। C) in spite of — in spite of-এর পরে noun phrase লাগে, clause নয়।", "rule": "Even though + clause"}, {"stem": "People are getting selfish and self-centered in today's materialistic world, — they feel alienated.", "opts": ["consequently", "but", "however", "despite"], "ans": 0, "tag": "CU-D3 · 15-16", "why": "**Consequently = ফলে** — **কারণ + . Consequently, + ফলাফল**। মানুষ স্বার্থপর হচ্ছে, ফলে তারা বিচ্ছিন্ন বোধ করছে — কারণ থেকে ফল।", "wrong": "B) but — but বিপরীত বোঝায়, ফল নয়। C) however — however = তবে, বিপরীত বোঝায়। D) despite — despite-এর পরে noun phrase লাগে, পূর্ণ clause নয়।", "rule": "Consequently = ফলে"}]}, {"id": "gst", "title": "GST", "sub": "গুচ্ছ ভর্তি পরীক্ষা", "color": "#2e7d32", "qs": [{"stem": "— your instruction, we have closed your bank account.", "opts": ["In lieu of", "However", "In accordance with", "Instead of"], "ans": 2, "tag": "GST-B · 24-25", "why": "**In accordance with + noun phrase** — 'your instruction' একটি noun phrase, তার আগে In accordance with বসে 'আপনার নির্দেশনা অনুযায়ী' অর্থ দেয়।", "wrong": "A) In lieu of — In lieu of = পরিবর্তে, অনুসারে নয়। B) However — However = তবে, বিপরীত বোঝায়। D) Instead of — Instead of = পরিবর্তে, অনুসারে নয়।", "rule": "In accordance with = অনুসারে"}, {"stem": "The business was a failure; —, the team learned valuable lessons from it.", "opts": ["so that", "moreover", "nevertheless", "otherwise"], "ans": 2, "tag": "GST-C · 24-25", "why": "**Nevertheless = তবুও** — **Sentence; nevertheless, Sentence**। 'ব্যবসা ব্যর্থ হলেও, তবু দলটি মূল্যবান শিক্ষা পেল' — বিপরীত ভাব।", "wrong": "A) so that — so that উদ্দেশ্য বোঝায়। B) moreover — moreover = এছাড়াও, যোগের ভাব। D) otherwise — otherwise = নইলে, সতর্কবার্তা বোঝায়।", "rule": "Nevertheless = তবুও"}, {"stem": "— you have a driving license and a credit card, the company will not accept your application.", "opts": ["Because", "Unless", "Until", "If"], "ans": 1, "tag": "GST-A · 23-24", "why": "**Unless = if … not** — **Unless + Subject + Verb, Subject + will + Verb**। 'যদি লাইসেন্স ও ক্রেডিট কার্ড না থাকে, তবে আবেদন নেওয়া হবে না' — Unless-এর গঠন।", "wrong": "A) Because — Because কারণ বোঝায়, শর্ত নয়। C) Until — Until = পর্যন্ত, সময় বোঝায়। D) If — If দিয়ে 'যদি থাকে' হতো, অর্থ উল্টে যেত — এখানে 'না থাকলে' দরকার।", "rule": "Unless = if … not"}, {"stem": "We went out — the cold weather.", "opts": ["despite", "however", "besides", "although"], "ans": 0, "tag": "GST-A · 21-22", "why": "**despite + noun phrase** — 'the cold weather' একটি noun phrase, তার আগে despite বসে 'ঠান্ডা আবহাওয়া সত্ত্বেও' অর্থ দেয়।", "wrong": "B) however — however = তবে, বাক্যের শুরুতে এভাবে বসে না। C) besides — besides = এছাড়াও, সত্ত্বেও নয়। D) although — although-এর পরে clause লাগে, noun phrase নয়।", "rule": "despite + noun"}, {"stem": "Choose the incorrect word: When our vacation, we plan to spend time.", "opts": ["When", "Plan", "At", "None of these"], "ans": 0, "tag": "HSTU-A · 24-25", "why": "**During + noun phrase** — 'our vacation' একটি phrase, তার আগে During বসে 'আমাদের ছুটির সময়' অর্থ দেয়। When একটি conjunction, phrase-এর আগে বসে না — তাই When ভুল।", "wrong": "B) Plan — Plan verb ঠিক আছে। C) At — At এখানে ঠিক আছে (spend time at …)। D) None of these — ভুল শব্দ আছেই, তাই None of these নয়।", "rule": "During + phrase"}, {"stem": "— it was a very long film, I was not bored at all.", "opts": ["Although", "Whereas", "while", "As"], "ans": 0, "tag": "BRUR-D · 17-18", "why": "**Although + Subject + Verb** — 'যদিও সিনেমাটি খুব দীর্ঘ ছিল, তবু আমি একদম বিরক্ত হইনি' — বিপরীত ভাব।", "wrong": "B) Whereas — Whereas = যেখানে বা অপরদিকে, তুলনা বোঝায়; এখানে Although-ই স্বাভাবিক। C) while — while সময় বা বিপরীত বোঝালেও এখানে Although বেশি স্বাভাবিক। D) As — As কারণ বা সময় বোঝায়।", "rule": "Although + clause"}, {"stem": "Nothing seems so exciting — the first airplane ride.", "opts": ["that", "for", "similar", "as"], "ans": 3, "tag": "PUST-C · 14-15", "why": "**as = মতো** — **Nothing + seems + so + adjective + as + noun phrase**। 'প্রথম বিমান ভ্রমণের মতো আনন্দদায়ক আর কিছুই নয়' — তুলনার গঠন।", "wrong": "A) that — that দিয়ে তুলনার গঠন হয় না। B) for — for কারণ বোঝায়। C) similar — similar-এর পরে to লাগে (similar to), একা বসে না।", "rule": "as = মতো"}, {"stem": "— I didn't understand everything, I enjoyed the lecture.", "opts": ["Even", "In spite", "Although", "As"], "ans": 2, "tag": "BU-B · 13-14", "why": "**Although + Subject + Verb** — 'যদিও আমি সবকিছু বুঝতে পারিনি, তবু লেকচারটি উপভোগ করেছি' — বিপরীত ভাব।", "wrong": "A) Even — Even একা এখানে কোনো গঠন দেয় না। B) In spite — In spite একা বসে না, In spite of লাগে। D) As — As কারণ বা সময় বোঝায়।", "rule": "Although + clause"}, {"stem": "Join the two sentences with the correct conjunction: 'He is rich. He is unhappy.'", "opts": ["or", "and", "so", "but"], "ans": 3, "tag": "SAU · 2005-06", "why": "**but + বিপরীত** — **Subject + be + adjective. Subject + be + adjective**। 'সে ধনী। সে অসুখী।' — দুটি বিপরীত ভাব but দিয়ে যুক্ত হয়, compound sentence হয়।", "wrong": "A) or — or = অথবা, বিকল্প বোঝায়। B) and — and যোগের অর্থ দেয়, বিপরীত নয়। C) so — so ফল বোঝায়।", "rule": "but + বিপরীত"}]}, {"id": "other", "title": "অন্যান্য বিশ্ববিদ্যালয়", "sub": "MBBS · CKRUET", "color": "#5b6b7a", "qs": [{"stem": "Complete the sentence with one of the words given below. You may accept the gift — you may refuse it.", "opts": ["or", "and", "but", "as"], "ans": 0, "tag": "MBBS · 24-25", "why": "**or = অথবা** — **Subject + may + Verb + or + may + Verb**। 'উপহারটি গ্রহণও করতে পারো, অথবা প্রত্যাখ্যানও করতে পারো' — দুটি বিকল্পের যেকোনো একটি।", "wrong": "B) and — and = এবং, দুটো একসাথে বোঝায়; এখানে বিকল্প দরকার। C) but — but বিপরীত বোঝায়। D) as — as কারণ বা তুলনা বোঝায়।", "rule": "or = অথবা"}, {"stem": "Which one is a co-ordinate conjunction:", "opts": ["So that", "Les", "As", "So", "Since"], "ans": 3, "tag": "CKRUET · 23-24", "why": "**Co-ordinate conjunction: and, or, but, so** — **Clause + so + Clause**। So দুটি স্বাধীন clause যুক্ত করে, তাই co-ordinate conjunction।", "wrong": "A) So that — So that subordinate conjunction, উদ্দেশ্য বোঝায়। B) Les — Lest subordinate conjunction, ভয় বোঝায়। C) As — As subordinate conjunction, কারণ বা সময় বোঝায়। E) Since — Since subordinate conjunction, কারণ বা সময় বোঝায়।", "rule": "and, or, but, so"}, {"stem": "Good health refers to the physical and mental soundness. It makes one fit and active. —, it keeps one free from diseases.", "opts": ["However", "But", "Besides", "Hence"], "ans": 2, "tag": "CKRUET · 22-23", "why": "**Besides = ছাড়াও / অধিকন্তু** — **Sentence. Besides, Sentence**। 'এছাড়াও, এটি রোগ থেকে মুক্ত রাখে' — নতুন তথ্য যোগ।", "wrong": "A) However — However = তবে, বিপরীত বোঝায়। B) But — But বিপরীত বোঝায়। D) Hence — Hence = তাই বা সুতরাং, ফল বোঝায়।", "rule": "Besides = ছাড়াও"}]}, {"id": "job", "title": "চাকরি / BCS", "sub": "BCS · ব্যাংক · নিবন্ধন", "color": "#a21c4f", "qs": [{"stem": "She succeeded — her good work.", "opts": ["because", "since", "because of", "as"], "ans": 2, "tag": "48th BCS", "why": "**Because of + noun phrase** — 'her good work' একটি noun phrase, তার আগে Because of বসে 'ভালো কাজের কারণে' অর্থ দেয়।", "wrong": "A) because — Because-এর পরে clause লাগে, noun phrase নয়। B) since — Since-এর পরেও clause লাগে। D) as — As কারণ বোঝালেও এখানে Because of-ই সঠিক।", "rule": "Because of + noun"}, {"stem": "He could not win but learned a lot. Which parts of speech is the word 'but'?", "opts": ["an adverb", "a verb", "an adjective", "a conjunction"], "ans": 3, "tag": "BREB AD · '২৩", "why": "**but = conjunction** — **Clause + but + Clause**। 'He could not win' ও 'learned a lot' — but দুটি clause যুক্ত করেছে, compound sentence হয়েছে।", "wrong": "A) an adverb — adverb verb-কে বিশেষিত করে। B) a verb — verb কাজ বোঝায়। C) an adjective — adjective noun-কে বিশেষিত করে।", "rule": "but = conjunction"}, {"stem": "The price of mango is high in our country. —, we turn this land into a mango orchard?", "opts": ["as if", "would rather", "what's it like", "what if"], "ans": 3, "tag": "৭ম প্রবক্তা নিবন্ধন · '২২", "why": "**What if + Subject + Verb … ?** — 'What if' = কেমন হয়? 'আমের দাম বেশি; এই জমিটা আমের বাগান করে ফেললে কেমন হয়?' — প্রস্তাব বা কল্পনা বোঝাতে What if।", "wrong": "A) as if — as if = যেন, অবাস্তব কল্পনা বোঝায়; এখানে প্রস্তাব দরকার। B) would rather — would rather = বরং, পছন্দ বোঝায়। C) what's it like — what's it like = কেমন, বর্ণনা চাওয়া হয়।", "rule": "What if = কেমন হয়?"}]}, {"id": "st1", "title": "Self Test-1", "sub": "নিজে যাচাই করো", "color": "#6d4c41", "qs": [{"stem": "She burst into tears — she saw him.", "opts": ["the soonest", "the sooner", "all too soon", "as soon as"], "ans": 3, "tag": "", "why": "**as soon as + Subject + Verb** — **Subject + Verb + as soon as + Subject + Verb**। 'তাকে দেখামাত্রই সে কেঁদে ফেলল' — যেইমাত্র ভাব।", "wrong": "A) the soonest — the soonest superlative, এখানে বসে না। B) the sooner — the sooner তুলনার গঠনে (the sooner … the better) বসে। C) all too soon — all too soon = খুব শীঘ্রই, যেইমাত্র নয়।", "rule": "as soon as = যেইমাত্র"}, {"stem": "No one knows what color dinosaurs were — no sample of their skin has survived.", "opts": ["because of", "because that", "it is because", "because"], "ans": 3, "tag": "", "why": "**because + Subject + Verb** — 'কেউ জানে না ডাইনোসর কী রঙের ছিল, কারণ তাদের চামড়ার কোনো নমুনা টিকে নেই' — কারণের clause।", "wrong": "A) because of — because of-এর পরে noun phrase লাগে, clause নয়। B) because that — because that বলে কোনো গঠন নেই। C) it is because — it is because দিয়ে বাক্যটি অসম্পূর্ণ হয়।", "rule": "Because + clause"}, {"stem": "Write the missing connectors in the following sentence: Her children have not only American cousin — Spanish ones.", "opts": ["not only", "but also", "and", "as well as"], "ans": 1, "tag": "", "why": "**Not only … but also …** — **Not only + X + but also + Y**। 'শুধু আমেরিকান কাজিনই নয়, স্প্যানিশ কাজিনও' — জোড়া গঠন।", "wrong": "A) not only — not only একা বসে না, but also লাগে। C) and — and দিয়ে not only-এর জুটি হয় না। D) as well as — as well as দিয়ে not only-এর জুটি হয় না।", "rule": "Not only … but also"}, {"stem": "— the better team, we lost the match.", "opts": ["Despite being", "Despite of being", "Although", "Despite the fact"], "ans": 0, "tag": "", "why": "**Despite being + adjective/noun phrase** — 'Despite being the better team' — ভালো দল হওয়া সত্ত্বেও ম্যাচ হারলাম।", "wrong": "B) Despite of being — Despite-এর সাথে of বসে না। C) Although — Although-এর পরে clause লাগে, being phrase নয়। D) Despite the fact — Despite the fact-এর পরে that + clause লাগে।", "rule": "Despite being …"}, {"stem": "The children won't go to sleep — we leave a light on outside their bedroom.", "opts": ["except", "otherwise", "unless", "but"], "ans": 2, "tag": "", "why": "**unless + Subject + Verb** — **Subject + will not + Verb + unless + Subject + Verb**। 'আমরা বাইরে আলো না জ্বালালে শিশুরা ঘুমাতে যাবে না' — Unless = যদি না।", "wrong": "A) except — except = ছাড়া, এখানে শর্ত দরকার। B) otherwise — otherwise = নইলে, বাক্যের গঠনে এখানে মেলে না। D) but — but বিপরীত বোঝায়, শর্ত নয়।", "rule": "Unless = if … not"}, {"stem": "No, I don't mind waiting at all, — it doesn't take you more than one hour.", "opts": ["in spite of", "as long as", "even if", "until"], "ans": 1, "tag": "", "why": "**as long as + Subject + Verb** — 'যতক্ষণ এক ঘণ্টার বেশি না লাগে, ততক্ষণ অপেক্ষা করতে আমার আপত্তি নেই' — শর্তসাপেক্ষ সময়।", "wrong": "A) in spite of — in spite of = সত্ত্বেও, শর্ত নয়। C) even if — even if = যদিও, এখানে 'যতক্ষণ' দরকার। D) until — until = পর্যন্ত, অর্থ মেলে না।", "rule": "as long as = যতক্ষণ"}, {"stem": "In a technical sense speed is not always — velocity.", "opts": ["similar as", "as", "alike", "the same as"], "ans": 3, "tag": "", "why": "**the same + noun + as + …** — 'speed is not always the same as velocity' — হুবহু একই নয়।", "wrong": "A) similar as — similar-এর পরে to লাগে (similar to), as নয়। B) as — as একা এখানে গঠন দেয় না। C) alike — alike = একরকম, the same as-এর মতো 'হুবহু একই' নয়।", "rule": "the same … as"}, {"stem": "Answer these questions accurately, — you will fail to cut mark.", "opts": ["or", "else", "either", "otherwise"], "ans": 3, "tag": "", "why": "**Otherwise = নইলে** — **আদেশ + , otherwise + Subject + will + Verb**। 'প্রশ্নগুলোর সঠিক উত্তর দাও, নইলে কাট মার্কে ফেল করবে' — সতর্কবার্তা।", "wrong": "A) or — or = অথবা, এখানে 'নইলে' অর্থে otherwise দরকার। B) else — else = নইলে, তবে এখানে otherwise-ই স্বাভাবিক। C) either — either = হয়, বিকল্প বোঝায়।", "rule": "Otherwise = নইলে"}, {"stem": "When I — money, I will buy a dictionary.", "opts": ["may get", "may be got", "will get", "get"], "ans": 3, "tag": "", "why": "**When + Subject + Verb (present indefinite)** — **When + Subject + Verb, Subject + will + Verb**। When-এর clause-এ present indefinite বসে — When I get money।", "wrong": "A) may get — may get দিয়ে When-এর clause-এ সম্ভাবনার অর্থ আসে না, গঠন ভুল। B) may be got — may be got passive ও ভুল গঠন। C) will get — When-এর clause-এ will বসে না।", "rule": "When + Present Indefinite"}, {"stem": "When the weather got worse we had no choice — to go home.", "opts": ["yet", "or", "but", "and"], "ans": 2, "tag": "", "why": "**no choice but to + Verb** — 'we had no choice but to go home' — যাওয়া ছাড়া উপায় ছিল না।", "wrong": "A) yet — yet = তবুও বা এখনও, এখানে মেলে না। B) or — or = অথবা, বিকল্প বোঝায়। D) and — and যোগের অর্থ দেয়।", "rule": "no choice but to"}, {"stem": "Although Rupa did not try very hard, She was — able to win the race.", "opts": ["as a result", "despite", "still", "therefore"], "ans": 2, "tag": "", "why": "**still = তবুও** — **Although + Subject + Verb, Subject + was + still + able to + Verb**। 'যদিও রূপা খুব চেষ্টা করেনি, তবুও সে জিততে পারল' — still দিয়ে বিপরীত ফল।", "wrong": "A) as a result — as a result ফল বোঝায়, তবুও নয়। B) despite — despite-এর পরে noun phrase লাগে। D) therefore — therefore ফল বোঝায়।", "rule": "still = তবুও"}, {"stem": "The work was tedious, — I liked doing it mostly because it was the only thing I did with Daddy.", "opts": ["and", "since", "because", "but"], "ans": 3, "tag": "", "why": "**but + বিপরীত** — 'কাজটা একঘেয়ে ছিল, কিন্তু আমি তা করতে ভালোবাসতাম' — বিপরীত ভাব।", "wrong": "A) and — and যোগের অর্থ দেয়, বিপরীত নয়। B) since — since কারণ বোঝায়। C) because — because কারণ বোঝায়; এখানে কারণের অংশ পরে আলাদাভাবে আছে।", "rule": "but + বিপরীত"}, {"stem": "— Robbie tried his best, he was not able to win the match for his team.", "opts": ["As", "Until", "Despite", "Although"], "ans": 3, "tag": "", "why": "**Although + Subject + Verb** — 'যদিও রবি সর্বোচ্চ চেষ্টা করেছিল, তবু দলের হয়ে ম্যাচ জিততে পারেনি' — বিপরীত ভাব।", "wrong": "A) As — As কারণ বা সময় বোঝায়। B) Until — Until = পর্যন্ত, সময় বোঝায়। C) Despite — Despite-এর পরে noun phrase লাগে, clause নয়।", "rule": "Although + clause"}, {"stem": "We cannot afford a fan, — an air conditioner.", "opts": ["what", "no question", "how", "let alone"], "ans": 3, "tag": "", "why": "**let alone + noun phrase** — **Subject + cannot + Verb + …, let alone + noun phrase**। 'ফ্যানই কিনতে পারি না, এয়ার কন্ডিশনার তো দূরের কথা' — let alone = তো দূরের কথা।", "wrong": "A) what — what এখানে কোনো অর্থ দেয় না। B) no question — no question = নিঃসন্দেহে, এখানে মেলে না। C) how — how = কেমন বা কীভাবে, এখানে মেলে না।", "rule": "let alone"}, {"stem": "— in many colleges and universities, Sanskrit is no longer spoken as an everyday tongue.", "opts": ["Although it is still studied", "Although he is still studied", "Although they are still studied", "Although this still studies"], "ans": 0, "tag": "", "why": "**Although + Subject + Verb** — 'যদিও সংস্কৃত এখনও পড়ানো হয়, তবু দৈনন্দিন ভাষা হিসেবে আর বলা হয় না' — বিপরীত ভাব।", "wrong": "B) Although he is still studied — he দিয়ে সংস্কৃত (it) বোঝায় না, subject ভুল। C) Although they are still studied — they দিয়ে সংস্কৃত বোঝায় না। D) Although this still studies — this studies ভুল গঠন, সংস্কৃত নিজে পড়ে না।", "rule": "Although + clause"}]}, {"id": "st2", "title": "Self Test-2", "sub": "নিজে যাচাই করো", "color": "#455a64", "qs": [{"stem": "Mr. Young is a noted chemist —.", "opts": ["as well as an effective teacher", "and too a very efficient teacher", "but he teacher very good in addition", "however he teaches very good also"], "ans": 0, "tag": "", "why": "**as well as + noun phrase** — **Subject + be + noun phrase + as well as + noun phrase**। 'বিখ্যাত রসায়নবিদ এবং সেই সাথে একজন কার্যকর শিক্ষক' — as well as = এবং বা সেই সাথে।", "wrong": "B) and too a very efficient teacher — and too দিয়ে গঠন ভুল হয়। C) but he teacher very good in addition — teacher এখানে verb নয়, গঠন ভুল। D) however he teaches very good also — however দিয়ে এখানে যোগের অর্থ আসে না, গঠনও ভুল।", "rule": "as well as = এবং"}, {"stem": "Despite — hard, he failed the examination.", "opts": ["studying", "he has studied", "study", "studied"], "ans": 0, "tag": "", "why": "**Despite + verb-ing** — **Despite + V-ing, Subject + Verb**। 'কঠোর পড়াশোনা সত্ত্বেও সে পরীক্ষায় ফেল করল'।", "wrong": "B) he has studied — he has studied একটি clause, Despite-এর পরে clause বসে না। C) study — study base form, Despite-এর পরে V-ing লাগে। D) studied — studied past form, Despite-এর পরে V-ing লাগে।", "rule": "Despite + V-ing"}, {"stem": "She left early — late for the test.", "opts": ["to not be", "so as not to be", "so as to not be", "not be"], "ans": 1, "tag": "", "why": "**so as not to + Verb** — **Subject + Verb + so as not to + Verb**। 'দেরি না হওয়ার জন্য সে তাড়াতাড়ি বের হলো' — উদ্দেশ্য বোঝাতে so as not to।", "wrong": "A) to not be — to not be ভুল গঠন, সঠিক রূপ not to be। C) so as to not be — to not be ভুল, not to be হবে। D) not be — not be একা এখানে গঠন দেয় না।", "rule": "so as not to + V1"}, {"stem": "Smaller companies were merged into the parent company — — creating a single organization.", "opts": ["despite", "as a consequence", "though", "thereby"], "ans": 3, "tag": "", "why": "**thereby + verb-ing** — **Subject + Verb + …, thereby + V-ing**। 'ছোট কোম্পানিগুলো একীভূত হলো, যার ফলে একটি একক সংস্থা তৈরি হলো' — thereby = যার ফলে।", "wrong": "A) despite — despite = সত্ত্বেও, ফল নয়। B) as a consequence — as a consequence = ফলস্বরূপ, তবে এখানে thereby-ই স্বাভাবিক। C) though — though = যদিও, বিপরীত বোঝায়।", "rule": "Thereby = যার ফলে"}, {"stem": "He studied regularly lest he —.", "opts": ["failed", "passed", "should fail", "might pass"], "ans": 2, "tag": "", "why": "**lest + Subject + should + Verb** — 'He studied regularly lest he should fail' — নিয়মিত পড়ল যাতে ফেল না করে।", "wrong": "A) failed — failed past form, lest-এর পরে should + base form লাগে। B) passed — passed অর্থ উল্টো, আর গঠনও ভুল। D) might pass — might pass অর্থ উল্টো (পাস করা নয়, ফেল না করা)।", "rule": "lest + should + V1"}, {"stem": "A computer is usually chosen because of its simplicity of operation and ease of maintenance — its capacity to store information.", "opts": ["the same as", "the same", "as well as", "as well"], "ans": 2, "tag": "", "why": "**as well as + noun phrase** — 'সরলতা ও রক্ষণাবেক্ষণের সহজতা এবং সেই সাথে তথ্য সংরক্ষণের ক্ষমতা' — as well as = এবং।", "wrong": "A) the same as — the same as = হুবহু একই, এখানে মেলে না। B) the same — the same একা এখানে গঠন দেয় না। D) as well — as well = ও, বাক্যের শেষে বসে, মাঝে নয়।", "rule": "as well as = এবং"}, {"stem": "\"Don't exhaust yourself. Sit down — you're tired\".", "opts": ["as", "since", "when", "because"], "ans": 2, "tag": "", "why": "**when + Subject + Verb** — 'Sit down when you're tired' — 'যখন ক্লান্ত, তখন বসো' (বইয়ের উত্তর)।", "wrong": "A) as — as কারণ বোঝালেও বইয়ের উত্তর when। B) since — since কারণ বোঝালেও বইয়ের উত্তর when। D) because — because কারণ বোঝালেও বইয়ের উত্তর when।", "rule": "when = যখন"}, {"stem": "Another important difference between a man and a woman — a larger percentage of a man's body is made up of muscles.", "opts": ["is that", "which is", "that", "in that"], "ans": 0, "tag": "", "why": "**is that + Subject + Verb** — **Another difference … is that + Subject + Verb**। 'আরেকটি গুরুত্বপূর্ণ পার্থক্য এই যে পুরুষের শরীরের বেশি অংশ পেশি দিয়ে গঠিত'।", "wrong": "B) which is — which is দিয়ে বাক্যটি অসম্পূর্ণ হয়। C) that — that একা এখানে গঠন দেয় না। D) in that — in that = এই কারণে যে, এখানে মেলে না।", "rule": "is that = এই যে"}, {"stem": "It was not until she had arrived home — remembered her appointment with the doctor.", "opts": ["when she", "that she", "and she", "she"], "ans": 1, "tag": "", "why": "**It was not until … that …** — **It was not until + Subject + had + V3 + that + Subject + Verb**। 'বাড়ি পৌঁছানোর পরেই তার মনে পড়ল' — not until … that-এর গঠন।", "wrong": "A) when she — when she দিয়ে not until-এর জুটি হয় না। C) and she — and দিয়ে গঠন হয় না। D) she — she একা এখানে গঠন দেয় না।", "rule": "not until … that"}, {"stem": "Some metals are malleable, — others are so brittle that they break easily when bent quickly.", "opts": ["but", "like", "there", "which"], "ans": 0, "tag": "", "why": "**but + বিপরীত** — 'কিছু ধাতু নমনীয়, কিন্তু অন্যগুলো এত ভঙ্গুর যে সহজেই ভেঙে যায়' — বিপরীত ভাব।", "wrong": "B) like — like = মতো, তুলনা বোঝায়। C) there — there = সেখানে, এখানে মেলে না। D) which — which relative pronoun, বিপরীত বোঝায় না।", "rule": "but + বিপরীত"}, {"stem": "Ten years passed since Rahim — you again.", "opts": ["meet", "met", "had met", "has met"], "ans": 2, "tag": "", "why": "**Past Indefinite + since + Past Perfect** — **Ten years passed + since + Subject + had + V3**। 'রহিমের সাথে তোমার দেখা হওয়ার পর দশ বছর কেটে গেল' — since-এর tense জুটি।", "wrong": "A) meet — meet present form, since-এর পরে past perfect লাগে। B) met — met past indefinite, এখানে past perfect দরকার। D) has met — has met present perfect, since-এর পরে past perfect দরকার।", "rule": "Past Indefinite + since + Past Perfect"}, {"stem": "We are going to the theatre tomorrow — it is too late to book tickets.", "opts": ["as", "because", "unless", "till"], "ans": 1, "tag": "", "why": "**because + Subject + Verb** — 'আমরা কাল থিয়েটারে যাচ্ছি কারণ টিকিট কাটতে দেরি হয়ে গেছে' — কারণের clause।", "wrong": "A) as — as কারণ বোঝালেও বইয়ের উত্তর because। C) unless — unless = যদি না, অর্থ উল্টে যায়। D) till — till = পর্যন্ত, সময় বোঝায়।", "rule": "because = কারণ"}, {"stem": "The reform bill was passed in the parliament — the objections.", "opts": ["instead of", "despite", "in spite", "despite of"], "ans": 1, "tag": "", "why": "**despite + noun phrase** — 'the objections' একটি noun phrase, তার আগে despite বসে 'আপত্তি সত্ত্বেও' অর্থ দেয়।", "wrong": "A) instead of — instead of = পরিবর্তে, সত্ত্বেও নয়। C) in spite — In spite একা বসে না, In spite of লাগে। D) despite of — Despite-এর সাথে of বসে না।", "rule": "despite + noun"}, {"stem": "The thief said that he was ashamed of what he —.", "opts": ["has done", "did", "had done", "done"], "ans": 2, "tag": "", "why": "**had + V3 (Past Perfect)** — **Subject + was ashamed of what + Subject + had + V3**। অতীতে ঘটে যাওয়া কাজের জন্য লজ্জা — past perfect।", "wrong": "A) has done — has done present perfect, অতীতের প্রসঙ্গে মেলে না। B) did — did past indefinite, had done-এর মতো আগের ঘটনা বোঝায় না। D) done — done একা verb নয়, had লাগে।", "rule": "Past Perfect"}, {"stem": "— the police — the army could salvage the tenement rapped under a mine.", "opts": ["Either, or", "Not, or", "Neither, nor", "Neither, or"], "ans": 2, "tag": "", "why": "**Neither … nor …** — **Neither + X + nor + Y + Verb**। 'পুলিশও না, সেনাবাহিনীও না — কেউই উদ্ধার করতে পারেনি' — দুটোর একটিও না।", "wrong": "A) Either, or — Either … or = হয় … অথবা, 'একটিও না' নয়। B) Not, or — Not … or বলে কোনো জুটি নেই। D) Neither, or — Neither-এর জুটি nor, or নয়।", "rule": "Neither … nor"}]}];
+var LETTERS = ['A','B','C','D','E'];
+var states = {};
+function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+/* **...** in data becomes bold, so the main rule/structure lines stand out */
+function rich(parent, text){
+  text.split('**').forEach(function(p, i){
+    if(i%2===1) parent.appendChild(el('b',null,p));
+    else parent.appendChild(document.createTextNode(p));
+  });
+}
+
+function buildSections(){
+  var host = document.getElementById('qsections');
+  DATA.forEach(function(sec){
+    states[sec.id] = {mode:'reading', submitted:false, revealed:true, picks:{}, checked:{}, wrongOnly:false};
+    var box = el('section','qsec'); box.id = 'sec-'+sec.id; box.style.setProperty('--sc', sec.color);
+    var head = el('div','qsec-head');
+    head.appendChild(el('h2',null, sec.title));
+    head.appendChild(el('span','cnt', sec.qs.length + 'টি প্রশ্ন'));
+    head.appendChild(el('p','sub', sec.sub));
+    box.appendChild(head);
+    var row = el('div','mode-row');
+    var bRead = el('button','mode-btn','📖 Reading Mode'); bRead.type='button'; bRead.setAttribute('aria-pressed','true');
+    var bQuiz = el('button','mode-btn','📝 Quiz Mode'); bQuiz.type='button'; bQuiz.setAttribute('aria-pressed','false');
+    var bAll = el('button','act-btn','সব উত্তর লুকান'); bAll.type='button'; bAll.dataset.role='all';
+    var bReset = el('button','act-btn','↺ Reset'); bReset.type='button';
+    row.appendChild(bRead); row.appendChild(bQuiz); row.appendChild(bAll); row.appendChild(bReset);
+    box.appendChild(row);
+    box.appendChild(el('p','mode-hint','Reading Mode-এ উত্তর লুকিয়ে নিজে বেছে দেখতে পারবে — ভুল হলে লাল, সঠিক হলে সবুজ হবে।'));
+    var sb = el('div','scorebar');
+    var score = el('span','score','স্কোর: — / ' + sec.qs.length);
+    var prog = el('div','progress'); prog.setAttribute('aria-hidden','true');
+    var fill = el('i'); prog.appendChild(fill);
+    var ansTxt = el('span',null,'উত্তর দিয়েছ: 0 / ' + sec.qs.length); ansTxt.style.cssText='color:var(--ink2);font-size:14.5px';
+    sb.appendChild(score); sb.appendChild(prog); sb.appendChild(ansTxt);
+    box.appendChild(sb);
+    var qhost = el('div');
+    sec.qs.forEach(function(q, qi){
+      var card = el('div','qcard'); card.dataset.qi = qi;
+      var top = el('div','q-top');
+      top.appendChild(el('span','qno','প্রশ্ন ' + (qi+1)));
+      if(q.tag){ top.appendChild(el('span','srctag', q.tag)); }
+      card.appendChild(top);
+      card.appendChild(el('p','stem', q.stem));
+      var opts = el('div','qopts');
+      q.opts.forEach(function(optText, oi){
+        var b = el('button','qopt'); b.type='button';
+        b.appendChild(el('span','letter', LETTERS[oi]));
+        b.appendChild(el('span',null, optText));
+        b.addEventListener('click', function(){ pick(sec, qi, oi); });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+      if(q.rule){ var rc = el('div','rulechip'); rc.innerHTML = '<b>🔑 নিয়ম:</b> '; rc.appendChild(document.createTextNode(q.rule)); card.appendChild(rc); }
+      var ex = el('div','explain');
+      var l1 = el('div','ex-line');
+      l1.appendChild(el('b',null,'✓ সঠিক উত্তর: ' + LETTERS[q.ans] + ') ' + q.opts[q.ans] + '।'));
+      ex.appendChild(l1);
+      var l2 = el('div','ex-line');
+      l2.appendChild(el('span','ex-label','কেন সঠিক: '));
+      rich(l2, q.why);
+      ex.appendChild(l2);
+      if(q.wrong){
+        var l3 = el('div','ex-line');
+        l3.appendChild(el('span','ex-label','অন্য অপশনগুলো কেন নয়: '));
+        rich(l3, q.wrong);
+        ex.appendChild(l3);
+      }
+      card.appendChild(ex);
+      qhost.appendChild(card);
+    });
+    box.appendChild(qhost);
+    var subRow = el('div','submit-row');
+    var bSub = el('button','act-btn primary','✔ Submit'); bSub.type='button'; bSub.dataset.role='submit';
+    var bWrong = el('button','act-btn','শুধু ভুলগুলো দেখুন'); bWrong.type='button'; bWrong.dataset.role='wrongonly'; bWrong.style.display='none';
+    subRow.appendChild(bSub); subRow.appendChild(bWrong);
+    box.appendChild(subRow);
+    var fin = el('p','final-msg'); box.appendChild(fin);
+    host.appendChild(box);
+    bRead.addEventListener('click', function(){ setMode(sec,'reading'); });
+    bQuiz.addEventListener('click', function(){ setMode(sec,'quiz'); });
+    bAll.addEventListener('click', function(){ toggleAll(sec); });
+    bSub.addEventListener('click', function(){ submitSec(sec); });
+    bWrong.addEventListener('click', function(){ toggleWrong(sec); });
+    bReset.addEventListener('click', function(){ resetSec(sec); });
+  });
+}
+
+function secEl(sec){ return document.getElementById('sec-'+sec.id); }
+function applyState(sec){
+  var st = states[sec.id], box = secEl(sec);
+  box.classList.toggle('show-ans', st.revealed || st.submitted);
+  var btns = box.querySelectorAll('.mode-btn');
+  btns[0].setAttribute('aria-pressed', st.mode==='reading' ? 'true':'false');
+  btns[1].setAttribute('aria-pressed', st.mode==='quiz' ? 'true':'false');
+  var bAll = box.querySelector('[data-role="all"]');
+  var bSub = box.querySelector('[data-role="submit"]');
+  var bWrong = box.querySelector('[data-role="wrongonly"]');
+  var subRow = box.querySelector('.submit-row');
+  bAll.textContent = (st.revealed || st.submitted) ? 'সব উত্তর লুকান' : 'সব উত্তর দেখুন';
+  subRow.style.display = st.mode==='quiz' ? '' : 'none';
+  bSub.disabled = st.submitted || st.revealed;
+  var answered = Object.keys(st.picks).length;
+  var scoreEl = box.querySelector('.score');
+  var ansTxt = box.querySelector('.scorebar span:last-child');
+  var fill = box.querySelector('.progress i');
+  var score = 0, wrongCount = 0;
+  sec.qs.forEach(function(q,qi){ if(st.picks[qi]===q.ans) score++; else if(st.submitted && st.picks[qi]!==undefined) wrongCount++; });
+  if(st.submitted){
+    scoreEl.textContent = 'স্কোর: ' + score + ' / ' + sec.qs.length;
+    fill.style.width = (score/sec.qs.length*100) + '%';
+    var fin = box.querySelector('.final-msg');
+    fin.textContent = score===sec.qs.length ? '🏆 পূর্ণ নম্বর! এই সেকশনের সবগুলো ঠিক হয়েছে।' : 'তোমার স্কোর: ' + score + ' / ' + sec.qs.length + ' — ভুলগুলোর ব্যাখ্যা আর রুল কার্ড আবার দেখে নাও।';
+    fin.classList.add('show');
+  } else {
+    scoreEl.textContent = 'স্কোর: — / ' + sec.qs.length;
+    fill.style.width = (answered/sec.qs.length*100) + '%';
+    box.querySelector('.final-msg').classList.remove('show');
+  }
+  bWrong.style.display = (st.submitted && wrongCount>0) ? '' : 'none';
+  bWrong.textContent = st.wrongOnly ? 'সব প্রশ্ন দেখুন' : 'শুধু ভুলগুলো দেখুন (' + wrongCount + 'টি)';
+  box.classList.toggle('show-wrong-only', st.wrongOnly && st.submitted);
+  ansTxt.textContent = 'উত্তর দিয়েছ: ' + answered + ' / ' + sec.qs.length;
+  box.querySelectorAll('.qcard').forEach(function(card){
+    var qi = +card.dataset.qi, q = sec.qs[qi], pick = st.picks[qi];
+    var checked = !!st.checked[qi];
+    var showCard = st.revealed || st.submitted || checked;
+    var wasWrong = st.submitted && pick!==undefined && pick!==q.ans;
+    card.classList.toggle('answered', checked);
+    card.classList.toggle('hide-hints', !showCard);
+    card.classList.toggle('was-wrong', wasWrong);
+    card.querySelectorAll('.qopt').forEach(function(b, oi){
+      b.disabled = st.submitted || st.revealed || (st.mode==='reading' && checked);
+      b.classList.toggle('selected', pick===oi && !st.submitted && !checked);
+      b.classList.toggle('correct', showCard && oi===q.ans);
+      b.classList.toggle('wrong', (st.submitted || checked) && pick===oi && oi!==q.ans);
+      b.classList.toggle('dim', st.submitted && oi!==q.ans && oi!==pick);
+    });
+  });
+}
+function setMode(sec, mode){
+  var st = states[sec.id];
+  st.mode = mode; st.submitted = false; st.picks = {}; st.checked = {}; st.wrongOnly = false;
+  st.revealed = (mode==='reading');
+  applyState(sec);
+  if(mode==='quiz'){ secEl(sec).scrollIntoView({behavior:'smooth', block:'start'}); }
+}
+function toggleAll(sec){
+  var st = states[sec.id];
+  st.revealed = !st.revealed;
+  if(st.mode==='quiz' && !st.revealed && !st.submitted){ /* re-enable picking */ }
+  applyState(sec);
+}
+function pick(sec, qi, oi){
+  var st = states[sec.id];
+  if(st.submitted || st.revealed) return;
+  st.picks[qi] = oi;
+  if(st.mode==='reading'){ st.checked[qi] = true; }
+  applyState(sec);
+}
+function submitSec(sec){
+  var st = states[sec.id];
+  if(st.mode!=='quiz' || st.submitted || st.revealed) return;
+  st.submitted = true;
+  applyState(sec);
+  secEl(sec).querySelector('.final-msg').scrollIntoView({behavior:'smooth', block:'center'});
+}
+function toggleWrong(sec){
+  var st = states[sec.id];
+  if(!st.submitted) return;
+  st.wrongOnly = !st.wrongOnly;
+  applyState(sec);
+  if(st.wrongOnly){
+    var first = secEl(sec).querySelector('.qcard.was-wrong');
+    if(first) first.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+function resetSec(sec){
+  var st = states[sec.id];
+  st.submitted = false; st.picks = {}; st.checked = {}; st.wrongOnly = false;
+  st.revealed = (st.mode==='reading');
+  applyState(sec);
+}
+
+/* ---------- Bite toggles (rules) ---------- */
+document.querySelectorAll('.bite button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var bite = btn.closest('.bite');
+    var open = bite.classList.toggle('open');
+    btn.textContent = open ? 'উত্তর লুকাও' : 'উত্তর দেখো';
+  });
+});
+
+/* ---------- Search (questions only) ---------- */
+var qSearch = document.getElementById('qSearch');
+qSearch.addEventListener('input', function(){
+  var q = qSearch.value.trim().toLowerCase(), any=false;
+  document.querySelectorAll('.qsec').forEach(function(secElx){
+    var secVis=false;
+    secElx.querySelectorAll('.qcard').forEach(function(card){
+      var show = q==='' || card.textContent.toLowerCase().indexOf(q)!==-1;
+      card.style.display = show ? '' : 'none';
+      if(show){ secVis=true; any=true; }
+    });
+    secElx.style.display = secVis ? '' : 'none';
+  });
+  document.getElementById('noResults').style.display = any ? 'none' : 'block';
+});
+
+/* ---------- Floating menu ---------- */
+var fab = document.getElementById('menuFab'), panel = document.getElementById('menuPanel');
+function setMenu(open){
+  panel.classList.toggle('open', open);
+  fab.setAttribute('aria-expanded', open ? 'true':'false');
+}
+fab.addEventListener('click', function(){ setMenu(!panel.classList.contains('open')); });
+document.getElementById('menuClose').addEventListener('click', function(){ setMenu(false); });
+panel.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click', function(){ setMenu(false); });
+});
+
+buildSections();
+DATA.forEach(function(sec){ applyState(sec); });
+</script>
+</body>
+</html>

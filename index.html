@@ -670,14 +670,50 @@ function defaultState(){
     readerSettings: { page: 'light', fontFamily: 'default', fontSize: 17, lineHeight: 1.7, margin: 'normal', focus: false },
     hlLabels: { yellow: 'Important', green: 'Definition', pink: 'Revision' },
     sections: [
-      { id: 'sec-eng', name: 'English Grammar', files: [] },
+      { id: 'sec-eng', name: 'English Grammar', files: [
+        { id: 'f-modal', title: 'Modal, Causative & Subjunctive', meta: 'Rules, Previous Questions & Self Test', type: 'asset', src: 'assets/modal-causative-subjunctive.html' },
+        { id: 'f-tense', title: 'Tense', meta: 'Rules, Previous Questions & Self Test', type: 'asset', src: 'assets/tense-visual-infographic.html' },
+        { id: 'f-adj', title: 'Adjective & Degree', meta: 'Rules, Previous Questions & Self Test', type: 'asset', src: 'assets/adjective-degree-visual.html' },
+        { id: 'f-sent', title: 'Sentence Complete', meta: 'Kinds & Transformation', type: 'asset', src: 'assets/sentence-complete.html' },
+        { id: 'f-engtopics', title: 'English Grammar — 6 Topics', meta: 'Inversion • Parallelism • Pin Point Error • Misc Terms • Silent Letter', type: 'asset', src: 'assets/english-topics-combined.html' },
+        { id: 'f-ows', title: 'One Word Substitution', meta: 'English Bichitra', type: 'asset', src: 'assets/one-word-substitution.html' },
+        { id: 'f-conjmaster', title: 'Conjunctions — Rules, Previous Questions & Self Test', meta: '103 questions', type: 'asset', src: 'assets/conjunctions-master.html' },
+        { id: 'f-noun', title: 'Noun & Its Classification', meta: 'English Grammar Notes • PDF', type: 'pdf', src: 'assets/noun-notes.pdf' },
+        { id: 'f-trans', title: 'Transformation of Parts of Speech', meta: '162 word families • PDF', type: 'pdf', src: 'assets/transformation-parts-of-speech.pdf' }
+      ]},
       { id: 'sec-test', name: 'Test Sets', files: [
         { id: 'f-conj', title: 'Conjunctions — Self Test Set 1', meta: '70 questions', type: 'asset', src: 'assets/conjunction-self-test-set-1.html' },
         { id: 'f-cp', title: 'Clause & Phrase — Self Test Set 1', meta: '53 questions', type: 'asset', src: 'assets/clause-phrase-self-test-set-1.html' }
       ]},
-      { id: 'sec-bn', name: 'Bangla', files: [] },
+      { id: 'sec-bn', name: 'Bangla', files: [
+        { id: 'f-bak2', title: 'বাংলা ভাষার ব্যাকরণ — দ্বিতীয় অধ্যায়', meta: 'ধ্বনিতত্ত্ব • 206 MCQs', type: 'asset', src: 'assets/bakaran-ch2.html' },
+        { id: 'f-bak3', title: 'বাংলা ভাষার ব্যাকরণ — তৃতীয় অধ্যায়', meta: '281 MCQs', type: 'asset', src: 'assets/bakaran-ch3.html' },
+        { id: 'f-bak4', title: 'বাংলা ভাষার ব্যাকরণ — চতুর্থ অধ্যায়', meta: '374 MCQs', type: 'asset', src: 'assets/bakaran-ch4.html' },
+        { id: 'f-bak5', title: 'বাংলা ভাষার ব্যাকরণ — পঞ্চম অধ্যায়', meta: 'বাচ্য • উক্তি • যতিচিহ্ন • 85 MCQs', type: 'asset', src: 'assets/bakaran-ch5.html' },
+        { id: 'f-karokmap', title: 'কারক ও বিভক্তি — Visual Map', meta: 'সম্পূর্ণ লাইন-ভিত্তিক ম্যাপ', type: 'asset', src: 'assets/karok-bibhakti-visual-map.html' },
+        { id: 'f-karokpyq', title: 'কারক, বিভক্তি, সম্বন্ধ ও সম্বোধন — PYQ', meta: 'Previous Questions', type: 'asset', src: 'assets/karok-bibhakti-pyq.html' },
+        { id: 'f-abhi', title: 'অভিধান — বর্ণানুক্রম', meta: 'Dictionary', type: 'asset', src: 'assets/abhidhan-dictionary.html' },
+        { id: 'f-pari', title: 'পারিভাষিক শব্দ', meta: '1,442 entries', type: 'asset', src: 'assets/paribhashik-shobdo.html' },
+        { id: 'f-ekkotha', title: 'এক কথায় প্রকাশ — Memory Infographic', meta: 'মনে রাখার কৌশল', type: 'asset', src: 'assets/ek-kothay-prokash.html' },
+        { id: 'f-bcsek', title: 'BCS এক কথায় প্রকাশ — Tap to Reveal', meta: 'Tap to Reveal', type: 'asset', src: 'assets/bcs-ek-kothay-prokash.html' },
+        { id: 'f-synanto', title: 'Synonym & Antonym A–J — Mind-Map', meta: 'Node Diagram Mind-Map', type: 'asset', src: 'assets/synanto-a-j.html' }
+      ]},
+      { id: 'sec-lit', name: 'Bangla Literature', files: [
+        { id: 'f-sahitya', title: 'সাহিত্য পাঠ — বাংলা প্রথম পত্র', meta: 'বিশ্লেষণ', type: 'asset', src: 'assets/sahitya-path-bishleshon.html' },
+        { id: 'f-kobita12', title: '১২টি কবিতা — লেখক পরিচিতি ও পাঠ পরিচিতি', meta: 'লেখক পরিচিতি', type: 'asset', src: 'assets/12-kobita-lekhok-porichiti.html' },
+        { id: 'f-lalsalu', title: 'লালসালু — উপন্যাস', meta: '641 items • সহপাঠ', type: 'asset', src: 'assets/lalsalu.html' },
+        { id: 'f-kirtan', title: 'শ্রীকৃষ্ণকীর্তন — Highlights', meta: 'Highlights', type: 'asset', src: 'assets/sri-krishna-kirtan-highlights.html' },
+        { id: 'f-charya', title: 'চর্যাপদ — Highlights', meta: 'Varsity Admission', type: 'asset', src: 'assets/charyapod-highlights.html' },
+        { id: 'f-lok', title: 'লোকসাহিত্য — Highlights', meta: 'Highlights', type: 'asset', src: 'assets/loksahitya-highlights.html' },
+        { id: 'f-potrika', title: 'পত্রিকা, সাময়িকী ও সম্পাদক — Highlights', meta: 'Highlights', type: 'asset', src: 'assets/potrika-highlights.html' },
+        { id: 'f-upadhi', title: 'কবি-সাহিত্যিকদের উপাধি ও ছদ্মনাম — Highlights', meta: '38 MCQs • Self Test', type: 'asset', src: 'assets/upadhi-chhoddonam-highlights.html' },
+        { id: 'f-songbad', title: 'বাংলা সংবাদপত্র ও সাময়িকপত্র — সংশোধিত তালিকা', meta: '৩০টি পত্রিকা • PDF', type: 'pdf', src: 'assets/songbadpotro-samoyikpotro.pdf' }
+      ]},
       { id: 'sec-gk', name: 'GK', files: [
-        { id: 'f-gk', title: 'GK Supplement 2026-27', meta: '2,841 MCQs • 30 chapters', type: 'asset', src: 'assets/gk-supplement-all-mcq.html' }
+        { id: 'f-gk', title: 'GK Supplement 2026-27', meta: '2,841 MCQs • 30 chapters', type: 'asset', src: 'assets/gk-supplement-all-mcq.html' },
+        { id: 'f-ritu', title: 'ঋতুবর্ণন — 100 MCQ', meta: 'Varsity Kha • PDF', type: 'pdf', src: 'assets/ritubarnon-100-mcq.pdf' },
+        { id: 'f-confu', title: 'GK Confusion Postmortem — History Notes', meta: 'Parts 1–10 • PDF', type: 'pdf', src: 'assets/gk-confusion-postmortem-history.pdf' },
+        { id: 'f-acad', title: 'Academic to Admission', meta: '৪৬ পৃষ্ঠা • PDF', type: 'pdf', src: 'assets/academic-to-admission.pdf' }
       ]}
     ],
     highlights: {},
@@ -741,7 +777,13 @@ function ensureDefaultFiles(){
   defs.sections.forEach(function(dsec){
     var target = null;
     state.sections.forEach(function(s){ if(s.id === dsec.id) target = s; });
-    if(!target) return;
+    if(!target){
+      target = { id: dsec.id, name: dsec.name, files: [] };
+      var at = -1;
+      state.sections.forEach(function(s, i){ if(s.id === 'sec-bn') at = i; });
+      if(dsec.id === 'sec-lit' && at >= 0) state.sections.splice(at + 1, 0, target);
+      else state.sections.push(target);
+    }
     dsec.files.forEach(function(df){
       if(!findFile(df.id)){
         target.files.push(migrateFile({ id: df.id, title: df.title, meta: df.meta, type: df.type, src: df.src }));
@@ -1050,7 +1092,7 @@ function fallbackDownload(fileName, content){
 function downloadFile(fileId){
   var found = findFile(fileId); if(!found) return;
   var f = found.file;
-  var fileName = f.type === 'asset' ? f.src.split('/').pop() : safeFileName(f.title) + '.html';
+  var fileName = (f.type === 'asset' || f.type === 'pdf') ? f.src.split('/').pop() : safeFileName(f.title) + '.html';
   if(f.type === 'note'){
     var html = noteDoc(f);
     if(!downloadTextViaBridge(fileName, html)) fallbackDownload(fileName, html);
@@ -1177,7 +1219,7 @@ function fileCard(f, secId){
     (tagsHtml ? '<p style="margin-top:6px">' + tagsHtml + '</p>' : '') +
     (prog.pct > 0 ? '<div class="prog"><i style="width:' + Math.min(100, prog.pct) + '%"></i></div><p style="margin-top:4px">' + toBn(prog.pct) + '% read</p>' : '') +
     '<div class="card-row">' +
-    '<span class="pill">' + (f.type === 'note' ? 'Note' : 'File') + '</span>' +
+    '<span class="pill">' + (f.type === 'note' ? 'Note' : (f.type === 'pdf' ? 'PDF' : 'File')) + '</span>' +
     '<button type="button" class="open-btn">' + ic('bookOpen', 16) + ' Open</button>' +
     '<button type="button" class="mini-btn fav-btn" title="Favourites" style="color:' + (isFav ? 'var(--gold)' : 'var(--ink2)') + '">' + ic('star', 18, isFav) + '</button>' +
     '<button type="button" class="mini-btn more-btn" title="More">' + ic('more', 18) + '</button></div><div class="card-row">' +
@@ -1190,7 +1232,7 @@ function fileCard(f, secId){
   if(f.type === 'note') html += '<button type="button" class="mini-btn danger" data-del-note="1">' + ic('trash', 15) + ' Delete</button>';
   html += '</div>';
   card.innerHTML = html;
-  card.querySelector('.open-btn').onclick = function(){ openFile(f.id); };
+  card.querySelector('.open-btn').onclick = function(){ if(f.type === 'pdf'){ downloadFile(f.id); } else { openFile(f.id); } };
   card.querySelector('.fav-btn').onclick = function(){ toggleFav(f.id); };
   card.querySelector('.more-btn').onclick = function(){ showActionSheet(f.id); };
   card.querySelector('.dl-btn').onclick = function(){ downloadFile(f.id); };
@@ -1710,6 +1752,7 @@ function markFocusParagraph(){
 }
 function openFile(fileId, scrollHid, scrollY){
   var found = findFile(fileId); if(!found) return;
+  if(found.file.type === 'pdf'){ downloadFile(fileId); return; }
   currentFile = found.file;
   pendingScrollHid = scrollHid || null;
   readerOpenedAt = Date.now();

@@ -1,0 +1,2200 @@
+<!doctype html>
+<html lang="bn" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>English Grammar — ৬টি টপিক</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f7f3ea;
+        --card: #fffdf7;
+        --ink: #2b2620;
+        --muted: #6f6557;
+        --teal: #0e7c7b;
+        --teal-dark: #0a5f5e;
+        --teal-soft: #e2efec;
+        --gold: #b07d10;
+        --gold-soft: #f7edd3;
+        --border: #e4dcc8;
+        --red: #b3261e;
+        --red-bg: #fbeae8;
+        --green: #1e7d32;
+        --green-bg: #e5f3e8;
+        --shadow: 0 1px 3px rgba(80, 64, 30, 0.08);
+        --shadow-soft: 0 2px 10px rgba(80, 64, 30, 0.10);
+        --amber: #9c6d0e;
+        --amber-dark: #7d560a;
+        --amber-soft: #f7ecd2;
+        --sage: #5f7d4a;
+        --sage-dark: #4a6339;
+        --sage-soft: #edf2e4;
+        --sky: #3e7a99;
+        --sky-dark: #2f5f78;
+        --sky-soft: #e4eff4;
+        --indigo: #5d68a8;
+        --indigo-dark: #47518a;
+        --indigo-soft: #e9ebf6;
+        --mint: #4d8a6d;
+        --mint-dark: #3a6b54;
+        --mint-soft: #e5f0ea;
+        --teal-soft2: #d8efe8;
+        --red-bg2: #fdeeea;
+      }
+      [data-theme="dark"] {
+        --bg: #171512;
+        --card: #23201b;
+        --ink: #ece4d4;
+        --muted: #a89c87;
+        --teal: #4db8b6;
+        --teal-dark: #7ccbc9;
+        --teal-soft: #1d3230;
+        --gold: #d9a441;
+        --gold-soft: #332a17;
+        --border: #3b362c;
+        --red: #f0928a;
+        --red-bg: #3a201d;
+        --green: #8fd79b;
+        --green-bg: #1e3324;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.45);
+        --amber: #d9a441;
+        --amber-dark: #e0b25e;
+        --amber-soft: #332a17;
+        --sage: #9dbb7f;
+        --sage-dark: #b3cc97;
+        --sage-soft: #26301f;
+        --sky: #7fb3cc;
+        --sky-dark: #9cc6da;
+        --sky-soft: #1e2c34;
+        --indigo: #9aa5dd;
+        --indigo-dark: #b3bce8;
+        --indigo-soft: #252a44;
+        --mint: #7cc0a0;
+        --mint-dark: #9ad3b6;
+        --mint-soft: #1f2f27;
+        --teal-soft2: #1a2e2c;
+        --red-bg2: #2e1a17;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+        line-height: 1.75;
+        font-size: 17px;
+      }
+      button, input { font-family: inherit; }
+      button { min-height: 2.5rem; cursor: pointer; }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+
+      /* ---------- header ---------- */
+      header.top {
+        background: linear-gradient(135deg, var(--teal-soft) 0%, var(--gold-soft) 100%);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px 20px 18px;
+        margin-top: 8px;
+        box-shadow: var(--shadow-soft);
+      }
+      .toprow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      h1 {
+        margin: 0;
+        font-size: 2.3rem;
+        line-height: 1.2;
+        color: var(--teal-dark);
+        letter-spacing: 0.2px;
+      }
+      h1::after {
+        content: "";
+        display: block;
+        width: 72px;
+        height: 4px;
+        margin-top: 10px;
+        border-radius: 4px;
+        background: var(--gold);
+      }
+      .defline { margin: 10px 0 0; font-size: 1.08rem; }
+      .nightbtn {
+        flex: none;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 6px 16px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        box-shadow: var(--shadow);
+      }
+
+      /* ---------- sections & cards ---------- */
+      h2.sec {
+        margin: 34px 0 14px;
+        font-size: 1.45rem;
+        color: var(--teal-dark);
+        background: linear-gradient(90deg, var(--teal-soft), transparent 75%);
+        border-left: 5px solid var(--teal);
+        border-radius: 0 12px 12px 0;
+        padding: 8px 14px;
+      }
+      h2.sec.gold {
+        color: var(--gold);
+        background: linear-gradient(90deg, var(--gold-soft), transparent 75%);
+        border-left-color: var(--gold);
+      }
+      [data-theme="dark"] h2.sec.gold { color: var(--amber); }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px 20px 16px;
+        margin: 0 0 18px;
+        box-shadow: var(--shadow);
+      }
+      .card h3 { margin: 0 0 10px; font-size: 1.2rem; color: var(--teal-dark); }
+      .card p { margin: 0 0 10px; }
+      /* per-card accent colours (soft, muted) */
+      .card[class*="accent-"] { border-top: 4px solid var(--ac); box-shadow: var(--shadow-soft); }
+      .card[class*="accent-"] h3 { color: var(--ac-dark); }
+      .card[class*="accent-"] .formula { background: var(--ac-soft); border-left-color: var(--ac); }
+      .card[class*="accent-"] .formula .lbl { color: var(--ac-dark); }
+      .card[class*="accent-"] .ex { border-left-color: var(--ac); }
+      .card.accent-teal { --ac: var(--teal); --ac-dark: var(--teal-dark); --ac-soft: var(--teal-soft); }
+      .card.accent-amber { --ac: var(--amber); --ac-dark: var(--amber-dark); --ac-soft: var(--amber-soft); }
+      .card.accent-sage { --ac: var(--sage); --ac-dark: var(--sage-dark); --ac-soft: var(--sage-soft); }
+      /* tinted intro cards */
+      .card[class*="tint-"] { background: var(--ac-soft); border-color: transparent; box-shadow: var(--shadow-soft); }
+      .card[class*="tint-"] h3 { color: var(--ac-dark); }
+      .card[class*="tint-"] .formula { background: var(--card); border-left-color: var(--ac); }
+      .card[class*="tint-"] .formula .lbl { color: var(--ac-dark); }
+      .card[class*="tint-"] .ex { background: var(--card); border-left-color: var(--ac); }
+      .card.tint-sky { --ac: var(--sky); --ac-dark: var(--sky-dark); --ac-soft: var(--sky-soft); }
+      .card.tint-indigo { --ac: var(--indigo); --ac-dark: var(--indigo-dark); --ac-soft: var(--indigo-soft); }
+      .card.tint-mint { --ac: var(--mint); --ac-dark: var(--mint-dark); --ac-soft: var(--mint-soft); }
+      .formula {
+        background: var(--teal-soft);
+        border-left: 3px solid var(--teal);
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin: 10px 0;
+        font-weight: 600;
+      }
+      .formula .lbl { color: var(--teal-dark); font-weight: 700; }
+      .ex {
+        background: var(--gold-soft);
+        border-left: 4px solid var(--gold);
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin: 8px 0;
+      }
+      .ex .en { font-weight: 600; }
+      .en { font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+      ul.trig { margin: 8px 0 10px; padding-left: 22px; }
+      ul.trig li { margin: 3px 0; }
+      .pair { margin: 12px 0 4px; }
+      .pair .formula { margin: 6px 0; }
+      .remember { margin: 12px 0 4px; }
+
+      .hackbox {
+        background: linear-gradient(135deg, var(--teal-soft), var(--teal-soft2));
+        border: 1.5px solid var(--teal);
+        border-left: 5px solid var(--teal);
+        border-radius: 14px;
+        padding: 18px 20px 12px;
+        margin: 0 0 18px;
+        box-shadow: var(--shadow-soft);
+      }
+      .trapbox {
+        background: linear-gradient(135deg, var(--red-bg), var(--red-bg2));
+        border: 1.5px solid var(--red);
+        border-left: 5px solid var(--red);
+        border-radius: 14px;
+        padding: 18px 20px 12px;
+        margin: 0 0 18px;
+        box-shadow: var(--shadow-soft);
+      }
+      .hackbox h3, .trapbox h3 { margin: 0 0 8px; font-size: 1.15rem; }
+      .hackbox h3 { color: var(--teal-dark); }
+      .trapbox h3 { color: var(--red); }
+      .hackbox p, .trapbox p { margin: 0 0 8px; }
+
+      /* ---------- questions ---------- */
+      .modebar { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+      .modebtn {
+        border: 1.5px solid var(--teal);
+        background: var(--card);
+        color: var(--teal-dark);
+        border-radius: 999px;
+        padding: 6px 18px;
+        font-weight: 700;
+        font-size: 0.98rem;
+      }
+      .modebtn.active { background: var(--teal); color: #fff; }
+      [data-theme="dark"] .modebtn.active { color: #10201f; }
+      .showallbtn {
+        border: 1.5px solid var(--gold);
+        background: var(--card);
+        color: var(--gold);
+        border-radius: 999px;
+        padding: 6px 18px;
+        font-weight: 700;
+        font-size: 0.98rem;
+      }
+      .qcard {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--teal);
+        border-radius: 14px;
+        padding: 20px 20px 16px;
+        margin: 0 0 18px;
+        box-shadow: var(--shadow);
+      }
+      .qhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+      .qnum {
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--teal-dark);
+        background: var(--teal-soft);
+        border-radius: 999px;
+        padding: 2px 12px;
+      }
+      .tag {
+        font-size: 0.82rem;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 2px 12px;
+      }
+      .tag.pyq { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); }
+      .tag.prac { background: var(--teal-soft); color: var(--teal-dark); border: 1px solid var(--teal); }
+      .stem { font-size: 1.08rem; font-weight: 600; margin: 4px 0 12px; }
+      .opts { display: grid; gap: 8px; }
+      .opt {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border: 1.5px solid var(--border);
+        background: var(--bg);
+        color: var(--ink);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 1rem;
+        line-height: 1.55;
+        min-height: 2.75rem;
+      }
+      body[data-mode="reading"] .opt { cursor: default; }
+      body[data-mode="quiz"] .opt:hover { border-color: var(--teal); }
+      .opt .ol { font-weight: 700; margin-right: 6px; }
+      .opt.correct { background: var(--green-bg); border-color: var(--green); }
+      .opt.wrong { background: var(--red-bg); border-color: var(--red); }
+      .opt:disabled { opacity: 1; cursor: default; }
+      .revealbtn {
+        margin-top: 14px;
+        border: 1.5px solid var(--teal);
+        background: var(--card);
+        color: var(--teal-dark);
+        border-radius: 10px;
+        padding: 6px 18px;
+        font-weight: 700;
+      }
+      .answer {
+        display: none;
+        margin-top: 14px;
+        border-top: 1.5px dashed var(--border);
+        padding-top: 12px;
+      }
+      .answer.open { display: block; }
+      .answer .ansline { font-weight: 700; color: var(--green); margin: 0 0 8px; }
+      [data-theme="dark"] .answer .ansline { color: var(--green); }
+      .answer p { margin: 0 0 8px; }
+      .answer .wh { font-weight: 700; }
+      .answer ul { margin: 4px 0 8px; padding-left: 22px; }
+      .answer li { margin: 3px 0; }
+
+      .submitzone {
+        background: linear-gradient(180deg, var(--teal-soft), var(--card) 65%);
+        border: 1px solid var(--border);
+        border-top: 4px solid var(--teal);
+        border-radius: 14px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: var(--shadow-soft);
+      }
+      .submitbtn {
+        background: var(--teal);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 30px;
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+      [data-theme="dark"] .submitbtn { color: #10201f; }
+      .retrybtn {
+        background: var(--card);
+        color: var(--gold);
+        border: 1.5px solid var(--gold);
+        border-radius: 10px;
+        padding: 8px 24px;
+        font-weight: 700;
+        margin-left: 8px;
+      }
+      .scoreline { margin: 14px 0 0; font-size: 1.2rem; font-weight: 700; color: var(--teal-dark); min-height: 1.6em; }
+      .scorenote { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+      footer { margin-top: 40px; border-top: 1px solid var(--border); padding-top: 14px; color: var(--muted); font-size: 0.95rem; text-align: center; }
+      @media (max-width: 480px) {
+        body { font-size: 16px; }
+        h1 { font-size: 1.9rem; }
+        .card, .qcard { padding: 16px 14px 12px; }
+        .retrybtn { margin-left: 0; margin-top: 8px; }
+      }
+    
+      table.rtable { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 0.97rem; line-height: 1.6; }
+      .rtable th, .rtable td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+      .rtable th { background: var(--gold-soft); color: var(--gold); font-weight: 700; }
+      [data-theme="dark"] .rtable th { color: var(--amber); }
+      .rtable td.wrong { font-weight: 600; color: var(--red); }
+      .rtable td.right { font-weight: 600; color: var(--green); }
+      .qintro { color: var(--muted); margin: 0 0 14px; }
+      .stem u { text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+      ol.checklist { margin: 8px 0 10px; padding-left: 26px; }
+      ol.checklist li { margin: 6px 0; }
+      .card.accent-indigo { --ac: var(--indigo); --ac-dark: var(--indigo-dark); --ac-soft: var(--indigo-soft); }
+      .card.accent-sky { --ac: var(--sky); --ac-dark: var(--sky-dark); --ac-soft: var(--sky-soft); }
+      .card.accent-mint { --ac: var(--mint); --ac-dark: var(--mint-dark); --ac-soft: var(--mint-soft); }
+
+      /* ---------- contents + floating menu (combined file) ---------- */
+      .toc { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 20px 14px; margin: 18px 0 8px; box-shadow: var(--shadow); }
+      .toc h2 { margin: 0 0 10px; font-size: 1.25rem; color: var(--teal-dark); }
+      .toc a { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; margin: 6px 0; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--ink); text-decoration: none; font-weight: 600; }
+      .toc a:hover { border-color: var(--teal); }
+      .toc a .cnt { color: var(--muted); font-weight: 500; font-size: 0.92rem; white-space: nowrap; }
+      .topichead { background: linear-gradient(135deg, var(--teal-soft) 0%, var(--gold-soft) 100%); border: 1px solid var(--border); border-radius: 18px; padding: 20px 20px 16px; margin-top: 46px; box-shadow: var(--shadow-soft); }
+      .topichead h2 { margin: 0; font-size: 1.9rem; line-height: 1.25; color: var(--teal-dark); }
+      .topichead h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 10px; border-radius: 4px; background: var(--gold); }
+      .topichead .defline { margin: 10px 0 0; font-size: 1.05rem; }
+      .fab { position: fixed; right: 16px; bottom: 16px; z-index: 50; width: 56px; height: 56px; border-radius: 50%; border: none; background: var(--teal); color: #fff; font-size: 1.5rem; line-height: 1; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+      [data-theme="dark"] .fab { color: #10201f; }
+      .fabmenu { position: fixed; right: 16px; bottom: 84px; z-index: 50; width: min(300px, calc(100vw - 32px)); background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-soft); padding: 12px; display: none; }
+      .fabmenu.open { display: block; }
+      .fabmenu h3 { margin: 2px 6px 8px; font-size: 1.05rem; color: var(--teal-dark); }
+      .fabmenu a { display: block; padding: 9px 12px; margin: 4px 0; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 600; background: var(--bg); border: 1px solid var(--border); }
+      .fabmenu a:hover { border-color: var(--teal); }
+
+    </style>
+  </head>
+  <body data-mode="reading">
+    <div class="wrap">
+
+      <header class="top">
+        <div class="toprow">
+          <h1>English Grammar — ৬টি টপিক</h1>
+          <button class="nightbtn" id="nightBtn" type="button" aria-pressed="false">🌙 নাইট মোড</button>
+        </div>
+        <p class="defline">ফাইনাল পরীক্ষার প্রস্তুতির জন্য ৬টি টপিক — একদম শুরু থেকে, সহজ বাংলায়, উদাহরণ আর আগের বছরের প্রশ্নসহ।</p>
+      </header>
+
+      <nav class="toc" aria-label="সূচিপত্র">
+        <h2>সূচিপত্র</h2>
+        <a href="#topic-1"><span>১. Inversion</span><span class="cnt">১০টি প্রশ্ন</span></a>
+        <a href="#topic-2"><span>২. Parallelism + Redundancy</span><span class="cnt">১০টি প্রশ্ন</span></a>
+        <a href="#topic-3"><span>৩. Pin Point Error</span><span class="cnt">১০টি প্রশ্ন</span></a>
+        <a href="#topic-4"><span>৪. Miscellaneous</span><span class="cnt">১০টি প্রশ্ন</span></a>
+        <a href="#topic-5"><span>৫. Various Terms</span><span class="cnt">১০টি প্রশ্ন</span></a>
+        <a href="#topic-6"><span>৬. Silent Letter</span><span class="cnt">১০টি প্রশ্ন</span></a>
+      </nav>
+
+      <section class="topic" id="topic-1">
+        <div class="topichead">
+          <h2>১. Inversion</h2>
+          <p class="defline">Inversion মানে বাক্যের ক্রম উল্টে যাওয়া — auxiliary verb subject-এর আগে চলে আসা।</p>
+        </div>
+<h2 class="sec">একদম শুরু থেকে — Inversion কী?</h2>
+
+      <div class="card tint-sky">
+        <h3>প্রথমে স্বাভাবিক বাক্য</h3>
+        <p>ইংরেজি বাক্যে সাধারণত <strong>আগে কর্তা (subject), পরে ক্রিয়া (verb)</strong> বসে।</p>
+        <div class="formula"><span class="lbl">স্বাভাবিক ক্রম:</span> <span class="en">Subject + Verb</span></div>
+        <div class="ex"><span class="en">I am happy.</span> — আমি খুশি। (I = কর্তা, am = ক্রিয়া)</div>
+        <div class="ex"><span class="en">He goes to school.</span> — সে স্কুলে যায়। (He = কর্তা, goes = ক্রিয়া)</div>
+        <p><strong>Auxiliary verb</strong> মানে সাহায্যকারী ক্রিয়া — মূল ক্রিয়ার আগে বসে তাকে সাহায্য করে: <span class="en">am / is / are, was / were, have / has / had, can / could, will / would, do / does / did</span>। যেমন <span class="en">I have seen</span>-এ <span class="en">have</span> হলো auxiliary, <span class="en">seen</span> মূল ক্রিয়া।</p>
+      </div>
+
+      <div class="card tint-indigo">
+        <h3>তারপর উল্টো ক্রম — এটাই Inversion</h3>
+        <p>Inversion মানে <strong>ক্রম উল্টে যাওয়া</strong> — auxiliary verb-টি subject-এর আগে চলে আসা।</p>
+        <div class="formula"><span class="lbl">Inverted ক্রম:</span> <span class="en">Auxiliary + Subject + Main verb</span></div>
+        <p>ভয় পাওয়ার কিছু নেই — প্রশ্ন করার সময় তুমি রোজই inversion করো, না জেনেই!</p>
+        <div class="ex"><span class="en">You are happy.</span> → <span class="en">Are you happy?</span> — <span class="en">are</span> আগে চলে এলো। এটাই inversion।</div>
+        <div class="ex"><span class="en">I have never seen such a sight.</span><br />→ <span class="en">Never have I seen such a sight.</span><br />— <span class="en">Never</span> (কখনোই) শব্দটাকে সামনে এনে জোর দেওয়া হলো, তাই <span class="en">have</span> আগে চলে এলো।</div>
+        <div class="ex"><span class="en">He rarely comes late.</span><br />→ <span class="en">Rarely does he come late.</span><br />— এখানে কোনো auxiliary ছিল না, তাই <span class="en">does</span> এনে inversion করা হয়েছে।</div>
+      </div>
+
+      <div class="card tint-mint">
+        <h3>কেন inversion করা হয়?</h3>
+        <p><strong>১. জোর দিতে:</strong> বাক্যের কোনো অংশে জোর দিয়ে বলতে চাইলে সেটাকে সামনে আনা হয় — আর সামনে এলেই inversion হয়। <span class="en">Never have I seen…</span> মানে "কখনোই দেখিনি" — এই 'কখনোই' কথাটায় জোর।</p>
+        <p><strong>২. নেতিবাচক (negative) শব্দ সামনে এলে:</strong> <span class="en">Never, Rarely, Seldom, Hardly, No sooner, Not only</span> — এই "না / কখনো না" জাতীয় শব্দ বাক্যের শুরুতে বসলে inversion করতেই হয়।</p>
+        <p><strong>৩. <span class="en">if</span> ছাড়া শর্ত বোঝাতে:</strong> <span class="en">If I had known…</span> (আমি জানলে…) না বলে <span class="en">Had I known…</span> বলা যায়।</p>
+      </div>
+
+      <h2 class="sec">৩টি ধরন</h2>
+
+      <div class="card accent-teal">
+        <h3>ধরন ১ — Negative Adverb দিয়ে শুরু</h3>
+        <p>বাক্য নিচের যেকোনো একটি শব্দ দিয়ে শুরু হলে inversion হবে — অর্থাৎ auxiliary subject-এর আগে আসবে।</p>
+        <ul class="trig">
+          <li><span class="en">Never</span> (কখনোই না), <span class="en">Rarely</span> (খুব কমই), <span class="en">Seldom</span> (কদাচিৎ), <span class="en">Hardly / Scarcely / Barely</span> (প্রায় না), <span class="en">Little</span> (অল্পই), <span class="en">Nowhere</span> (কোথাও না)</li>
+          <li><span class="en">Not only, No sooner, Not until</span></li>
+          <li><span class="en">Under no circumstances, At no time, In no way, On no account</span> (কোনোভাবেই না)</li>
+          <li><span class="en">Only + সময়</span> (যেমন: <span class="en">Only then, Only after…</span>)</li>
+        </ul>
+        <div class="formula"><span class="lbl">Structure:</span> <span class="en">Negative adverb + Auxiliary + Subject + Main verb</span></div>
+        <div class="ex"><span class="en">Never have I told a lie.</span> — আমি কখনো মিথ্যা বলিনি।</div>
+        <div class="ex"><span class="en">Rarely does he come late.</span> — সে খুব কমই দেরি করে। (auxiliary ছিল না, তাই <span class="en">does</span> আনা হয়েছে।)</div>
+        <div class="ex"><span class="en">Not only does he sing, but he also dances.</span> — সে শুধু গানই গায় না, নাচেও।</div>
+        <div class="pair">
+          <p><strong>বিশেষ জোড়া ১:</strong> একটা কাজ শেষ হতেই আরেকটা ঘটল — এমন বোঝাতে</p>
+          <div class="formula"><span class="en">Hardly / Scarcely / Barely + had + subject + V3 + when</span></div>
+          <div class="ex"><span class="en">Hardly had he finished his work when his friend arrived.</span> — কাজটা শেষ হতে না হতেই তার বন্ধু এলো।</div>
+        </div>
+        <div class="pair">
+          <p><strong>বিশেষ জোড়া ২:</strong> একই অর্থ, তবে <span class="en">No sooner</span> দিয়ে</p>
+          <div class="formula"><span class="en">No sooner + had + subject + V3 + than</span></div>
+          <div class="ex"><span class="en">No sooner had he reached the station than the train left.</span> — স্টেশনে পৌঁছতে না পৌঁছতেই ট্রেন ছেড়ে দিল।</div>
+        </div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> শুরুতে "না / কখনো না" জাতীয় শব্দ থাকলেই auxiliary আগে আসবে; auxiliary না থাকলে <span class="en">do / does / did</span> বসাবে।</p>
+      </div>
+
+      <div class="card accent-amber">
+        <h3>ধরন ২ — Conditional Inversion (<span class="en">if</span> ছাড়া)</h3>
+        <p>"যদি…" বোঝাতে সাধারণত <span class="en">if</span> লাগে। কিন্তু <span class="en">if</span> বাদ দিয়েও শর্ত বোঝানো যায় — তখন auxiliary-কে subject-এর আগে বসাতে হয়।</p>
+        <div class="formula"><span class="en">Had + subject + V3</span><br /><span class="en">Had I known… = If I had known…</span> (আমি জানলে…)</div>
+        <div class="formula"><span class="en">Should + subject + V1</span><br /><span class="en">Should you need help… = If you should need help…</span> (তোমার সাহায্য লাগলে…)</div>
+        <div class="formula"><span class="en">Were + subject</span><br /><span class="en">Were I rich… = If I were rich…</span> (আমি ধনী হলে…)</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> <span class="en">Had</span> দিয়ে শুরু হলে পরে V3 (যেমন <span class="en">known, told</span>), <span class="en">Should</span> দিয়ে শুরু হলে পরে V1 (মূল verb) বসে।</p>
+      </div>
+
+      <div class="card accent-sage">
+        <h3>ধরন ৩ — <span class="en">So / Neither / Nor</span> দিয়ে সম্মতি</h3>
+        <p>কেউ একটা কথা বলল, তুমিও ঠিক সেটাই বলতে চাও — "আমিও তাই"। তখন এই ছোট বাক্য ব্যবহার হয়, আর এখানেও inversion হয়।</p>
+        <div class="formula"><span class="en">So + auxiliary + subject</span><br /><span class="en">I like tea. — So do I.</span> (আমিও তাই।)</div>
+        <div class="formula"><span class="en">Neither / Nor + auxiliary + subject</span><br /><span class="en">I don't like coffee. — Neither do I.</span> (আমিও না।)</div>
+        <p>auxiliary-টি আগের বাক্য থেকে নেওয়া হয়: <span class="en">like → do, am → am, can → can, was → was</span>। যেমন: <span class="en">I am tired. — So am I.</span> / <span class="en">I can't swim. — Neither can I.</span></p>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> আগের বাক্য হ্যাঁ-বাচক (positive) হলে <span class="en">So</span>, না-বাচক (negative) হলে <span class="en">Neither / Nor</span> — আর auxiliary-টা আগের বাক্যের verb দেখে নেবে।</p>
+      </div>
+
+      <div class="hackbox">
+        <h3>💡 হ্যাক</h3>
+        <p>বাক্যের শুরুতে <span class="en">Never / Rarely / Seldom / Hardly / No sooner / Not only / Only + …</span> থাকলে auxiliary subject-এর আগে আসবে; auxiliary না থাকলে <span class="en">do / does / did</span> বসবে।</p>
+      </div>
+
+      <div class="trapbox">
+        <h3>⚠️ ফাঁদ</h3>
+        <p><span class="en">Hardly / Scarcely / Barely</span>-র পরে <span class="en">when</span>, <span class="en">No sooner</span>-র পরে <span class="en">than</span> — কখনো মেশাবে না: <span class="en">Hardly…than</span> ভুল, <span class="en">No sooner…when</span> ভুল। পরীক্ষায় এই জোড়া থেকেই সবচেয়ে বেশি প্রশ্ন আসে।</p>
+      </div>
+
+        <h2 class="sec gold">প্রশ্ন — মোট ১০টি</h2>
+        <div class="modebar">
+          <button class="modebtn active" id="readingBtn-1" type="button">📖 Reading Mode</button>
+          <button class="modebtn" id="quizBtn-1" type="button">✍️ Quiz Mode</button>
+          <button class="showallbtn" id="showAllBtn-1" type="button">সবগুলো উত্তর দেখুন</button>
+        </div>
+
+        <div id="questions-1"></div>
+
+        <div class="submitzone" id="submitZone-1">
+          <button class="submitbtn" id="submitBtn-1" type="button">Submit</button>
+          <button class="retrybtn" id="retryBtn-1" type="button">আবার চেষ্টা করুন</button>
+          <p class="scoreline" id="scoreLine-1" aria-live="polite"></p>
+          <p class="scorenote" id="scoreNote-1">Quiz Mode-এ অপশনে ট্যাপ করলেই সাথে সাথে সঠিক / ভুল দেখা যাবে।</p>
+        </div>
+
+        <footer>
+          <p>এটি একটি প্রিভিউ — ১০টি প্রশ্নের মধ্যে ৬টি যাচাই করা PYQ, ৪টি অনুশীলনী।</p>
+        </footer>
+      </section>
+      <section class="topic" id="topic-2">
+        <div class="topichead">
+          <h2>২. Parallelism + Redundancy</h2>
+          <p class="defline">Parallelism মানে বাক্যের সমান অংশে সমান গঠন — আর Redundancy মানে একই কথা দুইবার বলা।</p>
+        </div>
+<h2 class="sec">একদম শুরু থেকে — Parallelism কী?</h2>
+
+      <div class="card tint-sky">
+        <h3>প্রথমে ভারসাম্য ছাড়া বাক্য</h3>
+        <p>একটা বাক্যে একই রকম জিনিস পরপর এলে সেগুলোর গঠন একরকম হওয়া উচিত। না হলে বাক্যটা কানে বাজে, পড়তে অস্বস্তি লাগে।</p>
+        <div class="ex"><span class="en">She likes reading, writing and to swim.</span> — শুনতে কেমন লাগছে? reading, writing ঠিক আছে, কিন্তু to swim হঠাৎ অন্য রকম হয়ে গেল।</div>
+        <div class="ex"><span class="en">She likes reading, writing and swimming.</span> — এবার তিনটেই একই রকম (verb + ing) — শুনতে মসৃণ লাগছে।</div>
+      </div>
+
+      <div class="card tint-indigo">
+        <h3>তারপর ভারসাম্য — এটাই Parallelism</h3>
+        <p>Parallelism মানে একই রকম জিনিসকে একই গঠনে বলা। যেমন তালিকায় তিনটা noun থাকলে তিনটেই noun হবে, তিনটা verb থাকলে তিনটেই একই form-এর verb হবে।</p>
+        <div class="formula"><span class="lbl">মূল নিয়ম:</span> <span class="en">Noun + Noun | Verb + Verb | to + V1 + to + V1</span></div>
+        <div class="ex"><span class="en">He is a scholar, an athlete and an artist.</span> — তিনটেই a + noun (একজন পণ্ডিত, একজন খেলোয়াড়, একজন শিল্পী)।</div>
+        <div class="ex"><span class="en">I like to swim, play tennis, and ride.</span> — তিনটেই base verb (swim, play, ride)।</div>
+      </div>
+
+      <div class="card tint-mint">
+        <h3>কেন parallelism দরকার?</h3>
+        <p><strong>১. বাক্য পরিষ্কার হয়:</strong> সমান জিনিস সমান গঠনে থাকলে পড়তে সহজ হয়, অর্থ একবারেই বোঝা যায়।</p>
+        <p><strong>২. পরীক্ষায় আসে:</strong> ভর্তি পরীক্ষায় parallelism থেকে প্রশ্ন আসে — তালিকা (list), তুলনা (than / as), আর not only…but also থেকে।</p>
+        <p><strong>৩. ভুল ধরা সহজ:</strong> and / but / or-এর দুই পাশে তাকালেই বোঝা যায় — দুই পাশের form একই কি না।</p>
+      </div>
+
+      <h2 class="sec">Parallelism-এর ধরন</h2>
+
+      <div class="card accent-teal">
+        <h3>ধরন ১ — তালিকা: <span class="en">and / but / or</span></h3>
+        <p>and / but / or দিয়ে দুই বা তার বেশি জিনিস জুড়লে সবগুলোর form একই হতে হবে: noun-এর সাথে noun, verb-এর সাথে verb, adjective-এর সাথে adjective।</p>
+        <div class="formula"><span class="lbl">Structure:</span> <span class="en">Noun + and + Noun | Verb + and + Verb | Adjective + and + Adjective</span></div>
+        <div class="ex"><span class="en">She is honest, sincere and hardworking.</span> — তিনটেই adjective।</div>
+        <div class="ex"><span class="en">He washed the clothes, ironed the shirts and dusted the furniture.</span> — তিনটেই past verb।</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> and-এর দুই পাশে তাকাও — দুই পাশের form একই কি না।</p>
+      </div>
+
+      <div class="card accent-amber">
+        <h3>ধরন ২ — <span class="en">Infinitive</span> ও <span class="en">Gerund</span></h3>
+        <p>to + V1 দিয়ে শুরু করলে তালিকার সবগুলো to + V1; V-ing দিয়ে শুরু করলে সবগুলো V-ing। একটাকে to + V1, আরেকটাকে V-ing করলে ভুল।</p>
+        <div class="formula"><span class="lbl">Structure:</span> <span class="en">to + V1, to + V1, to + V1 | V-ing, V-ing, V-ing</span></div>
+        <div class="ex"><span class="en">I like to swim, play tennis, and ride.</span> — (to + V1 তালিকা)</div>
+        <div class="ex"><span class="en">She likes reading, writing and swimming.</span> — (V-ing তালিকা)</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> প্রথম item-এর form দেখো — বাকিগুলোও সেই form-এই হবে।</p>
+      </div>
+
+      <div class="card accent-sage">
+        <h3>ধরন ৩ — তুলনা: <span class="en">than / as</span></h3>
+        <p>than বা as দিয়ে দুইটা জিনিসের তুলনা করলে দুই পাশে একই form বসে।</p>
+        <div class="formula"><span class="lbl">Structure:</span> <span class="en">X is more + adjective + than Y | to + V1 … than to + V1 | V-ing … than V-ing</span></div>
+        <div class="ex"><span class="en">To answer correctly is more important than to finish quickly.</span> — দুই পাশেই to + V1।</div>
+        <div class="ex"><span class="en">Taking the time to eat breakfast makes the morning better and the day easier.</span> — better, easier — দুইটেই comparative।</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> than-এর দুই পাশে একই জিনিস আছে কি না দেখো।</p>
+      </div>
+
+      <div class="card accent-indigo">
+        <h3>ধরন ৪ — <span class="en">Correlative Conjunctions: both… and, either… or, neither… nor, not only… but also</span></h3>
+        <p>এই জোড়াগুলোর দুই পাশে একই form বসে। আর খেয়াল রাখবে — conjunction-টা parallel জিনিসগুলোর ঠিক আগে বসাতে হয়।</p>
+        <div class="formula"><span class="lbl">Structure:</span> <span class="en">both + X + and + X | either + X + or + X | neither + X + nor + X | not only + X + but also + X</span></div>
+        <div class="ex"><span class="en">He is not only a good student but also a good player.</span> — student আর player — দুইটেই noun।</div>
+        <div class="ex"><span class="en">She is both intelligent and hardworking.</span> — দুইটেই adjective।</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> not only-র পর যা বসে, but also-র পরেও ঠিক সেই form বসে।</p>
+      </div>
+
+      <h2 class="sec">Redundancy</h2>
+
+      <div class="card">
+        <h3>Redundancy কী?</h3>
+        <p>একই কথা দুইবার বলা। একটা শব্দের মধ্যেই যে অর্থ আছে, সেটা আবার আরেকটা শব্দ দিয়ে বললে সেটা Redundancy — বাংলায় বাহুল্য দোষ।</p>
+        <div class="ex"><span class="en">He will return back tomorrow.</span> — return মানেই ফিরে আসা, তাই back বাড়তি।</div>
+        <div class="ex"><span class="en">It is a true fact.</span> — fact মানেই সত্য ঘটনা, তাই true বাড়তি।</div>
+        <p><strong>কীভাবে ধরবে:</strong> এই শব্দটা বাদ দিলে অর্থ বদলায় কি না? — না বদলালে সেটাই বাড়তি শব্দ।</p>
+      </div>
+
+      <div class="card">
+        <h3>পরীক্ষায় সবচেয়ে বেশি আসা Redundant জোড়া</h3>
+        <table class="rtable">
+          <thead>
+            <tr><th>ভুল (Redundant)</th><th>ঠিক</th><th>কেন ভুল</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="wrong"><span class="en">return back</span></td><td class="right"><span class="en">return</span></td><td>return মানেই ফিরে আসা</td></tr>
+            <tr><td class="wrong"><span class="en">repeat again</span></td><td class="right"><span class="en">repeat</span></td><td>repeat মানেই আবার করা/বলা</td></tr>
+            <tr><td class="wrong"><span class="en">revert back</span></td><td class="right"><span class="en">revert</span></td><td>revert মানেই ফিরে যাওয়া</td></tr>
+            <tr><td class="wrong"><span class="en">reply back</span></td><td class="right"><span class="en">reply</span></td><td>reply মানেই উত্তর দেওয়া</td></tr>
+            <tr><td class="wrong"><span class="en">free gift</span></td><td class="right"><span class="en">gift</span></td><td>gift সবসময় free-ই হয়</td></tr>
+            <tr><td class="wrong"><span class="en">true fact</span></td><td class="right"><span class="en">fact</span></td><td>fact মানেই সত্য ঘটনা</td></tr>
+            <tr><td class="wrong"><span class="en">advance planning</span></td><td class="right"><span class="en">planning</span></td><td>planning মানেই আগে থেকে পরিকল্পনা</td></tr>
+            <tr><td class="wrong"><span class="en">end result</span></td><td class="right"><span class="en">result</span></td><td>result-ই শেষ</td></tr>
+            <tr><td class="wrong"><span class="en">past history</span></td><td class="right"><span class="en">history</span></td><td>history মানেই অতীত</td></tr>
+            <tr><td class="wrong"><span class="en">final outcome</span></td><td class="right"><span class="en">outcome</span></td><td>outcome-ই চূড়ান্ত</td></tr>
+            <tr><td class="wrong"><span class="en">added bonus</span></td><td class="right"><span class="en">bonus</span></td><td>bonus মানেই অতিরিক্ত</td></tr>
+            <tr><td class="wrong"><span class="en">unexpected surprise</span></td><td class="right"><span class="en">surprise</span></td><td>surprise মানেই অপ্রত্যাশিত</td></tr>
+            <tr><td class="wrong"><span class="en">same identical</span></td><td class="right"><span class="en">same / identical</span></td><td>দুটোর অর্থ একই</td></tr>
+            <tr><td class="wrong"><span class="en">proceed forward</span></td><td class="right"><span class="en">proceed</span></td><td>proceed মানেই এগিয়ে যাওয়া</td></tr>
+            <tr><td class="wrong"><span class="en">sufficient enough</span></td><td class="right"><span class="en">sufficient / enough</span></td><td>দুটোর অর্থ 'যথেষ্ট'</td></tr>
+            <tr><td class="wrong"><span class="en">two twins</span></td><td class="right"><span class="en">twins</span></td><td>twin মানেই জোড়া</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="hackbox">
+        <h3>💡 হ্যাক</h3>
+        <p>and / but / or / than / not only…but also দেখলেই দুই পাশের form মিলিয়ে নাও — দুই পাশে একই form না থাকলে সেটাই ভুল অপশন। এই একটা নিয়মে parallelism-এর প্রায় সব প্রশ্ন ধরা যায়।</p>
+      </div>
+
+      <div class="trapbox">
+        <h3>⚠️ ফাঁদ</h3>
+        <p>not only…but also-তে ভুল জায়গায় বসানো: <span class="en">'I not only want to go to school, but I also want to ride my bike'</span> — ঠিক; কিন্তু <span class="en">'I want to go not only to school but also to ride my bike'</span> — ভুল (not only-র পর to school, but also-র পর to ride — form মিলছে না)। আর <span class="en">'I like to swim, playing tennis'</span> — to + V1 দিয়ে শুরু করলে সবগুলো to + V1 হবে।</p>
+      </div>
+
+        <h2 class="sec gold">প্রশ্ন — মোট ১০টি</h2>
+        <div class="modebar">
+          <button class="modebtn active" id="readingBtn-2" type="button">📖 Reading Mode</button>
+          <button class="modebtn" id="quizBtn-2" type="button">✍️ Quiz Mode</button>
+          <button class="showallbtn" id="showAllBtn-2" type="button">সবগুলো উত্তর দেখুন</button>
+        </div>
+
+        <div id="questions-2"></div>
+
+        <div class="submitzone" id="submitZone-2">
+          <button class="submitbtn" id="submitBtn-2" type="button">Submit</button>
+          <button class="retrybtn" id="retryBtn-2" type="button">আবার চেষ্টা করুন</button>
+          <p class="scoreline" id="scoreLine-2" aria-live="polite"></p>
+          <p class="scorenote" id="scoreNote-2">Quiz Mode-এ অপশনে ট্যাপ করলেই সাথে সাথে সঠিক / ভুল দেখা যাবে।</p>
+        </div>
+
+        <footer>
+          <p>১০টি অনুশীলনী প্রশ্ন (ভার্সিটি স্ট্যান্ডার্ড) — এই টপিকে যাচাই করা কোনো PYQ পাওয়া যায়নি।</p>
+        </footer>
+      </section>
+      <section class="topic" id="topic-3">
+        <div class="topichead">
+          <h2>৩. Pin Point Error</h2>
+          <p class="defline">Pin Point Error মানে বাক্যের ৪টি দাগানো অংশের মধ্যে কোনটিতে ভুল আছে তা খুঁজে বের করা।</p>
+        </div>
+<h2 class="sec">একদম শুরু থেকে — Pin Point Error কী?</h2>
+
+      <div class="card tint-sky">
+        <h3>এই প্রশ্নটা কেমন হয়?</h3>
+        <p>পরীক্ষায় একটা বাক্য দেওয়া থাকে। বাক্যের ৪টি অংশে দাগ (underline) দেওয়া থাকে — ক, খ, গ, ঘ। তোমার কাজ: কোন অংশটিতে ভুল আছে তা খুঁজে বের করা। আরেকটা অপশন থাকে "কোনো ভুল নেই" — বাক্যটা পুরো শুদ্ধ হলে সেটা উত্তর।</p>
+        <div class="ex"><span class="en">He <u>is</u> <u>go</u> <u>to school</u> <u>every day</u>.</span></div>
+        <p>এখানে ভুল কোন অংশে? <span class="en">go</span> অংশে। He-র পরে verb-এ -s লাগে: <span class="en">He goes to school every day.</span></p>
+        <p>ভুলটা হতে পারে Subject-Verb Agreement, Tense, Article, Preposition, Pronoun বা শব্দের রূপ — যেকোনো জায়গায়। তাই গ্রামারের মৌলিক নিয়মগুলো জানা থাকলেই এই প্রশ্ন সহজ লাগবে।</p>
+      </div>
+
+      <div class="card tint-indigo">
+        <h3>একটা উদাহরণ দিয়ে বোঝো</h3>
+        <div class="ex"><span class="en">One of the boys are playing in the field.</span></div>
+        <p><strong>ধাপ ১:</strong> Subject খুঁজো — <span class="en">One of the boys</span>। <span class="en">One</span> singular, তাই verb-ও singular হবে।</p>
+        <p><strong>ধাপ ২:</strong> Verb দেখো — <span class="en">are</span> plural। এখানেই ভুল!</p>
+        <p><strong>ধাপ ৩:</strong> শুদ্ধ রূপ: <span class="en">One of the boys is playing in the field.</span></p>
+        <div class="ex"><span class="lbl"><strong>নিয়ম:</strong></span> <span class="en">One of the + plural noun + singular verb</span> — <span class="en">One of the students has submitted the assignment.</span></div>
+      </div>
+
+      <div class="card tint-mint">
+        <h3>কখনো কখনো কোনো ভুলই থাকে না</h3>
+        <p>সব বাক্যেই ভুল থাকে না। কোনো কোনো প্রশ্নে বাক্যটা পুরো শুদ্ধ থাকে — তখন উত্তর হবে "কোনো ভুল নেই"। জোর করে ভুল খুঁজতে গিয়ে শুদ্ধ অংশকে ভুল বোলো না।</p>
+        <div class="ex"><span class="en">She has been working here since 2015 and never complains about her job.</span> — এই বাক্যে কোনো ভুল নেই।</div>
+        <p>এই ফাইলের প্রশ্নগুলোতে "কোনো ভুল নেই" অপশন সব প্রশ্নেই আছে — উত্তর দেওয়ার আগে বাক্যটা পুরো পড়ে দেখো।</p>
+      </div>
+
+      <div class="card accent-teal">
+        <h3>ভুল ধরার ধাপ — ৭টি চেক</h3>
+        <p>প্রতিটি বাক্যে এই ক্রমে চেক করো — বেশিরভাগ ভুল প্রথম ২–৩ ধাপেই ধরা পড়ে।</p>
+        <ol class="checklist">
+          <li>পুরো বাক্যটা পড়ে অর্থ বোঝো — অর্থ না বুঝে ভুল ধরা যায় না।</li>
+          <li>Subject খুঁজে verb মেলাও — singular subject হলে singular verb, plural হলে plural verb।</li>
+          <li>Tense আর verb-এর রূপ দেখো — <span class="en">did + V1, have + V3, to + V1, preposition + V-ing</span>।</li>
+          <li>Article দেখো — <span class="en">a / an / the</span> ঠিক জায়গায় আছে কি না।</li>
+          <li>Preposition দেখো — জোড়া ঠিক আছে কি না (<span class="en">interested in, good at, with regard to</span>)।</li>
+          <li>Pronoun দেখো — <span class="en">who / whom, he / him, his / her</span> ঠিক আছে কি না।</li>
+          <li>শব্দের রূপ দেখো — adjective নাকি adverb লাগবে, parallel form ঠিক আছে কি না।</li>
+        </ol>
+      </div>
+
+      <h2 class="sec">৬টি ধরন</h2>
+
+      <div class="card accent-teal">
+        <h3>ধরন ১ — Subject-Verb Agreement</h3>
+        <p>নিয়ম: Subject singular হলে verb singular; plural হলে plural verb।</p>
+        <ul class="trig">
+          <li><span class="en">One of the + plural noun + singular verb</span> — <span class="en">One of the boys is present.</span></li>
+          <li><span class="en">Neither / Either + singular verb</span> — <span class="en">Neither of the answers is correct.</span></li>
+          <li><span class="en">The number of + singular; A number of + plural</span> — <span class="en">The number of students is large. / A number of students are present.</span></li>
+          <li><span class="en">Each / Every + singular</span> — <span class="en">Each student has a book.</span></li>
+        </ul>
+        <div class="ex"><span class="en">One of the students has submitted the assignment.</span></div>
+        <div class="ex"><span class="en">The committee has decided.</span> (committee একক দল হিসেবে singular)</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> <span class="en">one of the / neither / each / every</span> দেখলেই verb singular হবে।</p>
+      </div>
+
+      <div class="card accent-amber">
+        <h3>ধরন ২ — Tense ও Verb Form</h3>
+        <ul class="trig">
+          <li><span class="en">did / does / do + V1</span> — <span class="en">He did not go.</span> (<span class="en">did went</span> ভুল)</li>
+          <li><span class="en">have / has / had + V3</span> — <span class="en">I have finished my work.</span></li>
+          <li><span class="en">to + V1</span> — <span class="en">I want to go.</span></li>
+          <li><span class="en">preposition + V-ing</span> — <span class="en">She is interested in reading. / by watching</span></li>
+          <li><span class="en">let / make + V1</span> — <span class="en">Let him go. / He made me laugh.</span></li>
+        </ul>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> <span class="en">did, to, let, make</span>-এর পরে সবসময় V1 (মূল verb)।</p>
+      </div>
+
+      <div class="card accent-sage">
+        <h3>ধরন ৩ — Article (a / an / the)</h3>
+        <ul class="trig">
+          <li><span class="en">a + consonant sound</span> — <span class="en">a book, a university (/ju:/)</span></li>
+          <li><span class="en">an + vowel sound</span> — <span class="en">an apple, an honest man, an hour</span></li>
+          <li><span class="en">the</span> — নির্দিষ্ট জিনিসের আগে — <span class="en">the sun, the book on the table</span></li>
+          <li>কোনো article নয় — সাধারণ plural / uncountable — <span class="en">Water is life. / Students should study.</span></li>
+        </ul>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> শব্দের উচ্চারণ দেখো, বানান নয় — <span class="en">honest</span>-এ h-এর উচ্চারণ হয় না, তাই <span class="en">an honest</span>।</p>
+      </div>
+
+      <div class="card accent-indigo">
+        <h3>ধরন ৪ — Preposition</h3>
+        <ul class="trig">
+          <li>Fixed pairs: <span class="en">interested in, good at, depend on, afraid of, with regard to, in spite of, consist of, fond of, capable of.</span></li>
+          <li><span class="en">in / on / at</span> — <span class="en">in the morning, on Monday, at 10 o'clock; in Dhaka, on the table, at school.</span></li>
+        </ul>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> preposition মুখস্থ করতে হয় — <span class="en">with regard to, in spite of, afraid of</span> — এগুলোর কোনো নিয়ম নেই, জোড়া হিসেবে মনে রাখো।</p>
+      </div>
+
+      <div class="card accent-sky">
+        <h3>ধরন ৫ — Pronoun</h3>
+        <ul class="trig">
+          <li><span class="en">who = subject, whom = object</span> — <span class="en">He is the man who helped me. / He is the man whom I met.</span></li>
+          <li><span class="en">he / him, I / me</span> — <span class="en">It is I who am to blame.</span> (who-র antecedent I → am)</li>
+          <li><span class="en">anyone / everyone / every man and woman → his or her</span> (পরীক্ষায় their ভুল ধরা হয়)</li>
+        </ul>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> who-র পরে verb antecedent দেখে মেলে — <span class="en">It is I who am, It is he who is</span>।</p>
+      </div>
+
+      <div class="card accent-mint">
+        <h3>ধরন ৬ — Parallelism / Redundancy ও Word Form</h3>
+        <ul class="trig">
+          <li>Parallel: <span class="en">to understand, to read and to write</span> (সব to + V1)</li>
+          <li>Adjective vs adverb: <span class="en">perfect</span> (adjective) vs <span class="en">perfectly</span> (adverb) — verb-কে modify করতে adverb</li>
+          <li>Noun vs verb: <span class="en">advice</span> (noun) / <span class="en">advise</span> (verb); <span class="en">practice</span> (noun) / <span class="en">practise</span> (verb)</li>
+          <li>Redundancy: <span class="en">return back, repeat again</span> — একই কথা দুইবার বলা ভুল</li>
+        </ul>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> verb-এর পাশে adjective নয়, adverb বসে — <span class="en">diagnose perfectly, speak fluently</span>।</p>
+      </div>
+
+      <div class="hackbox">
+        <h3>💡 হ্যাক</h3>
+        <p>'One of the' দেখলেই: পরে plural noun + singular verb — <span class="en">one of the boys is, one of the recommendations was</span>।</p>
+      </div>
+
+      <div class="trapbox">
+        <h3>⚠️ ফাঁদ</h3>
+        <p>Although-এর সাথে but বসে না (<span class="en">Although he was ill, he attended</span> — but লাগে না)। আর 'every man and woman'-এর pronoun পরীক্ষায় <span class="en">his or her</span> — <span class="en">their</span> লিখলে ভুল ধরা হয়।</p>
+      </div>
+
+        <h2 class="sec gold">প্রশ্ন — মোট ১০টি</h2>
+        <div class="modebar">
+          <button class="modebtn active" id="readingBtn-3" type="button">📖 Reading Mode</button>
+          <button class="modebtn" id="quizBtn-3" type="button">✍️ Quiz Mode</button>
+          <button class="showallbtn" id="showAllBtn-3" type="button">সবগুলো উত্তর দেখুন</button>
+        </div>
+
+        <div id="questions-3"></div>
+
+        <div class="submitzone" id="submitZone-3">
+          <button class="submitbtn" id="submitBtn-3" type="button">Submit</button>
+          <button class="retrybtn" id="retryBtn-3" type="button">আবার চেষ্টা করুন</button>
+          <p class="scoreline" id="scoreLine-3" aria-live="polite"></p>
+          <p class="scorenote" id="scoreNote-3">Quiz Mode-এ অপশনে ট্যাপ করলেই সাথে সাথে সঠিক / ভুল দেখা যাবে।</p>
+        </div>
+
+        <footer>
+          <p>১০টি প্রশ্নের মধ্যে ৯টি যাচাই করা PYQ, ১টি অনুশীলনী। PYQ গুলোতে আসল পরীক্ষার ৪টি অংশ ঠিক রাখা হয়েছে; সব প্রশ্নে অনুশীলনের সুবিধার জন্য 'কোনো ভুল নেই' অপশন যোগ করা হয়েছে।</p>
+        </footer>
+      </section>
+      <section class="topic" id="topic-4">
+        <div class="topichead">
+          <h2>৪. Miscellaneous</h2>
+          <p class="defline">Miscellaneous মানে মিশ্র প্রশ্ন — কোনো একটা নিয়মে ফেলা যায় না, এমন গ্রামার প্রশ্ন।</p>
+        </div>
+<h2 class="sec">একদম শুরু থেকে — Miscellaneous কী?</h2>
+
+<div class="card tint-sky">
+  <h3>Miscellaneous মানে মিশ্র প্রশ্ন</h3>
+  <p>Miscellaneous মানে <strong>মিশ্র / বিবিধ</strong> — অর্থাৎ এমন প্রশ্ন যেগুলো কোনো একটা নির্দিষ্ট নিয়মের মধ্যে পড়ে না। একেক প্রশ্নে একেক নিয়ম লাগে।</p>
+  <p>পরীক্ষায় সাধারণত এভাবে প্রশ্ন আসে: <span class="en">Choose the correct sentence.</span> (শুদ্ধ বাক্যটি বেছে নাও) অথবা শূন্যস্থানে সঠিক শব্দ বসাতে হয়।</p>
+  <div class="ex"><span class="en">Choose the correct sentence.</span> — নিচের চারটি বাক্যের মধ্যে কোনটি শুদ্ধ?</div>
+  <div class="ex"><span class="en">The flood did not ___ us that much.</span> — শূন্যস্থানে কোন শব্দটি বসবে?</div>
+  <p>ভয় পাওয়ার কিছু নেই — এই প্রশ্নগুলো আসলে তোমার জানা ছোট ছোট নিয়মেরই পরীক্ষা নেয়। নিয়মগুলো একবার চোখ বুলিয়ে নিলেই ধরা যায়।</p>
+</div>
+
+<div class="card tint-indigo">
+  <h3>পরীক্ষায় কেমন প্রশ্ন আসে?</h3>
+  <p><strong>১. শুদ্ধ বাক্য বাছাই:</strong> চারটি বাক্য দেওয়া থাকে, একটিই শুদ্ধ। যেমন — <span class="en">Neither the students nor their teacher was present.</span></p>
+  <p><strong>২. গুলিয়ে যাওয়া শব্দ:</strong> দেখতে প্রায় একই, কিন্তু অর্থ আলাদা — যেমন <span class="en">affect / effect</span>, <span class="en">advice / advise</span>, <span class="en">lose / loose</span>।</p>
+  <p><strong>৩. শব্দের রূপ (word form):</strong> noun, verb, adjective না adverb — কোনটি বসবে? যেমন — <span class="en">beauty / beautiful / beautifully</span>।</p>
+  <p><strong>৪. গণনা ও পরিমাণ:</strong> <span class="en">much / many</span>, <span class="en">few / little</span>, <span class="en">some / any</span> — কোনটি কোথায় বসে।</p>
+</div>
+
+<div class="card tint-mint">
+  <h3>কীভাবে উত্তর করবে?</h3>
+  <p><strong>১. পুরো বাক্যটা পড়ো:</strong> শুধু শূন্যস্থান নয়, বাক্যের শুরু থেকে শেষ পর্যন্ত পড়ো — ভুলটা কোথায় লুকিয়ে আছে বুঝতে পারবে।</p>
+  <p><strong>২. ভুলের জায়গাটা খুঁজো:</strong> verb-এর সাথে subject মিলছে কি না, tense ঠিক আছে কি না, preposition ঠিক আছে কি না — একটা একটা করে মিলিয়ে দেখো।</p>
+  <p><strong>৩. মুখে বলে দেখো:</strong> যে বাক্যটা পড়তে স্বাভাবিক লাগে, সেটাই বেশিরভাগ সময় সঠিক হয়। যেটা পড়তে আটকে যায়, সেটা ভুল।</p>
+  <p><strong>৪. জোড়া শব্দ মনে রাখো:</strong> <span class="en">affect / effect</span>, <span class="en">advice / advise</span> — এই জোড়াগুলো মুখস্থ রাখলে অনেক প্রশ্ন এমনিতেই পারা যায়।</p>
+</div>
+
+<h2 class="sec">৪টি ধরন</h2>
+
+<div class="card accent-teal">
+  <h3>ধরন ১ — শুদ্ধ বাক্য বাছাই (Correct Sentence)</h3>
+  <p>চারটি বাক্যের মধ্যে একটিই সব নিয়ম মেনে লেখা। বাকি তিনটিতে কোনো না কোনো ভুল থাকে — subject-verb-এর অমিল, ভুল tense, ভুল preposition, বা ভুল শব্দের রূপ।</p>
+  <div class="formula"><span class="lbl">যা যা মেলাতে হয়:</span> <span class="en">Subject + Verb-এর মিল + সঠিক Tense + সঠিক Preposition</span></div>
+  <div class="ex"><span class="en">He has been suffering from fever since Monday.</span> — সোমবার থেকে জ্বরে ভুগছে (এখনো ভুগছে) — তাই <span class="en">has been suffering</span> আর <span class="en">since</span>।</div>
+  <div class="ex"><span class="en">Neither the students nor their teacher was present.</span> — <span class="en">nor</span>-এর পরের subject <span class="en">teacher</span> (singular), তাই verb <span class="en">was</span>।</div>
+  <p class="remember"><strong>মনে রাখার কথা:</strong> প্রতিটি অপশন পড়ে একটা করে ভুল ধরো — যে অপশনে কোনো ভুল পাওয়া যায় না, সেটাই উত্তর।</p>
+</div>
+
+<div class="card accent-amber">
+  <h3>ধরন ২ — গুলিয়ে যাওয়া শব্দজোড়া (Confused Words)</h3>
+  <p>দেখতে বা শুনতে প্রায় একই, কিন্তু অর্থ আলাদা — পরীক্ষায় এই জোড়াগুলো থেকেই বারবার প্রশ্ন আসে।</p>
+  <div class="formula"><span class="lbl">Affect / Effect:</span> <span class="en">affect (verb) = প্রভাব ফেলা; effect (noun) = ফলাফল</span></div>
+  <div class="formula"><span class="lbl">Advice / Advise:</span> <span class="en">advice (noun) = উপদেশ; advise (verb) = উপদেশ দেওয়া</span></div>
+  <div class="formula"><span class="lbl">Accept / Except:</span> <span class="en">accept (verb) = গ্রহণ করা; except (preposition) = ছাড়া / ব্যতীত</span></div>
+  <div class="formula"><span class="lbl">Lose / Loose:</span> <span class="en">lose (verb) = হারানো; loose (adjective) = ঢিলা</span></div>
+  <div class="ex"><span class="en">The flood did not affect us that much.</span> — বন্যা আমাদের তেমন ক্ষতি করেনি। (<span class="en">affect</span> = ক্রিয়া)</div>
+  <div class="ex"><span class="en">My teacher gave me a good advice.</span> — শিক্ষক আমাকে ভালো উপদেশ দিলেন। (<span class="en">advice</span> = noun)</div>
+  <p class="remember"><strong>মনে রাখার কথা:</strong> <span class="en">Advice</span> শব্দে <span class="en">c</span> আছে — <span class="en">c</span> মানে <span class="en">noun</span>; <span class="en">Advise</span> শব্দে <span class="en">s</span> আছে — <span class="en">s</span> মানে <span class="en">verb</span> (যেমন <span class="en">practice / practise</span>)।</p>
+</div>
+
+<div class="card accent-sage">
+  <h3>ধরন ৩ — শব্দের রূপ (Word Form)</h3>
+  <p>একই শব্দের নানা রূপ হয় — noun, verb, adjective, adverb। বাক্যে কোন জায়গায় কোন রূপ বসবে, সেটাই প্রশ্ন।</p>
+  <div class="formula"><span class="lbl">সূত্র ১:</span> <span class="en">The + ___ + of → Noun</span> — যেমন: <span class="en">The beauty of the book impressed me.</span></div>
+  <div class="formula"><span class="lbl">সূত্র ২:</span> <span class="en">Very + ___ → Adjective</span> — যেমন: <span class="en">He is a very honest person.</span></div>
+  <div class="formula"><span class="lbl">সূত্র ৩:</span> <span class="en">Verb + ___ → Adverb (ly)</span> — যেমন: <span class="en">He drives carefully.</span></div>
+  <div class="ex"><span class="en">beauty (noun) — beautiful (adjective) — beautifully (adverb) — beautify (verb)</span></div>
+  <div class="ex"><span class="en">honesty (noun) — honest (adjective) — honestly (adverb)</span></div>
+  <p class="remember"><strong>মনে রাখার কথা:</strong> বাক্যে খালি জায়গাটির আগে-পরের শব্দ দেখো — <span class="en">the</span> থাকলে noun, <span class="en">very</span> থাকলে adjective, verb-এর পরে হলে adverb।</p>
+</div>
+
+<div class="card accent-indigo">
+  <h3>ধরন ৪ — গণনা ও পরিমাণ (Countable / Uncountable)</h3>
+  <p>কিছু জিনিস গোনা যায় (book, student), কিছু যায় না (water, advice, information)। গোনা যায় কি না, তার ওপর নির্ভর করে <span class="en">much / many</span>, <span class="en">few / little</span> বসে।</p>
+  <div class="formula"><span class="lbl">সূত্র:</span> <span class="en">much / little + Uncountable; many / few + Countable</span></div>
+  <div class="formula"><span class="lbl">আরও:</span> <span class="en">some → হ্যাঁ-বাচক বাক্যে; any → না-বাচক ও প্রশ্নবোধক বাক্যে</span></div>
+  <div class="ex"><span class="en">There is not much water in the bottle.</span> — <span class="en">water</span> গোনা যায় না, তাই <span class="en">much</span>।</div>
+  <div class="ex"><span class="en">There are many books on the table.</span> — <span class="en">books</span> গোনা যায়, তাই <span class="en">many</span>।</div>
+  <p class="remember"><strong>মনে রাখার কথা:</strong> <span class="en">advice, information, furniture, news</span> — এগুলো uncountable, এদের সাথে কখনো <span class="en">many</span> বা <span class="en">a / an</span> বসে না। বলতে হয় <span class="en">a piece of advice</span>।</p>
+</div>
+
+<div class="hackbox">
+  <h3>💡 হ্যাক</h3>
+  <p><span class="en">Neither…nor</span> বা <span class="en">Either…or</span> দিয়ে দুটি subject জোড়া থাকলে verb বসে <span class="en">nor / or</span>-এর পরের subject দেখে — সব সময়, কোনো ব্যতিক্রম নেই। যেমন: <span class="en">Neither the students nor their teacher was present.</span> (<span class="en">teacher</span> singular → <span class="en">was</span>); <span class="en">Neither the teacher nor the students were present.</span> (<span class="en">students</span> plural → <span class="en">were</span>)।</p>
+</div>
+
+<div class="trapbox">
+  <h3>⚠️ ফাঁদ</h3>
+  <p><span class="en">Affect</span> আর <span class="en">effect</span> গুলিয়ে ফেলো না: <span class="en">affect</span> হলো ক্রিয়া (প্রভাব ফেলা) — <span class="en">The flood affected us.</span>; <span class="en">effect</span> হলো বিশেষ্য (ফলাফল) — <span class="en">The effect was terrible.</span> পরীক্ষায় প্রায় সব প্রশ্নে এই নিয়মই খাটে। তবে মনে রাখো: <span class="en">effect</span> কখনো কখনো ক্রিয়াও হয় (<span class="en">to effect a change</span> = পরিবর্তন ঘটানো) — তাই শুধু বানান দেখে নয়, বাক্যের অর্থ দেখে সিদ্ধান্ত নেবে।</p>
+</div>
+
+        <h2 class="sec gold">প্রশ্ন — মোট ১০টি</h2>
+        <div class="modebar">
+          <button class="modebtn active" id="readingBtn-4" type="button">📖 Reading Mode</button>
+          <button class="modebtn" id="quizBtn-4" type="button">✍️ Quiz Mode</button>
+          <button class="showallbtn" id="showAllBtn-4" type="button">সবগুলো উত্তর দেখুন</button>
+        </div>
+
+        <div id="questions-4"></div>
+
+        <div class="submitzone" id="submitZone-4">
+          <button class="submitbtn" id="submitBtn-4" type="button">Submit</button>
+          <button class="retrybtn" id="retryBtn-4" type="button">আবার চেষ্টা করুন</button>
+          <p class="scoreline" id="scoreLine-4" aria-live="polite"></p>
+          <p class="scorenote" id="scoreNote-4">Quiz Mode-এ অপশনে ট্যাপ করলেই সাথে সাথে সঠিক / ভুল দেখা যাবে।</p>
+        </div>
+
+        <footer>
+          <p>১০টি প্রশ্নের মধ্যে ৩টি যাচাই করা PYQ, ৭টি অনুশীলনী।</p>
+        </footer>
+      </section>
+      <section class="topic" id="topic-5">
+        <div class="topichead">
+          <h2>৫. Various Terms</h2>
+          <p class="defline">Various Terms মানে গ্রামারের নানা পরিভাষা — Gerund, Participle, Infinitive, Clause, Phrase-এর মতো শব্দগুলো চেনা।</p>
+        </div>
+<h2 class="sec">একদম শুরু থেকে — Various Terms কী?</h2>
+
+      <div class="card tint-sky">
+        <h3>পরীক্ষায় “Terms” প্রশ্ন কেমন হয়?</h3>
+        <p>পরীক্ষায় একটা বাক্য দিয়ে নিচে দাগ দেওয়া শব্দটির নাম জানতে চাওয়া হয় — যেমন: <span class="en">Here “walking” is a —</span> অথবা <span class="en">The underlined word is a gerund / participle…</span></p>
+        <p>অর্থাৎ শুধু নাম মুখস্থ করলেই হবে না — বাক্যে শব্দটা <strong>কী কাজ করছে</strong>, সেটা বুঝে নাম বলতে হবে।</p>
+        <div class="ex"><span class="en">Swimming is a good exercise.</span> — এখানে <span class="en">Swimming</span> কী? উত্তর: gerund — কারণ এটা subject-এর জায়গায় বসেছে।</div>
+        <div class="ex"><span class="en">I saw a swimming boy.</span> — এখানে <span class="en">swimming</span> কী? উত্তর: participle — কারণ এটা <span class="en">boy</span>-কে বর্ণনা করছে।</div>
+        <p>একই শব্দ, দুই বাক্যে দুই নাম! তাই রূপ দেখে নয়, <strong>কাজ দেখে</strong> চিনতে হয়।</p>
+      </div>
+
+      <div class="card tint-indigo">
+        <h3>একটা কথা মনে রাখো — নাম নয়, কাজ দেখো</h3>
+        <p>Gerund, participle, infinitive — তিনটিই verb থেকে তৈরি, কিন্তু কাজ আলাদা।</p>
+        <div class="formula"><span class="lbl">সহজ নিয়ম:</span> <span class="en">Gerund = noun-এর কাজ করে · Participle = adjective-এর কাজ করে · Infinitive = to + verb</span></div>
+        <p>সহজ পরীক্ষা: শব্দটাকে “এটা” বা “কী” দিয়ে বদলে দেখো — বাক্য ঠিক থাকলে সেটা gerund (noun)।</p>
+        <div class="ex"><span class="en">Reading books is a good habit.</span> — <span class="en">Reading</span> = কী? পড়া। → gerund।</div>
+        <div class="ex"><span class="en">The reading boy did not look up.</span> — <span class="en">reading</span> = কেমন ছেলে? পড়ন্ত ছেলে। → participle।</div>
+      </div>
+
+      <div class="card tint-mint">
+        <h3>Non-finite verb মানে কী?</h3>
+        <p>Finite verb বাক্যের tense আর subject অনুযায়ী বদলায়: <span class="en">I go, he goes, they went</span>।</p>
+        <p>Non-finite verb বদলায় না — সব subject-এর সাথে একই রূপ থাকে। Gerund, participle আর infinitive — এই তিনটিই non-finite verb।</p>
+        <div class="ex"><span class="en">I like swimming. He likes swimming. They like swimming.</span> — <span class="en">swimming</span> সব জায়গায় একই রূপ।</div>
+        <div class="formula"><span class="lbl">মনে রাখো:</span> <span class="en">Non-finite = Gerund (verb + ing) + Participle (verb + ing / V3) + Infinitive (to + verb)</span></div>
+        <p>পরীক্ষায় প্রশ্ন আসে: “এখানে <span class="en">swimming</span> gerund নাকি participle?” — তাই কাজ দেখে চিনতে শেখো।</p>
+      </div>
+
+      <h2 class="sec">৬টি ধরন</h2>
+
+      <div class="card accent-teal">
+        <h3>ধরন ১ — Gerund</h3>
+        <p>Verb-এর সাথে <span class="en">-ing</span> যোগ করে যখন সেটা <strong>noun-এর কাজ</strong> করে — subject, object বা preposition-এর পরে বসে — তখন সেটাকে gerund বলে। বাংলায়: কাজের নাম।</p>
+        <div class="formula"><span class="lbl">Structure:</span> <span class="en">Gerund = Verb + ing (noun-এর কাজ করে)</span></div>
+        <ul class="trig">
+          <li><strong>Subject হিসেবে:</strong> <span class="en">Swimming is good.</span> (সাঁতার কাটা ভালো।)</li>
+          <li><strong>Object হিসেবে:</strong> <span class="en">I enjoy reading.</span> (আমি পড়তে ভালোবাসি।)</li>
+          <li><strong>Preposition-এর পরে:</strong> <span class="en">He is fond of playing.</span> (সে খেলতে ভালোবাসে।)</li>
+        </ul>
+        <div class="ex"><span class="en">Walking is a good exercise.</span> — <span class="en">Walking</span> subject-এর জায়গায়, কাজের নাম → gerund।</div>
+        <div class="ex"><span class="en">He is tired of walking.</span> — <span class="en">of</span> preposition-এর পরে <span class="en">walking</span> → gerund। (৪১তম BCS)</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> বাক্যের শুরুতে <span class="en">-ing</span> থাকলে প্রায়ই gerund হয় — কারণ শুরুতে subject বসে, আর subject noun হয়।</p>
+      </div>
+
+      <div class="card accent-amber">
+        <h3>ধরন ২ — Participle (Present ও Past)</h3>
+        <p>Verb-এর <span class="en">-ing</span> রূপ (present participle) বা V3 রূপ (past participle) যখন <strong>adjective-এর কাজ</strong> করে — কোনো noun-কে বর্ণনা করে — তখন সেটা participle।</p>
+        <div class="formula"><span class="lbl">Structure:</span> <span class="en">Present participle = Verb + ing (চলমান / active অর্থ) · Past participle = V3 (সমাপ্ত / passive অর্থ)</span></div>
+        <div class="ex"><span class="en">A rolling stone gathers no moss.</span> — <span class="en">rolling</span> পাথরকে বর্ণনা করছে → present participle। (১১তম BCS)</div>
+        <div class="ex"><span class="en">Betrayed by his friends, he started living alone.</span> — <span class="en">betrayed</span> = প্রতারিত (passive অর্থ) → past participle। (RU ভর্তি পরীক্ষা ২০১৬)</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> noun-এর আগে বা পরে বসে “কেমন?” প্রশ্নের উত্তর দিলে সেটা participle — “কেমন পাথর? গড়িয়ে চলা পাথর।”</p>
+      </div>
+
+      <div class="card accent-sage">
+        <h3>ধরন ৩ — Infinitive</h3>
+        <p><span class="en">to + verb</span>-এর base form-কে infinitive বলে। উদ্দেশ্য, ইচ্ছা বা “কী করতে” বোঝাতে ব্যবহৃত হয়। কখনো <span class="en">to</span> ছাড়াও বসে (bare infinitive) — <span class="en">let, make, see, hear</span>-এর পরে।</p>
+        <div class="formula"><span class="lbl">Structure:</span> <span class="en">Infinitive = to + Verb (base form) · Bare infinitive = Verb (let / make / see / hear-এর পরে)</span></div>
+        <div class="ex"><span class="en">To err is human.</span> — <span class="en">To err</span> subject-এর জায়গায় বসেছে; অর্থ: ভুল করা মানুষের স্বভাব।</div>
+        <div class="ex"><span class="en">I will not let you go.</span> — <span class="en">let</span>-এর পরে <span class="en">to</span> ছাড়া <span class="en">go</span> → bare infinitive। (৪১তম BCS)</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> <span class="en">to</span> দেখলেই infinitive নয় — <span class="en">with a view to finding</span>-এ <span class="en">to</span> preposition, তাই পরে <span class="en">-ing</span> হয়। <span class="en">to</span>-এর পরে base form থাকলে তবেই infinitive।</p>
+      </div>
+
+      <div class="card accent-indigo">
+        <h3>ধরন ৪ — Clause</h3>
+        <p>শব্দের এমন দল যেখানে একটা <strong>subject আর একটা finite verb</strong> থাকে। একা বাক্য হতে পারলে principal clause; অন্যের ওপর নির্ভর করলে subordinate clause।</p>
+        <p>Subordinate clause ৩ রকম: <strong>noun clause</strong> (noun-এর কাজ করে), <strong>adjective clause</strong> (noun-কে বর্ণনা করে), <strong>adverbial clause</strong> (verb-কে সময় / স্থান / কারণ দিয়ে বর্ণনা করে)।</p>
+        <div class="formula"><span class="lbl">Structure:</span> <span class="en">Clause = Subject + Finite Verb</span><br /><span class="en">Noun clause: that / what / how দিয়ে · Adjective clause: who / which / that দিয়ে · Adverbial clause: when / while / because / if দিয়ে</span></div>
+        <div class="ex"><span class="en">I know that he is honest.</span> — <span class="en">that he is honest</span> হলো <span class="en">know</span>-এর object → noun clause।</div>
+        <div class="ex"><span class="en">This is the place where I was born.</span> — <span class="en">where I was born</span> জায়গাটিকে বর্ণনা করছে → adjective clause।</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> <span class="en">that / who / which</span> দেখলেই clause নয় — আগে দেখো ভেতরে subject + verb আছে কি না।</p>
+      </div>
+
+      <div class="card accent-sky">
+        <h3>ধরন ৫ — Phrase</h3>
+        <p>শব্দের এমন দল যেখানে <strong>কোনো finite verb নেই</strong>, আর একা বাক্য হতে পারে না। কাজ অনুযায়ী noun phrase, adjective phrase, adverb phrase।</p>
+        <div class="formula"><span class="lbl">Structure:</span> <span class="en">Phrase = শব্দের দল, কিন্তু কোনো finite verb নেই (clause-এর বিপরীত)</span></div>
+        <div class="ex"><span class="en">He is a man to depend on.</span> — <span class="en">to depend on</span> মানুষটিকে বর্ণনা করছে → adjective phrase। (৪৬তম BCS)</div>
+        <div class="ex"><span class="en">Writing a diary is a very good practice.</span> — <span class="en">Writing a diary</span> subject-এর জায়গায় → noun phrase। (৪৬তম BCS)</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> phrase-এ finite verb থাকতেই পারে না — subject + finite verb থাকলে সেটা clause।</p>
+      </div>
+
+      <div class="card accent-mint">
+        <h3>ধরন ৬ — Appositive</h3>
+        <p>Noun-এর পাশে বসে তার <strong>পরিচয় বা নাম</strong> দেওয়া আরেকটি noun-কে appositive বলে। সাধারণত দুই পাশে কমা থাকে।</p>
+        <div class="formula"><span class="lbl">Structure:</span> <span class="en">Appositive = Noun, পরিচয়-দেওয়া Noun, + বাকি অংশ</span></div>
+        <div class="ex"><span class="en">Mr. Karim, our headmaster, is a kind man.</span> — <span class="en">our headmaster</span> হলো Mr. Karim-এর পরিচয় → appositive।</div>
+        <div class="ex"><span class="en">Dhaka, the capital of Bangladesh, is a busy city.</span> — <span class="en">the capital of Bangladesh</span> হলো Dhaka-র পরিচয় → appositive।</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> কমার মাঝের অংশটা তুলে নিলেও বাক্য ঠিক থাকে — <span class="en">Mr. Karim is a kind man.</span> — এটাই appositive চেনার সহজ উপায়।</p>
+      </div>
+
+      <div class="hackbox">
+        <h3>💡 হ্যাক</h3>
+        <p>Clause না Phrase — এক সেকেন্ডে চেনো: শব্দের দলটার ভেতরে <strong>subject + finite verb</strong> খোঁজো। দুটোই থাকলে clause; একটাও না থাকলে phrase। যেমন: <span class="en">that he is honest</span>-এ <span class="en">he</span> (subject) + <span class="en">is</span> (verb) আছে → clause। আর <span class="en">to depend on</span>-এ কোনো subject-verb নেই → phrase। এই নিয়ম সব ক্ষেত্রে কাজ করে।</p>
+      </div>
+
+      <div class="trapbox">
+        <h3>⚠️ ফাঁদ</h3>
+        <p>Gerund আর Participle — দুটোই <span class="en">-ing</span> দিয়ে শেষ হয়, তাই পরীক্ষায় সবচেয়ে বেশি ভুল হয় এখানেই। দেখতে এক, কাজ আলাদা: <span class="en">Swimming is good.</span> — <span class="en">swimming</span> subject, কাজের নাম → gerund। <span class="en">I saw a swimming boy.</span> — <span class="en">swimming</span> ছেলেটিকে বর্ণনা করছে → participle। শব্দের রূপ দেখে নয়, বাক্যে তার <strong>কাজ</strong> দেখে উত্তর দাও। আর মনে রেখো: <span class="en">Don’t disturb a sleeping baby.</span> — এখানে <span class="en">sleeping</span> gerund নয়, participle (baby-কে বর্ণনা করছে)।</p>
+      </div>
+
+        <h2 class="sec gold">প্রশ্ন — মোট ১০টি</h2>
+        <div class="modebar">
+          <button class="modebtn active" id="readingBtn-5" type="button">📖 Reading Mode</button>
+          <button class="modebtn" id="quizBtn-5" type="button">✍️ Quiz Mode</button>
+          <button class="showallbtn" id="showAllBtn-5" type="button">সবগুলো উত্তর দেখুন</button>
+        </div>
+
+        <div id="questions-5"></div>
+
+        <div class="submitzone" id="submitZone-5">
+          <button class="submitbtn" id="submitBtn-5" type="button">Submit</button>
+          <button class="retrybtn" id="retryBtn-5" type="button">আবার চেষ্টা করুন</button>
+          <p class="scoreline" id="scoreLine-5" aria-live="polite"></p>
+          <p class="scorenote" id="scoreNote-5">Quiz Mode-এ অপশনে ট্যাপ করলেই সাথে সাথে সঠিক / ভুল দেখা যাবে।</p>
+        </div>
+
+        <footer>
+          <p>১০টি প্রশ্নের মধ্যে ৯টি যাচাই করা PYQ, ১টি অনুশীলনী।</p>
+        </footer>
+      </section>
+      <section class="topic" id="topic-6">
+        <div class="topichead">
+          <h2>৬. Silent Letter</h2>
+          <p class="defline">Silent Letter মানে লেখায় আছে, উচ্চারণে নেই — এমন অক্ষর।</p>
+        </div>
+<h2 class="sec">একদম শুরু থেকে — Silent Letter কী?</h2>
+
+      <div class="card tint-sky">
+        <h3>প্রথমে একটা মজার ব্যাপার</h3>
+        <p>তুমি <span class="en">know</span> শব্দটা কীভাবে বলো? "নো" — তাই না? কিন্তু বানানে তো প্রথমে একটা <span class="en">k</span> আছে! সেই <span class="en">k</span>-টা মুখে বলা হয় না, শুধু লেখায় থাকে।</p>
+        <div class="formula"><span class="lbl">Silent Letter মানে:</span> যে অক্ষরটা লেখায় থাকে, কিন্তু উচ্চারণে শোনা যায় না।</div>
+        <div class="ex"><span class="en">know</span> — বলি "নো", <span class="en">k</span> নীরব।</div>
+        <div class="ex"><span class="en">climb</span> — বলি "ক্লাইম", শেষের <span class="en">b</span> নীরব।</div>
+        <div class="ex"><span class="en">honest</span> — বলি "অনেস্ট", প্রথমের <span class="en">h</span> নীরব।</div>
+        <p>বাংলায় এরকম প্রায় হয় না — যা লেখা হয়, তাই বলা হয়। ইংরেজিতে কিন্তু অনেক শব্দেই একটা করে অক্ষর "চুপ" করে থাকে।</p>
+      </div>
+
+      <div class="card tint-indigo">
+        <h3>কেন এমন হয়?</h3>
+        <p>অনেক অনেক বছর আগে এই অক্ষরগুলো সত্যিই উচ্চারণ করা হতো। যেমন <span class="en">knight</span> শব্দের <span class="en">k</span> একসময় বলা হতো। সময়ের সাথে সাথে মানুষ বলা ছেড়ে দিল, কিন্তু বানানটা আগের মতোই রয়ে গেল।</p>
+        <div class="ex"><span class="en">knight</span> (নাইট) আর <span class="en">night</span> (নাইট) — দুটোর উচ্চারণ একই, বানান আলাদা। <span class="en">knight</span>-এর <span class="en">k</span>-টাই পার্থক্য বোঝায়।</div>
+        <div class="ex"><span class="en">know</span> (জানা) আর <span class="en">no</span> (না) — উচ্চারণ একই, বানানে <span class="en">k</span> থাকায় চেনা যায় কোনটা কোন শব্দ।</div>
+        <p>তাই silent letter মুখস্থ করার জিনিস — কিন্তু দল ধরে শিখলে অনেক সহজ হয়, কারণ একই নিয়ম অনেক শব্দে খাটে।</p>
+      </div>
+
+      <div class="card tint-mint">
+        <h3>পরীক্ষায় কীভাবে আসে?</h3>
+        <p>পরীক্ষায় সাধারণত এই ধরনের প্রশ্ন আসে —</p>
+        <p><strong>১.</strong> "নিচের কোন শব্দে silent letter আছে?" — চারটা শব্দ দেওয়া থাকে, একটাতে নীরব অক্ষর আছে।</p>
+        <p><strong>২.</strong> "কোন অক্ষরটি নীরব?" — যেমন <span class="en">knowledge</span> শব্দে কোন অক্ষরটি উচ্চারিত হয় না?</p>
+        <p><strong>৩.</strong> "কোন শব্দে কোনো silent letter নেই?" — তিনটাতে আছে, একটাতে নেই — সেটা খুঁজতে হয়।</p>
+        <p>তাই প্রতিটা দলের নিয়ম আর শব্দের তালিকাটা ভালো করে চিনে নাও — নিচে সবচেয়ে বেশি আসা শব্দগুলোই দেওয়া আছে।</p>
+      </div>
+
+      <h2 class="sec">ধরন — কোন অক্ষর কখন নীরব থাকে</h2>
+
+      <div class="card accent-teal">
+        <h3>ধরন ১ — Silent K: শব্দের শুরুতে Kn-</h3>
+        <p>শব্দের শুরুতে <span class="en">k</span>-এর পরে <span class="en">n</span> থাকলে <span class="en">k</span> কখনো উচ্চারিত হয় না।</p>
+        <div class="formula"><span class="lbl">নিয়ম:</span> <span class="en">Kn- (শব্দের শুরুতে) → K নীরব</span></div>
+        <div class="ex"><span class="en">know</span> (নো — জানা), <span class="en">knee</span> (নী — হাঁটু), <span class="en">knife</span> (নাইফ — ছুরি), <span class="en">knock</span> (নক — কড়া নাড়া), <span class="en">knight</span> (নাইট — বীর যোদ্ধা), <span class="en">knowledge</span> (নলেজ — জ্ঞান), <span class="en">knot</span> (নট — গিঁট)</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> <span class="en">know / no, knight / night, knew / new</span> — উচ্চারণ একই, বানানে <span class="en">k</span> থাকায় চেনা যায়।</p>
+      </div>
+
+      <div class="card accent-amber">
+        <h3>ধরন ২ — Silent W: শব্দের শুরুতে Wr-, Wh- আর কিছু শব্দে</h3>
+        <p>শব্দের শুরুতে <span class="en">w</span>-এর পরে <span class="en">r</span> থাকলে <span class="en">w</span> নীরব থাকে। আরও কিছু শব্দে <span class="en">w</span> নীরব।</p>
+        <div class="formula"><span class="lbl">নিয়ম:</span> <span class="en">Wr- (শব্দের শুরুতে) → W নীরব</span></div>
+        <div class="ex"><span class="en">write</span> (রাইট — লেখা), <span class="en">wrong</span> (রং — ভুল), <span class="en">wrist</span> (রিস্ট — কবজি), <span class="en">wrap</span> (র‍্যাপ — মোড়ানো), <span class="en">wreck</span> (রেক — ধ্বংস)</div>
+        <div class="ex"><span class="en">who</span> (হু — কে), <span class="en">whole</span> (হোল — পুরো), <span class="en">two</span> (টু — দুই), <span class="en">answer</span> (আনসার — উত্তর), <span class="en">sword</span> (সোর্ড — তলোয়ার) — এগুলোতেও <span class="en">w</span> নীরব।</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> <span class="en">write / right, whole / hole</span> — উচ্চারণ একই, বানান আলাদা।</p>
+      </div>
+
+      <div class="card accent-sage">
+        <h3>ধরন ৩ — Silent B: শব্দের শেষে -mb আর -bt</h3>
+        <p>শব্দের শেষে <span class="en">m</span>-এর পরে <span class="en">b</span> থাকলে, আর <span class="en">b</span>-এর পরে <span class="en">t</span> থাকলে <span class="en">b</span> নীরব থাকে।</p>
+        <div class="formula"><span class="lbl">নিয়ম:</span> <span class="en">-mb (শব্দের শেষে) → B নীরব | -bt → B নীরব</span></div>
+        <div class="ex"><span class="en">climb</span> (ক্লাইম — ওঠা), <span class="en">comb</span> (কোম — চিরুনি), <span class="en">thumb</span> (থাম — বুড়ো আঙুল), <span class="en">lamb</span> (ল্যাম — ভেড়ার বাচ্চা), <span class="en">bomb</span> (বম — বোমা), <span class="en">tomb</span> (টুম — কবর)</div>
+        <div class="ex"><span class="en">debt</span> (ডেট — ঋণ), <span class="en">doubt</span> (ডাউট — সন্দেহ), <span class="en">subtle</span> (সাটল — সূক্ষ্ম)</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> <span class="en">bomb</span>-এ <span class="en">b</span> নীরব, কিন্তু <span class="en">bombard</span> (বোমা মারা)-এ <span class="en">b</span> উচ্চারিত হয় — শব্দ বদলালে নিয়ম বদলে যেতে পারে।</p>
+      </div>
+
+      <div class="card accent-indigo">
+        <h3>ধরন ৪ — Silent H: শব্দের শুরুতে আর Wh-তে</h3>
+        <p>কিছু শব্দের শুরুতেই <span class="en">h</span> নীরব থাকে। আর <span class="en">w</span>-এর পরে <span class="en">h</span> থাকলে <span class="en">h</span> নীরব থাকে।</p>
+        <div class="formula"><span class="lbl">নিয়ম:</span> <span class="en">hour / honest / honour / heir → H নীরব | Wh- → H নীরব</span></div>
+        <div class="ex"><span class="en">hour</span> (আওয়ার — ঘণ্টা), <span class="en">honest</span> (অনেস্ট — সৎ), <span class="en">honour</span> (অনার — সম্মান), <span class="en">heir</span> (এয়ার — উত্তরাধিকারী)</div>
+        <div class="ex"><span class="en">what</span> (হোয়াট), <span class="en">when</span> (হোয়েন), <span class="en">where</span> (হোয়্যার), <span class="en">white</span> (হোয়াইট), <span class="en">ghost</span> (গোস্ট — ভূত), <span class="en">rhythm</span> (রিদম — ছন্দ)</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> <span class="en">hour, honest</span>-এর আগে <span class="en">a</span> নয়, <span class="en">an</span> বসে — কারণ উচ্চারণ স্বরধ্বনি দিয়ে শুরু হয়: <span class="en">an hour, an honest man</span>। পরীক্ষায় এটা থেকেও প্রশ্ন আসে।</p>
+      </div>
+
+      <div class="card accent-sky">
+        <h3>ধরন ৫ — Silent T আর Silent L</h3>
+        <p><span class="en">-stle, -sten</span> দিয়ে শেষ হওয়া শব্দে <span class="en">t</span> নীরব থাকে। আর <span class="en">a</span>-এর পরে <span class="en">l</span> থাকলে, এবং <span class="en">could / should / would</span>-এ <span class="en">l</span> নীরব থাকে।</p>
+        <div class="formula"><span class="lbl">নিয়ম:</span> <span class="en">-stle / -sten → T নীরব | -alk / -alm / -alf, could- should- would- → L নীরব</span></div>
+        <div class="ex"><span class="en">listen</span> (লিসেন — শোনা), <span class="en">castle</span> (ক্যাসল — দুর্গ), <span class="en">whistle</span> (হুইসল — বাঁশি), <span class="en">Christmas</span> (ক্রিসমাস — বড়দিন), <span class="en">fasten</span> (ফাসেন — বাঁধা)</div>
+        <div class="ex"><span class="en">walk</span> (ওয়াক — হাঁটা), <span class="en">talk</span> (টক — কথা বলা), <span class="en">calm</span> (কাম — শান্ত), <span class="en">half</span> (হাফ — অর্ধেক), <span class="en">could</span> (কুড), <span class="en">should</span> (শুড), <span class="en">would</span> (উড), <span class="en">salmon</span> (স্যামন — এক ধরনের মাছ)</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> <span class="en">listen / castle / whistle</span> — বানানে <span class="en">t</span> আছে, মুখে নেই।</p>
+      </div>
+
+      <div class="card accent-mint">
+        <h3>ধরন ৬ — Silent GH আর Silent G / N</h3>
+        <p><span class="en">-ight, -ough</span> ধরনের শব্দে <span class="en">gh</span> নীরব থাকে। আর <span class="en">g</span>-এর পরে <span class="en">n</span> থাকলে <span class="en">g</span> নীরব, <span class="en">m</span>-এর পরে <span class="en">n</span> থাকলে <span class="en">n</span> নীরব থাকে।</p>
+        <div class="formula"><span class="lbl">নিয়ম:</span> <span class="en">-ight / -ough → GH নীরব | -gn → G নীরব | -mn (শব্দের শেষে) → N নীরব</span></div>
+        <div class="ex"><span class="en">night</span> (নাইট — রাত), <span class="en">light</span> (লাইট — আলো), <span class="en">high</span> (হাই — উঁচু), <span class="en">through</span> (থ্রু — ভেতর দিয়ে), <span class="en">though</span> (দো — যদিও), <span class="en">daughter</span> (ডটার — মেয়ে), <span class="en">thought</span> (থট — ভাবনা)</div>
+        <div class="ex"><span class="en">sign</span> (সাইন — চিহ্ন), <span class="en">design</span> (ডিজাইন — নকশা), <span class="en">foreign</span> (ফরেন — বিদেশি), <span class="en">reign</span> (রেইন — রাজত্ব), <span class="en">gnome</span> (নোম — বামন), <span class="en">autumn</span> (অটাম — শরৎ), <span class="en">column</span> (কলাম — স্তম্ভ), <span class="en">damn</span> (ড্যাম — অভিশাপ)</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> <span class="en">sign</span>-এ <span class="en">g</span> নীরব, কিন্তু <span class="en">signature</span> (সিগনেচার — স্বাক্ষর)-এ <span class="en">g</span> উচ্চারিত হয়।</p>
+      </div>
+
+      <div class="card">
+        <h3>ধরন ৭ — Silent P, S, C আর Silent E</h3>
+        <p>গ্রিক শব্দের শুরুতে <span class="en">ps-, pn-</span> থাকলে <span class="en">p</span> নীরব থাকে। <span class="en">s</span>-এর পরে <span class="en">c</span> থাকলে <span class="en">c</span> নীরব, আর <span class="en">s</span> নিজেও কিছু শব্দে নীরব থাকে। শব্দের শেষের <span class="en">e</span> সাধারণত নীরব থাকে, তবে আগের স্বরধ্বনিকে লম্বা করে দেয়।</p>
+        <div class="formula"><span class="lbl">নিয়ম:</span> <span class="en">Ps- / Pn- (শব্দের শুরুতে) → P নীরব | -sc- → C নীরব | শব্দের শেষের -e → E নীরব</span></div>
+        <div class="ex"><span class="en">psychology</span> (সাইকোলজি — মনোবিজ্ঞান), <span class="en">pneumonia</span> (নিউমোনিয়া — ফুসফুসের রোগ), <span class="en">receipt</span> (রিসিট — রসিদ), <span class="en">cupboard</span> (কাবোর্ড — আলমারি)</div>
+        <div class="ex"><span class="en">island</span> (আইল্যান্ড — দ্বীপ), <span class="en">aisle</span> (আইল — গলিপথ), <span class="en">debris</span> (ডেব্রি — ধ্বংসাবশেষ), <span class="en">science</span> (সায়েন্স — বিজ্ঞান), <span class="en">scissors</span> (সিজার্স — কাঁচি), <span class="en">muscle</span> (মাসল — পেশি)</div>
+        <div class="ex"><span class="en">make</span> (মেক), <span class="en">time</span> (টাইম), <span class="en">hope</span> (হোপ) — শেষের <span class="en">e</span> নীরব, কিন্তু <span class="en">a / i / o</span>-কে লম্বা করে দেয়: <span class="en">mat → mate, kit → kite, hop → hope</span>।</div>
+        <p class="remember"><strong>মনে রাখার কথা:</strong> <span class="en">Wednesday</span> (ওয়েন্সডে — বুধবার)-এ <span class="en">d</span> নীরব, <span class="en">sandwich</span>-এও <span class="en">d</span> প্রায় নীরব।</p>
+      </div>
+
+      <div class="card">
+        <h3>পরীক্ষায় সবচেয়ে বেশি আসা শব্দ — এক নজরে</h3>
+        <table class="rtable">
+          <thead>
+            <tr><th>শব্দ</th><th>নীরব অক্ষর</th><th>যেমন শোনায়</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="en">know</span></td><td>k</td><td>নো</td></tr>
+            <tr><td><span class="en">knowledge</span></td><td>k</td><td>নলেজ</td></tr>
+            <tr><td><span class="en">knife</span></td><td>k</td><td>নাইফ</td></tr>
+            <tr><td><span class="en">write</span></td><td>w</td><td>রাইট</td></tr>
+            <tr><td><span class="en">wrong</span></td><td>w</td><td>রং</td></tr>
+            <tr><td><span class="en">climb</span></td><td>b</td><td>ক্লাইম</td></tr>
+            <tr><td><span class="en">doubt</span></td><td>b</td><td>ডাউট</td></tr>
+            <tr><td><span class="en">honest</span></td><td>h</td><td>অনেস্ট</td></tr>
+            <tr><td><span class="en">hour</span></td><td>h</td><td>আওয়ার</td></tr>
+            <tr><td><span class="en">listen</span></td><td>t</td><td>লিসেন</td></tr>
+            <tr><td><span class="en">castle</span></td><td>t</td><td>ক্যাসল</td></tr>
+            <tr><td><span class="en">walk</span></td><td>l</td><td>ওয়াক</td></tr>
+            <tr><td><span class="en">calm</span></td><td>l</td><td>কাম</td></tr>
+            <tr><td><span class="en">night</span></td><td>gh</td><td>নাইট</td></tr>
+            <tr><td><span class="en">sign</span></td><td>g</td><td>সাইন</td></tr>
+            <tr><td><span class="en">psychology</span></td><td>p</td><td>সাইকোলজি</td></tr>
+            <tr><td><span class="en">island</span></td><td>s</td><td>আইল্যান্ড</td></tr>
+            <tr><td><span class="en">autumn</span></td><td>n</td><td>অটাম</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="hackbox">
+        <h3>💡 হ্যাক</h3>
+        <p>শব্দের শুরুতে <span class="en">Kn-, Wr-, Ps-, Gn-</span> দেখলেই প্রথম অক্ষরটি নীরব — এই নিয়মে কোনো ব্যতিক্রম নেই। যেমন <span class="en">know, write, psychology, gnome</span> — সবগুলোতেই প্রথম অক্ষরটি বলা হয় না।</p>
+      </div>
+
+      <div class="trapbox">
+        <h3>⚠️ ফাঁদ</h3>
+        <p><span class="en">often</span> শব্দের <span class="en">t</span> কেউ বলে, কেউ বলে না — দুটো উচ্চারণই চলে, তাই এটাকে নিশ্চিত silent letter ধরা যায় না। আর <span class="en">laugh / cough</span>-এ <span class="en">gh</span> নীরব নয় — এটা <span class="en">f</span>-এর মতো শোনায় (লাফ / কফ)। <span class="en">salmon</span>-এর <span class="en">l</span> নীরব, কিন্তু <span class="en">palm</span> ধরনের শব্দে অনেকেই <span class="en">l</span> বলে ফেলে — পরীক্ষায় এই দ্বিধা থেকেই ভুল হয়।</p>
+      </div>
+
+        <h2 class="sec gold">প্রশ্ন — মোট ১০টি</h2>
+        <div class="modebar">
+          <button class="modebtn active" id="readingBtn-6" type="button">📖 Reading Mode</button>
+          <button class="modebtn" id="quizBtn-6" type="button">✍️ Quiz Mode</button>
+          <button class="showallbtn" id="showAllBtn-6" type="button">সবগুলো উত্তর দেখুন</button>
+        </div>
+
+        <div id="questions-6"></div>
+
+        <div class="submitzone" id="submitZone-6">
+          <button class="submitbtn" id="submitBtn-6" type="button">Submit</button>
+          <button class="retrybtn" id="retryBtn-6" type="button">আবার চেষ্টা করুন</button>
+          <p class="scoreline" id="scoreLine-6" aria-live="polite"></p>
+          <p class="scorenote" id="scoreNote-6">Quiz Mode-এ অপশনে ট্যাপ করলেই সাথে সাথে সঠিক / ভুল দেখা যাবে।</p>
+        </div>
+
+        <footer>
+          <p>১০টি প্রশ্নের মধ্যে ১টি যাচাই করা PYQ (UPTET 2018, প্রশ্নব্যাংক থেকে যাচাইকৃত), ৯টি অনুশীলনী।</p>
+        </footer>
+      </section>
+
+      <footer>
+        <p>মোট ৬০টি প্রশ্ন — ২৮টি যাচাই করা PYQ, ৩২টি অনুশীলনী।</p>
+      </footer>
+    </div>
+
+    <button class="fab" id="fabBtn" type="button" aria-label="সূচিপত্র" aria-expanded="false">☰</button>
+    <nav class="fabmenu" id="fabMenu" aria-label="টপিক সূচি">
+      <h3>সূচিপত্র</h3>
+      <a href="#topic-1">১. Inversion</a>
+      <a href="#topic-2">২. Parallelism + Redundancy</a>
+      <a href="#topic-3">৩. Pin Point Error</a>
+      <a href="#topic-4">৪. Miscellaneous</a>
+      <a href="#topic-5">৫. Various Terms</a>
+      <a href="#topic-6">৬. Silent Letter</a>
+    </nav>
+
+    <script>
+var Q1 = [
+        {
+          tag: "PYQ — DU B 2006-07", pyq: true,
+          stem: "Had he ___ anything, he would have told me.",
+          options: ["known", "knowing", "knew", "knowledge"],
+          correct: 0,
+          whyRight: "Had + subject + V3 — এটি conditional inversion; known হলো know-এর V3 (past participle)। অর্থ: সে কিছু জানলে আমাকে বলত।",
+          whyWrong: {
+            1: "knowing — এটি gerund; Had-এর পরে V3 লাগে।",
+            2: "knew — এটি past form; Had-এর পরে বসে না।",
+            3: "knowledge — এটি noun; এখানে verb লাগবে।"
+          }
+        },
+        {
+          tag: "PYQ — DU B 2012", pyq: true,
+          stem: "___ resigned, we would have been forced to sack him.",
+          options: ["Had he not", "He had", "Has he", "If he has not"],
+          correct: 0,
+          whyRight: "Had he not resigned = If he had not resigned — if ছাড়া শর্ত, তাই Had subject-এর আগে এসেছে। অর্থ: সে পদত্যাগ না করলে আমাদের তাকে বরখাস্ত করতে হতো।",
+          whyWrong: {
+            1: "He had — inversion হয়নি, তাই if ছাড়া শর্ত বোঝায় না।",
+            2: "Has he — present tense; এখানে past perfect (had) লাগবে।",
+            3: "If he has not — if-এর পরে had not লাগবে, has not নয়; tense-ও ভুল।"
+          }
+        },
+        {
+          tag: "PYQ — DU B 2015 · CU D 2024", pyq: true,
+          stem: "___ did Kamal realize that there was danger.",
+          options: ["After he had entered the store", "When he entered the store", "Upon entering the store", "Only after entering the store"],
+          correct: 3,
+          whyRight: "Only after… দিয়ে বাক্য শুরু হলে inversion হয় — did subject-এর আগে আসে। অর্থ: দোকানে ঢোকার পরেই কামাল বুঝল বিপদ আছে।",
+          whyWrong: {
+            0: "After he had entered the store — Only নেই, আর inversion-ও হয়নি।",
+            1: "When he entered the store — এভাবে শুরু করলে inversion হয় না, আর অর্থও বদলে যায়।",
+            2: "Upon entering the store — এতে did আসে না, inversion হয় না।"
+          }
+        },
+        {
+          tag: "PYQ — ৯ ব্যাংক ও ১ আর্থিক প্রতিষ্ঠান অফিসার (জেনারেল) ২০২২", pyq: true,
+          stem: "No sooner had he reached the station ___ the train left.",
+          options: ["when", "then", "and", "than"],
+          correct: 3,
+          whyRight: "No sooner…than একটি জোড়া — No sooner-এর পরে সবসময় than বসে।",
+          whyWrong: {
+            0: "when — Hardly / Scarcely / Barely-র পরে when বসে, No sooner-র পরে নয়।",
+            1: "then — then সময় বোঝায়; এখানে than লাগবে।",
+            2: "and — এখানে conjunction হিসেবে চলে না।"
+          }
+        },
+        {
+          tag: "PYQ — CGDF অডিটর ২০১৯", pyq: true,
+          stem: "Never ___ such a beautiful sight.",
+          options: ["I saw", "have I seen", "did I saw", "I have seen"],
+          correct: 1,
+          whyRight: "Never দিয়ে বাক্য শুরু হলে inversion হয় — have subject-এর আগে আসে। অর্থ: আমি এমন সুন্দর দৃশ্য কখনো দেখিনি।",
+          whyWrong: {
+            0: "I saw — inversion হয়নি।",
+            2: "did I saw — did-এর পরে V1 (see) লাগে, saw নয়।",
+            3: "I have seen — inversion হয়নি।"
+          }
+        },
+        {
+          tag: "PYQ — BPSC BHWDB সহকারী পরিচালক", pyq: true,
+          stem: "Rarely ___ such a compelling performance.",
+          options: ["she has given", "has she given", "given as she", "she gave"],
+          correct: 1,
+          whyRight: "Rarely দিয়ে বাক্য শুরু হলে inversion হয় — has subject-এর আগে আসে।",
+          whyWrong: {
+            0: "she has given — inversion হয়নি।",
+            2: "given as she — অর্থহীন, গঠন ভুল।",
+            3: "she gave — inversion হয়নি, আর tense-ও মেলে না (has given লাগবে)।"
+          }
+        },
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "Seldom ___ such a remarkable performance.",
+          options: ["I have seen", "have I seen", "I saw", "saw I"],
+          correct: 1,
+          whyRight: "Seldom দিয়ে বাক্য শুরু হলে inversion হয় — have subject-এর আগে আসে।",
+          whyWrong: {
+            0: "I have seen — inversion হয়নি।",
+            2: "I saw — inversion হয়নি।",
+            3: "saw I — saw মূল verb; inversion-এ auxiliary আগে আসে, মূল verb নয়।"
+          }
+        },
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "Choose the correct sentence.",
+          options: [
+            "Rarely I have seen such a beautiful sunset.",
+            "Rarely have I seen such a beautiful sunset.",
+            "Rarely I had seen such a beautiful sunset.",
+            "Rarely had I saw such a beautiful sunset."
+          ],
+          correct: 1,
+          whyRight: "Rarely বাক্যের শুরুতে এলে inversion হয় — auxiliary (have) subject (I)-এর আগে আসে।",
+          whyWrong: {
+            0: "auxiliary subject-এর আগে আসেনি, তাই inversion হয়নি।",
+            2: "inversion হয়নি, আর had এখানে অপ্রয়োজনীয়।",
+            3: "had-এর পরে V3 (seen) লাগে, saw নয়।"
+          }
+        },
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "Only after the rain stopped ___ we leave the house.",
+          options: ["we could", "could we", "we can", "can we"],
+          correct: 1,
+          whyRight: "Only after… দিয়ে বাক্য শুরু হলে inversion হয় — could subject-এর আগে আসে।",
+          whyWrong: {
+            0: "inversion হয়নি।",
+            2: "inversion হয়নি, আর can নয় — stopped past tense বলে could লাগবে।",
+            3: "inversion ঠিক আছে, কিন্তু can ভুল tense — stopped past, তাই could।"
+          }
+        },
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "He does not like coffee. ___ I.",
+          options: ["So do", "Neither do", "Nor I", "Either do"],
+          correct: 1,
+          whyRight: "আগের বাক্যটি negative, তাই সম্মতি জানাতে Neither + auxiliary + subject — Neither do I।",
+          whyWrong: {
+            0: "So positive বাক্যের সম্মতিতে বসে।",
+            2: "Nor-এর পরে auxiliary লাগে (Nor do I হতো); শুধু Nor I ভুল।",
+            3: "Either এখানে বসে না।"
+          }
+        }
+      ];
+var Q2 = [
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "Zerin is a scholar, an athlete and ___.",
+          options: ["artistic", "an artist", "artist", "an art"],
+          correct: 1,
+          whyRight: "\"a scholar, an athlete\" — দুইটেই noun (a + noun); তাই তৃতীয়টাও a + noun হতে হবে — an artist।",
+          whyWrong: {
+            0: "artistic — adjective।",
+            2: "artist — article নেই, a scholar / an athlete-এর সাথে মিলছে না।",
+            3: "an art — art মানে শিল্পকলা, এখানে ব্যক্তি বোঝাচ্ছে না।"
+          }
+        },
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "Halim will wash the clothes, iron the shirts, prepare the meal, and ___ the furniture.",
+          options: ["dust", "dusting", "to dust", "will dust"],
+          correct: 0,
+          whyRight: "will-এর পরে সবগুলো verb base form — wash, iron, prepare, dust।",
+          whyWrong: {
+            1: "dusting — V-ing।",
+            2: "to dust — to + V1, will-এর সাথে মেলে না।",
+            3: "will dust — will আবার বসবে না, প্রথম will-ই সবগুলোর জন্য।"
+          }
+        },
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "Choose the correct sentence.",
+          options: [
+            "I like to swim, playing tennis, and ride.",
+            "I like to swim, play tennis, and ride.",
+            "I like swimming, to play tennis, and ride.",
+            "I like to swim, to play tennis, and riding."
+          ],
+          correct: 1,
+          whyRight: "to + V1 দিয়ে শুরু — swim, play, ride তিনটেই base form।",
+          whyWrong: {
+            0: "playing — V-ing মিশে গেছে।",
+            2: "to play tennis মাঝখানে — to বারবার আসবে না, প্রথম to-ই সবগুলোর জন্য।",
+            3: "riding — V-ing মিশে গেছে।"
+          }
+        },
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "In an admission test, to answer correctly is more important than ___.",
+          options: ["you finish quickly", "quick finish", "finishing quickly", "to finish quickly"],
+          correct: 3,
+          whyRight: "than-এর আগে to + V1 (to answer), তাই পরেও to + V1 (to finish) লাগবে।",
+          whyWrong: {
+            0: "you finish quickly — clause, form মিলছে না।",
+            1: "quick finish — noun phrase, form মিলছে না।",
+            2: "finishing quickly — V-ing, to + V1-এর সাথে মিলছে না।"
+          }
+        },
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "Find the incorrect part: The faculty Dean never has and ever will take strong measures.",
+          options: ["The faculty", "Dean never", "has and ever will take", "strong measures"],
+          correct: 2,
+          whyRight: "has-এর পরে V3 (taken) লাগে, আর will-এর পরে V1 (take) — একটা verb দিয়ে দুইটা tense চলে না। ঠিক হবে: \"has taken and will take\"।",
+          whyWrong: {
+            0: "The faculty — ঠিক আছে।",
+            1: "Dean never — ঠিক আছে।",
+            3: "strong measures — ঠিক আছে।"
+          }
+        },
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "He is not only a good student ___ a good player.",
+          options: ["but also", "and also", "but", "also"],
+          correct: 0,
+          whyRight: "not only-র জোড়া হলো but also।",
+          whyWrong: {
+            1: "and also — not only-র জোড়া নয়।",
+            2: "but — but also ছাড়া অসম্পূর্ণ।",
+            3: "also — একা বসে না।"
+          }
+        },
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "Choose the correct sentence.",
+          options: [
+            "He will return back tomorrow.",
+            "He will return tomorrow.",
+            "He will repeat again tomorrow.",
+            "He will revert back tomorrow."
+          ],
+          correct: 1,
+          whyRight: "return মানেই ফিরে আসা — শুধু return-ই ঠিক।",
+          whyWrong: {
+            0: "return back — back বাড়তি।",
+            2: "repeat again — again বাড়তি।",
+            3: "revert back — back বাড়তি।"
+          }
+        },
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "Which sentence is correct?",
+          options: [
+            "It is a true fact that he passed.",
+            "It is a fact that he passed.",
+            "It is a real fact that he passed.",
+            "It is an actual fact that he passed."
+          ],
+          correct: 1,
+          whyRight: "fact মানেই সত্য ঘটনা — শুধু fact-ই ঠিক।",
+          whyWrong: {
+            0: "true fact — true বাড়তি।",
+            2: "real fact — real বাড়তি।",
+            3: "actual fact — actual বাড়তি।"
+          }
+        },
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "Find the incorrect part: Will you please repeat again what you said?",
+          options: ["Will you", "please repeat", "again", "No error"],
+          correct: 2,
+          whyRight: "repeat মানেই আবার বলা — again বাড়তি, তাই again-ই ভুল অংশ।",
+          whyWrong: {
+            0: "Will you — ঠিক।",
+            1: "please repeat — ঠিক।",
+            3: "No error — ভুল আছে, তাই No error হবে না।"
+          }
+        },
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "Taking the time to eat a good breakfast is a simple way to make the morning and the day ___.",
+          options: ["good, easy", "better, easier", "best, easiest", "well, easily"],
+          correct: 1,
+          whyRight: "make the morning better and the day easier — দুইটেই comparative adjective, সমান্তরাল।",
+          whyWrong: {
+            0: "good, easy — positive form, তুলনা বোঝাচ্ছে না।",
+            2: "best, easiest — superlative, এখানে তুলনা দুইটার মধ্যে, তাই comparative লাগবে।",
+            3: "well, easily — adverb, এখানে adjective লাগবে।"
+          }
+        }
+      ];
+var Q3 = [
+        {
+          tag: "PYQ — ৩৩তম BCS", pyq: true,
+          stem: "One of the <u>recommendation</u> made by the <u>committee</u> <u>was</u> <u>accepted by</u> the authorities.",
+          options: ["recommendation", "was", "accepted by", "committee", "কোনো ভুল নেই"],
+          correct: 0,
+          whyRight: "'One of the'-র পরে সবসময় plural noun বসে — recommendation নয়, recommendations হবে।",
+          whyWrong: {
+            1: "'was' ঠিক আছে — One of the recommendations (singular subject) বলে was বসেছে।",
+            2: "'accepted by' ঠিক আছে — passive form ঠিক আছে।",
+            3: "'committee' ঠিক আছে — এখানে committee শব্দে কোনো ভুল নেই।",
+            4: "এই বাক্যে ভুল আছে (recommendation), তাই 'কোনো ভুল নেই' সঠিক নয়।"
+          }
+        },
+        {
+          tag: "PYQ — RU 2008-09", pyq: true,
+          stem: "<u>Neither</u> the players nor the trainer <u>were</u> in the locker room <u>when</u> the thief <u>broke in</u> the door.",
+          options: ["Neither", "were", "when", "broke in", "কোনো ভুল নেই"],
+          correct: 1,
+          whyRight: "'Neither...nor'-এ verb মেলে কাছের subject-এর সাথে — trainer singular, তাই were নয়, was হবে।",
+          whyWrong: {
+            0: "'Neither' ঠিক আছে — neither...nor জোড়া ঠিক আছে।",
+            2: "'when' ঠিক আছে — সময় বোঝাতে when ঠিক আছে।",
+            3: "'broke in' ঠিক আছে — broke in মানে জোর করে ঢোকা, এখানে ঠিক আছে।",
+            4: "এই বাক্যে ভুল আছে (were), তাই 'কোনো ভুল নেই' সঠিক নয়।"
+          }
+        },
+        {
+          tag: "PYQ — ৩২তম BCS", pyq: true,
+          stem: "According to experts a good way <u>to</u> <u>improve</u> listening skills is <u>by</u> <u>watch</u> television, specially news and documentaries.",
+          options: ["to", "improve", "by", "watch", "কোনো ভুল নেই"],
+          correct: 3,
+          whyRight: "Preposition (by)-এর পরে verb-এর -ing রূপ (gerund) বসে — watch নয়, watching হবে।",
+          whyWrong: {
+            0: "'to' ঠিক আছে — to improve (infinitive) ঠিক আছে।",
+            1: "'improve' ঠিক আছে — to-এর পরে V1 ঠিক আছে।",
+            2: "'by' ঠিক আছে — by + gerund গঠন ঠিক আছে।",
+            4: "এই বাক্যে ভুল আছে (watch), তাই 'কোনো ভুল নেই' সঠিক নয়।"
+          }
+        },
+        {
+          tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+          stem: "He is <u>a honest</u> man <u>and</u> <u>a university</u> <u>student</u>.",
+          options: ["a honest", "and", "a university", "student", "কোনো ভুল নেই"],
+          correct: 0,
+          whyRight: "honest-এর h উচ্চারিত হয় না — শব্দটি vowel sound (/ɒ/) দিয়ে শুরু হয়, তাই a নয়, an honest হবে।",
+          whyWrong: {
+            1: "'and' ঠিক আছে — দুটি বর্ণনা জোড়া দিতে and ঠিক আছে।",
+            2: "'a university' ঠিক আছে — university-র উচ্চারণ /ju:/ (consonant sound), তাই a ঠিক আছে।",
+            3: "'student' ঠিক আছে — এখানে student শব্দে কোনো ভুল নেই।",
+            4: "এই বাক্যে ভুল আছে (a honest), তাই 'কোনো ভুল নেই' সঠিক নয়।"
+          }
+        },
+        {
+          tag: "PYQ — CU (C) 2009-10", pyq: true,
+          stem: "Please <u>send</u> information <u>with regard of</u> insurance policies <u>available from</u> your <u>company</u>.",
+          options: ["send", "with regard of", "available from", "company", "কোনো ভুল নেই"],
+          correct: 1,
+          whyRight: "সঠিক phrase হলো with regard to — with regard of বলে কিছু নেই।",
+          whyWrong: {
+            0: "'send' ঠিক আছে — Please send information ঠিক আছে।",
+            2: "'available from' ঠিক আছে — এখানে from ঠিক আছে।",
+            3: "'company' ঠিক আছে — এখানে company শব্দে কোনো ভুল নেই।",
+            4: "এই বাক্যে ভুল আছে (with regard of), তাই 'কোনো ভুল নেই' সঠিক নয়।"
+          }
+        },
+        {
+          tag: "PYQ — RU 2008-09", pyq: true,
+          stem: "If <u>anyone</u> calls <u>while</u> we are in the conference, tell <u>them</u> I will return the call <u>after</u> the meeting.",
+          options: ["anyone", "while", "them", "after", "কোনো ভুল নেই"],
+          correct: 2,
+          whyRight: "'Anyone' singular pronoun — তার জন্য pronoun-ও singular হবে: them নয়, him or her হবে।",
+          whyWrong: {
+            0: "'anyone' ঠিক আছে — anyone singular, এখানে ঠিক আছে।",
+            1: "'while' ঠিক আছে — সময় বোঝাতে while ঠিক আছে।",
+            3: "'after' ঠিক আছে — after the meeting ঠিক আছে।",
+            4: "এই বাক্যে ভুল আছে (them), তাই 'কোনো ভুল নেই' সঠিক নয়।"
+          }
+        },
+        {
+          tag: "PYQ — DU (C) 2001-02", pyq: true,
+          stem: "He was the author <u>whom</u> I <u>believed</u> <u>was</u> most likely <u>to receive</u> the Ekushe award.",
+          options: ["whom", "believed", "was", "to receive", "কোনো ভুল নেই"],
+          correct: 0,
+          whyRight: "এখানে pronoun-টি was-এর subject — subject হলে who বসে, whom নয়। সঠিক: the author who I believed was most likely...",
+          whyWrong: {
+            1: "'believed' ঠিক আছে — I believed ঠিক আছে।",
+            2: "'was' ঠিক আছে — was most likely ঠিক আছে।",
+            3: "'to receive' ঠিক আছে — to receive the award ঠিক আছে।",
+            4: "এই বাক্যে ভুল আছে (whom), তাই 'কোনো ভুল নেই' সঠিক নয়।"
+          }
+        },
+        {
+          tag: "PYQ — SUST 2008-09 · CU (E-Law) 2012-13 · RU (E-even) 2013-14", pyq: true,
+          stem: "The examination will test your <u>ability</u> <u>to understand</u> spoken English <u>to read</u> non-technical language and <u>writing</u> correctly.",
+          options: ["ability", "to understand", "to read", "writing", "কোনো ভুল নেই"],
+          correct: 3,
+          whyRight: "Parallel structure — to understand, to read-এর সাথে মিলিয়ে to write হবে; writing নয়।",
+          whyWrong: {
+            0: "'ability' ঠিক আছে — test your ability ঠিক আছে।",
+            1: "'to understand' ঠিক আছে — infinitive ঠিক আছে।",
+            2: "'to read' ঠিক আছে — parallel infinitive ঠিক আছে।",
+            4: "এই বাক্যে ভুল আছে (writing), তাই 'কোনো ভুল নেই' সঠিক নয়।"
+          }
+        },
+        {
+          tag: "PYQ — ৩২তম BCS", pyq: true,
+          stem: "A doctor may be able <u>to diagnose</u> a problem <u>perfect</u>, but he may not be able to find a drug <u>to which</u> the patient <u>will respond</u>.",
+          options: ["to diagnose", "perfect", "to which", "will respond", "কোনো ভুল নেই"],
+          correct: 1,
+          whyRight: "diagnose একটি verb — verb-কে modify করতে adjective নয়, adverb লাগে: perfect নয়, perfectly হবে।",
+          whyWrong: {
+            0: "'to diagnose' ঠিক আছে — infinitive ঠিক আছে।",
+            2: "'to which' ঠিক আছে — relative pronoun ঠিক আছে।",
+            3: "'will respond' ঠিক আছে — future tense ঠিক আছে।",
+            4: "এই বাক্যে ভুল আছে (perfect), তাই 'কোনো ভুল নেই' সঠিক নয়।"
+          }
+        },
+        {
+          tag: "PYQ — CU (B-1) 2010-11 · (C) 2011-12", pyq: true,
+          stem: "Poor soils <u>containing</u> an <u>excessive</u> proportion of clay are <u>frequent</u> mixed with chalk <u>to improve</u> the texture.",
+          options: ["containing", "excessive", "frequent", "to improve", "কোনো ভুল নেই"],
+          correct: 2,
+          whyRight: "mixed একটি verb — verb-কে modify করতে adjective নয়, adverb লাগে: frequent নয়, frequently হবে।",
+          whyWrong: {
+            0: "'containing' ঠিক আছে — participle ঠিক আছে।",
+            1: "'excessive' ঠিক আছে — adjective হিসেবে proportion-কে modify করছে, ঠিক আছে।",
+            3: "'to improve' ঠিক আছে — infinitive of purpose ঠিক আছে।",
+            4: "এই বাক্যে ভুল আছে (frequent), তাই 'কোনো ভুল নেই' সঠিক নয়।"
+          }
+        }
+      ];
+var Q4 = [
+  {
+    tag: "PYQ — DU B 2012", pyq: true,
+    stem: "Choose the correct sentence.",
+    options: [
+      "I like to swim, play tennis and ride.",
+      "I like swimming, play tennis and riding.",
+      "I like swimming, play tennis, and ride.",
+      "I like to swim, Playing tennis, and ride."
+    ],
+    correct: 0,
+    whyRight: "তিনটি কাজ একই রূপে লেখা হয়েছে — to swim, play, ride — সবগুলোই verb-এর base form। একই ধরনের জিনিস একই রূপে লিখতে হয়, একে parallelism বলে।",
+    whyWrong: {
+      1: "swimming-এর সাথে play আর riding মেলেনি — রূপগুলো একরকম হয়নি।",
+      2: "swimming-এর সাথে play আর ride মেলেনি — রূপগুলো একরকম হয়নি।",
+      3: "Playing (বড় হাতের P দিয়ে gerund) বাকি দুটির সাথে মেলেনি।"
+    }
+  },
+  {
+    tag: "PYQ — DU B 2012", pyq: true,
+    stem: "Choose the correct sentence.",
+    options: [
+      "Neither the students nor their teacher were present.",
+      "Neither the student nor his teacher were present.",
+      "Neither the students nor their teacher was present.",
+      "Neither the students or their teachers were present."
+    ],
+    correct: 2,
+    whyRight: "Neither…nor-এ verb বসে nor-এর পরের subject দেখে। এখানে পরের subject their teacher (singular), তাই was। আর students plural বলে their ঠিক আছে।",
+    whyWrong: {
+      0: "teacher singular, তাই were নয় — was হবে।",
+      1: "students plural, তাই his নয় — their হবে; আর teacher singular বলে were-ও ভুল।",
+      3: "Neither-এর জোড়া হলো nor, or নয়।"
+    }
+  },
+  {
+    tag: "PYQ — DU B 2012", pyq: true,
+    stem: "I ___ a new house last year, but I ___ my old house yet.",
+    options: [
+      "have bought, have not sold",
+      "bought, did not sell",
+      "bought, sold",
+      "bought, have not sold"
+    ],
+    correct: 3,
+    whyRight: "last year মানে অতীতের নির্দিষ্ট সময় — তাই bought (past)। আর yet থাকলে present perfect লাগে — have not sold (এখনো বিক্রি করিনি)।",
+    whyWrong: {
+      0: "last year থাকলে have bought হয় না — past tense (bought) লাগবে।",
+      1: "yet থাকলে did not sell হয় না — present perfect (have not sold) লাগবে।",
+      2: "yet থাকলে sold হয় না — have not sold লাগবে।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "The flood did not ___ us that much, thank goodness.",
+    options: [
+      "affected",
+      "effected",
+      "affect",
+      "effecting"
+    ],
+    correct: 2,
+    whyRight: "did not-এর পরে verb-এর base form বসে। affect হলো verb (প্রভাব ফেলা) — তাই did not affect।",
+    whyWrong: {
+      0: "did not-এর পরে affected (past form) বসে না — base form লাগবে।",
+      1: "effected মানে ঘটানো — এখানে অর্থ মেলে না, আর did not-এর পরে past form-ও বসে না।",
+      3: "effecting হলো ing form — did not-এর পরে বসে না।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "My teacher gave me a good ___.",
+    options: [
+      "advice",
+      "advise",
+      "advises",
+      "advising"
+    ],
+    correct: 0,
+    whyRight: "a good-এর পরে noun বসে। advice হলো noun (উপদেশ), তাই a good advice সঠিক।",
+    whyWrong: {
+      1: "advise হলো verb (উপদেশ দেওয়া) — a good-এর পরে verb বসে না।",
+      2: "advises হলো verb-এর s-form — এখানে noun লাগবে।",
+      3: "advising হলো ing form — এখানে noun (advice) লাগবে।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "Do not ___ your keys on the way to school.",
+    options: [
+      "lose",
+      "loose",
+      "loss",
+      "losing"
+    ],
+    correct: 0,
+    whyRight: "lose মানে হারানো — verb। Do not-এর পরে verb-এর base form বসে, তাই lose।",
+    whyWrong: {
+      1: "loose মানে ঢিলা — এটি adjective, হারানো বোঝায় না।",
+      2: "loss হলো noun (ক্ষতি) — Do not-এর পরে noun বসে না।",
+      3: "losing হলো ing form — Do not-এর পরে base form লাগবে।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "The ___ of the book impressed me very much.",
+    options: [
+      "beautiful",
+      "beauty",
+      "beautify",
+      "beautifully"
+    ],
+    correct: 1,
+    whyRight: "The + ___ + of — এই জায়গায় noun বসে। beauty হলো noun, তাই The beauty of the book সঠিক।",
+    whyWrong: {
+      0: "beautiful হলো adjective — The … of-এর মাঝে adjective বসে না।",
+      2: "beautify হলো verb — এখানে noun লাগবে।",
+      3: "beautifully হলো adverb — এখানে noun লাগবে।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "There is not ___ water in the bottle.",
+    options: [
+      "much",
+      "many",
+      "a few",
+      "few"
+    ],
+    correct: 0,
+    whyRight: "water গোনা যায় না (uncountable), তাই much বসে। not much water মানে বেশি পানি নেই।",
+    whyWrong: {
+      1: "many শুধু গোনা যায় এমন জিনিসের সাথে বসে — water গোনা যায় না।",
+      2: "a few শুধু countable noun-এর সাথে বসে — water-এর সাথে নয়।",
+      3: "few শুধু countable noun-এর সাথে বসে — water-এর সাথে নয়।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "Everyone was present ___ Rahim.",
+    options: [
+      "accept",
+      "except",
+      "expects",
+      "accepts"
+    ],
+    correct: 1,
+    whyRight: "except মানে ছাড়া / ব্যতীত — রহিম ছাড়া সবাই উপস্থিত ছিল। এখানে except-ই ঠিক।",
+    whyWrong: {
+      0: "accept মানে গ্রহণ করা — এখানে ছাড়া অর্থ লাগবে, গ্রহণ করা নয়।",
+      2: "expects মানে আশা করা — এখানে অর্থ মেলে না।",
+      3: "accepts মানে গ্রহণ করে — এখানে ছাড়া অর্থ লাগবে।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "Choose the correct sentence.",
+    options: [
+      "He is suffering from fever from Monday.",
+      "He has been suffering from fever since Monday.",
+      "He is suffering from fever on Monday.",
+      "He is suffering from fever by Monday."
+    ],
+    correct: 1,
+    whyRight: "সোমবার থেকে এখনো জ্বরে ভুগছে — অতীত থেকে শুরু হয়ে এখনো চলছে, তাই present perfect continuous (has been suffering) আর নির্দিষ্ট দিনের আগে since বসে।",
+    whyWrong: {
+      0: "সোমবার থেকে বোঝাতে from নয় — since লাগবে; আর is suffering-ও এখানে ঠিক tense নয়।",
+      2: "on Monday মানে সোমবারে (একদিন) — থেকে বোঝায় না।",
+      3: "by Monday মানে সোমবারের মধ্যে — থেকে বোঝায় না।"
+    }
+  }
+];
+var Q5 = [
+  {
+    tag: "PYQ — DU B 2012", pyq: true,
+    stem: "— is considered a serious crime.",
+    options: ["Shoplift", "To shoplifting", "Shoplifter", "Shoplifting"],
+    correct: 3,
+    whyRight: "বাক্যের subject-এর জায়গায় verb-এর -ing রূপ (gerund) বসে — Shoplifting এখানে কাজের নাম হিসেবে noun-এর কাজ করছে। অর্থ: দোকান থেকে চুরি করা একটি গুরুতর অপরাধ হিসেবে ধরা হয়।",
+    whyWrong: {
+      0: "Shoplift — এটি verb-এর base form; subject-এর জায়গায় বসতে পারে না।",
+      1: "To shoplifting — to-এর পরে -ing হয় না; এখানে gerund-ই সঠিক।",
+      2: "Shoplifter — এটি “চোর” (ব্যক্তি) বোঝায়; এখানে কাজটির নাম লাগবে।"
+    }
+  },
+  {
+    tag: "PYQ — 43rd BCS", pyq: true,
+    stem: "“He contemplated marrying his cousin.” Here “marrying” is a/an —",
+    options: ["present participle", "gerund", "verb", "infinitive"],
+    correct: 1,
+    whyRight: "contemplate verb-টির object হিসেবে marrying বসেছে — object-এর জায়গায় noun লাগে, আর -ing রূপ noun-এর কাজ করলে সেটাই gerund। অর্থ: সে তার চাচাতো বোনকে বিয়ে করার কথা ভাবছিল।",
+    whyWrong: {
+      0: "present participle — participle adjective-এর কাজ করে, কোনো noun-কে বর্ণনা করে; এখানে marrying কোনো noun-কে বর্ণনা করছে না।",
+      2: "verb — marrying এখানে মূল verb নয়; বাক্যের মূল verb contemplated।",
+      3: "infinitive — infinitive to + base form হয় (to marry); এখানে -ing রূপ আছে।"
+    }
+  },
+  {
+    tag: "PYQ — 42nd BCS", pyq: true,
+    stem: "“Look at the flying bird.” Here “flying” is a/an —",
+    options: ["gerund", "verbal noun", "participle", "gerundial infinitive"],
+    correct: 2,
+    whyRight: "flying এখানে bird (noun)-কে বর্ণনা করছে — কোন পাখি? উড়ন্ত পাখি। -ing রূপ noun-কে বর্ণনা করলে সেটা present participle।",
+    whyWrong: {
+      0: "gerund — gerund noun-এর কাজ করে; flying এখানে noun নয়, bird-কে বর্ণনা করছে।",
+      1: "verbal noun — verbal noun কাজের নাম বোঝায় (যেমন: swimming is good); এখানে flying নাম নয়, বর্ণনা।",
+      3: "gerundial infinitive — to + verb রূপ এখানে নেই; এটা -ing রূপ।"
+    }
+  },
+  {
+    tag: "PYQ — 11th BCS", pyq: true,
+    stem: "“A rolling stone gathers no moss.” Here “rolling” is a/an —",
+    options: ["gerund", "verbal noun", "participle", "adjective"],
+    correct: 2,
+    whyRight: "rolling এখানে stone-কে বর্ণনা করছে — কোন পাথর? গড়িয়ে চলা পাথর। noun-কে বর্ণনা করা -ing রূপই present participle।",
+    whyWrong: {
+      0: "gerund — gerund noun-এর কাজ করে; rolling এখানে noun নয়।",
+      1: "verbal noun — verbal noun কাজের নাম; rolling এখানে পাথরের বর্ণনা।",
+      3: "adjective — rolling কাজ করছে adjective-এর মতোই, কিন্তু ব্যাকরণের নাম participle; পরীক্ষায় participle-ই সঠিক উত্তর।"
+    }
+  },
+  {
+    tag: "PYQ — 41st BCS", pyq: true,
+    stem: "“I will not let you go.” In this sentence “go” is a/an —",
+    options: ["infinitive", "gerund", "participle", "verbal noun"],
+    correct: 0,
+    whyRight: "let verb-টির পরে to ছাড়া base form (bare infinitive) বসে — let you go মানে “তোমাকে যেতে দেওয়া”। to না থাকলেও go এখানে infinitive।",
+    whyWrong: {
+      1: "gerund — gerund -ing রূপ হয় (going); এখানে go base form।",
+      2: "participle — participle -ing বা -ed রূপ হয়; go কোনোটিই নয়।",
+      3: "verbal noun — verbal noun কাজের নাম বোঝায়; go এখানে যাওয়ার কাজটি বোঝাচ্ছে, নাম নয়।"
+    }
+  },
+  {
+    tag: "PYQ — 46th BCS", pyq: true,
+    stem: "“His dream that he will be a BCS cadre finally came true.” The underlined clause (“that he will be a BCS cadre”) is a —",
+    options: ["noun clause", "adjective clause", "independent clause", "co-ordinate clause"],
+    correct: 0,
+    whyRight: "that-যুক্ত অংশটি dream (noun)-এর পাশে বসে তার পরিচয় দিচ্ছে — স্বপ্নটা কী? সে BCS ক্যাডার হবে। noun-এর পাশে বসে পরিচয় দেওয়া clause-কে noun clause (appositive clause) বলে।",
+    whyWrong: {
+      1: "adjective clause — adjective clause who / which / that দিয়ে noun-কে বর্ণনা করে; এখানে clause-টি dream-এর পরিচয় দিচ্ছে, বর্ণনা নয়।",
+      2: "independent clause — independent clause একা বাক্য হতে পারে; that he will be a BCS cadre একা বাক্য হতে পারে না।",
+      3: "co-ordinate clause — co-ordinate clause and / but / or দিয়ে যুক্ত হয়; এখানে that দিয়ে যুক্ত।"
+    }
+  },
+  {
+    tag: "PYQ — 38th BCS", pyq: true,
+    stem: "“Strike while the iron is hot” is an example of —",
+    options: ["noun clause", "adjective clause", "adverbial clause", "subordinate clause"],
+    correct: 2,
+    whyRight: "while the iron is hot অংশটি কখন আঘাত করবে (সময়) বোঝাচ্ছে — verb-কে সময় দিয়ে বর্ণনা করা clause-ই adverbial clause। অর্থ: লোহা গরম থাকতেই আঘাত করো।",
+    whyWrong: {
+      0: "noun clause — noun clause noun-এর কাজ করে; এখানে অংশটি সময় বোঝাচ্ছে, noun-এর কাজ করছে না।",
+      1: "adjective clause — adjective clause noun-কে বর্ণনা করে; এখানে কোনো noun-কে বর্ণনা করা হয়নি।",
+      3: "subordinate clause — adverbial clause নিজেও এক ধরনের subordinate clause, কিন্তু সবচেয়ে সঠিক নাম adverbial clause; পরীক্ষায় এটাই উত্তর।"
+    }
+  },
+  {
+    tag: "PYQ — 46th BCS", pyq: true,
+    stem: "“He is a man to depend on.” The underlined phrase (“to depend on”) is a/an —",
+    options: ["noun phrase", "adjective phrase", "adverbial phrase", "prepositional phrase"],
+    correct: 1,
+    whyRight: "to depend on অংশটি man (noun)-কে বর্ণনা করছে — কেমন মানুষ? যার ওপর নির্ভর করা যায়। noun-কে বর্ণনা করা phrase-ই adjective phrase।",
+    whyWrong: {
+      0: "noun phrase — noun phrase noun-এর কাজ করে; এখানে অংশটি man-কে বর্ণনা করছে।",
+      2: "adverbial phrase — adverbial phrase verb-কে বর্ণনা করে; এখানে verb নয়, man-কে বর্ণনা করা হয়েছে।",
+      3: "prepositional phrase — prepositional phrase preposition দিয়ে শুরু হয় (in, on, at); to depend on infinitive দিয়ে শুরু।"
+    }
+  },
+  {
+    tag: "PYQ — RU A 2016", pyq: true,
+    stem: "“Betrayed by his friends, he started living alone.” Here “betrayed” is a —",
+    options: ["gerund", "present participle", "verbal noun", "past participle"],
+    correct: 3,
+    whyRight: "betrayed হলো betray-এর V3 (past participle) — বন্ধুদের দ্বারা প্রতারিত হয়ে (passive অর্থে) সে একা থাকতে শুরু করল। বাক্যের শুরুতে বসে he-কে বর্ণনা করছে।",
+    whyWrong: {
+      0: "gerund — gerund -ing রূপ হয়; betrayed -ed / V3 রূপ।",
+      1: "present participle — present participle -ing রূপ হয় (betraying); betrayed V3 রূপ।",
+      2: "verbal noun — verbal noun কাজের নাম বোঝায়; betrayed এখানে বর্ণনা করছে, নাম নয়।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "“Mr. Karim, our headmaster, is a kind man.” The underlined part (“our headmaster”) is a/an —",
+    options: ["appositive", "adjective clause", "gerund", "adverb phrase"],
+    correct: 0,
+    whyRight: "our headmaster বসেছে Mr. Karim-এর পাশে, কমার মাঝে, তার পরিচয় দিতে — Mr. Karim কে? আমাদের প্রধান শিক্ষক। noun-এর পাশে বসে তার পরিচয় দেওয়া noun-কে appositive বলে।",
+    whyWrong: {
+      1: "adjective clause — adjective clause-এ subject + verb থাকে (যেমন: who is our headmaster); এখানে কোনো verb নেই।",
+      2: "gerund — gerund -ing রূপ হয়; our headmaster-এ কোনো -ing নেই।",
+      3: "adverb phrase — adverb phrase verb-কে বর্ণনা করে; এখানে একজন ব্যক্তির পরিচয় দেওয়া হয়েছে।"
+    }
+  }
+];
+var Q6 = [
+  {
+    tag: "PYQ — UPTET 2018 (ভারত, প্রশ্নব্যাংক থেকে যাচাইকৃত)", pyq: true,
+    stem: "Which of the following words has a silent letter in it?",
+    options: ["Fawn", "Cure", "Calm", "But"],
+    correct: 2,
+    whyRight: "Calm শব্দে l নীরব — বলি 'কাম', l শোনা যায় না।",
+    whyWrong: {
+      0: "Fawn — সব অক্ষরই উচ্চারিত হয়, কোনো silent letter নেই।",
+      1: "Cure — সব অক্ষরই উচ্চারিত হয়, কোনো silent letter নেই।",
+      3: "But — সব অক্ষরই উচ্চারিত হয়, কোনো silent letter নেই।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "Choose the word in which the letter combination contains a silent consonant.",
+    options: ["Physical", "Psychology", "Physician", "Pyramid"],
+    correct: 1,
+    whyRight: "Psychology শব্দের শুরুর p নীরব — বলি 'সাইকোলজি', p শোনা যায় না।",
+    whyWrong: {
+      0: "Physical — ph একসাথে f-এর মতো শোনায়, কিন্তু কোনো অক্ষরই নীরব নয়।",
+      2: "Physician — ph একসাথে f-এর মতো শোনায়, কোনো অক্ষর নীরব নয়।",
+      3: "Pyramid — সব অক্ষরই উচ্চারিত হয়, কোনো silent letter নেই।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "In which word is the letter 'k' silent?",
+    options: ["Know", "King", "Kite", "Keep"],
+    correct: 0,
+    whyRight: "Know শব্দে k-এর পরে n আছে — Kn- থাকলে k নীরব হয়, বলি 'নো'।",
+    whyWrong: {
+      1: "King — k স্পষ্ট উচ্চারিত হয় (কিং)।",
+      2: "Kite — k স্পষ্ট উচ্চারিত হয় (কাইট)।",
+      3: "Keep — k স্পষ্ট উচ্চারিত হয় (কিপ)।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "Which letter is silent in the word 'knowledge'?",
+    options: ["k", "n", "o", "w"],
+    correct: 0,
+    whyRight: "Knowledge শব্দের শুরুতে Kn- আছে — k নীরব, বলি 'নলেজ'।",
+    whyWrong: {
+      1: "n — n উচ্চারিত হয় (নলেজের 'ন')।",
+      2: "o — o উচ্চারিত হয় (নলেজের 'অ')।",
+      3: "w — w উচ্চারিত হয় (নলেজের 'ও')।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "Choose the word with a silent 'b'.",
+    options: ["Doubt", "Rabbit", "Table", "Number"],
+    correct: 0,
+    whyRight: "Doubt শব্দে b-এর পরে t আছে — -bt থাকলে b নীরব হয়, বলি 'ডাউট'।",
+    whyWrong: {
+      1: "Rabbit — b উচ্চারিত হয়, কোনো silent letter নেই।",
+      2: "Table — b নেই, সব অক্ষরই উচ্চারিত হয়।",
+      3: "Number — b উচ্চারিত হয় (নাম্বার); b শুধু শব্দের শেষে -mb থাকলেই নীরব হয়।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "Which word has a silent 'w'?",
+    options: ["Write", "Water", "Window", "Wall"],
+    correct: 0,
+    whyRight: "Write শব্দের শুরুতে Wr- আছে — w নীরব হয়, বলি 'রাইট'।",
+    whyWrong: {
+      1: "Water — w স্পষ্ট উচ্চারিত হয় (ওয়াটার)।",
+      2: "Window — w স্পষ্ট উচ্চারিত হয় (উইন্ডো)।",
+      3: "Wall — w স্পষ্ট উচ্চারিত হয় (ওয়াল)।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "Find the word with NO silent letter.",
+    options: ["Honest", "Hour", "House", "Heir"],
+    correct: 2,
+    whyRight: "House শব্দের h স্পষ্ট উচ্চারিত হয় (হাউস) — এতে কোনো silent letter নেই।",
+    whyWrong: {
+      0: "Honest — শুরুর h নীরব (অনেস্ট)।",
+      1: "Hour — শুরুর h নীরব (আওয়ার)।",
+      3: "Heir — শুরুর h নীরব (এয়ার)।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "Which letter is silent in the word 'psychology'?",
+    options: ["p", "s", "y", "g"],
+    correct: 0,
+    whyRight: "Psychology শব্দের শুরুতে Ps- আছে — p নীরব হয়, বলি 'সাইকোলজি'।",
+    whyWrong: {
+      1: "s — s উচ্চারিত হয় (সাইকোলজির 'স')।",
+      2: "y — y উচ্চারিত হয় (সাইকোলজির 'আই')।",
+      3: "g — g উচ্চারিত হয় (সাইকোলজির 'গ')।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "In the word 'listen', which letter is silent?",
+    options: ["l", "i", "s", "t"],
+    correct: 3,
+    whyRight: "Listen শব্দে -sten আছে — t নীরব হয়, বলি 'লিসেন'।",
+    whyWrong: {
+      0: "l — l উচ্চারিত হয় (লিসেনের 'ল')।",
+      1: "i — i উচ্চারিত হয় (লিসেনের 'ই')।",
+      2: "s — s উচ্চারিত হয় (লিসেনের 'স')।"
+    }
+  },
+  {
+    tag: "অনুশীলনী (ভার্সিটি স্ট্যান্ডার্ড)", pyq: false,
+    stem: "Choose the correct pair (word — silent letter).",
+    options: ["Walk — k", "Climb — b", "Know — n", "Write — r"],
+    correct: 1,
+    whyRight: "Climb শব্দের শেষে -mb আছে — b নীরব হয়, বলি 'ক্লাইম'।",
+    whyWrong: {
+      0: "Walk — এতে l নীরব, k নয় (বলি 'ওয়াক')।",
+      2: "Know — এতে k নীরব, n নয় (বলি 'নো')।",
+      3: "Write — এতে w নীরব, r নয় (বলি 'রাইট')।"
+    }
+  }
+];
+
+      var BN = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+      function bn(n) { return String(n).split("").map(function (c) { return /\d/.test(c) ? BN[+c] : c; }).join(""); }
+      var LETTERS = ["ক", "খ", "গ", "ঘ", "ঙ"];
+      var TOPICS = [Q1, Q2, Q3, Q4, Q5, Q6];
+      var picked = {}, answered = {}, modes = {}, allShown = {};
+      TOPICS.forEach(function (qs, ti) {
+        picked[ti] = {}; answered[ti] = {}; modes[ti] = "reading"; allShown[ti] = false;
+        var wrap = document.getElementById("questions-" + (ti + 1));
+        qs.forEach(function (q, qi) {
+          var card = document.createElement("div");
+          card.className = "qcard";
+          card.setAttribute("data-q", qi);
+          var head = document.createElement("div");
+          head.className = "qhead";
+          var num = document.createElement("span");
+          num.className = "qnum";
+          num.textContent = "প্রশ্ন " + bn(qi + 1);
+          var tag = document.createElement("span");
+          tag.className = "tag " + (q.pyq ? "pyq" : "prac");
+          tag.textContent = q.tag;
+          head.appendChild(num); head.appendChild(tag);
+          card.appendChild(head);
+          var stem = document.createElement("p");
+          stem.className = "stem en";
+          stem.innerHTML = q.stem;
+          card.appendChild(stem);
+          var opts = document.createElement("div");
+          opts.className = "opts";
+          q.options.forEach(function (opt, oi) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "opt";
+            b.setAttribute("data-t", ti); b.setAttribute("data-o", oi);
+            var l = document.createElement("span");
+            l.className = "ol"; l.textContent = LETTERS[oi] + ".";
+            b.appendChild(l); b.appendChild(document.createTextNode(opt));
+            b.addEventListener("click", function () { onPick(ti, qi, oi); });
+            opts.appendChild(b);
+          });
+          card.appendChild(opts);
+          var reveal = document.createElement("button");
+          reveal.type = "button"; reveal.className = "revealbtn";
+          reveal.textContent = "উত্তর দেখুন";
+          reveal.addEventListener("click", function () { toggleAnswer(ti, qi); });
+          card.appendChild(reveal);
+          var ans = document.createElement("div");
+          ans.className = "answer"; ans.id = "ans-" + ti + "-" + qi;
+          var line = document.createElement("p");
+          line.className = "ansline";
+          line.textContent = "সঠিক উত্তর: " + LETTERS[q.correct] + ". " + q.options[q.correct];
+          ans.appendChild(line);
+          var wr = document.createElement("p");
+          var wrs = document.createElement("span"); wrs.className = "wh"; wrs.textContent = "কেন সঠিক: ";
+          wr.appendChild(wrs); wr.appendChild(document.createTextNode(q.whyRight));
+          ans.appendChild(wr);
+          var ww = document.createElement("p");
+          var wws = document.createElement("span"); wws.className = "wh"; wws.textContent = "কেন ভুল:";
+          ww.appendChild(wws); ans.appendChild(ww);
+          var ul = document.createElement("ul");
+          Object.keys(q.whyWrong).forEach(function (k) {
+            var li = document.createElement("li");
+            li.textContent = LETTERS[+k] + ". " + q.whyWrong[k];
+            ul.appendChild(li);
+          });
+          ans.appendChild(ul);
+          card.appendChild(ans);
+          wrap.appendChild(card);
+        });
+      });
+
+      function optBtn(ti, qi, oi) {
+        return document.querySelectorAll('#questions-' + (ti + 1) + ' .qcard')[qi].querySelector('.opt[data-o="' + oi + '"]');
+      }
+      function answerBox(ti, qi) { return document.getElementById("ans-" + ti + "-" + qi); }
+      function revealBtn(ti, qi) {
+        return document.querySelectorAll('#questions-' + (ti + 1) + ' .qcard')[qi].querySelector(".revealbtn");
+      }
+      function setAnswerOpen(ti, qi, open) {
+        answerBox(ti, qi).classList.toggle("open", open);
+        revealBtn(ti, qi).textContent = open ? "উত্তর লুকান" : "উত্তর দেখুন";
+        if (open) optBtn(ti, qi, TOPICS[ti][qi].correct).classList.add("correct");
+      }
+      function toggleAnswer(ti, qi) {
+        setAnswerOpen(ti, qi, !answerBox(ti, qi).classList.contains("open"));
+      }
+      function setMode(ti, m) {
+        modes[ti] = m;
+        document.getElementById("readingBtn-" + (ti + 1)).classList.toggle("active", m === "reading");
+        document.getElementById("quizBtn-" + (ti + 1)).classList.toggle("active", m === "quiz");
+        resetQuiz(ti, false);
+        document.getElementById("scoreNote-" + (ti + 1)).textContent = m === "quiz"
+          ? "Quiz Mode চলছে — অপশনে ট্যাপ করলেই সাথে সাথে সঠিক / ভুল দেখা যাবে।"
+          : "Reading Mode চলছে — প্রতিটি প্রশ্নে “উত্তর দেখুন” চাপলে ব্যাখ্যা দেখা যাবে।";
+      }
+      function onPick(ti, qi, oi) {
+        if (modes[ti] !== "quiz") return;
+        if (answered[ti][qi]) return;
+        answered[ti][qi] = true;
+        picked[ti][qi] = oi;
+        var q = TOPICS[ti][qi];
+        optBtn(ti, qi, q.correct).classList.add("correct");
+        if (oi !== q.correct) optBtn(ti, qi, oi).classList.add("wrong");
+        document.querySelectorAll('#questions-' + (ti + 1) + ' .qcard')[qi].querySelectorAll(".opt").forEach(function (b) { b.disabled = true; });
+        updateLiveScore(ti);
+      }
+      function countCorrect(ti) {
+        var n = 0;
+        Object.keys(picked[ti]).forEach(function (k) { if (picked[ti][k] === TOPICS[ti][k].correct) n++; });
+        return n;
+      }
+      function updateLiveScore(ti) {
+        var done = Object.keys(answered[ti]).length;
+        if (done > 0) {
+          document.getElementById("scoreLine-" + (ti + 1)).textContent =
+            "এখন পর্যন্ত: " + bn(countCorrect(ti)) + " / " + bn(TOPICS[ti].length) + " সঠিক (" + bn(done) + "টির উত্তর দেওয়া হয়েছে)";
+        }
+      }
+      TOPICS.forEach(function (qs, ti) {
+        document.getElementById("readingBtn-" + (ti + 1)).addEventListener("click", function () { setMode(ti, "reading"); });
+        document.getElementById("quizBtn-" + (ti + 1)).addEventListener("click", function () { setMode(ti, "quiz"); });
+        document.getElementById("submitBtn-" + (ti + 1)).addEventListener("click", function () {
+          var line = document.getElementById("scoreLine-" + (ti + 1));
+          var note = document.getElementById("scoreNote-" + (ti + 1));
+          if (modes[ti] !== "quiz") {
+            line.textContent = "";
+            note.textContent = "স্কোর দেখতে আগে Quiz Mode চালু করে প্রশ্নগুলোর উত্তর দিন।";
+            return;
+          }
+          var done = Object.keys(answered[ti]).length;
+          line.textContent = bn(countCorrect(ti)) + " / " + bn(qs.length) + " সঠিক";
+          note.textContent = done < qs.length
+            ? "এখনো " + bn(qs.length - done) + "টি প্রশ্নের উত্তর বাকি আছে।"
+            : "সব প্রশ্নের উত্তর দেওয়া হয়েছে। প্রতিটি প্রশ্নে “উত্তর দেখুন” চাপলে ব্যাখ্যা পড়া যাবে।";
+        });
+        document.getElementById("retryBtn-" + (ti + 1)).addEventListener("click", function () { resetQuiz(ti, true); });
+        document.getElementById("showAllBtn-" + (ti + 1)).addEventListener("click", function () {
+          allShown[ti] = !allShown[ti];
+          qs.forEach(function (_, qi) { setAnswerOpen(ti, qi, allShown[ti]); });
+          this.textContent = allShown[ti] ? "সবগুলো উত্তর লুকান" : "সবগুলো উত্তর দেখুন";
+        });
+      });
+      function resetQuiz(ti, clearScore) {
+        picked[ti] = {}; answered[ti] = {};
+        document.querySelectorAll('#questions-' + (ti + 1) + ' .opt').forEach(function (b) {
+          b.classList.remove("correct", "wrong"); b.disabled = false;
+        });
+        TOPICS[ti].forEach(function (_, qi) { setAnswerOpen(ti, qi, false); });
+        allShown[ti] = false;
+        document.getElementById("showAllBtn-" + (ti + 1)).textContent = "সবগুলো উত্তর দেখুন";
+        if (clearScore !== false) {
+          document.getElementById("scoreLine-" + (ti + 1)).textContent = "";
+          document.getElementById("scoreNote-" + (ti + 1)).textContent = modes[ti] === "quiz"
+            ? "Quiz Mode চলছে — অপশনে ট্যাপ করলেই সাথে সাথে সঠিক / ভুল দেখা যাবে।"
+            : "Reading Mode চলছে — প্রতিটি প্রশ্নে “উত্তর দেখুন” চাপলে ব্যাখ্যা পড়া যাবে।";
+        }
+      }
+
+      /* ---------- night mode ---------- */
+      var nightBtn = document.getElementById("nightBtn");
+      nightBtn.addEventListener("click", function () {
+        var html = document.documentElement;
+        var dark = html.getAttribute("data-theme") !== "dark";
+        html.setAttribute("data-theme", dark ? "dark" : "light");
+        nightBtn.textContent = dark ? "☀️ লাইট মোড" : "🌙 নাইট মোড";
+        nightBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+      });
+
+      /* ---------- floating contents menu ---------- */
+      var fab = document.getElementById("fabBtn");
+      var fabMenu = document.getElementById("fabMenu");
+      fab.addEventListener("click", function () {
+        fabMenu.classList.toggle("open");
+        fab.setAttribute("aria-expanded", fabMenu.classList.contains("open") ? "true" : "false");
+      });
+      fabMenu.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { fabMenu.classList.remove("open"); });
+      });
+
+    </script>
+  </body>
+</html>
