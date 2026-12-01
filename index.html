@@ -72,7 +72,7 @@
   .prog{height:6px;border-radius:99px;background:rgba(127,127,127,.35);overflow:hidden;margin:8px 0 0}
   .prog i{display:block;height:100%;background:var(--accent);border-radius:99px}
   .fav-btn{color:var(--accent);font-size:1.05rem;padding:3px 10px}
-  .dl-btn{font-weight:700}
+  .card .dl-btn{position:absolute;top:10px;right:10px;padding:6px;border-radius:999px;font-weight:700}
   .card:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(43,38,32,.08)}
   .lib-tools{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
   .lib-tools select{flex:1;min-width:120px;padding:8px 10px;font-size:.9rem}
@@ -126,9 +126,9 @@
   .sec-head .cnt{font-size:.8rem;color:var(--ink2);font-weight:400}
   .mini-btn{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:3px 9px;font-size:.85rem;color:var(--ink)}
   .mini-btn.danger{color:var(--danger);border-color:#e3b7b4}
-  .card{display:block;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin:0 0 10px}
-  .card h3{color:var(--ink);font-size:1.02rem;margin:0 0 2px}
-  .card p{margin:0;color:var(--ink2);font-size:.9rem}
+  .card{position:relative;display:block;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin:0 0 10px}
+  .card h3{color:var(--ink);font-size:1.02rem;margin:0 0 2px;padding-right:38px}
+  .card p{margin:0;color:var(--ink2);font-size:.9rem;padding-right:38px}
   .card-row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
   .pill{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:2px 11px}
   .tag-pill{display:inline-block;font-size:.75rem;font-weight:700;color:var(--ink2);background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:2px 9px}
@@ -1362,6 +1362,14 @@ function fallbackDownload(fileName, content){
   } catch(e){}
   toast('Download started');
 }
+/* Library files are bundled under assets/ on the hosted copy, but at the
+   WebView root in the APK (file: protocol) — same rule as routineSrc/trackerSrc. */
+function libFileSrc(f){
+  if(!f || !f.src) return '';
+  if(location.protocol === 'file:') return f.src;
+  if(f.src.indexOf('assets/') === 0 || f.src.indexOf('http') === 0) return f.src;
+  return 'assets/' + f.src;
+}
 function downloadFile(fileId){
   var found = findFile(fileId); if(!found) return;
   var f = found.file;
@@ -1380,13 +1388,13 @@ function downloadFile(fileId){
       if(location.protocol === 'file:'){
         if(window.Android.downloadAsset){ window.Android.downloadAsset(f.src, fileName); toast('Download started'); return; }
       } else if(window.Android.downloadUrl){
-        var abs = new URL(f.src, location.href).href;
+        var abs = new URL(libFileSrc(f), location.href).href;
         window.Android.downloadUrl(abs, fileName); toast('Download started'); return;
       }
     } catch(e){}
   }
   var a = document.createElement('a');
-  a.href = f.src; a.download = fileName;
+  a.href = libFileSrc(f); a.download = fileName;
   document.body.appendChild(a); a.click(); a.remove();
   toast('Download started');
 }
@@ -1518,7 +1526,7 @@ function fileCard(f, secId){
     html += '<option value="' + esc(s.id) + '"' + (s.id === secId ? ' selected' : '') + '>' + esc(s.name) + '</option>';
   });
   html += '</select>' +
-    '<button type="button" class="mini-btn dl-btn">' + ic('download', 15) + ' Download</button>';
+    '<button type="button" class="mini-btn dl-btn" title="Download" aria-label="Download">' + ic('download', 15) + '</button>';
   if(f.type === 'note') html += '<button type="button" class="mini-btn danger" data-del-note="1">' + ic('trash', 15) + ' Delete</button>';
   html += '</div>';
   card.innerHTML = html;
@@ -2112,7 +2120,7 @@ function openFile(fileId, scrollHid, scrollY){
   };
   if(found.file.type === 'asset'){
     frame.removeAttribute('srcdoc');
-    frame.src = found.file.src;
+    frame.src = libFileSrc(found.file);
   } else if(found.file.type === 'import'){
     frame.removeAttribute('src');
     frame.srcdoc = found.file.content;
