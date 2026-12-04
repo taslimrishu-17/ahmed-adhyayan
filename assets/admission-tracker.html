@@ -278,7 +278,7 @@ footer{margin-top:34px;color:var(--ink3);font-size:12.5px;line-height:1.6;text-a
   <h1 class="title">Admission Deadline Tracker</h1>
   <div class="meta-row">
     <span class="meta-chip"><span class="dot open"></span><b id="mOpen">3</b>&nbsp;applications open now</span>
-    <span class="meta-chip">Snapshot checked&nbsp;<b>1 December 2026</b></span>
+    <span class="meta-chip">Snapshot checked&nbsp;<b>4 December 2026</b></span>
   </div>
 
   <!-- TAB NAV -->
@@ -427,7 +427,7 @@ footer{margin-top:34px;color:var(--ink3);font-size:12.5px;line-height:1.6;text-a
   </div>
 
   <footer>
-    Data snapshot checked 1 December 2026, from the Admission Deadline Tracker’s verified records (university circulars and named-official reports) — reorganised only, nothing added. Dates can change — the university’s own notice is always final. Figures labelled 2025–26 are last session’s, carried forward until the 2026–27 circular publishes them.
+    Data snapshot checked 4 December 2026, from the Admission Deadline Tracker’s verified records (university circulars and named-official reports) — exam centres added from each university’s 2026–27 circular or notice. Dates can change — the university’s own notice is always final. Figures labelled 2025–26 are last session’s, carried forward until the 2026–27 circular publishes them.
   </footer>
 </div>
 
@@ -450,19 +450,20 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function(
   b.addEventListener("click", function(){ showView(b.getAttribute("data-goto")); });
 });
 
-/* ================= UNIVERSITY DATA (verified snapshot, 1 Dec 2026) ================= */
+/* ================= UNIVERSITY DATA (verified snapshot, 4 Dec 2026) ================= */
 var UNIS = [
  { id:"du", n:"01", short:"DU", name:"University of Dhaka", line:"B Unit: Arts, Law & Social Sciences",
    apply:{from:"2026-11-11T12:00:00", to:"2026-11-28T23:59:59"}, applyTxt:"11 – 28 November 2026",
    applyNote:"Opened 12:00 PM 11 Nov · closed midnight 28 Nov (extended by 3 days)",
-   admit:"From 7 December 2026 — B unit. The only university with an admit-card date announced.",
+   admit:"IBA & Science: from 2 Dec 2026, 3:00 PM · Arts, Law & Social Science, Fine Arts & Business Studies: from 7 Dec 2026, 3:00 PM",
    examTxt:"B-unit: Sat 19 Dec 2026, 11:00 AM – 12:30 PM",
    fee:"B unit ৳1,200 · IBA ৳1,500",
    site:"https://admission.eis.du.ac.bd", siteTxt:"admission.eis.du.ac.bd",
    details:[
      ["2026–27 নিশ্চিত","<b>Eligibility (humanities):</b> SSC 2021–2024, HSC 2026 only — no second-timers · B-unit (Kha): total GPA <b>7.50</b>, minimum <b>3.00</b> in each, 4th subject included · IBA: total <b>8.00</b>, 3.50 each · Fine Arts: 6.50 / 3.00."],
      ["2026–27 নিশ্চিত","<b>Marks — B unit:</b> Bangla MCQ 15 + Written 20 = 35 · English 15 + 20 = 35 · GK MCQ 30 · Merit 120 = test 100 + GPA 20 · Negative −0.25 per wrong MCQ · Pass: total 40, with MCQ minimums Bangla 5, English 5, GK 10 and written minimum 11."],
-     ["2025–26 অনুযায়ী","<b>Seats — B unit:</b> 2,934 total, of which humanities 1,694 · Cross-stream: Science (Ka) gives humanities only 51 seats in 4 departments · Business (Ga) 25 seats, needing HSC Economics/Statistics GPA ≥ 3.00."]
+     ["2025–26 অনুযায়ী","<b>Seats — B unit:</b> 2,934 total, of which humanities 1,694 · Cross-stream: Science (Ka) gives humanities only 51 seats in 4 departments · Business (Ga) 25 seats, needing HSC Economics/Statistics GPA ≥ 3.00."],
+     ["2026–27 নিশ্চিত","<b>Exam centres (8):</b> ঢাকা বিশ্ববিদ্যালয় · রাজশাহী বিশ্ববিদ্যালয় · চট্টগ্রাম বিশ্ববিদ্যালয় · বরিশাল বিশ্ববিদ্যালয় · খুলনা বিশ্ববিদ্যালয় · শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, সিলেট · বাংলাদেশ কৃষি বিশ্ববিদ্যালয়, ময়মনসিংহ · বেগম রোকেয়া বিশ্ববিদ্যালয়, রংপুর · IBA ও চারুকলা: ঢাকায় শুধু"]
    ]},
  { id:"ru", n:"02", short:"RU", name:"University of Rajshahi", line:"A (Humanities) · B (Business) · C (Science)",
    apply:{from:"2026-11-15T12:00:00", to:"2026-11-30T23:59:59"}, applyTxt:"15 – 30 November 2026",
@@ -474,7 +475,8 @@ var UNIS = [
    details:[
      ["2026–27 নিশ্চিত","<b>Eligibility:</b> HSC 2025 &amp; 2026 — second-timers allowed · Your own stream’s GPA rule follows you into every unit: humanities needs <b>3.00</b> in each of SSC &amp; HSC, total <b>6.50</b> (4th subject included) · All three streams may apply to all three units."],
      ["2026–27 নিশ্চিত","<b>Marks — A unit:</b> MCQ only, 100 marks, 80 questions, 1 hour · Bangla 35 · English 35 · GK 30 · Each correct answer 1.25, negative −0.25 · Pass 40 · No GPA marks added · Syllabus: HSC 2025 &amp; 2026 board syllabus."],
-     ["2026–27 নিশ্চিত","<b>Cross-stream:</b> B unit holds 31 humanities seats of 544 · C unit gives non-science students 40 seats in 3 departments only · English, Law and Law &amp; Land Administration add a 50-mark written test for the top 1,500 MCQ passers."]
+     ["2026–27 নিশ্চিত","<b>Cross-stream:</b> B unit holds 31 humanities seats of 564 · C unit gives non-science students 40 seats in 3 departments only · English, Law and Law &amp; Land Administration add a 50-mark written test for the top 1,500 MCQ passers."],
+     ["2026–27 নিশ্চিত","<b>Exam centres (8 regions):</b> রাজশাহী · ঢাকা · চট্টগ্রাম · খুলনা · রংপুর · সিলেট · ময়মনসিংহ · বরিশাল · Exact venue (host campus) on the admit card"]
    ]},
  { id:"bup", n:"03", short:"BUP", name:"Bangladesh University of Professionals", line:"Admission by faculty",
    apply:{from:"2026-12-01T00:00:00", to:"2027-01-05T23:59:59"}, applyTxt:"1 December 2026 – 5 January 2027",
@@ -485,9 +487,10 @@ var UNIS = [
    site:"https://admission.bup.edu.bd", siteTxt:"admission.bup.edu.bd",
    details:[
      ["2026–27 নিশ্চিত","<b>Eligibility (combined SSC+HSC total only — no separate minimums in the circular):</b> FASS — humanities <b>7.50</b> · FSSS — humanities <b>8.00</b> · FBS — humanities <b>7.50</b> · FASS English needs at least ‘A−’ in English in both SSC and HSC · Science-only: FST, FET, FMS (9.00)."],
-     ["2026–27 নিশ্চিত","<b>Marks:</b> FASS &amp; FSSS — 100 MCQ in 1 hour · English 40 · GK 40 · Bangla 20 · Same paper for all streams · Negative marking <b>−0.50</b> per wrong answer · Final merit: MCQ 55% + HSC 25% + SSC 20%."]
+     ["2026–27 নিশ্চিত","<b>Marks:</b> FASS &amp; FSSS — 100 MCQ in 1 hour · English 40 · GK 40 · Bangla 20 · Same paper for all streams · Negative marking <b>−0.50</b> per wrong answer · Final merit: MCQ 55% + HSC 25% + SSC 20%."],
+     ["2026–27 নিশ্চিত","<b>Exam centres (9, all in Dhaka):</b> BUP Campus, Mirpur Cantonment · MIST, Mirpur Cantonment · Mirpur Cantonment Public School & College · Dhaka Cantonment Girls School & College, ECB Chattar · Adamjee Cantonment College, Dhaka Cantonment · Shaheed Bir Uttam Lt. Anwar Girls College, Dhaka Cantonment · BAF Shaheen School & College, Kurmitola · BAF Shaheen School & College, Tejgaon · Shaheed Ramiz Uddin Cantonment School & College, Dhaka Cantonment"]
    ]},
- { id:"cu", n:"04", short:"CU", name:"University of Chittagong", line:"Units A, B, C, D + B1, B2, D1",
+ { id:"cu", n:"04", short:"CU", name:"University of Chittagong", line:"Units A, B, C, D + B1, B2, D1", pill:"winann",
    apply:{from:"2026-12-10T00:00:00", to:"2027-01-10T23:59:59"}, applyTxt:"10 December 2026 – 10 January 2027",
    applyNote:"Confirmed by Pro-VC (Academic) Prof. Dr Mohammad Al-Amin (The Daily Star, 16 Nov 2026). Fee payment until 12 January 2027.",
    admit:"Not announced yet",
@@ -495,7 +498,8 @@ var UNIS = [
    fee:"B ৳1,000 · D ৳1,000",
    site:"https://admission.cu.ac.bd", siteTxt:"admission.cu.ac.bd",
    details:[
-     ["Note","<b>Humanities route:</b> B and D units · A unit (science) is closed to humanities · The ৳1,000 fee rests on a 2026–27 secondary summary and the 2025–26 figure — not yet verified from CU’s own PDF."]
+     ["Note","<b>Humanities route:</b> B and D units · A unit (science) is closed to humanities · The ৳1,000 fee rests on a 2026–27 secondary summary and the 2025–26 figure — not yet verified from CU’s own PDF."],
+     ["2026–27 নিশ্চিত","<b>Exam centres:</b> A, B, C, D units — চট্টগ্রাম বিশ্ববিদ্যালয় ক্যাম্পাস · ঢাকা বিশ্ববিদ্যালয় ক্যাম্পাস · রাজশাহী বিশ্ববিদ্যালয় ক্যাম্পাস · B1, B2, D1 — চট্টগ্রাম ক্যাম্পাস only"]
    ]},
  { id:"cou", n:"05", short:"CoU", name:"Cumilla University", line:"Units A, B, C",
    status:"warn", applyTxt:"Conflicting: 10 – 31 Dec 2026 vs from 1 Jan 2027",
@@ -506,17 +510,20 @@ var UNIS = [
    site:"https://cou.ac.bd", siteTxt:"cou.ac.bd",
    details:[
      ["2026–27 নিশ্চিত","<b>Seats:</b> 1,070 total · A 360 · B 470 · C 240 · Exam: 100 marks, MCQ · A unit is science-only · B (6 Feb, 3:00 PM) is the humanities day."],
-     ["Note","<b>Caution:</b> secondary guides say a candidate may apply to only one unit — verify this in the 2026–27 circular when it publishes."]
+     ["Note","<b>Caution:</b> secondary guides say a candidate may apply to only one unit — verify this in the 2026–27 circular when it publishes."],
+     ["2026–27 নিশ্চিত","<b>Exam centres (3):</b> কুমিল্লা বিশ্ববিদ্যালয় · চট্টগ্রাম বিশ্ববিদ্যালয় · রাজশাহী বিশ্ববিদ্যালয় · Dhaka as a 4th centre is NOT confirmed — no decision found after the 25 Nov meeting"]
    ]},
  { id:"ku", n:"06", short:"KU", name:"Khulna University", line:"Units A, B, C, D",
-   status:"exam", applyTxt:"Not announced yet", applyNote:"",
+   status:"exam", pill:"winna", applyTxt:"Not announced yet", applyNote:"",
    admit:"Not announced yet",
    examTxt:"A &amp; B 4 Feb · C &amp; D 5 Feb 2027 (revised 10 Nov 2026)",
    fee:"C ৳1,000 — 2025–26 figure carried forward",
    site:"https://admission.ku.ac.bd", siteTxt:"admission.ku.ac.bd",
    details:[
      ["Note","<b>Humanities route:</b> KU C is open to humanities students · KU A &amp; B sit on 4 February · C &amp; D on 5 February."],
-     ["2025–26 অনুযায়ী","<b>Fees:</b> KU’s figures are last session’s, carried forward · C unit may be ৳1,300 (+৳300) · No 2026–27 application window announced yet."]
+     ["2025–26 অনুযায়ী","<b>Fees:</b> KU’s figures are last session’s, carried forward · C unit may be ৳1,300 (+৳300) · No 2026–27 application window announced yet."],
+     ["2026–27 নিশ্চিত","<b>Exam centres (4 cities):</b> খুলনা · ঢাকা · রাজশাহী · চট্টগ্রাম · No unit-wise centre split announced for 2026–27"],
+     ["2025–26 অনুযায়ী","<b>Seats:</b> 1,104 total · A 320 · B 281 · C 415 · D 88 (BBA 47 + HRM 40 + 1 BKSP seat) · C unit: 12 subjects incl. Law · D unit: BBA & HRM only"]
    ]},
  { id:"hstu", n:"07", short:"HSTU", name:"Hajee Mohammad Danesh Sci. & Tech. University", line:"D Unit: English, Economics, Sociology & Development Studies",
    status:"warn", applyTxt:"Not announced yet", applyNote:"",
@@ -526,7 +533,9 @@ var UNIS = [
    site:"https://hstu.ac.bd/admission", siteTxt:"hstu.ac.bd/admission",
    details:[
      ["Note","<b>Why conflicting:</b> the 24–28 January window rests on a single press notice and sits against the directive that tests run after 1 February 2027. Treat it as unconfirmed until HSTU’s own circular appears."],
-     ["Note","<b>Humanities route:</b> the D unit · English · Economics · Sociology · Development Studies."]
+     ["Note","<b>Humanities route:</b> the D unit · English · Economics · Sociology · Development Studies."],
+     ["Note","<b>Exam centres:</b> Not announced yet — expected HSTU campus, Dinajpur only (as in 2025–26)"],
+     ["Note","<b>Applications:</b> aggregator reports disagree on the window (16 Nov–17 Dec vs 20 Nov–25 Dec 2026) — not verified from HSTU’s own circular yet · Window stays “Not announced yet” until confirmed"]
    ]},
  { id:"ju", n:"08", short:"JU", name:"Jahangirnagar University", line:"Tests on JU campus, Savar only",
    apply:{from:"2026-11-22T00:00:00", to:"2026-12-15T23:59:59"}, applyTxt:"22 November – 15 December 2026",
@@ -537,7 +546,8 @@ var UNIS = [
    site:"https://admission.juniv.edu", siteTxt:"admission.juniv.edu",
    details:[
      ["2026–27 নিশ্চিত","<b>Scale:</b> 1,848 seats in 37 departments and institutes across 7 units (A, B, C, C-1, D, E, IBA-JU) · Law is now admitted through the B unit."],
-     ["Cross-stream","<b>No stream cap:</b> a humanities student can contest <b>1,106 seats</b> across JU’s units — the widest cross-stream opening of all 11 universities."]
+     ["Cross-stream","<b>No stream cap:</b> a humanities student can contest <b>1,106 seats</b> across JU’s units — the widest cross-stream opening of all 11 universities."],
+     ["2026–27 নিশ্চিত","<b>Exam centres:</b> জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ক্যাম্পাস, সাভার only · No divisional centres · Full circular published 16 Nov 2026 · Unit-wise dates and seat plan to come on admission.juniv.edu"]
    ]},
  { id:"jnu", n:"09", short:"JnU", name:"Jagannath University", line:"Own test, 5 units (A–E), all in Dhaka",
    apply:{from:"2026-11-25T12:00:00", to:"2026-12-10T23:59:59"}, applyTxt:"25 November – 10 December 2026",
@@ -550,17 +560,19 @@ var UNIS = [
      ["Verified","<b>Portal:</b> the circular’s admission.jnu.ac.bd redirects to <b>jnuadmission.com</b> — the same official portal (JnU crest, Undergraduate Admission Test 2026–27). It is genuine, not an alternate site."],
           ["2026–27 নিশ্চিত (JnU ভর্তি নির্দেশিকা, ২৫ নভেম্বর ২০২৬)","<b>Seats:</b> <b>2,957</b> total · A 888 · B 825 · C 546 · D 635 · E 63 · 142 more than 2025–26 (2,815) · Only A (science) is closed to humanities · Some secondary sites list a ৳1,000 fee; the official notice (11 Nov 2026) says ৳1,200 for A–D and ৳1,500 for E."],
      ["2026–27 নিশ্চিত","<b>GPA minima (each exam / total):</b> A 3.00 / 7.00 · B 3.00 / 6.00 · C 3.00 / 6.50 · D 3.00 / 6.00 · E 2.75 / 5.50 · Versus earlier press reports, the per-exam minimum rose from 2.75 to 3.00 for B and D, and from 2.50 to 2.75 for E."],
-     ["2026–27 নিশ্চিত","<b>Quota:</b> quota claims are taken <b>after</b> the test result, at the subject-choice stage — not in the first application (JnU notice, 29 Nov 2026) · Quota candidates need at least 24 out of 72 in the test and at least 6 marks in each subject."]
+     ["2026–27 নিশ্চিত","<b>Quota:</b> quota claims are taken <b>after</b> the test result, at the subject-choice stage — not in the first application (JnU notice, 29 Nov 2026) · Quota candidates need at least 24 out of 72 in the test and at least 6 marks in each subject."],
+     ["2026–27 নিশ্চিত","<b>Exam centres:</b> All five units in Dhaka only · No regional centres outside Dhaka · Named venues not announced yet — exact centre, building and room on the admit card and seat plan"]
    ]},
  { id:"sust", n:"10", short:"SUST", name:"Shahjalal University of Science and Technology", line:"B Unit open to humanities students",
    status:"warn", applyTxt:"Not announced yet", applyNote:"",
    admit:"Not announced yet",
    examTxt:"Conflicting: 17 – 18 Jan 2027 (SUST notice, 1 Nov 2026) vs the post-1-Feb directive",
    fee:"—",
-   site:"https://sust.edu", siteTxt:"sust.edu",
+   site:"https://admission.sust.edu.bd", siteTxt:"admission.sust.edu.bd",
    details:[
      ["Note","<b>Why conflicting:</b> SUST’s own notice says 17–18 January 2027; the 9 Nov 2026 decision puts all tests after 1 February 2027. No confirmed date yet — do not plan travel around either."],
-     ["Note","<b>Humanities route:</b> the B unit · SUST has no dedicated admission portal URL verified yet."]
+     ["2026–27 নিশ্চিত","<b>Exam centres:</b> Not announced yet — only Dhaka University is confirmed as a centre (official press release, 1 Nov 2026) · Full list and seat plan awaited with the circular and admit card"],
+     ["Note","<b>Humanities route:</b> the B unit · Admission portal: admission.sust.edu.bd (still showing 2025–26 on 4 Dec 2026)."]
    ]},
  { id:"gst", n:"11", short:"GST", name:"GST Cluster Admission", line:"One admission test · 23 member universities for 2026–27",
    status:"exam", applyTxt:"Not announced yet — the 2026–27 GST circular has not been published",
@@ -570,7 +582,9 @@ var UNIS = [
    site:"https://gstadmission.ac.bd", siteTxt:"gstadmission.ac.bd",
    details:[
      ["2026–27","<b>One entry only:</b> GST stays a single card — no separate cards for member universities · Three new members join for 2026–27 · Bogura University · Thakurgaon University · Meherpur University."],
-     ["Cross-stream","<b>Humanities = B unit only.</b> A (Science) and C (Business) are closed to humanities students."]
+     ["Cross-stream","<b>Humanities = B unit only.</b> A (Science) and C (Business) are closed to humanities students."],
+     ["2026–27 নিশ্চিত","<b>Exam centres — not announced yet:</b> 2026–27 venue list not yet officially published · Candidates choose a centre at application · Expected venues are the 23 member universities · Islamic University, Kushtia · Mawlana Bhashani Science & Technology University, Tangail · Patuakhali Science & Technology University · Noakhali Science & Technology University · Jatiya Kabi Kazi Nazrul Islam University, Trishal · Jashore University of Science & Technology · Pabna University of Science & Technology · Begum Rokeya University, Rangpur · Gopalganj Science & Technology University · University of Barishal · Rangamati Science & Technology University · Rabindra University, Sirajganj · University of Frontier Technology, Gazipur · Netrokona University · Jamalpur Science & Technology University · Chandpur Science & Technology University · Kishoreganj University · Sunamganj Science & Technology University · Pirojpur Science & Technology University · Naogaon University · Bogura University · Thakurgaon University · Meherpur University · Exact centre on the admit card"],
+     ["Note","<b>Applications (provisional):</b> reported 9–30 Dec 2026 (Daily Campus, 1 Dec 2026) — not in a circular yet · A 24th member, Lakshmipur Science & Technology University, is also reported but unconfirmed — not counted in the 23"]
    ]}
 ];
 
@@ -589,6 +603,8 @@ var STATUS_META = {
   closed:{label:"Applications closed", cls:"closed"},
   exam:{label:"Exam date announced", cls:"exam"},
   warn:{label:"Conflicting — sources differ", cls:"warn"},
+  winann:{label:"Window announced", cls:"exam"},
+  winna:{label:"Window not announced", cls:"closed"},
   na:{label:"Not announced yet", cls:"closed"}
 };
 function pillHtml(st){
@@ -611,7 +627,7 @@ function renderCards(){
   grid.innerHTML = UNIS.map(function(u, i){
     var st=statusOf(u,now);
     return "<article class='uni' role='button' tabindex='0' data-id='"+u.id+"' data-idx='"+i+"' data-status='"+st+"' data-name='"+(u.short+" "+u.name).toLowerCase()+"' aria-label='Open full details for "+u.name+"'>"
-      +"<div class='uni-top'><span class='serial'>"+u.n+"</span><div><h3>"+u.short+" — "+u.name+"</h3><div class='full'>"+u.line+"</div></div>"+pillHtml(st)+"</div>"
+      +"<div class='uni-top'><span class='serial'>"+u.n+"</span><div><h3>"+u.short+" — "+u.name+"</h3><div class='full'>"+u.line+"</div></div>"+pillHtml(u.pill||st)+"</div>"
       + kvHtml(u)
       +(u.mine?"<span class='mine'>"+u.mine+"</span>":"")
       +"<span class='open-hint'>Full details <span class='arr'>→</span></span>"
@@ -662,7 +678,7 @@ function openDetail(i){
   }).join("");
   document.getElementById("detailBody").innerHTML =
     "<div class='detail-card'>"
-    +"<div class='uni-top'><span class='serial'>"+u.n+"</span>"+pillHtml(st)+"</div>"
+    +"<div class='uni-top'><span class='serial'>"+u.n+"</span>"+pillHtml(u.pill||st)+"</div>"
     +"<h2>"+u.short+" — "+u.name+"</h2>"
     +"<div class='full' style='font-size:13.5px;color:var(--ink3);font-weight:600'>"+u.line+"</div>"
     +(u.mine?"<div style='margin-top:12px'><span class='mine'>"+u.mine+"</span></div>":"")
@@ -723,38 +739,38 @@ Array.prototype.forEach.call(document.querySelectorAll(".chipbtn"), function(btn
 
 /* ================= EXAM COUNTDOWNS (exams only) ================= */
 var EXAMS = [
- {label:"DU B-unit", sub:"Dhaka · 11:00 AM – 12:30 PM", date:"2026-12-19T11:00:00"},
- {label:"JnU A-unit", sub:"Dhaka · MCQ 10:00–11:00 AM", date:"2027-01-01T10:00:00"},
- {label:"JnU E-unit", sub:"Dhaka · 10:00–11:30 AM (with drawing)", date:"2027-01-08T10:00:00"},
+ {label:"DU B-unit", sub:"Dhaka, Rajshahi, Chattogram, Barishal, Khulna, Sylhet, Mymensingh, Rangpur · 11:00 AM – 12:30 PM", date:"2026-12-19T11:00:00"},
+ {label:"JnU A-unit", sub:"Dhaka only — named venues on admit card · MCQ 10:00–11:00 AM", date:"2027-01-01T10:00:00"},
+ {label:"JnU E-unit", sub:"Dhaka only — named venues on admit card · 10:00–11:30 AM (with drawing)", date:"2027-01-08T10:00:00"},
  {label:"JU admission tests begin", sub:"10–21 Jan 2027 · JU campus, Savar only · unit dates to come", date:"2027-01-10T10:00:00"},
- {label:"JnU B-unit", sub:"Dhaka · MCQ 10:00–11:00 AM", date:"2027-01-15T10:00:00"},
- {label:"BUP FASS", sub:"Dhaka · 10:30–11:30 AM", date:"2027-01-16T10:30:00"},
- {label:"JnU C-unit", sub:"Dhaka · MCQ 10:00–11:00 AM", date:"2027-01-22T10:00:00"},
- {label:"BUP FST / FET", sub:"Dhaka · 10:30–11:30 AM", date:"2027-01-22T10:30:00"},
- {label:"BUP FSSS", sub:"Dhaka · 3:30–4:30 PM", date:"2027-01-22T15:30:00"},
- {label:"JnU D-unit", sub:"Dhaka · MCQ 10:00–11:00 AM", date:"2027-01-23T10:00:00"},
- {label:"BUP FBS", sub:"Dhaka · 10:30–11:30 AM", date:"2027-01-23T10:30:00"},
- {label:"BUP FMS (B Pharm)", sub:"Dhaka · 3:30–4:30 PM", date:"2027-01-23T15:30:00"},
- {label:"CU C-unit", sub:"Chattogram", date:"2027-01-29T11:00:00"},
- {label:"CU A-unit", sub:"Chattogram", date:"2027-01-30T11:00:00"},
- {label:"CU B1", sub:"Chattogram", date:"2027-02-03T11:00:00"},
- {label:"KU A & B", sub:"Khulna", date:"2027-02-04T11:00:00"},
- {label:"CU B2", sub:"Chattogram", date:"2027-02-04T11:00:00"},
- {label:"CU B-unit", sub:"Chattogram", date:"2027-02-05T11:00:00"},
- {label:"KU C & D", sub:"Khulna", date:"2027-02-05T11:00:00"},
- {label:"CoU A", sub:"11:00 AM · science-only", date:"2027-02-05T11:00:00"},
- {label:"CoU B-unit", sub:"3:00 PM · Cumilla, Chattogram, Rajshahi", date:"2027-02-06T15:00:00"},
- {label:"CU D-unit", sub:"Chattogram", date:"2027-02-06T11:00:00"},
- {label:"CoU C-unit", sub:"Cumilla, Chattogram, Rajshahi", date:"2027-02-07T11:00:00"},
- {label:"CU D1", sub:"Chattogram", date:"2027-02-08T11:00:00"},
- {label:"RU B-unit", sub:"8 regional centres", date:"2027-02-12T11:00:00"},
- {label:"RU C-unit", sub:"8 regional centres", date:"2027-02-13T11:00:00"},
- {label:"RU A-unit", sub:"8 regional centres", date:"2027-02-20T11:00:00"},
- {label:"GST B-unit (Humanities)", sub:"One test · 23 member universities · 11:00 AM–12:00 PM", date:"2027-03-19T11:00:00"},
- {label:"GST C & D", sub:"11:00 AM–12:00 PM · D (Architecture) 3:00–4:00 PM", date:"2027-03-20T11:00:00"},
- {label:"GST A-unit (Science)", sub:"11:00 AM–12:00 PM", date:"2027-03-27T11:00:00"},
- {label:"HSTU exams", sub:"24–28 Jan 2027 — conflicting, weakly sourced. No countdown: the date is not confirmed.", date:null},
- {label:"SUST exams", sub:"17–18 Jan 2027 (SUST notice) vs post-1-Feb directive — conflicting. No countdown until confirmed.", date:null}
+ {label:"JnU B-unit", sub:"Dhaka only — named venues on admit card · MCQ 10:00–11:00 AM", date:"2027-01-15T10:00:00"},
+ {label:"BUP FASS", sub:"Dhaka only: BUP Campus, MIST, Mirpur Cantt. Public School, Dhaka Cantt. Girls School, Adamjee Cantt. College, Anwar Girls College, BAF Shaheen Kurmitola, BAF Shaheen Tejgaon, Ramiz Uddin Cantt. School · 10:30–11:30 AM", date:"2027-01-16T10:30:00"},
+ {label:"JnU C-unit", sub:"Dhaka only — named venues on admit card · MCQ 10:00–11:00 AM", date:"2027-01-22T10:00:00"},
+ {label:"BUP FST / FET", sub:"Dhaka only: BUP Campus, MIST, Mirpur Cantt. Public School, Dhaka Cantt. Girls School, Adamjee Cantt. College, Anwar Girls College, BAF Shaheen Kurmitola, BAF Shaheen Tejgaon, Ramiz Uddin Cantt. School · 10:30–11:30 AM", date:"2027-01-22T10:30:00"},
+ {label:"BUP FSSS", sub:"Dhaka only: BUP Campus, MIST, Mirpur Cantt. Public School, Dhaka Cantt. Girls School, Adamjee Cantt. College, Anwar Girls College, BAF Shaheen Kurmitola, BAF Shaheen Tejgaon, Ramiz Uddin Cantt. School · 3:30–4:30 PM", date:"2027-01-22T15:30:00"},
+ {label:"JnU D-unit", sub:"Dhaka only — named venues on admit card · MCQ 10:00–11:00 AM", date:"2027-01-23T10:00:00"},
+ {label:"BUP FBS", sub:"Dhaka only: BUP Campus, MIST, Mirpur Cantt. Public School, Dhaka Cantt. Girls School, Adamjee Cantt. College, Anwar Girls College, BAF Shaheen Kurmitola, BAF Shaheen Tejgaon, Ramiz Uddin Cantt. School · 10:30–11:30 AM", date:"2027-01-23T10:30:00"},
+ {label:"BUP FMS (B Pharm)", sub:"Dhaka only: BUP Campus, MIST, Mirpur Cantt. Public School, Dhaka Cantt. Girls School, Adamjee Cantt. College, Anwar Girls College, BAF Shaheen Kurmitola, BAF Shaheen Tejgaon, Ramiz Uddin Cantt. School · 3:30–4:30 PM", date:"2027-01-23T15:30:00"},
+ {label:"CU C-unit", sub:"CU, DU & RU campuses", date:"2027-01-29T11:00:00"},
+ {label:"CU A-unit", sub:"CU, DU & RU campuses", date:"2027-01-30T11:00:00"},
+ {label:"CU B1", sub:"CU campus only", date:"2027-02-03T11:00:00"},
+ {label:"KU A & B", sub:"Khulna, Dhaka, Rajshahi, Chattogram", date:"2027-02-04T11:00:00"},
+ {label:"CU B2", sub:"CU campus only", date:"2027-02-04T11:00:00"},
+ {label:"CU B-unit", sub:"CU, DU & RU campuses", date:"2027-02-05T11:00:00"},
+ {label:"KU C & D", sub:"Khulna, Dhaka, Rajshahi, Chattogram", date:"2027-02-05T11:00:00"},
+ {label:"CoU A", sub:"Cumilla, Chattogram, Rajshahi · 11:00 AM · science-only · exam date confirmed, window conflicting", date:"2027-02-05T11:00:00"},
+ {label:"CoU B-unit", sub:"Cumilla, Chattogram, Rajshahi · 3:00 PM · exam date confirmed, window conflicting", date:"2027-02-06T15:00:00"},
+ {label:"CU D-unit", sub:"CU, DU & RU campuses", date:"2027-02-06T11:00:00"},
+ {label:"CoU C-unit", sub:"Cumilla, Chattogram, Rajshahi · exam date confirmed, window conflicting", date:"2027-02-07T11:00:00"},
+ {label:"CU D1", sub:"CU campus only", date:"2027-02-08T11:00:00"},
+ {label:"RU B-unit", sub:"Rajshahi, Dhaka, Chattogram, Khulna, Rangpur, Sylhet, Mymensingh, Barishal · 11:00 AM–12:00 PM (1st shift)", date:"2027-02-12T11:00:00"},
+ {label:"RU C-unit", sub:"Rajshahi, Dhaka, Chattogram, Khulna, Rangpur, Sylhet, Mymensingh, Barishal · 11:00 AM–12:00 PM (1st shift)", date:"2027-02-13T11:00:00"},
+ {label:"RU A-unit", sub:"Rajshahi, Dhaka, Chattogram, Khulna, Rangpur, Sylhet, Mymensingh, Barishal · 11:00 AM–12:00 PM (1st shift)", date:"2027-02-20T11:00:00"},
+ {label:"GST B-unit (Humanities)", sub:"23 member universities (expected venues — list not yet officially published) · 11:00 AM–12:00 PM", date:"2027-03-19T11:00:00"},
+ {label:"GST C & D", sub:"23 member universities (expected venues) · 11:00 AM–12:00 PM · D (Architecture) 3:00–4:00 PM", date:"2027-03-20T11:00:00"},
+ {label:"GST A-unit (Science)", sub:"23 member universities (expected venues) · 11:00 AM–12:00 PM", date:"2027-03-27T11:00:00"},
+ {label:"HSTU exams", sub:"24–28 Jan 2027 — conflicting, weakly sourced. Centres not announced yet — expected HSTU campus, Dinajpur only. No countdown: the date is not confirmed.", date:null},
+ {label:"SUST exams", sub:"17–18 Jan 2027 (SUST notice) vs post-1-Feb directive — conflicting. Only Dhaka University confirmed as a centre so far. No countdown until confirmed.", date:null}
 ];
 var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function renderCountdowns(){
@@ -832,7 +848,7 @@ document.getElementById("checkBtn").addEventListener("click", function(){
   out.innerHTML = RULES.map(function(r){
     var ok=r.test(s,h);
     return "<div class='check-row'><span>"+r.name+"<span class='req'>Needs: "+r.req+" · "+r.tag+"</span></span><span class='"+(ok?"ok":"no")+"'>"+(ok?"✓ Qualify":"✗ Not yet")+"</span></div>";
-  }).join("") + "<div class='check-row'><span>Other units (CU, JU, SUST, GST, CoU, KU, HSTU)<span class='req'>Full GPA tables for these are on each university’s detail screen — several 2026–27 circulars had not published them at the 1 Dec snapshot; anything not found is marked জানা যায়নি there.</span></span></div>";
+  }).join("") + "<div class='check-row'><span>Other units (CU, JU, SUST, GST, CoU, KU, HSTU)<span class='req'>Full GPA tables for these are on each university’s detail screen — several 2026–27 circulars had not published them at the 4 Dec snapshot; anything not found is marked জানা যায়নি there.</span></span></div>";
 });
 
 /* ================= FEE PLANNER ================= */
@@ -909,7 +925,8 @@ var TL = [
  {date:"2026-11-22", txt:"<b>JU applications opened.</b> <small>Closes 11:59 PM, 15 Dec.</small>"},
  {date:"2026-11-25", txt:"<b>JnU applications opened</b> — 12:00 noon. <small>Closes 11:59 PM, 10 Dec.</small>"},
  {date:"2026-12-01", txt:"<b>BUP applications opened.</b> <small>Runs to 5 Jan 2027 · ৳1,200 per faculty.</small>"},
- {date:"2026-12-07", txt:"<b>DU admit cards</b> — from today, B unit."},
+ {date:"2026-12-02", txt:"<b>DU admit cards</b> — IBA & Science units, from 3:00 PM."},
+ {date:"2026-12-07", txt:"<b>DU admit cards</b> — Arts, Law & Social Science, Fine Arts & Business Studies units, from 3:00 PM."},
  {date:"2026-12-10", txt:"<b>JnU applications close</b> 11:59 PM · <b>CU applications open</b> (to 10 Jan 2027)."},
  {date:"2026-12-15", txt:"<b>JU applications close</b> — 11:59 PM."},
  {date:"2026-12-19", txt:"<b>DU B-unit exam</b> — 11:00 AM – 12:30 PM."},
@@ -918,9 +935,25 @@ var TL = [
  {date:"2027-01-05", txt:"<b>BUP applications close.</b>"},
  {date:"2027-01-10", txt:"<b>JU exams begin</b> (10–21 Jan, Savar campus) · <b>CU applications close</b> (fee payment to 12 Jan) · <b>BUP eligible list</b> published."},
  {date:"2027-01-11", txt:"<b>BUP admit cards</b> — from today."},
+ {date:"2027-01-08", txt:"<b>JnU E-unit exam</b> — Dhaka, 10:00–11:30 AM (with drawing)."},
+ {date:"2027-01-15", txt:"<b>JnU B-unit exam</b> — Dhaka, MCQ 10:00–11:00 AM."},
  {date:"2027-01-16", txt:"<b>BUP FASS exam</b> — 10:30–11:30 AM, Dhaka."},
- {date:"2027-02-20", txt:"<b>RU A-unit exam</b> — your RU exam day."},
- {date:"2027-03-19", txt:"<b>GST B-unit (Humanities) exam</b> — one test for 23 universities."}
+ {date:"2027-01-22", txt:"<b>JnU C-unit exam</b> — Dhaka, MCQ 10:00–11:00 AM · <b>BUP FST / FET exam</b> — 10:30–11:30 AM, Dhaka · <b>BUP FSSS exam</b> — 3:30–4:30 PM, Dhaka."},
+ {date:"2027-01-23", txt:"<b>JnU D-unit exam</b> — Dhaka, MCQ 10:00–11:00 AM · <b>BUP FBS exam</b> — 10:30–11:30 AM, Dhaka · <b>BUP FMS (B Pharm) exam</b> — 3:30–4:30 PM, Dhaka."},
+ {date:"2027-01-29", txt:"<b>CU C-unit exam</b> — CU, DU & RU campuses."},
+ {date:"2027-01-30", txt:"<b>CU A-unit exam</b> — CU, DU & RU campuses."},
+ {date:"2027-02-03", txt:"<b>CU B1 exam</b> — CU campus only."},
+ {date:"2027-02-04", txt:"<b>KU A & B exams</b> — Khulna, Dhaka, Rajshahi, Chattogram · <b>CU B2 exam</b> — CU campus only."},
+ {date:"2027-02-05", txt:"<b>CU B-unit exam</b> — CU, DU & RU campuses · <b>KU C & D exams</b> — Khulna, Dhaka, Rajshahi, Chattogram · <b>CoU A-unit exam</b> — 11:00 AM, Cumilla, Chattogram, Rajshahi."},
+ {date:"2027-02-06", txt:"<b>CU D-unit exam</b> — CU, DU & RU campuses · <b>CoU B-unit exam</b> — 3:00 PM, Cumilla, Chattogram, Rajshahi."},
+ {date:"2027-02-07", txt:"<b>CoU C-unit exam</b> — Cumilla, Chattogram, Rajshahi."},
+ {date:"2027-02-08", txt:"<b>CU D1 exam</b> — CU campus only."},
+ {date:"2027-02-12", txt:"<b>RU B-unit exam</b> — 11:00 AM–12:00 PM, 8 regional centres."},
+ {date:"2027-02-13", txt:"<b>RU C-unit exam</b> — 11:00 AM–12:00 PM, 8 regional centres."},
+ {date:"2027-02-20", txt:"<b>RU A-unit exam</b> — 11:00 AM–12:00 PM, 8 regional centres."},
+ {date:"2027-03-19", txt:"<b>GST B-unit (Humanities) exam</b> — one test for 23 universities."},
+ {date:"2027-03-20", txt:"<b>GST C & D exams</b> — 11:00 AM–12:00 PM · D (Architecture) drawing 3:00–4:00 PM."},
+ {date:"2027-03-27", txt:"<b>GST A-unit (Science) exam</b> — 11:00 AM–12:00 PM."}
 ];
 var nowD=new Date();
 document.getElementById("tlList").innerHTML = TL.map(function(t, i){
